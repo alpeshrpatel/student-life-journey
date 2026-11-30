@@ -36,7 +36,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 ## Batches
 
 <!-- Newest batch last. Each batch starts with a heading of this exact shape, written when its first story starts:
-## Batch 01 — R0 — branch `exec/batch-01-r0` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
+## Batch 01 — R0 — branch `exec/batch-01-r0` — base `main` — PR: pending
 The "PR: pending" part is replaced by the pull request link when the PR is opened. -->
 
 ## Batch 01 — R0 — branch `exec/batch-01-r0` — base `Architecture` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/2
