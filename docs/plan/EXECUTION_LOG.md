@@ -637,3 +637,21 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — body equals the story example at 2026-11-04 09:00Z · AC2 PASS — SECURED 5 days out gives `arrival.airport_transport` · AC3 PASS — 409 `ONBOARDING_REQUIRED` without profile, 401 without session · AC4 PASS — `expectDbCalls(res, 2)`
 - **Deviations:** (1) `buildApp` keeps its existing `logger` first parameter; the clock override is the second parameter rather than `buildApp({ clock })`, so existing callers are unchanged. (2) `apps/api/src/infra/auth/auth.ts` gains `advanced.database.joins: true`: without it the session lookup alone costs 2 calls and AC4 (≤ 2) cannot pass. This also restores S-R0-014's `/me` budget of 2 (test set back to 2). Same session semantics: the session row is still read on every request, so revocation is immediate.
 - **Follow-ups for the founder:** none
+
+### S-R0-028 — Build app shell with navigation
+- **Result:** DONE
+- **When:** 2026-11-30T19:28Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `19ee1f7372` — `feat(web): build app shell with navigation (S-R0-028)`
+- **Size of change:** 6 files changed, 377 insertions(+), 10 deletions(-); main areas: `apps/web/src/app/app-shell.tsx`, `apps/web/src/app/navigation.ts`
+- **What changed:**
+  - `NAV_ITEMS` exactly as the story; `AppShell` with a skip link (first focusable), mobile top bar + five fixed bottom tabs (56 px, 3 px bar above the active tab, safe-area padding), 244 px desktop sidebar (3 px start bar + `bg-surface` when active, user block to `/settings`), `<main id="main" tabIndex={-1}>` that takes focus on route change.
+  - Named slots `topBarEnd` and `sidebarFooter` for S-R0-030.
+  - The seven onboarded routes render inside the shell; `shell.*` strings added.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 121 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+- **Acceptance criteria:** AC1 PASS — tab names Home/Plan/Tasks/Places/Chat and sidebar Home…Concierge in `NAV_ITEMS` order · AC2 PASS — Plan has `aria-current="page"` in both navs on /plan · AC3 PASS — first Tab focuses "Skip to content", Enter focuses `main` · AC4 PASS — no Housing link in the tabs
+- **Deviations:** (1) `placeholder-screen.tsx` gains `inShell` so placeholders inside the shell do not render a second `<main>`. (2) `shell.daysTag` is stored as i18next plurals (`shell.daysTag_one` / `_other`), used through `t("shell.daysTag", { count })`. (3) Unknown paths keep the standalone not-found page (shared with signed-out visitors) rather than rendering inside the shell; every guarded route renders the shell. (4) Focus moves to `main` on route change, as the story says; `07_UX_DESIGN_SYSTEM.md` §1 says the `<h1>` (planner to reconcile).
+- **Follow-ups for the founder:** manual resize check across 1024 px (step 3) — see the batch screenshots in the PR.
