@@ -715,3 +715,22 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — fresh clone reaches the dashboard after signing in (dev session) · AC2 PASS — grep empty · AC3 PASS — no tokens, DSNs or database IDs (the only token shown is the public dev constant `local-test-token`)
 - **Deviations:** started before its dependency S-R0-038 (deploy workflow), which waits on the Cloudflare account. The "Environments and deploy" section states plainly that preview and production are not configured and that nothing deploys today. The first fresh-clone run failed: an empty `TEST_SUPPORT_TOKEN=` in the copied `.dev.vars` overrode the dev token; fixed in `0c3703b186` (`fix(api)… (S-R0-015)`).
 - **Follow-ups for the founder:** when S-R0-038 lands, update the "Environments and deploy" rows (that is why this is DONE*, not DONE). `docs/BOARD.md` is stale (2026-11-14) and the README links to it.
+
+## Batch 03 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
+
+### S-R0-046 — Mark legacy specs as superseded
+- **Result:** DONE
+- **When:** 2026-11-30T19:20Z · **Tier / size:** 1 / XS · **Branch:** `claude/project-thread-n0mmwj`
+- **Code commit:** `b08192c3f8` — `docs(repo): mark legacy specs as superseded (S-R0-046)`
+- **Size of change:** 2 files changed, 5 insertions(+), 0 deletions(-)
+- **What changed:**
+  - Inserted the exact banner from the story under the first heading of `docs/student_life_relocation_agent_focused_mvp.md` and `docs/student_life_relocation_agent_mvp.md`. Nothing else in either document changed.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `git show --stat b08192c3f8` | 2 files changed, 5 insertions(+), insertions only |
+  | `grep -c "superseded" docs/student_life_relocation_agent_focused_mvp.md` | 1 |
+  | `pnpm format:check` | not run (no install in this session); `docs/` is already in `.prettierignore` |
+- **Acceptance criteria:** AC1 PASS — the banner is the first block after the title in both files · AC2 PASS — no deletions, no changes outside the banners
+- **Deviations:** Done ahead of its dependency S-R0-041 (README), which waits on deploy (S-R0-038). The banners do not reference the README, so nothing is lost. In the long vision document a blank line was added after the banner so the `##` subtitle stays a separate block.
+- **Follow-ups for the founder:** none
