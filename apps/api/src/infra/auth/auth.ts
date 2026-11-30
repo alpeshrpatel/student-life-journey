@@ -27,6 +27,8 @@ export function createAuth(env: AppEnv, db: Db) {
       // Better Auth turns origin checks off when it detects a test runner; keep them on everywhere
       // so tests exercise the same protection as production (S-R0-013 AC4).
       disableOriginCheck: false,
+      // One joined query for session + user, so a guarded route spends 1 database call on it.
+      database: { joins: true },
     },
     emailAndPassword: { enabled: env.ENVIRONMENT === "dev" || env.ENVIRONMENT === "test" },
   });

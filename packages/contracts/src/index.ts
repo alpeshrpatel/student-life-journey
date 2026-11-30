@@ -14,3 +14,5 @@ export type {
   OnboardingRequestInput,
   RelocationResponse,
 } from "./relocation.js";
+export { DashboardPrioritySchema, DashboardResponseSchema } from "./dashboard.js";
+export type { DashboardPriority, DashboardResponse } from "./dashboard.js";

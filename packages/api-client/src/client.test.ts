@@ -106,6 +106,23 @@ describe("createApiClient", () => {
     ]);
   });
 
+  it("dashboard() parses the dashboard contract", async () => {
+    const body = {
+      greetingName: "Alex",
+      origin: "Chicago",
+      destination: "Phoenix",
+      arrivalDate: "2026-11-16",
+      arrivalTime: null,
+      daysUntilArrival: 12,
+      housingStatus: "SECURED",
+      housingBudgetMinor: null,
+      currency: "USD",
+      topPriorities: [],
+    };
+    const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
+    await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
+  });
+
   it("AC2: a 404 envelope becomes an ApiClientError with the code and requestId", async () => {
     const envelope = { error: { code: "NOT_FOUND", message: "Task not found", requestId: "b0c1" } };
     const fetchImpl = (() => Promise.resolve(jsonResponse(envelope, 404))) as typeof fetch;

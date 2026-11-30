@@ -1,6 +1,8 @@
 import {
   type ConfigResponse,
   ConfigResponseSchema,
+  type DashboardResponse,
+  DashboardResponseSchema,
   ErrorEnvelopeSchema,
   type HealthResponse,
   HealthResponseSchema,
@@ -39,6 +41,7 @@ export interface ApiClient {
   me(): Promise<MeResponse>;
   completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
   getRelocation(): Promise<RelocationResponse>;
+  dashboard(): Promise<DashboardResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -120,5 +123,6 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     completeOnboarding: (body) =>
       request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
     getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
+    dashboard: () => request("GET", "/api/v1/dashboard", DashboardResponseSchema),
   };
 }
