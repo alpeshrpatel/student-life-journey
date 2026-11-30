@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
+import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
 import { RedirectIfSignedIn, RequireAuth, RequireOnboarded } from "./route-guards.js";
@@ -11,7 +12,7 @@ export const routes: RouteObject[] = [
   {
     element: <RequireAuth />,
     children: [
-      { path: "/onboarding", element: <PlaceholderScreen titleKey="onboarding" /> },
+      { path: "/onboarding", element: <OnboardingScreen /> },
       {
         element: <RequireOnboarded />,
         children: [

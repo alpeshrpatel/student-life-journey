@@ -1,0 +1,80 @@
+import type { JSX } from "react";
+import type { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { cn } from "../../lib/cn.js";
+import { Field, fieldDescribedBy } from "../../ui/field.js";
+import { Input } from "../../ui/input.js";
+import type { OnboardingForm } from "./onboarding-form.js";
+
+const HOUSING_OPTIONS = [
+  { value: "SEARCHING", labelKey: "money.searching" },
+  { value: "SECURED", labelKey: "money.secured" },
+] as const;
+
+/** Step 2: monthly budget and housing. The housing budget shows only while searching. */
+export function MoneyStep({ form }: { form: UseFormReturn<OnboardingForm> }): JSX.Element {
+  const { t } = useTranslation("onboarding");
+  const { register, formState, watch } = form;
+  const { errors } = formState;
+  const msg = (key: keyof OnboardingForm): string =>
+    errors[key]?.message === undefined ? "" : t(errors[key].message);
+  const searching = watch("housingStatus") === "SEARCHING";
+  return (
+    <fieldset className="flex flex-col gap-4">
+      <legend className="mb-2 text-title font-extrabold">{t("money.heading")}</legend>
+      <Field
+        label={t("money.monthlyBudget")}
+        htmlFor="monthlyBudget"
+        required
+        error={msg("monthlyBudget")}
+      >
+        <Input
+          id="monthlyBudget"
+          inputMode="decimal"
+          prefix="$"
+          invalid={errors.monthlyBudget !== undefined}
+          aria-describedby={fieldDescribedBy("monthlyBudget", { error: msg("monthlyBudget") })}
+          {...register("monthlyBudget")}
+        />
+      </Field>
+      <fieldset>
+        <legend className="mb-1 text-meta text-ink-secondary">{t("money.housing")}</legend>
+        <div className="grid grid-cols-2 rounded-md border border-control">
+          {HOUSING_OPTIONS.map((option) => (
+            <label
+              key={option.value}
+              className={cn(
+                "flex min-h-11 cursor-pointer items-center justify-center px-3 text-control font-semibold has-[:checked]:bg-selected has-[:checked]:text-on-selected has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+              )}
+            >
+              <input
+                type="radio"
+                value={option.value}
+                className="sr-only"
+                {...register("housingStatus")}
+              />
+              {t(option.labelKey)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {searching ? (
+        <Field
+          label={t("money.housingBudget")}
+          htmlFor="housingBudget"
+          required
+          error={msg("housingBudget")}
+        >
+          <Input
+            id="housingBudget"
+            inputMode="decimal"
+            prefix="$"
+            invalid={errors.housingBudget !== undefined}
+            aria-describedby={fieldDescribedBy("housingBudget", { error: msg("housingBudget") })}
+            {...register("housingBudget")}
+          />
+        </Field>
+      ) : null}
+    </fieldset>
+  );
+}
