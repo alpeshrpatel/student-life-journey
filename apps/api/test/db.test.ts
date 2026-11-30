@@ -11,6 +11,8 @@ const productionEnv = {
   BETTER_AUTH_SECRET: "x".repeat(40),
   GOOGLE_CLIENT_ID: "id",
   GOOGLE_CLIENT_SECRET: "secret",
+  // wrangler.jsonc sets a dev token (S-R0-015); hosted environments must not have one.
+  TEST_SUPPORT_TOKEN: "",
 };
 
 describe("D1 test database", () => {
