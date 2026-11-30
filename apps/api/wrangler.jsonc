@@ -18,4 +18,48 @@
     },
   ],
   "vars": { "ENVIRONMENT": "dev", "APP_BASE_URL": "http://localhost:5173", "FLAGS": "{}" },
+  "env": {
+    "preview": {
+      "vars": {
+        "ENVIRONMENT": "preview",
+        "APP_BASE_URL": "https://slj-preview.amargajananmohite200.workers.dev",
+        "FLAGS": "{}",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "slj-preview",
+          "database_id": "3cf294f7-8df4-47b1-9261-996b98bbd3fa",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "assets": {
+        "directory": "../web/dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*"],
+      },
+    },
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "APP_BASE_URL": "https://slj-production.amargajananmohite200.workers.dev",
+        "FLAGS": "{}",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "slj-prod",
+          "database_id": "7a2a378a-6295-49d1-b81c-4cb790749c22",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "assets": {
+        "directory": "../web/dist",
+        "binding": "ASSETS",
+        "not_found_handling": "single-page-application",
+        "run_worker_first": ["/api/*"],
+      },
+    },
+  },
 }
