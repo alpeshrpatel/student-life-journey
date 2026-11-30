@@ -578,3 +578,21 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1–AC4 PASS — unchanged tests from batch 01 · new test "me() calls GET /api/v1/me and parses the me contract"
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R0-022 — Add session provider and route guards
+- **Result:** DONE
+- **When:** 2026-11-30T19:18Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `e48089d8af` — `feat(web): add session provider and route guards (S-R0-022)`
+- **Size of change:** 11 files changed, 268 insertions(+), 12 deletions(-); main areas: `apps/web/src/app/`, `apps/web/src/lib/auth-client.ts`
+- **What changed:**
+  - `authClient` (`better-auth/react`), `SessionProvider` / `useSession` / `useSignOut` on `useQuery(["me"])`; a missing `onboarded` counts as `false`.
+  - `RequireAuth`, `RequireOnboarded`, `RedirectIfSignedIn` with a full-page loading skeleton; route tree from the story with `PlaceholderScreen` everywhere, `/` → `/dashboard`.
+  - A 401 from any other query or mutation invalidates `["me"]` (session expired mid-use).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 116 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+- **Acceptance criteria:** AC1 PASS — "AC1: signed out, /dashboard shows /signin" · AC2 PASS — not onboarded (and field missing) goes to /onboarding · AC3 PASS — onboarded user on /signin goes to /dashboard · AC4 PASS — pending /me shows only the loading status on /dashboard, /onboarding, /settings
+- **Deviations:** (1) `placeholder-screen.tsx` and `locales/en/common.json` gained the screen title keys and the loading text the new routes need. (2) The router test "renders the home placeholder at /" was removed: `/` now redirects to `/dashboard` (covered in `route-guards.test.tsx`). (3) pnpm wrote `^1.7.26`; set back to the story's `^1.7.23` (1.7.26 installed).
+- **Follow-ups for the founder:** manual check (step 3) is covered by the AC1 test; a browser check of real sign-in waits for S-R0-023 and S-R0-011.
