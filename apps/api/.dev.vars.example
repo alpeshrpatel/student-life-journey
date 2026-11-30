@@ -7,8 +7,8 @@ BETTER_AUTH_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 # Enables the test-support routes. Local and CI only; forbidden in preview and production. (S-R0-015)
-# wrangler.jsonc sets "local-test-token" for dev; set a value here only to override it.
-TEST_SUPPORT_TOKEN=
+# Must match the value in wrangler.jsonc: an empty value here would switch test sign-in off.
+TEST_SUPPORT_TOKEN=local-test-token
 # Error reporting DSN. Optional. (S-R0-040)
 SENTRY_DSN=
 # Places provider key. Optional; a demo provider is used without it. (S-R1-027)
