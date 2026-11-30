@@ -31,7 +31,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - S-R0-032 — the `AppBindings` interface lived in `app.ts`, which creates a cycle with every route and middleware file under `no-circular`; the stories for S-R0-006, S-R0-008 and S-R0-009 should place it in `http/bindings.ts` (fixed by the executor in `9da88ce8a9`)
 - S-R0-032 — dependency-cruiser needs `enhancedResolveOptions` to resolve `@slj/*` workspace packages (exports pointing at `.ts` files); add it to the config block in S-R0-032 (applied by the executor)
 
-- S-R0-025 — `/me` gains the `onboarded` lookup, so it needs 3 database calls, but S-R0-014 AC4 says at most 2 — change S-R0-014 AC4 to "at most 3 once S-R0-025 lands" (the executor raised the me test to 3, citing S-R0-025 AC5), or enable Better Auth's joined session lookup in a later story
+- S-R0-025 / S-R0-027 — Better Auth's default session lookup costs 2 database calls (session, then user), so `/me` with `onboarded` (S-R0-014 AC4, ≤ 2) and the dashboard (S-R0-027 AC4, ≤ 2) cannot meet their budgets — add `advanced.database.joins: true` to the S-R0-013 `createAuth` block (applied by the executor in S-R0-027; the S-R0-025 commit briefly raised the me test to 3, restored to 2 in S-R0-027)
 - S-R0-013 — Better Auth turns origin checks off under a test runner (`isTest()`), so AC4 is untestable as written — add `advanced.disableOriginCheck: false` to the story's `createAuth` block (applied by the executor)
 
 ---
@@ -617,4 +617,23 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
   | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
 - **Acceptance criteria:** AC1 PASS — "AC1: saves the example body and /me turns onboarded" · AC2 PASS — SECURED stores `housing_budget_minor` NULL · AC3 PASS — 422 with `details.issues[0].path = housingBudgetMinor` · AC4 PASS — PUT without session 401; user B gets 409 then only their own profile · AC5 PASS — PUT, GET and /me each `expectDbCalls(res, 3)`
 - **Deviations:** (1) `apps/web/src/app/session.tsx` reads `me.onboarded` directly now that the contract has it, and its test drops the "missing field" case (typecheck required it). (2) `apps/api/test/me.test.ts` AC4 raised from 2 to 3 calls (see Plan issues). (3) `apps/api/vitest.config.ts` `testTimeout: 20_000`: the first request per test isolate loads Better Auth and intermittently exceeded the 5 s default (seen on the health and config tests); no assertion changed.
+- **Follow-ups for the founder:** none
+
+### S-R0-027 — Add dashboard endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:26Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `6f40aab319` — `feat(api): add dashboard endpoint (S-R0-027)`
+- **Size of change:** 11 files changed, 287 insertions(+), 9 deletions(-); main areas: `packages/contracts/src/dashboard.ts`, `apps/api/src/modules/planning/`, `apps/api/src/http/routes/dashboard.ts`
+- **What changed:**
+  - `DashboardPrioritySchema` / `DashboardResponseSchema`; `DashboardService.get(user)` (409 without a completed profile, `daysUntilArrival` in the destination zone or UTC, first word of the name, one `computeFirstPriority` item with `id`/`estimateMinutes` `null`).
+  - `GET /api/v1/dashboard` behind `requireSession`; client method `dashboard()`.
+  - `buildApp(logger, { clock })` / `buildContainer(env, ctx, { clock })` let tests fix the clock (only `app.ts` and `container.ts` changed for it).
+  - Better Auth reads session and user in one joined query (`advanced.database.joins: true`).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 115, api 93 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — body equals the story example at 2026-11-04 09:00Z · AC2 PASS — SECURED 5 days out gives `arrival.airport_transport` · AC3 PASS — 409 `ONBOARDING_REQUIRED` without profile, 401 without session · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** (1) `buildApp` keeps its existing `logger` first parameter; the clock override is the second parameter rather than `buildApp({ clock })`, so existing callers are unchanged. (2) `apps/api/src/infra/auth/auth.ts` gains `advanced.database.joins: true`: without it the session lookup alone costs 2 calls and AC4 (≤ 2) cannot pass. This also restores S-R0-014's `/me` budget of 2 (test set back to 2). Same session semantics: the session row is still read on every request, so revocation is immediate.
 - **Follow-ups for the founder:** none
