@@ -8,3 +8,9 @@ export { HealthResponseSchema } from "./health.js";
 export type { HealthResponse } from "./health.js";
 export { MeResponseSchema } from "./me.js";
 export type { MeResponse } from "./me.js";
+export { OnboardingRequestSchema, RelocationResponseSchema } from "./relocation.js";
+export type {
+  OnboardingRequest,
+  OnboardingRequestInput,
+  RelocationResponse,
+} from "./relocation.js";

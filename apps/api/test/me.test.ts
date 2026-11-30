@@ -61,10 +61,11 @@ describe("GET /api/v1/me", () => {
     expect(res.status).toBe(401);
   });
 
-  it("AC4: uses at most 2 database calls", async () => {
+  // S-R0-014 set 2 calls; S-R0-025 adds the `onboarded` lookup to /me and allows 3 per route (its AC5).
+  it("AC4: uses at most 3 database calls (2 for the session, 1 for onboarded)", async () => {
     const cookie = await signUp("me-ac4@example.com");
     const res = await req(buildApp(), "/api/v1/me", { headers: { cookie } });
     expect(res.status).toBe(200);
-    expectDbCalls(res, 2);
+    expectDbCalls(res, 3);
   });
 });

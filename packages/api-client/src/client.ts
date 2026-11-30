@@ -6,6 +6,9 @@ import {
   HealthResponseSchema,
   type MeResponse,
   MeResponseSchema,
+  type OnboardingRequestInput,
+  type RelocationResponse,
+  RelocationResponseSchema,
 } from "@slj/contracts";
 import type { z } from "zod";
 import { ApiClientError } from "./errors.js";
@@ -34,6 +37,8 @@ export interface ApiClient {
   health(): Promise<HealthResponse>;
   config(): Promise<ConfigResponse>;
   me(): Promise<MeResponse>;
+  completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
+  getRelocation(): Promise<RelocationResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -112,5 +117,8 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     health: () => request("GET", "/api/v1/health", HealthResponseSchema),
     config: () => request("GET", "/api/v1/config", ConfigResponseSchema),
     me: () => request("GET", "/api/v1/me", MeResponseSchema),
+    completeOnboarding: (body) =>
+      request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
+    getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
   };
 }

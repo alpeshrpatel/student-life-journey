@@ -20,5 +20,8 @@ const meRoute = createRoute({
 });
 
 export function registerMeRoutes(app: OpenAPIHono<AppBindings>): void {
-  app.openapi(meRoute, (c) => c.json({ user: c.var.sessionUser }, 200));
+  app.openapi(meRoute, async (c) => {
+    const onboarded = await c.var.container.onboarding.isOnboarded(c.var.userId);
+    return c.json({ user: c.var.sessionUser, onboarded }, 200);
+  });
 }

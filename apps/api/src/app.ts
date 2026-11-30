@@ -9,6 +9,7 @@ import { registerAuthRoutes } from "./http/routes/auth.js";
 import { registerConfigRoutes } from "./http/routes/config.js";
 import { registerHealthRoutes } from "./http/routes/health.js";
 import { registerMeRoutes } from "./http/routes/me.js";
+import { registerRelocationRoutes } from "./http/routes/relocation.js";
 import { registerTestSupportRoutes } from "./http/routes/test-support.js";
 import { NotFoundError } from "./shared/errors.js";
 import { consoleLogger, type Logger } from "./shared/logger.js";
@@ -34,6 +35,7 @@ export function buildApp(logger: Logger = consoleLogger): OpenAPIHono<AppBinding
   registerHealthRoutes(app);
   registerConfigRoutes(app);
   registerMeRoutes(app);
+  registerRelocationRoutes(app);
   // Answers 404 unless ENVIRONMENT is dev or test (checked per request).
   registerTestSupportRoutes(app);
   return app;

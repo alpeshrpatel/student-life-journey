@@ -50,35 +50,28 @@ describe("route guards", () => {
   });
 
   it("AC2: signed in but not onboarded, /dashboard shows /onboarding", async () => {
-    me.mockResolvedValue({ user, onboarded: false } as MeResponse);
-    const router = renderAt("/dashboard");
-    expect(await heading("Set up your move")).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/onboarding");
-  });
-
-  it("AC2: a /me without the onboarded field counts as not onboarded", async () => {
-    me.mockResolvedValue({ user });
+    me.mockResolvedValue({ user, onboarded: false });
     const router = renderAt("/dashboard");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
   it("AC3: signed in and onboarded, /signin shows /dashboard", async () => {
-    me.mockResolvedValue({ user, onboarded: true } as MeResponse);
+    me.mockResolvedValue({ user, onboarded: true });
     const router = renderAt("/signin");
     expect(await heading("Home")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
   });
 
   it("signed in but not onboarded, /signin goes to /onboarding", async () => {
-    me.mockResolvedValue({ user, onboarded: false } as MeResponse);
+    me.mockResolvedValue({ user, onboarded: false });
     const router = renderAt("/signin");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
   it("/ redirects to /dashboard", async () => {
-    me.mockResolvedValue({ user, onboarded: true } as MeResponse);
+    me.mockResolvedValue({ user, onboarded: true });
     const router = renderAt("/");
     expect(await heading("Home")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
