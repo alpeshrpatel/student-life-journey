@@ -52,6 +52,19 @@ describe("createApiClient", () => {
     await expect(clientWith(fetchImpl).config()).resolves.toEqual(body);
   });
 
+  it("me() calls GET /api/v1/me and parses the me contract", async () => {
+    const body = {
+      user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
+    };
+    let url = "";
+    const fetchImpl = ((input: RequestInfo | URL) => {
+      url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).me()).resolves.toEqual(body);
+    expect(url).toBe("https://api.test/api/v1/me");
+  });
+
   it("AC2: a 404 envelope becomes an ApiClientError with the code and requestId", async () => {
     const envelope = { error: { code: "NOT_FOUND", message: "Task not found", requestId: "b0c1" } };
     const fetchImpl = (() => Promise.resolve(jsonResponse(envelope, 404))) as typeof fetch;

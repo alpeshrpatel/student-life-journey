@@ -4,6 +4,8 @@ import {
   ErrorEnvelopeSchema,
   type HealthResponse,
   HealthResponseSchema,
+  type MeResponse,
+  MeResponseSchema,
 } from "@slj/contracts";
 import type { z } from "zod";
 import { ApiClientError } from "./errors.js";
@@ -31,6 +33,7 @@ export interface ApiClient {
   ): Promise<TRes>;
   health(): Promise<HealthResponse>;
   config(): Promise<ConfigResponse>;
+  me(): Promise<MeResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -108,5 +111,6 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     request,
     health: () => request("GET", "/api/v1/health", HealthResponseSchema),
     config: () => request("GET", "/api/v1/config", ConfigResponseSchema),
+    me: () => request("GET", "/api/v1/me", MeResponseSchema),
   };
 }
