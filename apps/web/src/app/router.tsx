@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
+import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
 import { RedirectIfSignedIn, RequireAuth, RequireOnboarded } from "./route-guards.js";
 
@@ -14,13 +15,18 @@ export const routes: RouteObject[] = [
       {
         element: <RequireOnboarded />,
         children: [
-          { path: "/dashboard", element: <PlaceholderScreen titleKey="dashboard" /> },
-          { path: "/plan", element: <PlaceholderScreen titleKey="plan" /> },
-          { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" /> },
-          { path: "/housing", element: <PlaceholderScreen titleKey="housing" /> },
-          { path: "/places", element: <PlaceholderScreen titleKey="places" /> },
-          { path: "/concierge", element: <PlaceholderScreen titleKey="concierge" /> },
-          { path: "/settings", element: <PlaceholderScreen titleKey="settings" /> },
+          {
+            element: <AppShell />,
+            children: [
+              { path: "/dashboard", element: <PlaceholderScreen titleKey="dashboard" inShell /> },
+              { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
+              { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" inShell /> },
+              { path: "/housing", element: <PlaceholderScreen titleKey="housing" inShell /> },
+              { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
+              { path: "/concierge", element: <PlaceholderScreen titleKey="concierge" inShell /> },
+              { path: "/settings", element: <PlaceholderScreen titleKey="settings" inShell /> },
+            ],
+          },
         ],
       },
     ],

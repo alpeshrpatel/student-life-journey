@@ -41,5 +41,13 @@
   },
   "session": {
     "loading": "Checking your session…"
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "daysTag_one": "{{count}} day",
+    "daysTag_other": "{{count}} days",
+    "arrival": "Arrival",
+    "settings": "Settings",
+    "primaryNav": "Primary"
   }
 }
