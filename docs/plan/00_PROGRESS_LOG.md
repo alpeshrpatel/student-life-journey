@@ -598,7 +598,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-012 | Generate Better Auth schema migration | 2 | S | S-R0-010 | DONE | 3bcd997dab | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-013 | Mount Better Auth with Google | 3 | M | S-R0-007, S-R0-011, S-R0-012 | DONE | 277c867cd5 | — |
 | S-R0-014 | Add session guard and me endpoint | 2 | S | S-R0-008, S-R0-013 | DONE | a67bc17016 | — |
-| S-R0-015 | Add test-only session endpoint | 2 | S | S-R0-014 | TODO | — | — |
+| S-R0-015 | Add test-only session endpoint | 2 | S | S-R0-014 | DONE | 388a9b2b20 | — |
 | S-R0-016 | Scaffold web app with Vite | 2 | M | S-R0-003 | DONE | 6444d9ff1f | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-017 | Add Tide design tokens | 1 | S | S-R0-016 | DONE | 131b4eac71 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-018 | Build Button and Tag primitives | 1 | S | S-R0-017 | DONE | 93ce326ec1 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
