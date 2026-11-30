@@ -501,3 +501,26 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Deviations:** Follow-up commit `deca262` (`build(repo): format commitlint config (S-R0-033)`) because Prettier flagged `commitlint.config.js`; the lint-staged globs from the story do not cover `.js` files. From this commit on every commit in this repository runs the hooks, so commits must be made with Node 24 and pnpm on `PATH` (use `mise exec -- git commit` or an activated mise).
 - **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
 
+
+## Batch 02 — R0 — branch `claude/project-thread-j864y6` — base `exec/batch-01-r0` — PR: pending
+
+> Run note: the founder asked for the R0 stories that do not need Google OAuth, Cloudflare or Sentry accounts. S-R0-013 to S-R0-015 need only the *code* path of auth (the Google provider is optional in dev and email/password sign-in exists for dev and test), so they were implemented ahead of the human chore S-R0-011 instead of stubbing auth. Real Google sign-in still needs S-R0-011.
+
+### S-R0-013 — Mount Better Auth with Google
+- **Result:** DONE
+- **When:** 2026-11-30T19:10Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `277c867cd5` — `feat(api): mount Better Auth with Google (S-R0-013)`
+- **Size of change:** 5 files changed, 157 insertions(+); main areas: `apps/api/src/infra/auth/`, `apps/api/src/http/routes/auth.ts`
+- **What changed:**
+  - `createAuth(env, db)` builds Better Auth 1.7.26 with the Drizzle adapter, optional Google provider, 30-day sessions and email/password only in `dev`/`test`.
+  - The container exposes `auth`, built lazily on first access; `/api/auth/*` is handed to `auth.handler` before the 404 handler.
+  - 6 tests in `apps/api/test/auth.test.ts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api test` | 62 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | AC3/AC4 with the protection removed (`emailAndPassword: { enabled: true }`, `disableOriginCheck: true`) | the AC3 and both AC4 tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: Google sign-in returns an accounts.google.com URL…" (fake client ID, no network) · AC2 PASS — get-session without cookie is 200 `null` · AC3 PASS — production `createAuth` rejects sign-up/email, no user row · AC4 PASS — cookie-bearing request with a foreign `Origin` is 403; a foreign `callbackURL` is 403
+- **Deviations:** added `advanced.disableOriginCheck: false`. Better Auth switches origin checks off when it detects a test runner (`isTest()` in `create-context.mjs`), so AC4 could not be tested otherwise; `false` is already the production default, so production behaviour is unchanged and tests now run with the same protection. Better Auth validates `Origin` only on cookie-bearing requests (the CSRF case), so the AC4 test sends a cookie.
+- **Follow-ups for the founder:** step 4 (manual check with your real Google client) waits for S-R0-011.

@@ -596,7 +596,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-010 | Add D1 database with Drizzle | 2 | M | S-R0-006 | DONE | 7bf7320a06 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-011 | Create Google OAuth web client | HUMAN | S | — | WAITING HUMAN | — | — |
 | S-R0-012 | Generate Better Auth schema migration | 2 | S | S-R0-010 | DONE | 3bcd997dab | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
-| S-R0-013 | Mount Better Auth with Google | 3 | M | S-R0-007, S-R0-011, S-R0-012 | TODO | — | — |
+| S-R0-013 | Mount Better Auth with Google | 3 | M | S-R0-007, S-R0-011, S-R0-012 | DONE | 277c867cd5 | — |
 | S-R0-014 | Add session guard and me endpoint | 2 | S | S-R0-008, S-R0-013 | TODO | — | — |
 | S-R0-015 | Add test-only session endpoint | 2 | S | S-R0-014 | TODO | — | — |
 | S-R0-016 | Scaffold web app with Vite | 2 | M | S-R0-003 | DONE | 6444d9ff1f | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
