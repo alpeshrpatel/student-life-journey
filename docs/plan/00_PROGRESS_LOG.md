@@ -612,7 +612,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-026 | Compute first priority in domain | 1 | S | S-R0-004 | DONE | 2158cf0b72 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-027 | Add dashboard endpoint | 2 | S | S-R0-025, S-R0-026 | DONE | 6f40aab319 | — |
 | S-R0-028 | Build app shell with navigation | 2 | M | S-R0-018, S-R0-022 | DONE | 19ee1f7372 | — |
-| S-R0-029 | Build minimal onboarding wizard | 2 | M | S-R0-019, S-R0-022, S-R0-025 | TODO | — | — |
+| S-R0-029 | Build minimal onboarding wizard | 2 | M | S-R0-019, S-R0-022, S-R0-025 | DONE | 6086667f46 | — |
 | S-R0-030 | Build dashboard hero with priority | 2 | S | S-R0-027, S-R0-028 | TODO | — | — |
 | S-R0-031 | Add CI workflow | 2 | S | S-R0-006, S-R0-016 | DONE* | dbc97ceb18 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-032 | Add dependency boundary checks | 2 | S | S-R0-031 | DONE | d37cd66db5 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |

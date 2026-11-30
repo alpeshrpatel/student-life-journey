@@ -655,3 +655,22 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — tab names Home/Plan/Tasks/Places/Chat and sidebar Home…Concierge in `NAV_ITEMS` order · AC2 PASS — Plan has `aria-current="page"` in both navs on /plan · AC3 PASS — first Tab focuses "Skip to content", Enter focuses `main` · AC4 PASS — no Housing link in the tabs
 - **Deviations:** (1) `placeholder-screen.tsx` gains `inShell` so placeholders inside the shell do not render a second `<main>`. (2) `shell.daysTag` is stored as i18next plurals (`shell.daysTag_one` / `_other`), used through `t("shell.daysTag", { count })`. (3) Unknown paths keep the standalone not-found page (shared with signed-out visitors) rather than rendering inside the shell; every guarded route renders the shell. (4) Focus moves to `main` on route change, as the story says; `07_UX_DESIGN_SYSTEM.md` §1 says the `<h1>` (planner to reconcile).
 - **Follow-ups for the founder:** manual resize check across 1024 px (step 3) — see the batch screenshots in the PR.
+
+### S-R0-029 — Build minimal onboarding wizard
+- **Result:** DONE
+- **When:** 2026-11-30T19:33Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `6086667f46` — `feat(web): build minimal onboarding wizard (S-R0-029)`
+- **Size of change:** 11 files changed, 710 insertions(+), 4 deletions(-); main areas: `apps/web/src/screens/onboarding/`, `apps/web/src/lib/mutations/`
+- **What changed:**
+  - Two-step wizard on one `useForm` + `zodResolver`: Route (cities, native date, optional time) and Money and housing (`$` budget with `inputMode="decimal"`, native radio pair styled as a two-option group, housing budget only while searching). Continue validates the current step with `trigger`; money is sent in minor units.
+  - States: first time (focus on "Coming from"), field errors with the design copy (`role="alert"`), "Building your plan for {destination}…", submit-error banner with answers kept, offline banner with submit disabled.
+  - `useCompleteOnboarding()` invalidates `["me"]` and replaces to `/dashboard`; `onboarding.json` namespace holds every string.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 130 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+  | Manual (step 4) with Playwright against `wrangler dev` + Vite, 390 px and 1280 px: signed out → /signin; test session → /onboarding; wizard → /dashboard; `GET /api/v1/dashboard` 200 `housing.find` | pass |
+- **Acceptance criteria:** AC1 PASS — one call with `monthlyBudgetMinor: 240000`, `housingBudgetMinor: 125000`, lands on /dashboard · AC2 PASS — empty destination stays on step 1 and alerts the cities message · AC3 PASS — housing message shown, no request · AC4 PASS — banner shown, all six answers intact · AC5 PASS — Back/Continue keep values · plus pending-state text, offline, Enter submits the step, SECURED sends `null`
+- **Deviations:** (1) the form schema and `toRequest` live in `onboarding-form.ts` to keep the screen under ~150 lines (stop condition). (2) `@hookform/resolvers` pinned to the story's `^7.0.6` (7.0.9 installed). (3) The success toast "Your plan is ready." waits for the toast component (S-R1-068). (4) The manual run found that StrictMode's double effect moved focus to `main` on first paint, so Tab skipped the skip link; fixed in `ce7136c26c` (`fix(web)… (S-R0-028)`).
+- **Follow-ups for the founder:** none
