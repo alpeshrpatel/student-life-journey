@@ -14,6 +14,7 @@
     "@slj/api-client": "workspace:*",
     "@slj/contracts": "workspace:*",
     "@tanstack/react-query": "^5.107.1",
+    "better-auth": "^1.7.23",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "i18next": "^27.1.1",

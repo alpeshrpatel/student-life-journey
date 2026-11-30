@@ -10,11 +10,6 @@ function renderAt(path: string) {
 }
 
 describe("router", () => {
-  it("renders the home placeholder at /", () => {
-    renderAt("/");
-    expect(screen.getByRole("heading", { name: "Student Life Journey" })).toBeInTheDocument();
-  });
-
   it("AC3: renders the not-found placeholder for an unknown path", () => {
     renderAt("/no/such/screen");
     expect(screen.getByRole("heading", { name: "We can't find that page." })).toBeInTheDocument();

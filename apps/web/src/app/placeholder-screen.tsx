@@ -1,6 +1,17 @@
 import { useTranslation } from "react-i18next";
 
-export type PlaceholderTitleKey = "home" | "notFound";
+export type PlaceholderTitleKey =
+  | "home"
+  | "notFound"
+  | "signin"
+  | "onboarding"
+  | "dashboard"
+  | "plan"
+  | "tasks"
+  | "housing"
+  | "places"
+  | "concierge"
+  | "settings";
 
 export function PlaceholderScreen({ titleKey }: { titleKey: PlaceholderTitleKey }) {
   const { t } = useTranslation();

@@ -1,0 +1,97 @@
+import { ApiClientError } from "@slj/api-client";
+import type { MeResponse } from "@slj/contracts";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import { createMemoryRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { routes } from "./router.js";
+import { SessionProvider } from "./session.js";
+
+const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
+
+vi.mock("../lib/api.js", () => ({ api: { me } }));
+vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
+
+const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={queryClient}>
+      <SessionProvider>
+        <RouterProvider router={router} />
+      </SessionProvider>
+    </QueryClientProvider>,
+  );
+  return router;
+}
+
+const heading = (name: string) => screen.findByRole("heading", { name });
+
+describe("route guards", () => {
+  beforeEach(() => {
+    me.mockReset();
+  });
+
+  it("AC1: signed out, /dashboard shows /signin", async () => {
+    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
+    const router = renderAt("/dashboard");
+    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/signin");
+  });
+
+  it("a non-auth failure of /me also lands on /signin", async () => {
+    me.mockRejectedValue(new ApiClientError(0, "NETWORK", "offline"));
+    const router = renderAt("/plan");
+    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/signin");
+  });
+
+  it("AC2: signed in but not onboarded, /dashboard shows /onboarding", async () => {
+    me.mockResolvedValue({ user, onboarded: false } as MeResponse);
+    const router = renderAt("/dashboard");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/onboarding");
+  });
+
+  it("AC2: a /me without the onboarded field counts as not onboarded", async () => {
+    me.mockResolvedValue({ user });
+    const router = renderAt("/dashboard");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/onboarding");
+  });
+
+  it("AC3: signed in and onboarded, /signin shows /dashboard", async () => {
+    me.mockResolvedValue({ user, onboarded: true } as MeResponse);
+    const router = renderAt("/signin");
+    expect(await heading("Home")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/dashboard");
+  });
+
+  it("signed in but not onboarded, /signin goes to /onboarding", async () => {
+    me.mockResolvedValue({ user, onboarded: false } as MeResponse);
+    const router = renderAt("/signin");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/onboarding");
+  });
+
+  it("/ redirects to /dashboard", async () => {
+    me.mockResolvedValue({ user, onboarded: true } as MeResponse);
+    const router = renderAt("/");
+    expect(await heading("Home")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/dashboard");
+  });
+
+  it.each(["/dashboard", "/onboarding", "/settings"])(
+    "AC4: while /me is pending, %s shows only the loading state",
+    async (path) => {
+      me.mockReturnValue(new Promise<MeResponse>(() => undefined));
+      const router = renderAt(path);
+      expect(await screen.findByRole("status")).toHaveTextContent("Checking your session…");
+      expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+      expect(router.state.location.pathname).toBe(path);
+    },
+  );
+});
