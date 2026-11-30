@@ -629,7 +629,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | TODO | — | — |
 | S-R0-044 | Prove Capacitor Google sign-in | 3 | M | S-R0-013, S-R0-038 | TODO | — | — |
 | S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | TODO | — | — |
-| S-R0-046 | Mark legacy specs as superseded | 1 | XS | S-R0-041 | TODO | — | — |
+| S-R0-046 | Mark legacy specs as superseded | 1 | XS | S-R0-041 | DONE | b08192c3f8 | — |
 | S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | TODO | — | — |
 | S-R1-001 | Add Money value object | 1 | S | S-R0-004 | TODO | — | — |
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | TODO | — | — |

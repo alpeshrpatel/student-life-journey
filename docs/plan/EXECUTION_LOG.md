@@ -501,3 +501,22 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Deviations:** Follow-up commit `deca262` (`build(repo): format commitlint config (S-R0-033)`) because Prettier flagged `commitlint.config.js`; the lint-staged globs from the story do not cover `.js` files. From this commit on every commit in this repository runs the hooks, so commits must be made with Node 24 and pnpm on `PATH` (use `mise exec -- git commit` or an activated mise).
 - **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
 
+
+## Batch 02 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: pending
+
+### S-R0-046 — Mark legacy specs as superseded
+- **Result:** DONE
+- **When:** 2026-11-30T19:20Z · **Tier / size:** 1 / XS · **Branch:** `claude/project-thread-n0mmwj`
+- **Code commit:** `b08192c3f8` — `docs(repo): mark legacy specs as superseded (S-R0-046)`
+- **Size of change:** 2 files changed, 5 insertions(+), 0 deletions(-)
+- **What changed:**
+  - Inserted the exact banner from the story under the first heading of `docs/student_life_relocation_agent_focused_mvp.md` and `docs/student_life_relocation_agent_mvp.md`. Nothing else in either document changed.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `git show --stat b08192c3f8` | 2 files changed, 5 insertions(+), insertions only |
+  | `grep -c "superseded" docs/student_life_relocation_agent_focused_mvp.md` | 1 |
+  | `pnpm format:check` | not run (no install in this session); `docs/` is already in `.prettierignore` |
+- **Acceptance criteria:** AC1 PASS — the banner is the first block after the title in both files · AC2 PASS — no deletions, no changes outside the banners
+- **Deviations:** Done ahead of its dependency S-R0-041 (README), which waits on deploy (S-R0-038). The banners do not reference the README, so nothing is lost. In the long vision document a blank line was added after the banner so the `##` subtitle stays a separate block.
+- **Follow-ups for the founder:** none
