@@ -30,15 +30,14 @@ export function AppShell({ topBarEnd, sidebarFooter }: AppShellProps): JSX.Eleme
   const session = useSession();
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  const firstRender = useRef(true);
+  const lastPathname = useRef(pathname);
 
-  // Move focus to the content on every route change (not on the first paint).
+  // Move focus to the content on every route change (not on the first paint; safe under StrictMode).
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
+    if (lastPathname.current !== pathname) {
+      lastPathname.current = pathname;
+      mainRef.current?.focus();
     }
-    mainRef.current?.focus();
   }, [pathname]);
 
   const user = session.status === "signedIn" ? session.user : null;
