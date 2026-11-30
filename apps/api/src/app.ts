@@ -5,6 +5,7 @@ import { toErrorResponse } from "./http/middleware/error-handler.js";
 import { requestId } from "./http/middleware/request-id.js";
 import { createRequestLogger } from "./http/middleware/request-logger.js";
 import { validationHook } from "./http/openapi-hook.js";
+import { registerAuthRoutes } from "./http/routes/auth.js";
 import { registerConfigRoutes } from "./http/routes/config.js";
 import { registerHealthRoutes } from "./http/routes/health.js";
 import { NotFoundError } from "./shared/errors.js";
@@ -27,6 +28,7 @@ export function buildApp(logger: Logger = consoleLogger): OpenAPIHono<AppBinding
   });
   app.onError((err, c) => toErrorResponse(err, c.var.requestId));
   app.notFound((c) => toErrorResponse(new NotFoundError("Route"), c.var.requestId));
+  registerAuthRoutes(app);
   registerHealthRoutes(app);
   registerConfigRoutes(app);
   return app;

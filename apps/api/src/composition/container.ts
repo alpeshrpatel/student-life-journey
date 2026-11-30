@@ -1,6 +1,7 @@
 import type { Clock, IdGenerator } from "@slj/domain";
 import type { ExecutionContext } from "hono";
 import { type AppEnv, parseEnv } from "../config/env.js";
+import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
@@ -14,6 +15,8 @@ export interface Container {
   clock: Clock;
   ids: IdGenerator;
   relocationRepo: RelocationRepository;
+  /** Better Auth for this request; built on first access. */
+  readonly auth: Auth;
   dbCalls(): number;
 }
 
@@ -23,12 +26,17 @@ export function buildContainer(rawEnv: Env, ctx: ExecutionContext): Container {
   const env = parseEnv({ ...rawEnv });
   const counting = countingD1(rawEnv.DB);
   const db = createDb(counting.d1);
+  let auth: Auth | undefined;
   return {
     env,
     db,
     clock: systemClock,
     ids: uuidGenerator,
     relocationRepo: new DrizzleRelocationRepository(db),
+    get auth(): Auth {
+      auth ??= createAuth(env, db);
+      return auth;
+    },
     dbCalls: () => counting.calls(),
   };
 }
