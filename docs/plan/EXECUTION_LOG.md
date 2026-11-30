@@ -524,3 +524,22 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — "AC1: Google sign-in returns an accounts.google.com URL…" (fake client ID, no network) · AC2 PASS — get-session without cookie is 200 `null` · AC3 PASS — production `createAuth` rejects sign-up/email, no user row · AC4 PASS — cookie-bearing request with a foreign `Origin` is 403; a foreign `callbackURL` is 403
 - **Deviations:** added `advanced.disableOriginCheck: false`. Better Auth switches origin checks off when it detects a test runner (`isTest()` in `create-context.mjs`), so AC4 could not be tested otherwise; `false` is already the production default, so production behaviour is unchanged and tests now run with the same protection. Better Auth validates `Origin` only on cookie-bearing requests (the CSRF case), so the AC4 test sends a cookie.
 - **Follow-ups for the founder:** step 4 (manual check with your real Google client) waits for S-R0-011.
+
+### S-R0-014 — Add session guard and me endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:12Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `a67bc17016` — `feat(api): add session guard and me endpoint (S-R0-014)`
+- **Size of change:** 10 files changed, 174 insertions(+), 1 deletion(-); main areas: `apps/api/src/modules/identity/`, `apps/api/src/http/`, `packages/contracts/src/me.ts`
+- **What changed:**
+  - `SessionResolver` port with the `BetterAuthSessionResolver` adapter (`auth.api.getSession({ headers })`); the container exposes `sessions`.
+  - `requireSession` middleware sets `c.var.userId` and `c.var.sessionUser` or throws `UnauthenticatedError`.
+  - `GET /api/v1/me` and `MeResponseSchema` in `@slj/contracts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 12, web 107, api 68 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | guard replaced by a pass-through | 4 of 6 me tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: a valid session cookie returns the signed-in user" · AC2 PASS — no cookie and malformed cookie give 401 `UNAUTHENTICATED` · AC3 PASS — deleted session row gives 401 (also: deleted user gives 401) · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
