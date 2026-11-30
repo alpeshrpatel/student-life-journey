@@ -674,3 +674,25 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — one call with `monthlyBudgetMinor: 240000`, `housingBudgetMinor: 125000`, lands on /dashboard · AC2 PASS — empty destination stays on step 1 and alerts the cities message · AC3 PASS — housing message shown, no request · AC4 PASS — banner shown, all six answers intact · AC5 PASS — Back/Continue keep values · plus pending-state text, offline, Enter submits the step, SECURED sends `null`
 - **Deviations:** (1) the form schema and `toRequest` live in `onboarding-form.ts` to keep the screen under ~150 lines (stop condition). (2) `@hookform/resolvers` pinned to the story's `^7.0.6` (7.0.9 installed). (3) The success toast "Your plan is ready." waits for the toast component (S-R1-068). (4) The manual run found that StrictMode's double effect moved focus to `main` on first paint, so Tab skipped the skip link; fixed in `ce7136c26c` (`fix(web)… (S-R0-028)`).
 - **Follow-ups for the founder:** none
+
+### S-R0-035 — Add security headers and CSRF checks
+- **Result:** DONE
+- **When:** 2026-11-30T19:37Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `2e1053821b` — `feat(api): add security headers and CSRF checks (S-R0-035)`
+- **Size of change:** 5 files changed, 188 insertions(+), 10 deletions(-); main areas: `apps/api/src/http/middleware/security.ts`, `apps/web/public/_headers`
+- **What changed:**
+  - `securityHeaders(env)` sets the exact CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` on every Worker response (errors included) and `Cache-Control: private, no-store` on `/api/*`; installed right after `requestId`.
+  - `originCheck(env)` blocks cookie-bearing, non-`Authorization` writes on `/api/v1/*` unless `Origin` equals `APP_BASE_URL` (missing and `null` blocked) with `ForbiddenError("Cross-site request blocked")`; `/api/auth/*` stays with Better Auth.
+  - `apps/web/public/_headers` gives static assets the same headers (confirmed honoured by `wrangler dev` 4.162).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 130, api 103 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+  | `curl -sI localhost:8787/api/v1/health` | CSP line and `Cache-Control: private, no-store` |
+  | `curl -sI` on `/onboarding` and a built JS asset (static, via `_headers`) | CSP and `nosniff` present |
+  | Smoke journey in Chromium on the built SPA served by `wrangler dev` (390 and 1280 px) | 0 CSP violations, 0 page errors |
+  | origin check replaced by `next()` | 3 security tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — exact values on health, 404, `/api/auth/*` and a 401 · AC2 PASS — evil Origin gives 403 `FORBIDDEN`, no profile row · AC3 PASS — `Origin: http://localhost:5173` gives 200 · AC4 PASS — no CSP violation in the browser run (`pnpm e2e` does not exist until S-R0-034; a Playwright script against `wrangler dev` stood in)
+- **Deviations:** (1) the API test helper `authed()` now also sends `Origin: APP_BASE_URL` (as a browser does), so earlier tests' writes pass the new check. (2) The headers middleware parses the env per request because the container is built later in the chain.
+- **Follow-ups for the founder:** none
