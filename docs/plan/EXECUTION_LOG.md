@@ -505,7 +505,7 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
 
 
-## Batch 02 — R0 — branch `claude/project-thread-j864y6` — base `exec/batch-01-r0` — PR: pending
+## Batch 02 — R0 — branch `claude/project-thread-j864y6` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/4
 
 > Run note: the founder asked for the R0 stories that do not need Google OAuth, Cloudflare or Sentry accounts. S-R0-013 to S-R0-015 need only the *code* path of auth (the Google provider is optional in dev and email/password sign-in exists for dev and test), so they were implemented ahead of the human chore S-R0-011 instead of stubbing auth. Real Google sign-in still needs S-R0-011.
 
