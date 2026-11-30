@@ -36,7 +36,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 ## Batches
 
 <!-- Newest batch last. Each batch starts with a heading of this exact shape, written when its first story starts:
-## Batch 01 — R0 — branch `exec/batch-01-r0` — base `main` — PR: pending
+## Batch 01 — R0 — branch `exec/batch-01-r0` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
 The "PR: pending" part is replaced by the pull request link when the PR is opened. -->
 
 ## Batch 01 — R0 — branch `exec/batch-01-r0` — base `Architecture` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/2
@@ -502,7 +502,7 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
 
 
-## Batch 02 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: pending
+## Batch 02 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
 
 ### S-R0-046 — Mark legacy specs as superseded
 - **Result:** DONE
