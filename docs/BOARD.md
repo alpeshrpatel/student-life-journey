@@ -3,24 +3,31 @@
 > **One glance, no file-hopping.** Update this file whenever work moves. Newest changes go at the top of each column.
 > Legend: ✅ done · 🔄 in progress · ⏭️ next · 🧊 later · ⛔ blocked · ❓ decision needed
 
-**Last updated:** 2026-11-14 · **Current phase:** Phase 0 — Planning · **Execution mode:** `PLAN_ONLY`
+**Last updated:** 2026-11-30 · **Current phase:** R0 — Walking skeleton (executing, paused on human chores) · **R0 progress:** 22 of 47 stories done (21 `DONE` + 1 `DONE*`)
+
+Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py summary`, `docs/plan/00_PROGRESS_LOG.md` §5). Per-story detail and the human actions queue live in `docs/plan/EXECUTION_LOG.md`. This board stays high level.
 
 ---
 
 ## ⛔ Blocked (fix these first)
 
+Every remaining R0 story waits, directly or through its dependencies, on one of these.
+
 | Item | Why | Who | Unblocks |
 |---|---|---|---|
-| Push branch `claude/tender-mendel-xml115` to GitHub | Claude has no GitHub access to the repo (HTTP 403) | **You** | Draft PR, backup of 3 local commits |
-| → Connect GitHub at claude.ai/connect-github and install the Claude GitHub App on the repo | | **You** | The row above |
+| S-R0-011 — Create Google OAuth web client | Human chore (Google Cloud console) | **You** | S-R0-013 auth → 014, 015, 022, 023, 025, 027–030, 034, 035, 044 |
+| S-R0-036 — Create Cloudflare account and D1 databases | Human chore (accounts) | **You** | S-R0-037 environments → 038 deploy → 040–043, 047 |
+| S-R0-039 — Create Sentry project | Human chore (accounts) | **You** | S-R0-040 Sentry wiring |
+| S-R0-021 — Typed API client (`BLOCKED`) | `me()` needs the contracts from S-R0-014, which waits on auth | Executor, after S-R0-014 | S-R0-022 session provider |
 
 ## ❓ Decisions needed from you
 
 | Decision | Options | Recommendation |
 |---|---|---|
-| Fable execution mode | `PLAN_ONLY` vs `PLAN_THEN_BOOTSTRAP` | `PLAN_ONLY` first; review the ADRs, then bootstrap |
-| Delete `docs/TechnicalArchitecture.docx` (it describes Teacher-Hub, a different product) | Delete / move elsewhere | Delete or move out of this repo |
-| Which MVP doc is the plan of record | Focused MVP vs full MVP | Focused MVP; archive the full one as "vision" |
+| PR #2 targets `Architecture`, not `main` | Retarget PR #2 to `main` / merge into `Architecture` then open another PR | Retarget to `main` (`Architecture` is already fully merged into `main`, so the diff stays the same) |
+| Merge PR #2 now or after auth lands | Merge now (CI `verify` green, mergeable) / keep R0 on one long branch | Merge now: smaller PRs, and `main` stops pointing at the archived Next.js prototype |
+| Code owner for `.github/CODEOWNERS` (S-R0-031 step 3) | `@amarmohite2001` / `@alpeshrpatel` / both | Your call; the file still says `@FOUNDER_GITHUB_HANDLE` |
+| Branch protection for `main` (S-R0-031 step 3) | Require PR + `verify` check / also require an approving review | Require PR + `verify`, block force-push and deletion; add required reviews only once a second person reviews regularly. Needs a repo admin |
 
 ---
 
@@ -28,53 +35,64 @@
 
 | ID | Item | Notes |
 |---|---|---|
-| P0 | Planning package under `docs/plan/` | 28 ADRs written (2026-11-14). Documents 01–15, the glossary and the stories are in progress. Detail: `docs/plan/00_PROGRESS_LOG.md` |
+| R0 | Walking skeleton on branch `exec/batch-01-r0` ([PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2)) | pnpm monorepo, Hono API on Cloudflare Workers + D1/Drizzle, Better Auth schema, Vite React web app, Tide tokens, CI. Paused on the blocked items above |
+| Planning | Remaining stories and reports | 236 of 253 story files written. Missing: S-R3-033..040, S-R4-001..009, `12_BACKLOG_INDEX.md`, `99_FINAL_REPORT.md` |
 
 ## ⏭️ Next (in order)
 
 | # | Item | Output | Depends on |
 |---|---|---|---|
-| 1 | Run `docs/prompts/master_planning_prompt.md` in Fable 5.2 (set `EXECUTION_MODE` first) | `docs/plan/*` (ADRs, architecture, stories, release plan) | Nothing, can start now |
-| 2 | Review the key ADRs: platform, data/DB, ORM, auth, stack-fit gate (`ADR-0000`) | Your approve/change decision | #1 |
-| 3 | Read `docs/plan/99_FINAL_REPORT.md` and the "Monday morning" page | First 10 actions | #1 |
-| 4 | Do the human chores (Google OAuth client, accounts, domain) | Accounts ready for R0 | #2 |
-| 5 | Execute R0 walking skeleton (by Fable in `PLAN_THEN_BOOTSTRAP`, or by cheaper models story by story) | Deployed skeleton on free tier | #2, #4 |
+| 1 | Do the three human chores (S-R0-011, S-R0-036, S-R0-039), then tick them in `EXECUTION_LOG.md` and run `tracker.py set <id> DONE` | Accounts and credentials ready | Nothing, can start now |
+| 2 | Retarget and merge PR #2; protect `main` and set the code owner | R0 work on `main`, merges gated by `verify` | Decisions above |
+| 3 | Run the next executor batch (`/run-stories`): S-R0-013 auth → S-R0-014 → S-R0-021 `me()` → the onboarding/dashboard slice | Signed-in walking skeleton | #1 (S-R0-011) |
+| 4 | Environments and deploy: S-R0-037 → S-R0-038, then Sentry, README, runbooks, spikes | Deployed skeleton on free tier | #1 (S-R0-036, S-R0-039) |
+| 5 | Write the 17 missing stories, then `tracker.py sync`, backlog index and final report | Complete plan | Nothing (can run in parallel) |
 
 ## 🧊 Later
 
 | Release | Theme | Status |
 |---|---|---|
-| R0 | Walking skeleton: auth + one end-to-end slice, deployed, CI | Not started (stories not yet written) |
-| R1 | Core promise: AI plan, tasks, housing math, places, concierge | Not started |
-| R2 | Installable and trustworthy: PWA/mobile/desktop shells, offline, privacy | Not started |
-| R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal | Not started |
-| R4+ | Deferred agents (connectivity, transport, food, safety, health…) | Parked |
+| R0 | Walking skeleton: auth + one end-to-end slice, deployed, CI | 🔄 22 of 47 done |
+| R1 | Core promise: AI plan, tasks, housing math, places, concierge | Stories written (95), not started |
+| R2 | Installable and trustworthy: PWA/mobile/desktop shells, offline, privacy | Stories written (62), not started |
+| R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal | 32 of 40 stories written, not started |
+| R4+ | Deferred agents (connectivity, transport, food, safety, health…) | Parked; 9 stories not yet written |
 
 ## ✅ Done
 
 | Date | What | Where |
 |---|---|---|
-| 2026-11-14 | Reviewed `docs/` and the codebase; found the stray Teacher-Hub `.docx` | Chat summary |
-| 2026-11-14 | Wrote the master planning prompt v1 (7 hats, deliverables, story contract, hosting ladder) | `docs/prompts/master_planning_prompt.md` |
-| 2026-11-14 | Added authority to redesign the stack and repo, plus the `EXECUTION_MODE` switch | same file, §0.5 |
-| 2026-11-14 | Added the open option menu (NoSQL, local-first, ORM or none, desktop/mobile options) and the stack-fit gate | same file, §3.12 |
-| 2026-11-14 | Created this board | `docs/BOARD.md` |
+| 2026-11-30 | Board refreshed to match the repo; legacy specs marked superseded (S-R0-046) | this file; `docs/student_life_relocation_agent_*.md` |
+| 2026-11-20 | R0 batch 01: 21 stories (workspace, toolchain, domain + contracts packages, API Worker, config/flags, error envelope, logging, D1/Drizzle, Better Auth schema, profile repository, first priority, web app, Tide tokens, primitives, i18n, CI `verify`, dependency boundaries, commit hooks). Prototype archived under `legacy/prototype/`; stray `.DS_Store` files removed and ignored (S-R0-001) | [PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2), `docs/plan/EXECUTION_LOG.md` |
+| 2026-11-20 | Planning package merged to `main` (ADRs, docs 01–15, 236 stories, executor prompt, tracker) | [PR #1](https://github.com/alpeshrpatel/student-life-journey/pull/1) |
+| 2026-11-15 | Executor hand-over built: `EXECUTOR_PROMPT.md`, `EXECUTION_LOG.md`, `tools/tracker.py`, `/run-stories` | `docs/plan/` |
+| 2026-11-14 | 28 ADRs written | `docs/plan/adr/` |
+| 2026-11-14 | Master planning prompt and this board created | `docs/BOARD.md` |
+
+### Resolved decisions (from the 2026-11-14 board)
+
+| Decision | Outcome |
+|---|---|
+| Fable execution mode | Planning finished first, then execution started story by story (batch 01, 2026-11-20) |
+| Stray Teacher-Hub `docs/TechnicalArchitecture.docx` | No longer in the repo |
+| Which MVP doc is the plan of record | Focused MVP for product intent; long MVP is the vision doc. Both carry banners (S-R0-046) |
+| GitHub access for Claude | Connected; PRs #1 and #2 opened |
 
 ---
 
-## 📌 Snapshot of the repo today (verified)
+## 📌 Snapshot of the repo (verified 2026-11-30, on `exec/batch-01-r0`)
 
 | Area | State |
 |---|---|
-| Stack | Next.js 15, React 19, TypeScript, Tailwind 3, Zod, Prisma 6 + PostgreSQL |
-| Auth | Hand-rolled (bcryptjs + jose session cookie); no Google sign-in |
-| AI | `AIService` interface; OpenAI provider + offline heuristic fallback; agents under `src/agents/` |
-| Missing | README, `.env.example`, CI, tests, mobile/desktop shells, analytics, error tracking |
-| Treatment | Prototype. Free to restructure or replace (see prompt §0.5) |
+| Layout | pnpm workspace: `apps/api`, `apps/web`, `packages/*`; old Next.js prototype in `legacy/prototype/` |
+| Stack | Hono on Cloudflare Workers, D1 + Drizzle, Better Auth (schema only so far), Vite + React web app, TypeScript, Zod |
+| Tooling | ESLint, Prettier, dependency-cruiser, Husky + commitlint (subjects end with `(S-Rn-NNN)` or `(no-story)`), Node 24 via mise |
+| CI | `.github/workflows/ci.yml` job `verify` on every PR and on pushes to `main` |
+| Missing | Sign-in, deploy pipeline, Sentry, README/runbooks, `main` branch protection, a real CODEOWNERS handle |
+| Note | `main` itself still holds the prototype layout until PR #2 merges |
 
 ## How this board stays honest
 
-- **Fable (planning):** updates this file after every deliverable and keeps the per-file log in `docs/plan/00_PROGRESS_LOG.md` for detail.
-- **Executors (stories):** when a story starts or finishes, change its row's status and update the release counts.
-- **You:** only move items under "Decisions needed" and "Blocked".
-- Once `docs/plan/12_BACKLOG_INDEX.md` exists, this board stays **high level** (releases, decisions, blockers). The backlog index holds the story-level detail.
+- **Executors (stories):** set status with `tracker.py`, append to `EXECUTION_LOG.md`, and touch this board when a release count, blocker or decision changes.
+- **You:** move items under "Decisions needed" and "Blocked", and mark human chores done.
+- Story-level detail belongs in the tracker and the execution log, not here.

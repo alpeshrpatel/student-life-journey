@@ -1,5 +1,7 @@
 # Student Life Relocation Agent — Focused MVP
 
+> **Status: partly superseded (see `docs/plan/`).** Sections 1–4 (product, journey, features, screens), 23 (safety rules), 24 (out of scope) and 25 (acceptance criteria) remain the product intent. Sections 5–22 and 26 (technical architecture) are superseded by `docs/plan/03_ARCHITECTURE.md`, `05_AI_ARCHITECTURE.md`, `06_DATA_AND_AUTH.md` and the ADRs in `docs/plan/adr/`. Section numbers are kept because the plan refers to them as "spec §N".
+
 ## 1. MVP Goal
 
 Build a mobile-first AI relocation companion for students and young adults moving to a new city.
