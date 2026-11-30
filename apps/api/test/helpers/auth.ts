@@ -24,9 +24,13 @@ export async function signInAs(
   return { cookie, userId: body.userId };
 }
 
-/** Adds the session `Cookie` header to a request. */
+/** The dev/test `APP_BASE_URL`, sent as `Origin` the way a browser does (S-R0-035). */
+export const APP_ORIGIN = "http://localhost:5173";
+
+/** Adds the session `Cookie` header and, unless given, the app's `Origin`, like the browser. */
 export function authed(cookie: string, init: RequestInit = {}): RequestInit {
   const headers = new Headers(init.headers);
   headers.set("cookie", cookie);
+  if (!headers.has("origin")) headers.set("origin", APP_ORIGIN);
   return { ...init, headers };
 }

@@ -1,8 +1,10 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
+import { createMiddleware } from "hono/factory";
 import { buildContainer, type ContainerOverrides } from "./composition/container.js";
 import type { AppBindings } from "./http/bindings.js";
 import { toErrorResponse } from "./http/middleware/error-handler.js";
 import { requestId } from "./http/middleware/request-id.js";
+import { originCheck, securityHeaders } from "./http/middleware/security.js";
 import { createRequestLogger } from "./http/middleware/request-logger.js";
 import { validationHook } from "./http/openapi-hook.js";
 import { registerAuthRoutes } from "./http/routes/auth.js";
@@ -12,6 +14,7 @@ import { registerHealthRoutes } from "./http/routes/health.js";
 import { registerMeRoutes } from "./http/routes/me.js";
 import { registerRelocationRoutes } from "./http/routes/relocation.js";
 import { registerTestSupportRoutes } from "./http/routes/test-support.js";
+import { parseEnv } from "./config/env.js";
 import { NotFoundError } from "./shared/errors.js";
 import { consoleLogger, type Logger } from "./shared/logger.js";
 
@@ -23,16 +26,23 @@ export function buildApp(
 ): OpenAPIHono<AppBindings> {
   const app = new OpenAPIHono<AppBindings>({ defaultHook: validationHook });
   app.use("*", requestId);
+  app.use(
+    "*",
+    createMiddleware<AppBindings>((c, next) => securityHeaders(parseEnv({ ...c.env }))(c, next)),
+  );
   app.use("*", createRequestLogger(logger));
-  app.use("*", async (c, next) => {
-    const container = buildContainer(c.env, c.executionCtx, overrides);
-    c.set("container", container);
-    await next();
-    const environment = container.env.ENVIRONMENT;
-    if (environment === "dev" || environment === "test") {
-      c.res.headers.set("x-db-calls", String(container.dbCalls()));
-    }
-  });
+  app.use(
+    "*",
+    createMiddleware<AppBindings>(async (c, next) => {
+      const container = buildContainer(c.env, c.executionCtx, overrides);
+      c.set("container", container);
+      await originCheck(container.env)(c, next);
+      const environment = container.env.ENVIRONMENT;
+      if (environment === "dev" || environment === "test") {
+        c.res.headers.set("x-db-calls", String(container.dbCalls()));
+      }
+    }),
+  );
   app.onError((err, c) => toErrorResponse(err, c.var.requestId));
   app.notFound((c) => toErrorResponse(new NotFoundError("Route"), c.var.requestId));
   registerAuthRoutes(app);
