@@ -3,7 +3,7 @@
 > **One glance, no file-hopping.** Update this file whenever work moves. Newest changes go at the top of each column.
 > Legend: ✅ done · 🔄 in progress · ⏭️ next · 🧊 later · ⛔ blocked · ❓ decision needed
 
-**Last updated:** 2026-11-30 · **Current phase:** R0 — Walking skeleton (executing, paused on human chores) · **R0 progress:** 22 of 47 stories done (21 `DONE` + 1 `DONE*`)
+**Last updated:** 2026-11-30 · **Current phase:** R0 — Walking skeleton (executing, paused on human chores) · **R0 progress:** 33 of 47 stories done (31 `DONE` + 2 `DONE*`), counting PR #4
 
 Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py summary`, `docs/plan/00_PROGRESS_LOG.md` §5). Per-story detail and the human actions queue live in `docs/plan/EXECUTION_LOG.md`. This board stays high level.
 
@@ -11,20 +11,18 @@ Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py sum
 
 ## ⛔ Blocked (fix these first)
 
-Every remaining R0 story waits, directly or through its dependencies, on one of these.
+Most remaining R0 stories wait, directly or through their dependencies, on one of these.
 
 | Item | Why | Who | Unblocks |
 |---|---|---|---|
-| S-R0-011 — Create Google OAuth web client | Human chore (Google Cloud console) | **You** | S-R0-013 auth → 014, 015, 022, 023, 025, 027–030, 034, 035, 044 |
+| S-R0-011 — Create Google OAuth web client | Human chore (Google Cloud console). Auth code exists (PR #4) with email/password for dev and test; real Google sign-in needs this | **You** | Google sign-in in production, S-R0-044 |
 | S-R0-036 — Create Cloudflare account and D1 databases | Human chore (accounts) | **You** | S-R0-037 environments → 038 deploy → 040–043, 047 |
 | S-R0-039 — Create Sentry project | Human chore (accounts) | **You** | S-R0-040 Sentry wiring |
-| S-R0-021 — Typed API client (`BLOCKED`) | `me()` needs the contracts from S-R0-014, which waits on auth | Executor, after S-R0-014 | S-R0-022 session provider |
 
 ## ❓ Decisions needed from you
 
 | Decision | Options | Recommendation |
 |---|---|---|
-| PR #2 targets `Architecture`, not `main` | Retarget PR #2 to `main` / merge into `Architecture` then open another PR | Retarget to `main` (`Architecture` is already fully merged into `main`, so the diff stays the same) |
 | Merge PR #2 now or after auth lands | Merge now (CI `verify` green, mergeable) / keep R0 on one long branch | Merge now: smaller PRs, and `main` stops pointing at the archived Next.js prototype |
 | Code owner for `.github/CODEOWNERS` (S-R0-031 step 3) | `@amarmohite2001` / `@alpeshrpatel` / both | Your call; the file still says `@FOUNDER_GITHUB_HANDLE` |
 | Branch protection for `main` (S-R0-031 step 3) | Require PR + `verify` check / also require an approving review | Require PR + `verify`, block force-push and deletion; add required reviews only once a second person reviews regularly. Needs a repo admin |
@@ -35,7 +33,7 @@ Every remaining R0 story waits, directly or through its dependencies, on one of 
 
 | ID | Item | Notes |
 |---|---|---|
-| R0 | Walking skeleton on branch `exec/batch-01-r0` ([PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2)) | pnpm monorepo, Hono API on Cloudflare Workers + D1/Drizzle, Better Auth schema, Vite React web app, Tide tokens, CI. Paused on the blocked items above |
+| R0 | Walking skeleton on branch `exec/batch-01-r0` ([PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2)), batch 02 in [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) | pnpm monorepo, Hono API on Cloudflare Workers + D1/Drizzle, Better Auth (email/password in dev, Google once S-R0-011 is done), onboarding and dashboard API, app shell, README. Still unblocked: S-R0-023 sign-in screen, S-R0-030 dashboard hero, S-R0-034 Playwright smoke |
 | Planning | Remaining stories and reports | 236 of 253 story files written. Missing: S-R3-033..040, S-R4-001..009, `12_BACKLOG_INDEX.md`, `99_FINAL_REPORT.md` |
 
 ## ⏭️ Next (in order)
@@ -44,15 +42,15 @@ Every remaining R0 story waits, directly or through its dependencies, on one of 
 |---|---|---|---|
 | 1 | Do the three human chores (S-R0-011, S-R0-036, S-R0-039), then tick them in `EXECUTION_LOG.md` and run `tracker.py set <id> DONE` | Accounts and credentials ready | Nothing, can start now |
 | 2 | Retarget and merge PR #2; protect `main` and set the code owner | R0 work on `main`, merges gated by `verify` | Decisions above |
-| 3 | Run the next executor batch (`/run-stories`): S-R0-013 auth → S-R0-014 → S-R0-021 `me()` → the onboarding/dashboard slice | Signed-in walking skeleton | #1 (S-R0-011) |
-| 4 | Environments and deploy: S-R0-037 → S-R0-038, then Sentry, README, runbooks, spikes | Deployed skeleton on free tier | #1 (S-R0-036, S-R0-039) |
+| 3 | Run the next executor batch (`/run-stories`): S-R0-023 sign-in screen, S-R0-030 dashboard hero, S-R0-034 Playwright smoke | Signed-in walking skeleton, end to end in tests | Nothing (Google sign-in itself needs S-R0-011) |
+| 4 | Environments and deploy: S-R0-037 → S-R0-038, then Sentry, runbooks, spikes | Deployed skeleton on free tier | #1 (S-R0-036, S-R0-039) |
 | 5 | Write the 17 missing stories, then `tracker.py sync`, backlog index and final report | Complete plan | Nothing (can run in parallel) |
 
 ## 🧊 Later
 
 | Release | Theme | Status |
 |---|---|---|
-| R0 | Walking skeleton: auth + one end-to-end slice, deployed, CI | 🔄 22 of 47 done |
+| R0 | Walking skeleton: auth + one end-to-end slice, deployed, CI | 🔄 33 of 47 done (with PR #4) |
 | R1 | Core promise: AI plan, tasks, housing math, places, concierge | Stories written (95), not started |
 | R2 | Installable and trustworthy: PWA/mobile/desktop shells, offline, privacy | Stories written (62), not started |
 | R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal | 32 of 40 stories written, not started |
@@ -62,6 +60,7 @@ Every remaining R0 story waits, directly or through its dependencies, on one of 
 
 | Date | What | Where |
 |---|---|---|
+| 2026-11-30 | R0 batch 02: auth code (S-R0-013–015), API client `me()`, session provider, onboarding + dashboard endpoints, app shell, onboarding wizard, security headers, README (S-R0-041, `DONE*`) | [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) |
 | 2026-11-30 | Board refreshed to match the repo; legacy specs marked superseded (S-R0-046) | this file; `docs/student_life_relocation_agent_*.md` |
 | 2026-11-20 | R0 batch 01: 21 stories (workspace, toolchain, domain + contracts packages, API Worker, config/flags, error envelope, logging, D1/Drizzle, Better Auth schema, profile repository, first priority, web app, Tide tokens, primitives, i18n, CI `verify`, dependency boundaries, commit hooks). Prototype archived under `legacy/prototype/`; stray `.DS_Store` files removed and ignored (S-R0-001) | [PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2), `docs/plan/EXECUTION_LOG.md` |
 | 2026-11-20 | Planning package merged to `main` (ADRs, docs 01–15, 236 stories, executor prompt, tracker) | [PR #1](https://github.com/alpeshrpatel/student-life-journey/pull/1) |
@@ -88,7 +87,7 @@ Every remaining R0 story waits, directly or through its dependencies, on one of 
 | Stack | Hono on Cloudflare Workers, D1 + Drizzle, Better Auth (schema only so far), Vite + React web app, TypeScript, Zod |
 | Tooling | ESLint, Prettier, dependency-cruiser, Husky + commitlint (subjects end with `(S-Rn-NNN)` or `(no-story)`), Node 24 via mise |
 | CI | `.github/workflows/ci.yml` job `verify` on every PR and on pushes to `main` |
-| Missing | Sign-in, deploy pipeline, Sentry, README/runbooks, `main` branch protection, a real CODEOWNERS handle |
+| Missing | Google sign-in credentials, sign-in screen, deploy pipeline, Sentry, runbooks, `main` branch protection, a real CODEOWNERS handle |
 | Note | `main` itself still holds the prototype layout until PR #2 merges |
 
 ## How this board stays honest
