@@ -1,4 +1,7 @@
 # Student Life Relocation Agent
+
+> **Status: vision and idea bank, not a plan.** What is built, in which release, and what is parked is decided in `docs/plan/02_PRODUCT_STRATEGY.md` §4 and `docs/plan/14_PARKING_LOT.md`. The technology sections (39–42, 54) are superseded by `docs/plan/`. Section numbers are kept because the plan refers to them as "vision §N".
+
 ## Non-Academic AI Relocation & Independent Living Platform — Final MVP Specification
 
 **Version:** 1.0  
