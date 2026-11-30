@@ -2,9 +2,11 @@ import type { Clock, IdGenerator } from "@slj/domain";
 import type { ExecutionContext } from "hono";
 import { type AppEnv, parseEnv } from "../config/env.js";
 import { type Auth, createAuth } from "../infra/auth/auth.js";
+import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
+import type { SessionResolver } from "../modules/identity/ports.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
 import { systemClock } from "../shared/clock.js";
 import { uuidGenerator } from "../shared/ids.js";
@@ -17,6 +19,7 @@ export interface Container {
   relocationRepo: RelocationRepository;
   /** Better Auth for this request; built on first access. */
   readonly auth: Auth;
+  readonly sessions: SessionResolver;
   dbCalls(): number;
 }
 
@@ -36,6 +39,9 @@ export function buildContainer(rawEnv: Env, ctx: ExecutionContext): Container {
     get auth(): Auth {
       auth ??= createAuth(env, db);
       return auth;
+    },
+    get sessions(): SessionResolver {
+      return new BetterAuthSessionResolver(this.auth);
     },
     dbCalls: () => counting.calls(),
   };
