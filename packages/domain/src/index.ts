@@ -23,3 +23,12 @@ export {
   toMinor,
 } from "./money/money.js";
 export type { Money } from "./money/money.js";
+export {
+  HousingFieldSchema,
+  HousingInputsSchema,
+  MONTHLY_FIELDS,
+  MOVE_IN_FIELDS,
+} from "./housing/types.js";
+export type { CostBreakdown, CostLine, HousingField, HousingInputs } from "./housing/types.js";
+export { monthlyCost } from "./housing/cost.js";
+export { moveInCost } from "./housing/move-in.js";
