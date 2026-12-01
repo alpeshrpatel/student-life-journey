@@ -6,6 +6,7 @@ import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
+import { createUnitOfWork, type UnitOfWork } from "../infra/db/unit-of-work.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
@@ -17,6 +18,8 @@ import { uuidGenerator } from "../shared/ids.js";
 export interface Container {
   env: AppEnv;
   db: Db;
+  /** A fresh unit of work (one atomic D1 batch) for this request. */
+  uow: () => UnitOfWork;
   clock: Clock;
   ids: IdGenerator;
   relocationRepo: RelocationRepository;
@@ -50,6 +53,7 @@ export function buildContainer(
   return {
     env,
     db,
+    uow: () => createUnitOfWork(db),
     clock,
     ids: uuidGenerator,
     relocationRepo,
