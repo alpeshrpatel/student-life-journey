@@ -1195,3 +1195,12 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Tests:** `apps/api/test/task-repository.test.ts` — 11 tests: AC1 (60 tasks, 12 statements, 1 DB call), AC2, AC3, AC4, AC5, null templateKeys allowed, listByUser filter/order, update and dismissMany, day_index CHECK, PlanRepository latest and pruneOld. API suite 19 files pass; typecheck, lint, depcruise, format clean.
 - **Deviation:** the story's port sketch (and 06 §6) has `modules/planning/ports.ts` import `UnitOfWork` from `infra/db`, which the `modules-are-pure` depcruise rule forbids. The Drizzle-free port (`size`, `commit`, plus `changesOf`) now lives in `apps/api/src/shared/unit-of-work.ts`; `infra/db/unit-of-work.ts` re-exports it and adds `DbUnitOfWork` (with `add`) and `asDbUnitOfWork`, which repositories use to reach the batch.
 - **Plan issue:** 06 §6 sketch places the UnitOfWork port in infra; suggest moving it to `shared/` in the doc.
+
+### S-R1-014 — Add outbox table and event bus
+- **Result:** DONE
+- **When:** 2026-12-01T13:50Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e75b654aac` — `feat(api): add outbox table and event bus (S-R1-014)`
+- **Size of change:**  15 files changed, 1375 insertions(+), 4 deletions(-)
+- **Notes:** `outbox_event` copied from 06 §2 (migration `0003_outbox_event.sql`, CHECK on status by hand). `EventBus.publish` adds the insert to the caller's unit of work; `OutboxDispatcher.drain(max)` lists due rows (1 call), claims each with a guarded UPDATE … RETURNING, runs handlers, then DONE / retry with 1-5-15-60 min backoff / FAILED after 5 attempts (error capped at 500 chars). Unknown types fail with "unknown type"; no handlers → DONE. `app.ts` schedules `drain(5)` via `waitUntil` only when the request published an event. `registerHandlers` registers nothing yet.
+- **Tests:** `apps/api/test/outbox.test.ts` — 7 tests (AC1–AC5, no-handler DONE, unknown type FAILED). API suite 20 files / 145 tests pass; typecheck, lint, depcruise, format clean.
+- **Deviation:** the spec's handler context is `{ eventId, container: Container }`, but `modules/` may not import `composition/` (modules-are-pure). `EventHandler`, `OutboxDispatcher` and `createOutboxDispatcher` take the container type as a parameter `C`; the container wires `OutboxDispatcher<Container>`, so handlers still get the typed container. The repository port lives in `modules/events/ports.ts` (not in the file list) for the same reason.

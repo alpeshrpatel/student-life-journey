@@ -647,7 +647,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | DONE | 58899252b7 | — |
 | S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | DONE | 6ea512ede2 | — |
 | S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | DONE | fd358ca509 | — |
-| S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | IN PROGRESS | — | — |
+| S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | DONE | e75b654aac | — |
 | S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | TODO | — | — |
 | S-R1-016 | Add idempotency middleware | 2 | S | S-R1-013 | TODO | — | — |
 | S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | TODO | — | — |
