@@ -1107,3 +1107,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1–AC3 PASS — `tasks/types.test.ts`
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R1-006 — Implement journey phase state
+- **Result:** DONE
+- **When:** 2026-12-01T13:30Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `d98ba3cb7a` — `feat(domain): implement journey phase state (S-R1-006)`
+- **Size of change:**  3 files changed, 133 insertions(+)
+- **What changed:** `journey/phase.ts`: four frozen journey-phase states (focus plan phase, relevance table, hero key), `journeyPhaseFor`, `currentDayIndex`.
+- **Verification:** domain tests 84 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `journey/phase.test.ts` (full 16-cell relevance table)
+- **Deviations:** none
+- **Follow-ups for the founder:** none
