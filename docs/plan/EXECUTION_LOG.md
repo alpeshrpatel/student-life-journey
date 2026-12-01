@@ -1049,3 +1049,16 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS — `toast.test.tsx`, `banner.test.tsx` · AC5 PASS — source scan test over `src/**/*.{ts,tsx}`
 - **Deviations:** no slide-in animation (it would need new keyframes in the stylesheet, which this story does not list); the toast appears without motion, which also satisfies reduced motion. Listeners for pause/resume/Escape are attached with `addEventListener` because the jsx-a11y lint rules reject handlers on a non-interactive element. Colour contrast is not checked by axe under jsdom (no layout).
 - **Follow-ups for the founder:** none
+
+### S-R1-069 — Build state blocks
+- **Result:** DONE
+- **When:** 2026-12-01T13:21Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `64af2d22b4` — `feat(web): build state blocks (S-R1-069)`
+- **Size of change:**  6 files changed, 219 insertions(+), 30 deletions(-)
+- **What changed:**
+  - `ui/state-block.tsx` (empty / error / offline between rules; error is `role="alert"`), `ui/skeleton.tsx` (line and block placeholders, pulse off under reduced motion), `ui/query-boundary.tsx` (pending → skeleton + hidden "Loading…"; error without data → retry block; empty; stale data wins over a failed refetch).
+  - The dashboard now uses `QueryBoundary` and `Skeleton`; its R0 tests pass unchanged.
+- **Verification:** `pnpm --filter @slj/web test` 192 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `state-block.test.tsx` (plus axe for each kind)
+- **Deviations:** `QueryBoundary` takes an optional `loadingLabel` (the dashboard keeps "Loading your plan…"); `StateBlock` takes an optional `busy` for the retry button, as the story allows.
+- **Follow-ups for the founder:** none
