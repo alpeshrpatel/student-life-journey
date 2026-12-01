@@ -32,3 +32,7 @@ export {
 export type { CostBreakdown, CostLine, HousingField, HousingInputs } from "./housing/types.js";
 export { monthlyCost } from "./housing/cost.js";
 export { moveInCost } from "./housing/move-in.js";
+export { CostFlagSchema, VerdictSchema } from "./housing/types.js";
+export type { CostFlag, Verdict } from "./housing/types.js";
+export { assessAffordability } from "./housing/affordability.js";
+export type { Affordability, AffordabilityInput } from "./housing/affordability.js";

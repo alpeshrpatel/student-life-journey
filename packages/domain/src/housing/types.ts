@@ -50,3 +50,15 @@ export interface CostBreakdown {
   totalMinor: number;
   lines: CostLine[];
 }
+
+export const VerdictSchema = z.enum(["COMPATIBLE", "TIGHT", "OVER", "UNKNOWN"]);
+export type Verdict = z.infer<typeof VerdictSchema>;
+
+export const CostFlagSchema = z.enum([
+  "DEPOSIT_OVER_TWO_RENTS",
+  "UTILITIES_ZERO",
+  "RENT_OVER_HALF_BUDGET",
+  "HIGH_RECURRING_FEES",
+  "MOVE_IN_OVER_THREE_BUDGETS",
+]);
+export type CostFlag = z.infer<typeof CostFlagSchema>;
