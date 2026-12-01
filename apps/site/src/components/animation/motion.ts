@@ -3,7 +3,7 @@
  * script (ANIMATION.md), so the flight, the spring and the replay are all precomputed here and
  * written out as plain `@keyframes`.
  *
- * Story (written in 6 s, played at SPEED = 0.8 so 4.8 s, then held, rewound and looped; see LOOP):
+ * Story (written in 6 s, played at SPEED = 1.25 so 7.5 s, then held, rewound and looped; see LOOP):
  *   0.0–1.5  takeoff: the chevron tilts up out of the destination bar and climbs.
  *   1.5–3.0  flight and descent: the contrail draws, then drops three anchor points.
  *   3.0–4.5  touchdown: the chevron springs into the roof of the mark; three cards unfold.
@@ -413,14 +413,14 @@ const COMMON_TRACKS: Track[] = [
 ];
 
 /**
- * Plays the whole timeline faster or slower without touching the keyframes. 0.8 brings the 6 s
- * story to 4.8 s, inside ANIMATION.md's 5 s guide for each pass.
+ * Plays the whole timeline faster or slower without touching the keyframes: above 1 is slower.
+ * 1.25 plays the 6 s story in 7.5 s, a calmer pace (the loop has a Pause control).
  */
-export const SPEED = 0.8;
+export const SPEED = 1.25;
 
 /**
  * One loop, in story seconds (before SPEED): the 6 s story, a hold on the lockup, a 1 s rewind
- * where everything retracts the way it came in. 10 s × 0.8 = 8 s per loop.
+ * where everything retracts the way it came in. 10 s × 1.25 = 12.5 s per loop.
  * Looping content needs a visible pause control (WCAG 2.2.2): the Pause button.
  */
 export const LOOP = { rewind: 9, length: 10 } as const;
