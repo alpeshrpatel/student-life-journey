@@ -3,7 +3,7 @@
 > **Single entry point** for developers and agents. Read this first; it points to the detailed
 > planning log and board rather than duplicating them. It doubles as the TODO list.
 
-**Last updated:** 2026-11-30 · **Branch:** `exec/batch-01-r0` (base `Architecture`) · **Phase:** R0 execution, 22 of 47 done; paused on human chores
+**Last updated:** 2026-12-01 · **Branch:** `main` · **Phase:** R0 execution; accounts ready (Google, Cloudflare, Sentry), deploy workflow next
 
 ## Where the detail lives
 | What | File |
@@ -26,7 +26,10 @@
 - [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 - [ ] Review the key ADRs (platform, data/DB, ORM, auth, stack-fit gate ADR-0000)
-- [ ] Human chores for R0 (you, outside the code): S-R0-011 Google OAuth web client, S-R0-036 Cloudflare account and databases, S-R0-039 Sentry project (details: `EXECUTION_LOG.md` → Human actions queue)
+- [x] Human chores for R0: S-R0-011 Google OAuth web client, S-R0-036 Cloudflare account and databases, S-R0-039 Sentry project (done 2026-12-01)
+- [ ] After the first deploy: set Worker secrets `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` for `slj-preview` and `slj-production` (Cloudflare dashboard → Worker → Settings → Variables and Secrets)
+- [ ] Roll the Cloudflare API token that was pasted in chat; keep the new one only as the GitHub secret `CLOUDFLARE_API_TOKEN`
+- [ ] Next story: S-R0-038 deploy workflow, then S-R0-040 Sentry wiring (DSNs live in GitHub variables and Worker secrets, never in the repo)
 - [ ] Use Node 24 locally: run `mise install` in the repo (your default Node is 22.2.0)
 - [ ] Unblock R0: after S-R0-011, run `/run-stories R0` to do S-R0-013, 014, 015, 021 (add `me()`), 022 to 030, 034, 035; after S-R0-036 the deploy stories S-R0-037, 038; after S-R0-039, S-R0-040
 - [ ] GitHub: protect `main` (require the `verify` check) and put your username in `.github/CODEOWNERS` (S-R0-031 follow-up)
@@ -38,6 +41,7 @@
 - Delete or relocate `docs/TechnicalArchitecture.docx` (describes a different product)
 
 ## Changelog (newest first)
+- 2026-12-01 — Human chores S-R0-011, S-R0-036, S-R0-039 done (Google OAuth client, Cloudflare + two D1 databases, Sentry projects); S-R0-037 `DONE*` (preview and production environments configured and dry-run verified; live deploy checks wait for S-R0-038); PRs #2 and #4 (via #7) merged to `main`; CODEOWNERS intentionally has no owner
 - 2026-11-30 — S-R0-046 done: superseded banners on both legacy specs (`b08192c3f8`); `docs/BOARD.md` refreshed to R0 reality
 - 2026-11-20 — S-R0-033 done: commit hooks (husky, lint-staged) and commitlint with story-ID rule (`8ca1e1d674`)
 - 2026-11-20 — S-R0-032 done: dependency boundary checks (`pnpm depcruise`) in CI (`d37cd66db5`)
