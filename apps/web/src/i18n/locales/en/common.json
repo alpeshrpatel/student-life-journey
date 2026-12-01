@@ -15,7 +15,16 @@
   },
   "placeholder": {
     "home": "Student Life Journey",
-    "notFound": "We can't find that page."
+    "notFound": "We can't find that page.",
+    "signin": "Sign in",
+    "onboarding": "Set up your move",
+    "dashboard": "Home",
+    "plan": "Plan",
+    "tasks": "Tasks",
+    "housing": "Housing",
+    "places": "Places",
+    "concierge": "Concierge",
+    "settings": "Settings"
   },
   "actions": {
     "retry": "Try again",
@@ -29,5 +38,16 @@
   },
   "a11y": {
     "required": "required"
+  },
+  "session": {
+    "loading": "Checking your session…"
+  },
+  "shell": {
+    "skip": "Skip to content",
+    "daysTag_one": "{{count}} day",
+    "daysTag_other": "{{count}} days",
+    "arrival": "Arrival",
+    "settings": "Settings",
+    "primaryNav": "Primary"
   }
 }

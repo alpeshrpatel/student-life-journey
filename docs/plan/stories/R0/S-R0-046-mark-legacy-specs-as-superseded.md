@@ -1,6 +1,6 @@
 # S-R0-046 — Mark legacy specs as superseded
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
 
 | Field | Value |
 |---|---|

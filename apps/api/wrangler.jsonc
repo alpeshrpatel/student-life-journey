@@ -17,7 +17,14 @@
       "migrations_dir": "migrations",
     },
   ],
-  "vars": { "ENVIRONMENT": "dev", "APP_BASE_URL": "http://localhost:5173", "FLAGS": "{}" },
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "APP_BASE_URL": "http://localhost:5173",
+    "FLAGS": "{}",
+    "TEST_SUPPORT_TOKEN": "local-test-token",
+  },
+  // Named environments do not inherit vars. TEST_SUPPORT_TOKEN is deliberately absent from
+  // preview and production (parseEnv refuses it there); wrangler warns about it, which is expected.
   "env": {
     "preview": {
       "vars": {
