@@ -10,7 +10,7 @@ import { SessionProvider } from "./session.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
-vi.mock("../lib/api.js", () => ({ api: { me } }));
+vi.mock("../lib/api.js", () => ({ api: { me, config: () => new Promise(() => undefined) } }));
 vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
 
 const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
@@ -38,14 +38,14 @@ describe("route guards", () => {
   it("AC1: signed out, /dashboard shows /signin", async () => {
     me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
     const router = renderAt("/dashboard");
-    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(await heading("Know what to do next.")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/signin");
   });
 
   it("a non-auth failure of /me also lands on /signin", async () => {
     me.mockRejectedValue(new ApiClientError(0, "NETWORK", "offline"));
     const router = renderAt("/plan");
-    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(await heading("Know what to do next.")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/signin");
   });
 

@@ -1,5 +1,6 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
+import auth from "./locales/en/auth.json";
 import common from "./locales/en/common.json";
 import errors from "./locales/en/errors.json";
 import onboarding from "./locales/en/onboarding.json";
@@ -10,8 +11,8 @@ void i18next.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   defaultNS: "common",
-  ns: ["common", "errors", "onboarding"],
-  resources: { en: { common, errors, onboarding } },
+  ns: ["common", "auth", "errors", "onboarding"],
+  resources: { en: { common, auth, errors, onboarding } },
   interpolation: { escapeValue: false },
 });
 
