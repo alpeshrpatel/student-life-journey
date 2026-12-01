@@ -638,12 +638,12 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
-| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | TODO | — | — |
-| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | TODO | — | — |
-| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | TODO | — | — |
-| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | TODO | — | — |
-| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | TODO | — | — |
-| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | TODO | — | — |
+| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e515f46a02 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 075a6004c8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | d76b997d11 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | cfb06cf742 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
 | S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | TODO | — | — |
 | S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | TODO | — | — |
 | S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | TODO | — | — |
@@ -659,7 +659,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | TODO | — | — |
 | S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
-| S-R1-026 | Create Geoapify API key | HUMAN | XS | — | TODO | — | — |
+| S-R1-026 | Create Geoapify API key | HUMAN | XS | — | WAITING HUMAN | — | — |
 | S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | TODO | — | — |
 | S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | TODO | — | — |
 | S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | TODO | — | — |
@@ -716,7 +716,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-080 | Build concierge screen | 3 | M | S-R1-058, S-R1-065, S-R1-068, S-R1-069 | TODO | — | — |
 | S-R1-081 | Build settings screen | 2 | M | S-R1-021, S-R1-022, S-R1-065, S-R1-066, S-R1-068, S-R1-071 | TODO | — | — |
 | S-R1-082 | Add legal pages and links | 2 | S | S-R0-023 | TODO | — | — |
-| S-R1-083 | Create PostHog project | HUMAN | XS | — | TODO | — | — |
+| S-R1-083 | Create PostHog project | HUMAN | XS | — | WAITING HUMAN | — | — |
 | S-R1-084 | Add analytics event pipeline | 2 | M | S-R1-013, S-R1-032, S-R1-083 | TODO | — | — |
 | S-R1-085 | Instrument core funnel events | 2 | S | S-R1-017, S-R1-018, S-R1-024, S-R1-025, S-R1-029, S-R1-030, S-R1-058, S-R1-059, S-R1-060, S-R1-084 | TODO | — | — |
 | S-R1-086 | Add client event endpoint and tracker | 2 | S | S-R1-065, S-R1-080, S-R1-084 | TODO | — | — |

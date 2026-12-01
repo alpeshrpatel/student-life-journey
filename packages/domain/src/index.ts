@@ -1,6 +1,6 @@
 export type { IdGenerator } from "./ids.js";
 export type { Clock } from "./time/clock.js";
-export { daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
+export { addDays, daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
 export {
   HousingStatusSchema,
   IsoDateSchema,
@@ -10,8 +10,27 @@ export {
 export type { HousingStatus, IsoDate, TransportPref } from "./relocation/types.js";
 export { computeFirstPriority } from "./priority/first-priority.js";
 export type { FirstPriorityInput, PriorityItem } from "./priority/first-priority.js";
-export { PrioritySchema, TaskCategorySchema } from "./tasks/types.js";
-export type { Priority, TaskCategory } from "./tasks/types.js";
+export {
+  PRIORITY_ORDER,
+  PlanPhaseSchema,
+  PrioritySchema,
+  TaskCategorySchema,
+  TaskSourceSchema,
+  TaskStatusSchema,
+  isValidDayIndex,
+} from "./tasks/types.js";
+export type {
+  NewTask,
+  PlanDraft,
+  PlanPhase,
+  PlanTaskDraft,
+  Priority,
+  Task,
+  TaskCategory,
+  TaskSource,
+  TaskStatus,
+  TaskSummary,
+} from "./tasks/types.js";
 export {
   addMoney,
   minorUnitDigits,
@@ -44,3 +63,33 @@ export {
   riskWarning,
 } from "./housing/risk-checklist.js";
 export type { HousingEvaluation, RiskKey } from "./housing/risk-checklist.js";
+export { JourneyPhaseSchema, currentDayIndex, journeyPhaseFor } from "./journey/phase.js";
+export type { JourneyPhase, JourneyPhaseState } from "./journey/phase.js";
+export {
+  ArrivalDependencySpec,
+  BASE_POINTS,
+  DEFAULT_SPECS,
+  DeadlineSpec,
+  FinancialImpactSpec,
+  HousingBlockerSpec,
+  PhaseRelevanceSpec,
+  SafetySpec,
+} from "./tasks/priority/specifications.js";
+export type { PrioritySpec, RankContext, RankableTask } from "./tasks/priority/specifications.js";
+export { rankTasks, scoreTask } from "./tasks/priority/rank.js";
+export type { ScoredTask } from "./tasks/priority/rank.js";
+export { domainMessage } from "./i18n/index.js";
+export type { DomainLocale, DomainMessages } from "./i18n/index.js";
+export { DAY_THEMES, TASK_TEMPLATES } from "./planning/templates.js";
+export type { TaskTemplate, TemplateCondition } from "./planning/template-types.js";
+export {
+  buildBaselinePlan,
+  planContextKey,
+  templateApplies,
+} from "./planning/build-baseline-plan.js";
+export type { BaselinePlanInput } from "./planning/build-baseline-plan.js";
+export {
+  LATE_ARRIVAL_TONIGHT_KEYS,
+  applyLateArrival,
+  isLateArrival,
+} from "./planning/late-arrival.js";

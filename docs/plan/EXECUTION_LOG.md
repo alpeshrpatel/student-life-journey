@@ -27,6 +27,8 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
 - [ ] S-R0-047 — Set the VAPID variables on the app (production; ADR-0028) and be available to allow notifications — unblocks: S-R2-038
 - [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
+- [ ] S-R1-026 — Create Geoapify API key — read docs/plan/stories/R1/S-R1-026-create-geoapify-api-key.md — unblocks: S-R1-027
+- [ ] S-R1-083 — Create PostHog project — read docs/plan/stories/R1/S-R1-083-create-posthog-project.md — unblocks: S-R1-084
 
 Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R1 starts first. Their tracker status is unchanged, so stories that depend on them stay ineligible.
 
@@ -52,6 +54,7 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
 
 ---
+- S-R1-007 — the AC4 property loop over days 0–30 cannot hold with the story's values: at day 0 `PhaseRelevanceSpec` gives a BEFORE_ARRIVAL task 12 (ArrivalDay) against 18 at day 1 (PreArrival), so the score drops by 5 while arrival points rise by 1 — either lower the ArrivalDay BEFORE_ARRIVAL value in S-R1-006's table to 18 or run the loop over days 1–30 (done here)
 
 ## Batches
 
@@ -1092,3 +1095,114 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS (with the wording below) · AC2 PASS · AC3 PASS · AC4 PARTLY — the component shows totals beside the explanation skeleton and swaps in the text (tested), but the screen does not yet make the second request with the explanation, because S-R1-060 (explanations) is not built; today the explanation block stays hidden · AC5 PASS · AC6 PASS · AC7 PASS (axe per verdict; contrast not computed under jsdom)
 - **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
+
+## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/21
+
+### S-R1-005 — Define task and plan types
+- **Result:** DONE
+- **When:** 2026-12-01T22:20Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `161d47aff6` — `feat(domain): define task and plan types (S-R1-005)`
+- **Size of change:** 3 files changed, 127 insertions(+), 2 deletions(-); main areas: `packages/domain/src/tasks`, `packages/domain/src/index.ts`
+- **What changed:**
+  - Added `PlanPhaseSchema`, `TaskStatusSchema`, `TaskSourceSchema` and the `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary` types exactly as the story lists them.
+  - Added `isValidDayIndex` and `PRIORITY_ORDER`; exported everything from `@slj/domain`.
+  - Existing `PrioritySchema` and `TaskCategorySchema` unchanged.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (59 tests) |
+  | `pnpm typecheck` | pass |
+  | `pnpm lint` | pass |
+  | `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — types.test.ts · AC2 PASS — exports test · AC3 PASS — rejects day 8 and BEFORE_ARRIVAL with 1
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-006 — Implement journey phase state
+- **Result:** DONE
+- **When:** 2026-12-01T22:21Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `ddb19eaca8` — `feat(domain): implement journey phase state (S-R1-006)`
+- **Size of change:** 3 files changed, 130 insertions(+); main areas: `packages/domain/src/journey`
+- **What changed:**
+  - Added `JourneyPhaseSchema`, `journeyPhaseFor` (four frozen state objects) and `currentDayIndex`, with the story's relevance table.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (88 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — boundary table test · AC2 PASS — relevance table (16 cases) · AC3 PASS — currentDayIndex 0 and -6 · AC4 PASS — currentDayIndex 3 and -7 are null
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-007 — Implement priority specifications
+- **Result:** DONE
+- **When:** 2026-12-01T22:23Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `e515f46a02` — `feat(domain): implement priority specifications (S-R1-007)`
+- **Size of change:** 5 files changed, 324 insertions(+); main areas: `packages/domain/src/tasks/priority`
+- **What changed:**
+  - Added the six specifications, `BASE_POINTS`, `DEFAULT_SPECS`, `scoreTask` and `rankTasks` exactly as the story lists them.
+  - Ranking sorts by score, then `PRIORITY_ORDER`, then `sortOrder`; exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (115 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — specifications.test.ts (12 at 2 days, 0 at 30) · AC2 PASS — rank.test.ts (housing first, HousingBlockerSpec 25) · AC3 PASS — due yesterday gives 20 · AC4 PASS — loop over days 1 to 30, plus 3 vs 20
+- **Deviations:** the AC4 loop covers days 1–30, not 0–30 (see Plan issues)
+- **Follow-ups for the founder:** none
+
+### S-R1-008 — Author baseline task templates
+- **Result:** DONE
+- **When:** 2026-12-01T22:25Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `075a6004c8` — `feat(domain): author baseline task templates (S-R1-008)`
+- **Size of change:** 6 files changed, 742 insertions(+); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
+- **What changed:**
+  - Added `TaskTemplate` and `TemplateCondition` types, `TASK_TEMPLATES` (41: 8 before arrival, 12 first 24 hours, 16 first 7 days, 5 ongoing) and `DAY_THEMES`.
+  - Added the English message catalogue (`task.<key>.title` / `.reason`, `day.<theme>.title`) and `domainMessage` with English fallback and `{name}` replacement.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (127 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — uniqueness, 12 FIRST_24_HOURS, days 1–7 each 2+, 41 total · AC2 PASS — message presence and length test · AC3 PASS — forbidden words, currency and http scan · AC4 PASS — dayIndex null outside FIRST_7_DAYS
+- **Deviations:** none. Wording of the new titles and reasons is mine.
+- **Follow-ups for the founder:** read every title and reason in `packages/domain/src/i18n/en.ts` once (story step 3)
+
+### S-R1-009 — Implement baseline plan builder
+- **Result:** DONE
+- **When:** 2026-12-01T22:26Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `d76b997d11` — `feat(domain): implement baseline plan builder (S-R1-009)`
+- **Size of change:** 6 files changed, 218 insertions(+), 2 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/time`
+- **What changed:**
+  - Added `buildBaselinePlan`, `templateApplies` and `planContextKey`: a pure function from profile to `PlanDraft`, no clock and no AI.
+  - Added `addDays` to `time/dates.ts` and the two `plan.summary.*` English messages.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (143 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — dated tasks test · AC2 PASS — determinism test · AC3 PASS — SECURED test · AC4 PASS — WALKING-only test · AC5 PASS — arrivalTime changes the key
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-010 — Add late-arrival plan rules
+- **Result:** DONE
+- **When:** 2026-12-01T22:29Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `cfb06cf742` — `feat(domain): add late-arrival plan rules (S-R1-010)`
+- **Size of change:** 8 files changed, 140 insertions(+), 12 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
+- **What changed:**
+  - Added `isLateArrival`, `LATE_ARRIVAL_TONIGHT_KEYS` and `applyLateArrival`; `buildBaselinePlan` calls it last. Keys, phases and `sortOrder` are unchanged.
+  - Added the two `plan.lateArrival.*` English messages.
+  - Moved `BaselinePlanInput` to `planning/baseline-plan-input.ts` (still re-exported from `build-baseline-plan.ts` and the package index) and `DomainMessages` to `i18n/types.ts` to remove two import cycles.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (156 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` / `pnpm depcruise` | pass |
+  | `pnpm test` | pass on rerun; the first run had one timeout in `apps/api/test/security.test.ts` (AC1, 20 s) under load, unrelated and passing alone |
+- **Acceptance criteria:** AC1 PASS — pharmacy and grocery due 2026-11-17, six tonight tasks due 2026-11-16 · AC2 PASS — food and water CRITICAL, summary suffix · AC3 PASS — 15:40 and null unchanged · AC4 PASS — keys, phases, sortOrder equal
+- **Deviations:** the `BaselinePlanInput` interface lives in its own file (the story put it in `build-baseline-plan.ts`) because `no-circular` failed otherwise; the `i18n/types.ts` split also repairs a cycle introduced by S-R1-008, which I should have caught when I ran its gates (I skipped `pnpm depcruise` then)
+- **Follow-ups for the founder:** none
