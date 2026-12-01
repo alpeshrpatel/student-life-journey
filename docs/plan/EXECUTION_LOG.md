@@ -19,6 +19,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
 - [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
+- [ ] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
 
 ## Plan issues found
 
@@ -33,6 +34,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 
 - S-R0-025 / S-R0-027 — Better Auth's default session lookup costs 2 database calls (session, then user), so `/me` with `onboarded` (S-R0-014 AC4, ≤ 2) and the dashboard (S-R0-027 AC4, ≤ 2) cannot meet their budgets — add `advanced.database.joins: true` to the S-R0-013 `createAuth` block (applied by the executor in S-R0-027; the S-R0-025 commit briefly raised the me test to 3, restored to 2 in S-R0-027)
 - S-R0-013 — Better Auth turns origin checks off under a test runner (`isTest()`), so AC4 is untestable as written — add `advanced.disableOriginCheck: false` to the story's `createAuth` block (applied by the executor)
+- S-R0-023 — `signIn.social` without `errorCallbackURL` sends failed Google callbacks to `/api/auth/error`, not back to the screen — add `errorCallbackURL: "/signin"` to the story (applied by the executor)
 
 ---
 
@@ -734,3 +736,24 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Acceptance criteria:** AC1 PASS — the banner is the first block after the title in both files · AC2 PASS — no deletions, no changes outside the banners
 - **Deviations:** Done ahead of its dependency S-R0-041 (README), which waits on deploy (S-R0-038). The banners do not reference the README, so nothing is lost. In the long vision document a blank line was added after the banner so the `##` subtitle stays a separate block.
 - **Follow-ups for the founder:** none
+
+## Batch 04 — R0 — branch `exec/batch-04-r0` — base `main` — PR: pending
+
+### S-R0-023 — Build sign-in screen
+- **Result:** DONE*
+- **When:** 2026-12-01T08:50Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-04-r0`
+- **Code commit:** `55742ee05a` — `feat(web): build sign-in screen (S-R0-023)`
+- **Size of change:** 6 files changed, 229 insertions(+), 6 deletions(-); main areas: `apps/web/src/screens/signin/`
+- **What changed:**
+  - `/signin` shows the real screen: brand, promise, "Continue with Google", legal line.
+  - Opening, error (rejected call, resolved error, `?error=`), offline and sign-ups-closed states.
+  - New `auth` locale namespace.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 139, api 103 passed |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise` | pass |
+  | rejection handling removed, then offline `disabled` removed | AC3 test, then AC4 test, fail as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: starts Google sign-in once with callback /" · AC2 PASS — "AC2: while pending…" · AC3 PASS — "AC3: a rejected call…" · AC4 PASS — "AC4: offline…" · Step 3 (real Google sign-in) NOT RUNNABLE LOCALLY by the agent — needs the founder's Google account
+- **Deviations:** (1) `signIn.social` also passes `errorCallbackURL: "/signin"`: Better Auth otherwise sends a failed callback to `/api/auth/error`, so the `?error=` banner could never show. (2) A call that resolves with `error` (the client's default instead of rejecting) shows the same banner. (3) `app/route-guards.test.tsx` (not in the file list) expected the placeholder heading "Sign in"; it now expects the screen's title. (4) The online/offline subscription is repeated from the onboarding screen because no shared hook is in the file list.
+- **Follow-ups for the founder:** sign in once with Google at http://localhost:5173/signin. Pressing Back on Google's page may restore the button as "Opening Google…" from the browser cache; reload fixes it (not covered by the story).

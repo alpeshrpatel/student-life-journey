@@ -606,7 +606,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-020 | Add i18n scaffolding | 1 | S | S-R0-016 | DONE | e68c439b6d | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-021 | Create typed API client package | 2 | S | S-R0-005, S-R0-016 | DONE | c6259e7747 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-022 | Add session provider and route guards | 2 | S | S-R0-014, S-R0-021 | DONE | e48089d8af | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
-| S-R0-023 | Build sign-in screen | 1 | S | S-R0-018, S-R0-020, S-R0-022 | TODO | — | — |
+| S-R0-023 | Build sign-in screen | 1 | S | S-R0-018, S-R0-020, S-R0-022 | DONE* | 55742ee05a | — |
 | S-R0-024 | Add relocation profile table and repository | 2 | M | S-R0-012 | DONE | 318bc24327 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-025 | Add onboarding endpoint | 2 | M | S-R0-004, S-R0-014, S-R0-024 | DONE | 27b122f914 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-026 | Compute first priority in domain | 1 | S | S-R0-004 | DONE | 2158cf0b72 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
@@ -620,7 +620,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-034 | Add Playwright smoke journey | 3 | M | S-R0-015, S-R0-029, S-R0-030 | TODO | — | — |
 | S-R0-035 | Add security headers and CSRF checks | 2 | S | S-R0-013 | DONE | 2e1053821b | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-036 | Create Cloudflare account and databases | HUMAN | S | — | DONE | — | human |
-| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE* | — | — |
+| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE* | 630f7aa277 | https://github.com/alpeshrpatel/student-life-journey/pull/8 |
 | S-R0-038 | Add deploy workflow | 3 | M | S-R0-031, S-R0-037 | TODO | — | — |
 | S-R0-039 | Create Sentry project | HUMAN | XS | — | DONE | — | human |
 | S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | TODO | — | — |
