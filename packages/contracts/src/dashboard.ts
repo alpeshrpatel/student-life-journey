@@ -1,0 +1,32 @@
+import {
+  HousingStatusSchema,
+  IsoDateSchema,
+  PrioritySchema,
+  TaskCategorySchema,
+} from "@slj/domain";
+import { z } from "zod";
+
+export const DashboardPrioritySchema = z.object({
+  id: z.string().nullable(), // null in R0 (not a stored task yet)
+  key: z.string(),
+  title: z.string(),
+  reason: z.string(),
+  priority: PrioritySchema,
+  category: TaskCategorySchema,
+  estimateMinutes: z.number().int().nullable(),
+});
+export type DashboardPriority = z.infer<typeof DashboardPrioritySchema>;
+
+export const DashboardResponseSchema = z.object({
+  greetingName: z.string().nullable(),
+  origin: z.string(),
+  destination: z.string(),
+  arrivalDate: IsoDateSchema,
+  arrivalTime: z.string().nullable(),
+  daysUntilArrival: z.number().int(),
+  housingStatus: HousingStatusSchema,
+  housingBudgetMinor: z.number().int().nullable(),
+  currency: z.string().length(3),
+  topPriorities: z.array(DashboardPrioritySchema).max(4),
+});
+export type DashboardResponse = z.infer<typeof DashboardResponseSchema>;

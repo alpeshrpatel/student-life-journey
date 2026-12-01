@@ -1,0 +1,41 @@
+{
+  "title": "Set up your move",
+  "stepIndicator": "Step {{step}} of {{total}} · {{name}}",
+  "steps": {
+    "route": "Route",
+    "money": "Money and housing"
+  },
+  "route": {
+    "heading": "Where are you headed?",
+    "origin": "Coming from",
+    "originPlaceholder": "City you're leaving",
+    "destination": "Moving to",
+    "destinationPlaceholder": "City you're moving to",
+    "arrivalDate": "Arrival date",
+    "arrivalTime": "Arrival time (optional)",
+    "arrivalTimeHint": "Helps us plan a late arrival"
+  },
+  "money": {
+    "heading": "Budget and housing",
+    "monthlyBudget": "Total monthly budget",
+    "housing": "Housing",
+    "searching": "Still searching",
+    "secured": "Already secured",
+    "housingBudget": "Monthly housing budget"
+  },
+  "errors": {
+    "cities": "Tell us both cities so we can plan the journey.",
+    "arrivalDate": "When do you arrive?",
+    "monthlyBudget": "A monthly budget keeps every recommendation honest.",
+    "housingBudget": "A rough housing budget is fine.",
+    "arrivalTime": "Use a time like 15:40.",
+    "submit": "We couldn't save that. Your answers are still here — try again.",
+    "offline": "You're offline. Your answers stay on this screen until you reconnect."
+  },
+  "actions": {
+    "continue": "Continue",
+    "back": "Back",
+    "submit": "Show my plan"
+  },
+  "submitting": "Building your plan for {{destination}}…"
+}
