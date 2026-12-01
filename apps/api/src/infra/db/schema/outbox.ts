@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const outboxEvent = sqliteTable(
   "outbox_event",
@@ -15,4 +15,18 @@ export const outboxEvent = sqliteTable(
     processedAt: integer("processed_at", { mode: "timestamp_ms" }),
   },
   (t) => [index("outbox_status_available_idx").on(t.status, t.availableAt)],
+);
+
+export const idempotencyKey = sqliteTable(
+  "idempotency_key",
+  {
+    userId: text("user_id").notNull(),
+    key: text("key").notNull(),
+    route: text("route").notNull(),
+    requestHash: text("request_hash").notNull(),
+    responseStatus: integer("response_status").notNull(),
+    responseBody: text("response_body").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.key] })],
 );

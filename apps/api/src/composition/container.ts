@@ -5,6 +5,7 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
 import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-repository.js";
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
@@ -16,6 +17,7 @@ import {
   createOutboxDispatcher,
   type OutboxDispatcher,
 } from "../modules/events/outbox-dispatcher.js";
+import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
@@ -38,6 +40,7 @@ export interface Container {
   /** Publishes domain events into the caller's unit of work (transactional outbox). */
   events: EventBus;
   dispatcher: OutboxDispatcher<Container>;
+  idempotency: IdempotencyRepository;
   onboarding: OnboardingService;
   dashboard: DashboardService;
   housing: HousingService;
@@ -79,6 +82,7 @@ export function buildContainer(
     planRepo: new DrizzlePlanRepository(db),
     events: createEventBus(outboxRepo, clock, uuidGenerator),
     dispatcher,
+    idempotency: new DrizzleIdempotencyRepository(db),
     onboarding: new OnboardingService(relocationRepo, clock),
     dashboard: new DashboardService(relocationRepo, clock),
     housing: new HousingService(relocationRepo),
