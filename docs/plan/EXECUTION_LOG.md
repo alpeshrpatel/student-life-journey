@@ -821,7 +821,7 @@ Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit
 - **Follow-ups for the founder:** set the three Worker secrets for preview and production before merging; add the two `workers.dev` callback URLs to the Google client; run AC1 to AC4 after the merge; README "Environments and deploy" and `docs/BOARD.md` are out of date; consider limiting the `production` GitHub environment to `main`, because a manual run can deploy any branch.
 
 
-## Batch 06 — R0 — branch `exec/batch-06-r0` — base `main` — PR: pending
+## Batch 06 — R0 — branch `exec/batch-06-r0` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/11
 
 Observability configuration, at the founder's request (no story): commit `70bc9a1216` turns on Workers Logs for all environments with invocation logs off, because those record full URLs including the OAuth callback's code and state. Dry-run passes for preview and production.
 
