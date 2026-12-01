@@ -20,6 +20,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
 - [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
+- [ ] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
 
 ## Plan issues found
 
@@ -36,6 +37,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - S-R0-013 — Better Auth turns origin checks off under a test runner (`isTest()`), so AC4 is untestable as written — add `advanced.disableOriginCheck: false` to the story's `createAuth` block (applied by the executor)
 - S-R0-023 — `signIn.social` without `errorCallbackURL` sends failed Google callbacks to `/api/auth/error`, not back to the screen — add `errorCallbackURL: "/signin"` to the story (applied by the executor)
 - S-R0-030 — the story has the screen check for `ONBOARDING_REQUIRED`, but `screens-use-hooks` forbids a screen importing the API client; it also omits the older tests that expect placeholder headings — place the check in the hook and list those tests (applied by the executor)
+- S-R0-038 — `workflow_run` on branch `main` also matches pull-request runs from forks, `GITHUB_SHA` there is not the tested commit, and `wrangler rollback` prompts — require `event == 'push'` from this repository, use the checked-out SHA, pass `--yes`; also state that Worker secrets must exist before the first run (applied by the executor)
 
 ---
 
@@ -788,4 +790,27 @@ Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit
 - **Verification:** lint, typecheck, format, depcruise, build pass; web 151 tests passed; checked in Chrome.
 - **Step 3 evidence:** after the founder signed in, the app showed onboarding, and the local database held one `google` account with a live session.
 - **Deviations:** the story and design spec call for the primary (teal, flush-left) button; the founder's request replaces that. The label keeps the app font, not Google's Roboto.
+
+
+## Batch 05 — R0 — branch `exec/batch-05-r0` — base `main` — PR: pending
+
+### S-R0-038 — Add deploy workflow
+- **Result:** DONE*
+- **When:** 2026-12-01T09:12Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-05-r0`
+- **Code commit:** `8f975f7959` — `ci(repo): add deploy workflow (S-R0-038)`
+- **Size of change:** 4 files changed, 127 insertions(+), 3 deletions(-); main areas: `.github/workflows/deploy.yml`
+- **What changed:**
+  - `deploy.yml`: production after green CI on a push to `main`; preview or production by hand; build, migrate, deploy, smoke check, rollback on a failed check.
+  - `/api/v1/health` reports `APP_VERSION` when set; the web build takes its version from `GITHUB_SHA`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise` | pass |
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 151, api 105 passed |
+  | `GITHUB_SHA=… pnpm build` | short SHA present in the web bundle |
+  | By hand, at the founder's request: remote migrations and `wrangler deploy --env preview` | 2 migrations applied; Worker deployed; `/` answers 200; API answers 500 because no Worker secrets are set |
+  | `actionlint` | not run (not installed); the workflow itself has not run yet |
+- **Acceptance criteria:** AC1 NOT RUNNABLE LOCALLY — needs the merge to `main` · AC2 NOT RUNNABLE LOCALLY — GitHub offers manual runs only once the workflow is on `main` · AC3 NOT RUNNABLE LOCALLY — enforced by the job condition, unproven until a red run · AC4 NOT RUNNABLE LOCALLY — needs a deliberate failing run on preview
+- **Deviations:** (1) The job also requires the CI run to be a `push` from this repository: `workflow_run` fires for pull requests too, including a fork's branch named `main`. (2) The commit comes from `git rev-parse HEAD`, not `GITHUB_SHA`, which in `workflow_run` is not necessarily the tested commit. (3) `wrangler rollback` gets `--yes` so it cannot wait for a prompt. (4) Cloudflare secrets are passed only to the migrate, deploy and rollback steps. (5) The preview URL for the smoke check is read from the deploy output (only `PRODUCTION_URL` exists as a variable). (6) Two tests added in `apps/api/test/health.test.ts`.
+- **Follow-ups for the founder:** set the three Worker secrets for preview and production before merging; add the two `workers.dev` callback URLs to the Google client; run AC1 to AC4 after the merge; README "Environments and deploy" and `docs/BOARD.md` are out of date; consider limiting the `production` GitHub environment to `main`, because a manual run can deploy any branch.
 
