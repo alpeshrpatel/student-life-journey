@@ -1,0 +1,220 @@
+---
+import { landing } from "../content/landing.js";
+import { resources, sites } from "../content/resources.js";
+import Base from "../layouts/base.astro";
+import { appLink } from "../lib/links.js";
+
+const { groups } = resources;
+const byGroup = groups.map((group) => ({
+  ...group,
+  sites: sites.filter((site) => site.group === group.id),
+}));
+---
+
+<Base
+  title={resources.meta.title}
+  description={resources.meta.description}
+  canonicalPath="/resources"
+>
+  <div class="wrap resources">
+    <header class="resources__intro">
+      <h1>{resources.title}</h1>
+      <p class="muted resources__lead">{resources.lead}</p>
+      <nav aria-label={resources.jumpLabel}>
+        <ul class="jump">
+          {byGroup.map((group) => (
+            <li>
+              <a class="jump__link" href={`#${group.id}`}>
+                {group.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="note" role="note">
+        <p class="note__title">{resources.ratingsSoon.title}</p>
+        <p class="muted">{resources.ratingsSoon.body}</p>
+      </div>
+    </header>
+
+    <div class="groups">
+      {byGroup.map((group) => (
+        <section class="group" aria-labelledby={`${group.id}-title`} id={group.id}>
+          <header class="group__head">
+            <div class="heading-row">
+              <h2 id={`${group.id}-title`}>{group.title}</h2>
+              <span class="tag">
+                {group.sites.length}{" "}
+                {group.sites.length === 1 ? resources.count.one : resources.count.other}
+              </span>
+            </div>
+            <p class="muted">{group.blurb}</p>
+          </header>
+          <ul class="sites">
+            {group.sites.map((site) => (
+              <li>
+                <a class="site" href={site.url} target="_blank" rel="noopener noreferrer">
+                  <span class="site__name">
+                    {site.name}
+                    <span class="visually-hidden">{resources.opensInNewTab}</span>
+                  </span>
+                  <span class="site__about muted">{site.about}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <footer class="resources__end">
+      <p class="muted">{resources.disclaimer}</p>
+      <a class="button" href={appLink("/signin")}>
+        {landing.cta}
+      </a>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .resources {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-block: 56px 72px;
+  }
+
+  .resources__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 760px;
+  }
+
+  .resources__lead {
+    font-size: var(--text-lead);
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .jump__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-control);
+    border-radius: var(--radius-sm);
+    color: var(--color-ink);
+    font-size: var(--text-control);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .jump__link:hover {
+    background: var(--color-selected);
+    color: var(--color-on-selected);
+  }
+
+  .note {
+    padding: 14px 16px;
+    border-top: 2px solid var(--color-ink);
+    background: var(--color-surface);
+  }
+
+  .note__title {
+    font-weight: 800;
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 32px;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border-top: 2px solid var(--color-ink);
+    padding-top: 16px;
+  }
+
+  .group__head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sites {
+    border: 1px solid var(--color-rule);
+  }
+
+  .sites li + li {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .site {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 56px;
+    padding: 12px 16px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .site:hover {
+    background: var(--color-selected);
+    color: var(--color-on-selected);
+  }
+
+  .site__name {
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+
+  /* The name carries an arrow so an outbound link reads as one. */
+  .site__name::after {
+    content: " ↗";
+    color: var(--color-accent);
+  }
+
+  .site__about {
+    font-size: var(--text-small);
+  }
+
+  .site:hover .site__about {
+    color: var(--color-on-selected);
+  }
+
+  .resources__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 2px solid var(--color-rule);
+  }
+
+  @media (max-width: 1023px) {
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 719px) {
+    .resources {
+      gap: 40px;
+      padding-block: 40px 56px;
+    }
+
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

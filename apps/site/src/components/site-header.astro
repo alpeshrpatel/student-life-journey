@@ -23,9 +23,14 @@ import { appLink } from "../lib/links.js";
       </span>
       <span>{landing.header.name}</span>
     </a>
-    <a class="button-outline" href={appLink("/signin")}>
-      {landing.header.openApp}
-    </a>
+    <nav class="header__nav" aria-label="Site">
+      <a class="header__link" href="/resources">
+        {landing.header.resources}
+      </a>
+      <a class="button-outline" href={appLink("/signin")}>
+        {landing.header.openApp}
+      </a>
+    </nav>
   </div>
 </header>
 
@@ -60,6 +65,27 @@ import { appLink } from "../lib/links.js";
     min-height: 76px;
   }
 
+  .header__nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .header__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--color-ink);
+    font-size: var(--text-control);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .header__link:hover {
+    color: var(--color-accent);
+  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -88,6 +114,13 @@ import { appLink } from "../lib/links.js";
     }
   }
 
+  /* No room for a third item beside the brand and the app button; the footer has this link. */
+  @media (max-width: 479px) {
+    .header__link {
+      display: none;
+    }
+  }
+
   @media (max-width: 719px) {
     .header__inner {
       min-height: 64px;
@@ -103,7 +136,7 @@ import { appLink } from "../lib/links.js";
       height: 28px;
     }
 
-    .header__inner > .button-outline {
+    .header__nav .button-outline {
       flex-shrink: 0;
       font-size: var(--text-small);
     }

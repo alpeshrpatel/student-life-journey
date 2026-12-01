@@ -9,7 +9,12 @@ export const landing = {
     description:
       "Tell us where you're going, when you arrive and your budget. We'll show you what matters first.",
   },
-  header: { name: "Student Life Journey", openApp: "Open the app", skip: "Skip to content" },
+  header: {
+    name: "Student Life Journey",
+    openApp: "Open the app",
+    resources: "Resources",
+    skip: "Skip to content",
+  },
   cta: "Start my plan — free",
   hero: {
     eyebrow: "Moving to a new city?",
