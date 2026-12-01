@@ -26,7 +26,11 @@ const draftTask = (templateKey: string, overrides: Partial<PlanTaskDraft> = {}):
   ...overrides,
 });
 const draft = (...tasks: PlanTaskDraft[]): PlanDraft => ({ summary: "s", tasks });
-const ref = (id: string, templateKey: string | null, overrides: Partial<ExistingTaskRef> = {}) => ({
+const ref = (
+  id: string,
+  templateKey: string | null,
+  overrides: Partial<ExistingTaskRef> = {},
+): ExistingTaskRef => ({
   id,
   templateKey,
   status: "OPEN",
