@@ -55,7 +55,7 @@ Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account
 
 | Date | What | Where |
 |---|---|---|
-| 2026-12-01 | Landing page: all six scenes, CSS scroll motion, "Coming soon" on unbuilt features | branch `feat/landing-motion` |
+| 2026-12-01 | Landing page: all six scenes, CSS scroll motion, "Coming soon" on unbuilt features | [PR #15](https://github.com/alpeshrpatel/student-life-journey/pull/15) |
 | 2026-12-01 | Landing page built as its own Worker, `slj-site` ([ADR-0029](plan/adr/ADR-0029-landing-page-worker.md)): S-R2-056 and S-R2-057 `DONE*` | [PR #13](https://github.com/alpeshrpatel/student-life-journey/pull/13) |
 | 2026-12-01 | One deployed environment: `preview` removed, `main` deploys to `slj-production` ([ADR-0028](plan/adr/ADR-0028-single-deployed-environment.md)); old preview Worker and database to delete by hand | this PR |
 | 2026-12-01 | Accounts ready: Google OAuth client, Cloudflare + D1 (`slj-preview`, `slj-prod`), Sentry projects (`slj-api`, `slj-web`). PRs #2, #4 (via #7) merged to `main`; preview and production Worker environments configured (S-R0-037); CODEOWNERS left without an owner by decision | [PR #7](https://github.com/alpeshrpatel/student-life-journey/pull/7) |
