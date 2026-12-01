@@ -2,6 +2,7 @@ import { ApiClientError } from "@slj/api-client";
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { queryKeys } from "../lib/query-keys.js";
+import { ToastProvider } from "../ui/toast.js";
 import { SessionProvider } from "./session.js";
 
 /** No retry for a 4xx answer (it will not change); one retry for network and server errors. */
@@ -46,7 +47,9 @@ const queryClient = createQueryClient();
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>{children}</SessionProvider>
+      <SessionProvider>
+        <ToastProvider>{children}</ToastProvider>
+      </SessionProvider>
     </QueryClientProvider>
   );
 }

@@ -6,6 +6,7 @@ import { cn } from "../lib/cn.js";
 import { formatDate } from "../lib/format.js";
 import { useDashboard } from "../lib/queries/use-dashboard.js";
 import { Tag } from "../ui/tag.js";
+import { ToastViewport } from "../ui/toast.js";
 import { NAV_ITEMS } from "./navigation.js";
 import { useSession } from "./session.js";
 
@@ -171,6 +172,8 @@ export function AppShell({
           <Outlet />
         </div>
       </main>
+
+      <ToastViewport />
 
       {/* Mobile bottom tabs (< 1024 px) */}
       <nav
