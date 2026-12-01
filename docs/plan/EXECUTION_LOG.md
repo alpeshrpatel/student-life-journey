@@ -1151,3 +1151,21 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — specifications.test.ts (12 at 2 days, 0 at 30) · AC2 PASS — rank.test.ts (housing first, HousingBlockerSpec 25) · AC3 PASS — due yesterday gives 20 · AC4 PASS — loop over days 1 to 30, plus 3 vs 20
 - **Deviations:** the AC4 loop covers days 1–30, not 0–30 (see Plan issues)
 - **Follow-ups for the founder:** none
+
+### S-R1-008 — Author baseline task templates
+- **Result:** DONE
+- **When:** 2026-12-01T22:25Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `075a6004c8` — `feat(domain): author baseline task templates (S-R1-008)`
+- **Size of change:** 6 files changed, 742 insertions(+); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
+- **What changed:**
+  - Added `TaskTemplate` and `TemplateCondition` types, `TASK_TEMPLATES` (41: 8 before arrival, 12 first 24 hours, 16 first 7 days, 5 ongoing) and `DAY_THEMES`.
+  - Added the English message catalogue (`task.<key>.title` / `.reason`, `day.<theme>.title`) and `domainMessage` with English fallback and `{name}` replacement.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (127 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — uniqueness, 12 FIRST_24_HOURS, days 1–7 each 2+, 41 total · AC2 PASS — message presence and length test · AC3 PASS — forbidden words, currency and http scan · AC4 PASS — dayIndex null outside FIRST_7_DAYS
+- **Deviations:** none. Wording of the new titles and reasons is mine.
+- **Follow-ups for the founder:** read every title and reason in `packages/domain/src/i18n/en.ts` once (story step 3)

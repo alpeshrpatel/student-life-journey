@@ -641,7 +641,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | — |
 | S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | — |
 | S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e515f46a02 | — |
-| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | TODO | — | — |
+| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 075a6004c8 | — |
 | S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | TODO | — | — |
 | S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | TODO | — | — |
 | S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | TODO | — | — |
