@@ -701,7 +701,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | — |
 | S-R1-066 | Build segmented control and chips | 1 | S | S-R0-018 | DONE | ecb820bb74 | — |
 | S-R1-067 | Build checkbox and task row | 1 | S | S-R0-018, S-R0-020 | TODO | — | — |
-| S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | TODO | — | — |
+| S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | DONE | c29f1bbf56 | — |
 | S-R1-069 | Build state blocks | 1 | S | S-R0-018 | TODO | — | — |
 | S-R1-070 | Build dialog primitive | 2 | S | S-R0-018 | TODO | — | — |
 | S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | TODO | — | — |

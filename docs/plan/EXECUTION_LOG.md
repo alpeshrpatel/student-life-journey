@@ -1035,3 +1035,17 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS · AC5 PASS (source scans in both test files)
 - **Deviations:** callbacks are declared as properties (`onChange: (value: T) => void`, `onToggle: () => void`) instead of method signatures, because the `@typescript-eslint/unbound-method` lint rule rejects method signatures; the call shape is the same.
 - **Follow-ups for the founder:** none
+
+### S-R1-068 — Build toast and banner
+- **Result:** DONE
+- **When:** 2026-12-01T13:19Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `c29f1bbf56` — `feat(web): build toast and banner (S-R1-068)`
+- **Size of change:**  9 files changed, 365 insertions(+), 1 deletion(-)
+- **What changed:**
+  - `ui/toast.tsx`: `ToastProvider`, `useToast`, `ToastViewport` (always-mounted polite status region; one toast at a time; 4 s, or 8 s with an action; pauses on hover or focus; Escape dismisses). Wired into `Providers` and the app shell.
+  - `ui/banner.tsx`: `info` (note) and `urgent` (status) banners; callers may pass `role="alert"`.
+  - `axe-core` added as a web dev dependency with a small `src/test/axe.ts` helper for the axe checks the R1 stories ask for.
+- **Verification:** `pnpm --filter @slj/web test` 183 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS — `toast.test.tsx`, `banner.test.tsx` · AC5 PASS — source scan test over `src/**/*.{ts,tsx}`
+- **Deviations:** no slide-in animation (it would need new keyframes in the stylesheet, which this story does not list); the toast appears without motion, which also satisfies reduced motion. Listeners for pause/resume/Escape are attached with `addEventListener` because the jsx-a11y lint rules reject handlers on a non-interactive element. Colour contrast is not checked by axe under jsdom (no layout).
+- **Follow-ups for the founder:** none
