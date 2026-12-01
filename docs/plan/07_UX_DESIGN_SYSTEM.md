@@ -268,8 +268,9 @@ Each screen: **Purpose · Primary action · Hierarchy · States · Accessibility
 
 - **Purpose:** say what the product does before asking anyone to sign in. **Primary action:** "Start my plan — free" (opens `/signin` in the app).
 - **Design:** "Tide Day" (chosen 2026-12-01): the light tokens, Archivo with wider headlines, light theme only. A route line runs down the left of the page and ends at an amber destination marker beside the last button.
-- **Order:** header ("Open the app") → opening animation (reserved space, `apps/site/ANIMATION.md`) → promise with a labelled example → "Three answers, then your first step" → journey phases (off until the Plan screen ships) → real cost example (off until the Housing screen ships) → "What this is not" → "Start before you pack" → footer.
-- **Rules:** one `<h1>`; no script; targets at least 44 px; no sideways scroll at 360 px; copy lives in `apps/site/src/content/landing.ts`.
+- **Order:** header ("Open the app", stays on screen) → opening animation (reserved space, `apps/site/ANIMATION.md`) → promise with a labelled example → "Three answers, then your first step" → journey phases → real cost example → "What this is not" → "Start before you pack" → footer. Journey and real cost are labelled "Coming soon" until their screens ship.
+- **Motion (this page only):** CSS, linked to scrolling: the route fills with a traveller riding its end, stops light up, tinted scenes open out, headings uncover, items fan in and build in order, the hero's halves part at different speeds (wide screens), the destination marker arrives. Buttons lift on hover. No bounce, no looping. Under reduced motion, or without scroll-linked animation, the page is complete and still.
+- **Rules:** one `<h1>`; no script; targets at least 44 px; no sideways scroll at 320 px; copy lives in `apps/site/src/content/landing.ts`.
 
 ## 3. Design-to-release map
 

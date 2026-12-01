@@ -61,7 +61,7 @@ Rules: one post per community per wave; reply to every comment within a day; nev
 
 ## 4. Landing page (S-R2-057)
 
-> **Updated 2026-12-01.** Built in `apps/site` with the order in `07_UX_DESIGN_SYSTEM.md` ("Landing page"): an opening animation space, the promise, three answers, boundaries and start. The journey and real cost sections are switched on as those features ship; city guides and the waitlist come later. The wireframe below is the original plan.
+> **Updated 2026-12-01.** Built in `apps/site` with the order in `07_UX_DESIGN_SYSTEM.md` ("Landing page"): an opening animation space, the promise, three answers, boundaries and start. The journey and real cost sections are labelled "Coming soon" until those features ship; city guides and the waitlist come later. The wireframe below is the original plan.
 
 ```text
 ┌──────────────────────────────────────────────────────────────┐
