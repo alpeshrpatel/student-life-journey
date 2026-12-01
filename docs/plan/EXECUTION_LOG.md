@@ -1152,3 +1152,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1–AC5 PASS — `build-baseline-plan.test.ts`; `addDays` cases in `dates.test.ts`
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R1-010 — Add late-arrival plan rules
+- **Result:** DONE
+- **When:** 2026-12-01T13:35Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b67b960199` — `feat(domain): add late-arrival plan rules (S-R1-010)`
+- **Size of change:**  8 files changed, 138 insertions(+), 14 deletions(-)
+- **What changed:** `isLateArrival` (21:00–05:59), `LATE_ARRIVAL_TONIGHT_KEYS`, `applyLateArrival` (other first-24-hour tasks move to the next morning with a suffix; food and water turns critical; summary suffix), called at the end of `buildBaselinePlan`.
+- **Verification:** domain tests 124 pass; typecheck, lint and `pnpm depcruise` pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `planning/late-arrival.test.ts`
+- **Deviations:** `BaselinePlanInput` moved to `planning/plan-input.ts` (re-exported from `build-baseline-plan.ts`) and the domain message types to `i18n/types.ts`, to remove two import cycles that `depcruise` rejects (the second came from S-R1-008).
+- **Follow-ups for the founder:** none
