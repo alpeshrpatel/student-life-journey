@@ -20,7 +20,7 @@
 ## Status
 - Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 28 ADRs written
 - Last story written: S-R3-032; next to write: **S-R3-033**
-- Execution: R0 39 of 47 finished (35 `DONE`, 4 `DONE*`), 8 to go: S-R0-034, 038, 040, 042, 043, 044, 045, 047. Per-story detail and commits in `EXECUTION_LOG.md` and the tracker
+- Execution: R0 39 of 47 finished (36 `DONE`, 3 `DONE*`), 8 to go: S-R0-034, 038, 040, 042, 043, 044, 045, 047. Per-story detail and commits in `EXECUTION_LOG.md` and the tracker
 
 ## Next / TODO
 - [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
@@ -29,7 +29,7 @@
 - [x] Human chores for R0: S-R0-011 Google OAuth web client, S-R0-036 Cloudflare account and databases, S-R0-039 Sentry project (done 2026-12-01)
 - [ ] After the first deploy: set Worker secrets `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` for `slj-preview` and `slj-production` (Cloudflare dashboard → Worker → Settings → Variables and Secrets)
 - [ ] Roll the Cloudflare API token that was pasted in chat; keep the new one only as the GitHub secret `CLOUDFLARE_API_TOKEN`
-- [ ] Sign in once with Google at http://localhost:5173/signin (S-R0-023 step 3)
+- [x] Sign in once with Google locally (S-R0-023 step 3, done 2026-12-01)
 - [ ] Next stories (Tier-3, run `/run-stories R0 maxtier=3`): S-R0-034 browser smoke test, S-R0-038 deploy workflow; then S-R0-040 Sentry wiring (DSNs live in GitHub variables and Worker secrets, never in the repo)
 - [ ] Use Node 24 locally: run `mise install` in the repo (your default Node is 22.2.0)
 - [ ] GitHub: protect `main` (require the `verify` check) and put your username in `.github/CODEOWNERS` (S-R0-031 follow-up)
@@ -41,7 +41,7 @@
 - Delete or relocate `docs/TechnicalArchitecture.docx` (describes a different product)
 
 ## Changelog (newest first)
-- 2026-12-01 — Batch 04: S-R0-023 sign-in screen `DONE*` (`55742ee05a`, real Google sign-in still to be confirmed by you) and S-R0-030 dashboard hero `DONE` (`634c1fcab5`); S-R0-037 tracker row completed (`630f7aa277`, PR #8)
+- 2026-12-01 — Batch 04: S-R0-023 sign-in screen `DONE` (`55742ee05a`; standard Google button `f42e23f074`; real Google sign-in confirmed) and S-R0-030 dashboard hero `DONE` (`634c1fcab5`); S-R0-037 tracker row completed (`630f7aa277`, PR #8)
 - 2026-12-01 — Human chores S-R0-011, S-R0-036, S-R0-039 done (Google OAuth client, Cloudflare + two D1 databases, Sentry projects); S-R0-037 `DONE*` (preview and production environments configured and dry-run verified; live deploy checks wait for S-R0-038); PRs #2 and #4 (via #7) merged to `main`; CODEOWNERS intentionally has no owner
 - 2026-11-30 — S-R0-046 done: superseded banners on both legacy specs (`b08192c3f8`); `docs/BOARD.md` refreshed to R0 reality
 - 2026-11-20 — S-R0-033 done: commit hooks (husky, lint-staged) and commitlint with story-ID rule (`8ca1e1d674`)

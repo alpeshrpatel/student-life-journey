@@ -19,7 +19,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
 - [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
-- [ ] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
+- [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
 
 ## Plan issues found
 
@@ -780,3 +780,12 @@ Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit
 - **Acceptance criteria:** AC1 PASS — "AC1: shows the countdown heading and the top priority" · AC2 PASS — "AC2: shows skeletons…" · AC3 PASS — "AC3: shows the error copy and refetches…" · AC4 PASS — "AC4: %i days until arrival reads %s" · AC5 PASS — "AC5: shows the empty copy…"
 - **Deviations:** (1) `isOnboardingRequired` lives in `use-dashboard.ts` because the `screens-use-hooks` rule forbids a screen importing the API client. (2) The days tag and the sidebar day count are hidden once the arrival day has passed, to avoid "-3 days". (3) `route-guards.test.tsx` and `onboarding-screen.test.tsx` (not in the file list) expected the placeholder heading "Home"; they now mock the dashboard and expect the countdown. (4) Two locale keys the story does not name: `loading`, `hero.route`.
 - **Follow-ups for the founder:** the onboarding mutation does not refresh the cached dashboard, so saving onboarding again within 30 s can show old data. The web bundle is 198.65 kB gzip, close to the 200 kB limit in the R1 exit criteria.
+
+### S-R0-023 — follow-up: standard Google button
+- **Result:** DONE (closes the `DONE*` above)
+- **Code commit:** `f42e23f074` — `feat(web): use the standard Google sign-in button (S-R0-023)`
+- **What changed:** at the founder's request during the run, the button follows Google's light style: white, thin grey border, four-colour "G" (`apps/web/public/google-g.svg`), centred label; four `google-*` colour tokens.
+- **Verification:** lint, typecheck, format, depcruise, build pass; web 151 tests passed; checked in Chrome.
+- **Step 3 evidence:** after the founder signed in, the app showed onboarding, and the local database held one `google` account with a live session.
+- **Deviations:** the story and design spec call for the primary (teal, flush-left) button; the founder's request replaces that. The label keeps the app font, not Google's Roboto.
+
