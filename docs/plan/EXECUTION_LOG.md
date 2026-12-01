@@ -1008,3 +1008,17 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS (path `inputs.rent`) · AC4 PASS (row count over every table unchanged) · AC5 PASS (`x-db-calls` ≤ 2)
 - **Deviations:** built before S-R1-024 (story header lists 024 as a dependency; the tracker does not). This story therefore creates `packages/contracts/src/housing.ts`, `modules/housing/housing-service.ts` and `routes/housing.ts`, with `HousingEvaluationSchema` copied exactly from S-R1-024; S-R1-024 will extend these files. AC4 counts rows in every table instead of only `housing_option`, which does not exist yet. Currency is fixed to `USD` like the other routes until S-R1-022.
 - **Follow-ups for the founder:** none
+
+### S-R1-065 — Add query keys and config hook
+- **Result:** DONE
+- **When:** 2026-12-01T13:16Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `da432c716f` — `feat(web): add query keys and config hook (S-R1-065)`
+- **Size of change:**  9 files changed, 368 insertions(+), 18 deletions(-)
+- **What changed:**
+  - `lib/query-keys.ts`: every query key plus the `invalidates` map and `invalidate()` helper; `use-dashboard` and the session use it.
+  - `lib/queries/use-config.ts`: flags, legal versions and minimum client version, with safe defaults (all flags off except `signupsOpen`) while loading or on error.
+  - Query client defaults (`staleTime` 30 s, `gcTime` 5 min, no retry on 4xx, one retry otherwise); the session clears cached data when the signed-in user changes; sign-out already cleared the cache.
+- **Verification:** `pnpm --filter @slj/web test` 164 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — `query-keys.test.ts` · AC2 PASS — `use-config.test.tsx` · AC3 PASS — `session.test.tsx` · AC4 PASS — `providers.test.tsx`
+- **Deviations:** `FlagKey` is declared in the web app (`FLAG_KEYS`, mirroring `apps/api/src/config/flags.ts`) because the web app cannot import the API package. `api.config()` already existed, so the client was not changed. The optional ESLint rule against literal query keys was not added (review instead).
+- **Follow-ups for the founder:** none
