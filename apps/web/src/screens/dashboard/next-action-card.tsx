@@ -26,7 +26,7 @@ export function NextActionCard({ action }: { action: NextAction }): JSX.Element 
       </h2>
       <Link
         to={TARGET[action.screen]}
-        className="inline-flex h-11 items-center gap-2 self-start rounded-md bg-ground px-4 text-control font-extrabold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent"
+        className="inline-flex h-11 items-center gap-2 self-start rounded-md bg-ground px-4 text-body font-extrabold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent"
       >
         {t(`next.open.${action.screen}`)}
         <ArrowRight aria-hidden="true" size={16} />

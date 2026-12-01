@@ -168,7 +168,7 @@ function PhaseGroup({
           onClick={() => {
             setCollapsed(false);
           }}
-          className="min-h-11 py-2 text-control font-bold text-accent"
+          className="min-h-11 py-2 text-body font-bold text-accent"
         >
           {t("group.show", { count: items.length })}
         </button>
