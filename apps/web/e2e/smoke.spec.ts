@@ -1,0 +1,43 @@
+import { expect, test } from "@playwright/test";
+import { signIn } from "./helpers/session.js";
+
+/** `YYYY-MM-DD`, this many days after today in UTC. */
+function daysFromToday(days: number): string {
+  const date = new Date();
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+test("new mover reaches a personalised dashboard", async ({ page }) => {
+  await signIn(page, `e2e+${Date.now()}@example.com`);
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/onboarding$/);
+
+  await page.getByLabel("Coming from").fill("Chicago");
+  await page.getByLabel("Moving to").fill("Phoenix");
+  await page.getByLabel("Arrival date").fill(daysFromToday(12));
+  await page.getByLabel("Arrival time").fill("15:40");
+  await page.getByRole("button", { name: "Continue" }).click();
+
+  await page.getByLabel("Total monthly budget").fill("2400");
+  await page.getByText("Still searching").click();
+  await page.getByLabel("Monthly housing budget").fill("1250");
+  await page.getByRole("button", { name: "Show my plan" }).click();
+
+  await expect(page).toHaveURL(/\/dashboard$/);
+  // 11 or 12 depending on the traveller's date against the UTC date at the time of the run.
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toHaveText(/1[12] days until you land in Phoenix/);
+  await expect(page.getByRole("heading", { name: "Find housing" })).toBeVisible();
+  await expect(page.getByText("Critical", { exact: true })).toBeVisible();
+
+  await page.reload();
+  await expect(heading).toHaveText(/1[12] days until you land in Phoenix/);
+  await expect(page).toHaveURL(/\/dashboard$/);
+});
+
+test("signed-out visitor is sent to sign-in", async ({ page }) => {
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/signin$/);
+  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+});
