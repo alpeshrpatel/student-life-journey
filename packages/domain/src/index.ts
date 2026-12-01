@@ -94,3 +94,5 @@ export {
   applyLateArrival,
   isLateArrival,
 } from "./planning/late-arrival.js";
+export { reconcilePlan } from "./planning/reconcile.js";
+export type { ExistingTaskRef, ReconcileResult, TaskUpdate } from "./planning/reconcile.js";
