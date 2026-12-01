@@ -13,12 +13,10 @@ const files = readdirSync(dist, { recursive: true })
 const read = (name) => readFileSync(join(dist, name), "utf8");
 const index = read("index.html");
 
-const APP_HOST = new URL(
-  process.env.PUBLIC_APP_URL || "https://slj-production.landed.workers.dev",
-).host;
-const SITE_HOST = new URL(
-  process.env.PUBLIC_SITE_URL || "https://slj-site.landed.workers.dev",
-).host;
+const APP_HOST = new URL(process.env.PUBLIC_APP_URL || "https://slj-production.landed.workers.dev")
+  .host;
+const SITE_HOST = new URL(process.env.PUBLIC_SITE_URL || "https://slj-site.landed.workers.dev")
+  .host;
 
 /** Local files the page asks the browser to load, by extension. */
 function referenced(extension) {
