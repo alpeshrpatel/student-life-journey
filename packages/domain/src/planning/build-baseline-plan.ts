@@ -1,18 +1,12 @@
 import { domainMessage } from "../i18n/index.js";
-import type { HousingStatus, IsoDate, TransportPref } from "../relocation/types.js";
 import { PlanPhaseSchema, type PlanDraft, type PlanTaskDraft } from "../tasks/types.js";
 import { addDays } from "../time/dates.js";
+import { applyLateArrival } from "./late-arrival.js";
+import type { BaselinePlanInput } from "./plan-input.js";
 import type { TemplateCondition } from "./template-types.js";
 import { TASK_TEMPLATES } from "./templates.js";
 
-export interface BaselinePlanInput {
-  destination: string;
-  arrivalDate: IsoDate;
-  arrivalTime: string | null;
-  housingStatus: HousingStatus;
-  transportPrefs: readonly TransportPref[];
-  locale: string;
-}
+export type { BaselinePlanInput } from "./plan-input.js";
 
 export function templateApplies(when: TemplateCondition, input: BaselinePlanInput): boolean {
   switch (when) {
@@ -56,7 +50,7 @@ export function buildBaselinePlan(input: BaselinePlanInput): PlanDraft {
     summary: domainMessage(input.locale, summaryKey, { ...vars, count: tasks.length }),
     tasks,
   };
-  return draft;
+  return applyLateArrival(draft, input);
 }
 
 /** Canonical string of the fields that change the plan. The API hashes it (SHA-256) into plan.contextHash. */
