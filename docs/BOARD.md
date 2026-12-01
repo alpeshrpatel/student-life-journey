@@ -3,7 +3,7 @@
 > **One glance, no file-hopping.** Update this file whenever work moves. Newest changes go at the top of each column.
 > Legend: ✅ done · 🔄 in progress · ⏭️ next · 🧊 later · ⛔ blocked · ❓ decision needed
 
-**Last updated:** 2026-11-30 · **Current phase:** R0 — Walking skeleton (executing, paused on human chores) · **R0 progress:** 33 of 47 stories done (31 `DONE` + 2 `DONE*`), counting PR #4
+**Last updated:** 2026-12-01 · **Current phase:** R0 — Walking skeleton (executing; accounts ready, deploy next) · **R0 progress:** see `tracker.py summary` (human chores S-R0-011, S-R0-036, S-R0-039 done; S-R0-037 `DONE*`)
 
 Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py summary`, `docs/plan/00_PROGRESS_LOG.md` §5). Per-story detail and the human actions queue live in `docs/plan/EXECUTION_LOG.md`. This board stays high level.
 
@@ -11,13 +11,7 @@ Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py sum
 
 ## ⛔ Blocked (fix these first)
 
-Most remaining R0 stories wait, directly or through their dependencies, on one of these.
-
-| Item | Why | Who | Unblocks |
-|---|---|---|---|
-| S-R0-011 — Create Google OAuth web client | Human chore (Google Cloud console). Auth code exists (PR #4) with email/password for dev and test; real Google sign-in needs this | **You** | Google sign-in in production, S-R0-044 |
-| S-R0-036 — Create Cloudflare account and D1 databases | Human chore (accounts) | **You** | S-R0-037 environments → 038 deploy → 040–043, 047 |
-| S-R0-039 — Create Sentry project | Human chore (accounts) | **You** | S-R0-040 Sentry wiring |
+Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account with two D1 databases, and both Sentry projects exist (2026-12-01). Remaining human steps are listed under Next.
 
 ## ❓ Decisions needed from you
 
@@ -60,6 +54,7 @@ Most remaining R0 stories wait, directly or through their dependencies, on one o
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-01 | Accounts ready: Google OAuth client, Cloudflare + D1 (`slj-preview`, `slj-prod`), Sentry projects (`slj-api`, `slj-web`). PRs #2, #4 (via #7) merged to `main`; preview and production Worker environments configured (S-R0-037); CODEOWNERS left without an owner by decision | [PR #7](https://github.com/alpeshrpatel/student-life-journey/pull/7) |
 | 2026-11-30 | R0 batch 02: auth code (S-R0-013–015), API client `me()`, session provider, onboarding + dashboard endpoints, app shell, onboarding wizard, security headers, README (S-R0-041, `DONE*`) | [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) |
 | 2026-11-30 | Board refreshed to match the repo; legacy specs marked superseded (S-R0-046) | this file; `docs/student_life_relocation_agent_*.md` |
 | 2026-11-20 | R0 batch 01: 21 stories (workspace, toolchain, domain + contracts packages, API Worker, config/flags, error envelope, logging, D1/Drizzle, Better Auth schema, profile repository, first priority, web app, Tide tokens, primitives, i18n, CI `verify`, dependency boundaries, commit hooks). Prototype archived under `legacy/prototype/`; stray `.DS_Store` files removed and ignored (S-R0-001) | [PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2), `docs/plan/EXECUTION_LOG.md` |

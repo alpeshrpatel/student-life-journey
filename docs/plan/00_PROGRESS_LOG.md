@@ -594,7 +594,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-008 | Add error envelope and request IDs | 2 | S | S-R0-005, S-R0-006 | DONE | d5791fe532 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-009 | Add structured request logging | 1 | XS | S-R0-008 | DONE | 1519f77ad4 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-010 | Add D1 database with Drizzle | 2 | M | S-R0-006 | DONE | 7bf7320a06 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
-| S-R0-011 | Create Google OAuth web client | HUMAN | S | — | WAITING HUMAN | — | — |
+| S-R0-011 | Create Google OAuth web client | HUMAN | S | — | DONE | — | human |
 | S-R0-012 | Generate Better Auth schema migration | 2 | S | S-R0-010 | DONE | 3bcd997dab | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-013 | Mount Better Auth with Google | 3 | M | S-R0-007, S-R0-011, S-R0-012 | DONE | 277c867cd5 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-014 | Add session guard and me endpoint | 2 | S | S-R0-008, S-R0-013 | DONE | a67bc17016 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
@@ -619,10 +619,10 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-033 | Add commit hooks and commit linting | 1 | XS | S-R0-003 | DONE | 8ca1e1d674 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-034 | Add Playwright smoke journey | 3 | M | S-R0-015, S-R0-029, S-R0-030 | TODO | — | — |
 | S-R0-035 | Add security headers and CSRF checks | 2 | S | S-R0-013 | DONE | 2e1053821b | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
-| S-R0-036 | Create Cloudflare account and databases | HUMAN | S | — | WAITING HUMAN | — | — |
-| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | TODO | — | — |
+| S-R0-036 | Create Cloudflare account and databases | HUMAN | S | — | DONE | — | human |
+| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE* | — | — |
 | S-R0-038 | Add deploy workflow | 3 | M | S-R0-031, S-R0-037 | TODO | — | — |
-| S-R0-039 | Create Sentry project | HUMAN | XS | — | WAITING HUMAN | — | — |
+| S-R0-039 | Create Sentry project | HUMAN | XS | — | DONE | — | human |
 | S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | TODO | — | — |
 | S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE* | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-042 | Write deploy and rollback runbook | 2 | S | S-R0-038 | TODO | — | — |

@@ -12,12 +12,12 @@
 ## Human actions queue
 
 <!-- The agent adds one line per human story or human step:
-- [ ] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-….md — unblocks: S-R0-037, …
+- [x] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-….md — unblocks: S-R0-037, …
 When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/plan/tools/tracker.py set <id> DONE`. -->
 
-- [ ] S-R0-011 — Create Google OAuth web client — read docs/plan/stories/R0/S-R0-011-create-google-oauth-web-client.md — unblocks: S-R0-013
+- [x] S-R0-011 — Create Google OAuth web client — read docs/plan/stories/R0/S-R0-011-create-google-oauth-web-client.md — unblocks: S-R0-013
 - [ ] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
-- [ ] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
+- [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
 
 ## Plan issues found
