@@ -36,3 +36,11 @@ export { CostFlagSchema, VerdictSchema } from "./housing/types.js";
 export type { CostFlag, Verdict } from "./housing/types.js";
 export { assessAffordability } from "./housing/affordability.js";
 export type { Affordability, AffordabilityInput } from "./housing/affordability.js";
+export {
+  RISK_KEYS,
+  RISK_WARNING,
+  RiskKeySchema,
+  evaluateHousing,
+  riskWarning,
+} from "./housing/risk-checklist.js";
+export type { HousingEvaluation, RiskKey } from "./housing/risk-checklist.js";
