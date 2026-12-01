@@ -28,8 +28,10 @@ test("new mover reaches a personalised dashboard", async ({ page }) => {
   // 11 or 12 depending on the traveller's date against the UTC date at the time of the run.
   const heading = page.getByRole("heading", { level: 1 });
   await expect(heading).toHaveText(/1[12] days until you land in Phoenix/);
-  await expect(page.getByRole("heading", { name: "Find housing" })).toBeVisible();
-  await expect(page.getByText("Critical", { exact: true })).toBeVisible();
+  // The baseline plan was built at onboarding and the dashboard ranks it (S-R1-017, S-R1-072).
+  const priorities = page.getByRole("region", { name: "Top priorities" });
+  await expect(priorities).toBeVisible();
+  await expect(priorities.getByRole("checkbox", { name: /^Complete: / }).first()).toBeVisible();
 
   await page.reload();
   await expect(heading).toHaveText(/1[12] days until you land in Phoenix/);
