@@ -1092,3 +1092,18 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS (with the wording below) · AC2 PASS · AC3 PASS · AC4 PARTLY — the component shows totals beside the explanation skeleton and swaps in the text (tested), but the screen does not yet make the second request with the explanation, because S-R1-060 (explanations) is not built; today the explanation block stays hidden · AC5 PASS · AC6 PASS · AC7 PASS (axe per verdict; contrast not computed under jsdom)
 - **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
+
+## Batch 08 — R1 — branch `claude/project-thread-alhquk-plan` — base `claude/project-thread-alhquk` — PR: pending
+
+Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 073), stacked on batch 07.
+
+### S-R1-005 — Define task and plan types
+- **Result:** DONE
+- **When:** 2026-12-01T13:30Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0483b93a69` — `feat(domain): define task and plan types (S-R1-005)`
+- **Size of change:**  3 files changed, 133 insertions(+), 2 deletions(-)
+- **What changed:** plan phase, task status and source schemas; `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary`; `isValidDayIndex`; `PRIORITY_ORDER`.
+- **Verification:** domain tests 58 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC3 PASS — `tasks/types.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
