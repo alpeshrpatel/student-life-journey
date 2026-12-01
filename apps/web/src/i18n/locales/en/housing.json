@@ -1,0 +1,43 @@
+{
+  "title": "Housing & cost check",
+  "promise": "Enter the numbers from any listing. We compute the real monthly cost and the cash you need on day one — against your {{budget}} housing budget.",
+  "promiseNoBudget": "Enter the numbers from any listing. We compute the real monthly cost and the cash you need on day one.",
+  "pasteListing": "Paste a listing",
+  "listingName": "Listing name",
+  "listingNamePlaceholder": "e.g. Studio on Oak Street",
+  "monthlyLegend": "Monthly recurring",
+  "moveInLegend": "One-time move-in",
+  "safetyLegend": "Safety check — did the listing…",
+  "depositHint": "Blank means one month's rent",
+  "run": "Run the numbers",
+  "running": "Running the numbers…",
+  "field": {
+    "rent": "Rent",
+    "utilities": "Utilities",
+    "internet": "Internet",
+    "transportation": "Transportation",
+    "laundry": "Laundry",
+    "recurringFees": "Recurring fees",
+    "deposit": "Deposit",
+    "applicationFee": "Application fee",
+    "connectivitySetup": "Connectivity setup",
+    "furnitureSetup": "Furniture and setup",
+    "initialGroceries": "Initial groceries",
+    "transportationSetup": "Transport setup"
+  },
+  "risk": {
+    "PAY_BEFORE_VIEWING": "ask for payment before a viewing or a signed lease",
+    "UNTRACEABLE_PAYMENT": "accept only cash, wire transfer or gift cards",
+    "NO_WRITTEN_LEASE": "offer no written lease",
+    "PRICE_FAR_BELOW_SIMILAR": "cost far less than similar places",
+    "PRESSURE_TO_DECIDE": "pressure you to decide immediately"
+  },
+  "errors": {
+    "rentRequired": "Rent is required to run the numbers.",
+    "amount": "Enter an amount",
+    "label": "Keep the name under 80 characters",
+    "requestTitle": "We couldn't run that just now. Your numbers are still here."
+  },
+  "empty": "Enter a rent to see the real monthly cost.",
+  "minimalTotal": "Real monthly cost: {{total}}"
+}
