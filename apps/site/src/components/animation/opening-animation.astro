@@ -8,7 +8,7 @@
  */
 import { landing } from "../../content/landing.js";
 import { appLink } from "../../lib/links.js";
-import { buildLayout, CARDS, CHEVRON, LAYOUTS, motionCss } from "./motion.js";
+import { buildLayout, CARDS, LAYOUTS, motionCss, WINGS } from "./motion.js";
 import { WORDMARK } from "./wordmark.js";
 
 const SUBHEADLINE = "Everything you need for your first 30 days in a new city.";
@@ -99,7 +99,10 @@ const css = motionCss(layouts);
             href="#landed-wordmark"
             transform={`translate(${l.wordmark.x} ${l.wordmark.baseline}) scale(${l.wordmark.size / 100})`}
           />
-          <path class="landed__plane" d={CHEVRON} />
+          <g class="landed__plane">
+            <path class="landed__wing-far" d={WINGS.far} />
+            <path class="landed__wing-near" d={WINGS.near} />
+          </g>
         </svg>
       ))}
       <div class="landed__copy">
@@ -278,12 +281,19 @@ const css = motionCss(layouts);
     fill: var(--landed-accent);
   }
 
+  /* A paper-coloured edge on the near wing shows the fold, in flight and as the roof's seam. */
+  .landed__wing-near {
+    stroke: var(--landed-paper);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+
   .landed--wide .landed__plane {
-    transform: translate(100px, 190px) rotate(-90deg) scale(2.4);
+    transform: translate(100px, 190px) rotate(-90deg) scale(1.9);
   }
 
   .landed--narrow .landed__plane {
-    transform: translate(40px, 124px) rotate(-90deg) scale(1.7);
+    transform: translate(40px, 124px) rotate(-90deg) scale(1.35);
   }
 
   /* --- Lockup text and button (HTML, so the button is a real link). --- */

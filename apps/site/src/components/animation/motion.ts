@@ -3,7 +3,7 @@
  * script (ANIMATION.md), so the flight, the spring and the replay are all precomputed here and
  * written out as plain `@keyframes`.
  *
- * Timeline (written for the brief's 6 s, played at SPEED = 0.8, so 4.8 s; then it rests):
+ * Story (written in 6 s, played at SPEED = 0.8 so 4.8 s, then held, rewound and looped; see LOOP):
  *   0.0–1.5  takeoff: the chevron tilts up out of the destination bar and climbs.
  *   1.5–3.0  flight and descent: the contrail draws, then drops three anchor points.
  *   3.0–4.5  touchdown: the chevron springs into the roof of the mark; three cards unfold.
@@ -166,10 +166,10 @@ export const LAYOUTS: Layout[] = [
     height: 432,
     horizon: { y: 248, x1: 48, x2: 1024 },
     bar: { x: 64, y: 40, w: 400, h: 56, text: { x: 132, y: 74 }, size: 17 },
-    plane: { x: 100, y: 68, scale: 1.25 },
+    plane: { x: 100, y: 68, scale: 1.4 },
     flight:
       "M100 68 C150 46 230 16 380 14 C700 10 992 22 1004 128 C1012 192 950 176 850 176 C600 176 300 238 170 246",
-    roof: { x: 100, y: 190, scale: 2.4 },
+    roof: { x: 100, y: 190, scale: 1.9 },
     walls: "M78 216V248M122 216V248M93 248V231H107V248",
     wordmark: { x: 148, baseline: 248, size: 84 },
     cards: [584, 728, 872].map((x) => ({
@@ -190,10 +190,10 @@ export const LAYOUTS: Layout[] = [
     height: 320,
     horizon: { y: 168, x1: 16, x2: 334 },
     bar: { x: 16, y: 16, w: 318, h: 44, text: { x: 62, y: 43 }, size: 14 },
-    plane: { x: 40, y: 38, scale: 0.8 },
+    plane: { x: 40, y: 38, scale: 0.9 },
     flight:
       "M40 38 C78 22 130 4 210 6 C300 8 344 60 322 104 C306 134 270 124 200 124 C110 124 72 132 56 164",
-    roof: { x: 40, y: 124, scale: 1.7 },
+    roof: { x: 40, y: 124, scale: 1.35 },
     walls: "M25 142V168M55 142V168M35 168V158H45V168",
     wordmark: { x: 72, baseline: 168, size: 56 },
     cards: [16, 126, 236].map((x) => ({
@@ -211,7 +211,12 @@ export const LAYOUTS: Layout[] = [
 ];
 
 /** The chevron, pointing along +x, centred on its own origin. Pointing up, it is the roof. */
-export const CHEVRON = "M14 0L-10-10L-4 0L-10 10Z";
+/**
+ * The paper plane, nose along +x, centred on its own origin: a near wing and a far wing that share
+ * the nose. In flight the far wing is foreshortened (scaleY .55), which reads as a folded plane in
+ * perspective; on landing it opens to full size and the two wings make a symmetric roof peak.
+ */
+export const WINGS = { near: "M18 0-14-13-10 0Z", far: "M18 0-10 0-14 13Z" };
 
 export const CARDS = [
   {
@@ -240,18 +245,29 @@ export const CARDS = [
 interface Track {
   name: string;
   selector: string;
+  /**
+   * Where the element goes at the end of each loop before it starts again: its first frame by
+   * default, or "hold" for elements that already end hidden (they stay as they are).
+   */
+  rewind?: string;
   frames: string;
   duration: number;
   delay: number;
   easing?: string;
 }
 
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const EASE = "cubic-bezier(.22,1,.36,1)";
+
+/** End of each loop: the roof shrinks back into its own peak, then the plane reappears in the bar. */
+function planeRewind(layout: Layout, path: ReturnType<typeof samplePath>) {
+  const roofAngle = path.at(1).angle > 0 ? 270 : -90;
+  return `transform:translate(${layout.roof.x}px,${layout.roof.y}px) rotate(${roofAngle}deg) scale(0)`;
+}
 
 function planeFrames(layout: Layout, path: ReturnType<typeof samplePath>) {
   const end = T.morph[1];
   const pose = (x: number, y: number, angle: number, scale: number) =>
-    `transform:translate(${r(x)}px,${r(y)}px) rotate(${Math.round(angle)}deg) scale(${Math.round(scale * 100) / 100})`;
+    `transform:translate(${Math.round(x)}px,${Math.round(y)}px) rotate(${Math.round(angle)}deg) scale(${Math.round(scale * 100) / 100})`;
   const start = path.at(0);
   const s = layout.plane.scale;
   const frames: string[] = [];
@@ -260,7 +276,7 @@ function planeFrames(layout: Layout, path: ReturnType<typeof samplePath>) {
   frames.push(`${pct(0.25, end)}{${pose(layout.plane.x, layout.plane.y, 0, s)}}`);
   frames.push(`${pct(T.tilt[1], end)}{${pose(start.x, start.y, start.angle, s)}}`);
   // Flight: dense samples along the arc, eased by distance.
-  const steps = 20;
+  const steps = 14;
   for (let i = 1; i <= steps; i += 1) {
     const u = i / steps;
     const p = path.at(flightEase(u));
@@ -272,7 +288,7 @@ function planeFrames(layout: Layout, path: ReturnType<typeof samplePath>) {
   const land = path.at(1);
   const landAngle = land.angle;
   const roofAngle = landAngle > 0 ? 270 : -90; // the shorter turn to "up"
-  const morphSteps = 8;
+  const morphSteps = 6;
   for (let i = 1; i <= morphSteps; i += 1) {
     const u = i / morphSteps;
     const k = i === morphSteps ? 1 : spring(u * (T.morph[1] - T.morph[0]));
@@ -312,6 +328,7 @@ export function buildLayout(layout: Layout) {
       name: `${layout.name}-plane`,
       selector: `.landed--${layout.name} .landed__plane`,
       frames: planeFrames(layout, path),
+      rewind: planeRewind(layout, path),
       duration: T.morph[1],
       delay: 0,
       easing: "linear",
@@ -326,6 +343,7 @@ export function buildLayout(layout: Layout) {
       frames: "",
       duration: 1.3,
       delay: card.passAt,
+      rewind: "hold",
     });
     tracks.push({
       name: "anchor",
@@ -337,14 +355,14 @@ export function buildLayout(layout: Layout) {
     // …and each card unfolds from its anchor on touchdown.
     tracks.push({
       name: "unfold",
-      selector: `${sel} .landed__card`,
+      selector: `.landed__card-${i} .landed__card`,
       frames: "",
       duration: 0.9,
       delay: 3.05 + i * 0.18,
     });
     tracks.push({
       name: "draw",
-      selector: `${sel} .landed__icon`,
+      selector: `.landed__card-${i} .landed__icon`,
       frames: "",
       duration: 0.9,
       delay: 3.35 + i * 0.18,
@@ -362,10 +380,11 @@ const SHARED: Record<string, string> = {
   // The contrail draws behind the plane (same speed curve as the flight), then retracts.
   trail:
     "0%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.45,0,.3,1)}69.7%{stroke-dashoffset:0}74%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}",
+  open: "0%{transform:scaleY(.5)}79%{transform:scaleY(.5)}to{transform:none}",
   anchor: "from{transform:scale(0)}to{transform:scale(1)}",
   // Mask reveal from the anchor at the card's foot, with a small rise.
   unfold:
-    "from{clip-path:inset(100% 0 0 0 round 14px);transform:scale(.94)}to{clip-path:inset(0 0 0 0 round 14px);transform:scale(1)}",
+    "from{clip-path:inset(100% 0 0 0);transform:scale(.94)}to{clip-path:inset(0);transform:scale(1)}",
   // The destination bar: unmasks left to right, then clears from the left as the plane leaves it.
   bar: "0%{clip-path:inset(0 100% 0 0)}30%{clip-path:inset(0 0 0 0)}62%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}",
   reveal: "from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}",
@@ -375,9 +394,18 @@ const SHARED: Record<string, string> = {
 };
 
 const COMMON_TRACKS: Track[] = [
+  // The far wing opens from its folded, foreshortened flight shape into the other half of the roof.
+  { name: "open", selector: ".landed__wing-far", frames: "", duration: 3.8, delay: 0 },
   { name: "draw", selector: ".landed__horizon", frames: "", duration: 1.2, delay: 0.1 },
-  { name: "trail", selector: ".landed__contrail", frames: "", duration: 3.3, delay: 0.7 },
-  { name: "bar", selector: ".landed__bar", frames: "", duration: 1.6, delay: 0 },
+  {
+    name: "trail",
+    selector: ".landed__contrail",
+    frames: "",
+    duration: 3.3,
+    delay: 0.7,
+    rewind: "hold",
+  },
+  { name: "bar", selector: ".landed__bar", frames: "", duration: 1.6, delay: 0, rewind: "hold" },
   { name: "draw", selector: ".landed__walls", frames: "", duration: 0.8, delay: 3.15 },
   { name: "reveal", selector: ".landed__wordmark", frames: "", duration: 0.9, delay: 4.5 },
   { name: "rise", selector: ".landed__sub", frames: "", duration: 0.8, delay: 4.85 },
@@ -386,22 +414,61 @@ const COMMON_TRACKS: Track[] = [
 
 /**
  * Plays the whole timeline faster or slower without touching the keyframes. 0.8 brings the 6 s
- * brief to 4.8 s: ANIMATION.md asks for 5 s or less, and the page's scroll test expects every
- * animation finished within about five seconds of load.
+ * story to 4.8 s, inside ANIMATION.md's 5 s guide for each pass.
  */
 export const SPEED = 0.8;
 
-/** All the motion CSS. Replay is handled in the component (it switches animations off while pressed). */
+/**
+ * One loop, in story seconds (before SPEED): the 6 s story, a hold on the lockup, a 1 s rewind
+ * where everything retracts the way it came in. 10 s × 0.8 = 8 s per loop.
+ * Looping content needs a visible pause control (WCAG 2.2.2): the Pause button.
+ */
+export const LOOP = { rewind: 9, length: 10 } as const;
+
+interface Frame {
+  at: number;
+  body: string;
+}
+
+function parseFrames(frames: string): Frame[] {
+  return [...frames.matchAll(/(from|to|[\d.]+%)\{([^}]*)\}/g)].map((match) => ({
+    at: match[1] === "from" ? 0 : match[1] === "to" ? 1 : Number.parseFloat(match[1]!) / 100,
+    body: match[2]!,
+  }));
+}
+
+/** Places one track's keyframes on the shared loop, so every animation repeats in step. */
+function onLoop(track: Track, frames: Frame[]): string {
+  const first = frames[0]!.body;
+  const last = frames[frames.length - 1]!.body;
+  const at = (seconds: number) => `${Number(((seconds / LOOP.length) * 100).toFixed(1))}%`;
+  const out: string[] = [];
+  if (track.delay > 0) out.push(`0%{${first}}`);
+  for (const frame of frames)
+    out.push(`${at(track.delay + frame.at * track.duration)}{${frame.body}}`);
+  const rewind = track.rewind === "hold" ? last : (track.rewind ?? first);
+  // The loop's wrap from 100% back to 0% is instant, so the jump to the first frame never shows.
+  out.push(`${at(LOOP.rewind)}{${last}}`, `100%{${rewind}}`);
+  return out.join("");
+}
+
+/**
+ * All the motion CSS. Tracks with identical keyframes (the same card in both layouts, say) share
+ * one rule. Replay is handled in the component (it switches animations off while pressed).
+ */
 export function motionCss(layouts: ReturnType<typeof buildLayout>[]) {
   const tracks = [...COMMON_TRACKS, ...layouts.flatMap((layout) => layout.tracks)];
-  const css: string[] = [];
-  for (const [name, frames] of Object.entries(SHARED)) css.push(`@keyframes l-${name}{${frames}}`);
-  for (const track of tracks.filter((t) => t.frames))
-    css.push(`@keyframes l-${track.name}{${track.frames}}`);
+  const loop = Number((LOOP.length * SPEED).toFixed(2));
+  const groups = new Map<string, string[]>();
   for (const track of tracks) {
-    css.push(
-      `${track.selector}{animation:l-${track.name} ${r(track.duration * SPEED * 100) / 100}s ${track.easing ?? EASE} ${r(track.delay * SPEED * 100) / 100}s both}`,
-    );
+    const frames = onLoop(track, parseFrames(track.frames || SHARED[track.name]!));
+    const key = `${frames}|${track.easing ?? EASE}`;
+    groups.set(key, [...(groups.get(key) ?? []), track.selector]);
   }
-  return css.join("\n");
+  return [...groups]
+    .map(([key, selectors], i) => {
+      const [frames, easing] = key.split("|");
+      return `@keyframes l${i}{${frames}}${[...new Set(selectors)].join(",")}{animation:l${i} ${loop}s ${easing} infinite both}`;
+    })
+    .join("");
 }
