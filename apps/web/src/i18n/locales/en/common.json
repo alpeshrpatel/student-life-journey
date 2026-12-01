@@ -39,6 +39,10 @@
   "a11y": {
     "required": "required"
   },
+  "appError": {
+    "title": "Something went wrong on our side.",
+    "reload": "Reload"
+  },
   "session": {
     "loading": "Checking your session…"
   },

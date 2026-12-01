@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.3",
+    "@sentry/cloudflare": "^11.20.0",
     "@slj/contracts": "workspace:*",
     "@slj/domain": "workspace:*",
     "better-auth": "^1.7.23",
