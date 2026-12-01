@@ -1302,3 +1302,22 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1 PASS — `scheduled.test.ts` "minute cron processes a pending event" · AC2 PASS — stuck-for-11-minutes test · AC3 PASS — daily cron deletes only the 8-day-old row · AC4 PASS — 2-minute-old `PROCESSING` row untouched · dry-run "lists both cron triggers" NOT RUNNABLE LOCALLY — output does not show triggers; the live cron firing needs a deploy
 - **Deviations:** (1) Log lines use `event: "cron"` instead of `msg: "cron"` because `LogFields` requires `event`. (2) `claim(id, now)` signature and `processed_at` set on claim, because the table has no other claim timestamp (no migration needed). (3) Tests use real-time-relative rows rather than a fixed clock, as `handleScheduled`'s signature takes no clock.
 - **Follow-ups for the founder:** after the next deploy, confirm both triggers under Workers → slj-production → Settings → Triggers
+
+### S-R1-021 — Add relocation settings endpoint
+- **Result:** DONE
+- **When:** 2026-12-01T23:58Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-09-r1`
+- **Code commit:** `adf18763b4` — `feat(api): add relocation settings endpoint (S-R1-021)`
+- **Size of change:** 8 files changed, about 330 insertions; main areas: `apps/api/src/modules/relocation/`, `apps/api/test/relocation-update.test.ts`, `packages/contracts/`
+- **What changed:**
+  - `PATCH /api/v1/relocation` with `UpdateRelocationRequestSchema` (partial, at least one field) and `RelocationService.update`: merges, re-applies the SECURED/SEARCHING rules, writes nothing when no value differs
+  - Plan is rebuilt only when destination, arrival date or time, housing status or transport prefs change (trigger `arrival_date_changed`, `housing_status_changed` or `profile_changed`); always one `RelocationChanged` event with coarse values; a new destination clears the geo fields
+  - `updateRelocation` added to `@slj/api-client`; `relocation` added to the container
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm typecheck` / `pnpm lint` / `pnpm depcruise` | pass |
+  | `pnpm --filter @slj/api test` | pass (188) |
+  | `pnpm --filter @slj/api-client test` | pass (15) |
+- **Acceptance criteria:** AC1 PASS — date +3 days test (due dates +3, DONE task unchanged, plan v2 `arrival_date_changed`, countdown +3) · AC2 PASS — SECURED test · AC3 PASS — budget-only test · AC4 PASS — identical-values test · AC5 PASS — two-user test · AC6 PASS — `expectDbCalls(res, 3)` · 422 and 409 cases covered
+- **Deviations:** none. The `updateRelocation` client method has no unit test of its own (the story did not ask for one).
+- **Follow-ups for the founder:** none

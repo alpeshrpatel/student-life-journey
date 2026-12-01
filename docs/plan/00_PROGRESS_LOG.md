@@ -654,7 +654,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | DONE | b9662fe61f | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-019 | Add plan API | 2 | S | S-R1-017, S-R1-018 | DONE | 30cb33b879 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | DONE | 5e9eb907dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
-| S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | TODO | — | — |
+| S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | DONE | adf18763b4 | — |
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | TODO | — | — |
 | S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | TODO | — | — |
