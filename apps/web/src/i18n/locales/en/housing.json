@@ -39,5 +39,33 @@
     "requestTitle": "We couldn't run that just now. Your numbers are still here."
   },
   "empty": "Enter a rent to see the real monthly cost.",
-  "minimalTotal": "Real monthly cost: {{total}}"
+  "result": {
+    "heading": "Result",
+    "verdict": {
+      "COMPATIBLE": "Compatible with your budget",
+      "TIGHT": "Tight on your budget",
+      "OVER": "Over your budget",
+      "UNKNOWN": "Add a housing budget to get a verdict"
+    },
+    "pctOfBudget": "{{pct}}% of your {{budget}} housing budget",
+    "overBudget": "{{over}} over your {{budget}} housing budget",
+    "addBudget": "Add a housing budget",
+    "monthlyTitle": "Real monthly housing cost",
+    "moveInTitle": "Move-in cash required",
+    "firstMonthRent": "First month's rent",
+    "total": "Total",
+    "assumed": "assumed",
+    "flagsTitle": "Worth checking",
+    "flag": {
+      "DEPOSIT_OVER_TWO_RENTS": "The deposit is more than two months' rent.",
+      "UTILITIES_ZERO": "Utilities are 0 — check what is included.",
+      "RENT_OVER_HALF_BUDGET": "Rent alone is more than half of your monthly budget.",
+      "HIGH_RECURRING_FEES": "Recurring fees add more than 10% to the rent.",
+      "MOVE_IN_OVER_THREE_BUDGETS": "Move-in cash is more than three months of your housing budget."
+    },
+    "explanation": "Explanation",
+    "writtenWithAi": "Written with AI from your numbers",
+    "disclaimer": "Calculated from your inputs only. We never invent listings or prices and do not verify properties — always confirm terms with the landlord.",
+    "announce": "Result ready: {{verdict}}. Monthly cost {{total}}."
+  }
 }
