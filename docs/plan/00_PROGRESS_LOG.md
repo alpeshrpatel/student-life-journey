@@ -634,10 +634,10 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | WAITING HUMAN | — | — |
 | S-R0-046 | Mark legacy specs as superseded | 1 | XS | S-R0-041 | DONE | b08192c3f8 | https://github.com/alpeshrpatel/student-life-journey/pull/3 |
 | S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | BLOCKED | — | — |
-| S-R1-001 | Add Money value object | 1 | S | S-R0-004 | DONE | d494d38629 | — |
-| S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | — |
-| S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | — |
-| S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | — |
+| S-R1-001 | Add Money value object | 1 | S | S-R0-004 | DONE | d494d38629 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | TODO | — | — |
 | S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | TODO | — | — |
 | S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | TODO | — | — |
@@ -658,7 +658,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | TODO | — | — |
 | S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | TODO | — | — |
-| S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | — |
+| S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-026 | Create Geoapify API key | HUMAN | XS | — | TODO | — | — |
 | S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | TODO | — | — |
 | S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | TODO | — | — |
@@ -698,18 +698,18 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-062 | Build eval harness runner | 3 | M | S-R1-034, S-R1-054, S-R1-056 | TODO | — | — |
 | S-R1-063 | Author safety golden set | 2 | M | S-R1-062 | TODO | — | — |
 | S-R1-064 | Author quality golden set | 2 | S | S-R1-062 | TODO | — | — |
-| S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | — |
-| S-R1-066 | Build segmented control and chips | 1 | S | S-R0-018 | DONE | ecb820bb74 | — |
+| S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-066 | Build segmented control and chips | 1 | S | S-R0-018 | DONE | ecb820bb74 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-067 | Build checkbox and task row | 1 | S | S-R0-018, S-R0-020 | TODO | — | — |
-| S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | DONE | c29f1bbf56 | — |
-| S-R1-069 | Build state blocks | 1 | S | S-R0-018 | DONE | 64af2d22b4 | — |
+| S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | DONE | c29f1bbf56 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-069 | Build state blocks | 1 | S | S-R0-018 | DONE | 64af2d22b4 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-070 | Build dialog primitive | 2 | S | S-R0-018 | TODO | — | — |
 | S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | TODO | — | — |
 | S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | TODO | — | — |
 | S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
 | S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
-| S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | — |
-| S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | — |
+| S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
+| S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
 | S-R1-078 | Build housing compare view | 2 | S | S-R1-024, S-R1-076 | TODO | — | — |
 | S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | TODO | — | — |

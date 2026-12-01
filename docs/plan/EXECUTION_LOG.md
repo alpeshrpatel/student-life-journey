@@ -947,7 +947,7 @@ Built ahead of R2 at the founder's request; S-R2-056 no longer depends on S-R2-0
 - **Found and fixed:** the destination marker did not finish on tall screens; the pale track covered the arriving route in the last scene. Both now have browser tests.
 - **Not verified:** Safari and Firefox.
 
-## Batch 07 — R1 — branch `claude/project-thread-alhquk` — base `main` — PR: pending
+## Batch 07 — R1 — branch `claude/project-thread-alhquk` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/19
 
 Founder asked to work on release 2 (read as R1) with user-visible features first. This batch takes the shortest path to a working screen: housing maths, the evaluate endpoint and the evaluate form (S-R1-001 to 004, 025, 065, 066, 075).
 
