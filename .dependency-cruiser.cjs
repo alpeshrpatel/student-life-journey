@@ -79,6 +79,13 @@ module.exports = {
       to: { path: ["^packages/api-client", "/node_modules/@capacitor/"] },
     },
     {
+      name: "site-is-standalone",
+      severity: "error",
+      comment: "The landing page shares only the design tokens (CSS) with the app (ADR-0029).",
+      from: { path: "^apps/site" },
+      to: { path: ["^apps/(api|web)/", "^packages/"] },
+    },
+    {
       name: "no-legacy",
       severity: "error",
       from: {},
@@ -94,6 +101,6 @@ module.exports = {
       conditionNames: ["import", "require", "node", "default", "types"],
       extensions: [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json"],
     },
-    exclude: { path: "(\\.test\\.|/test/|/e2e/|/dist/|/\\.wrangler/)" },
+    exclude: { path: "(\\.test\\.|/test/|/e2e/|/dist/|/\\.wrangler/|/\\.astro/)" },
   },
 };
