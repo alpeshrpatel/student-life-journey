@@ -3,6 +3,9 @@
   "name": "slj",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
+  // Pull requests upload non-live versions with a preview alias (.github/workflows/preview.yml,
+  // ADR-0030). This keeps their workers.dev preview URLs switched on.
+  "preview_urls": true,
   // Workers Logs for every environment (the key is inherited). Only the app's own structured log
   // lines are kept: Cloudflare's invocation logs record full request URLs, which on the sign-in
   // callback carry the OAuth code and state.

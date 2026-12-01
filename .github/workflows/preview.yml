@@ -1,0 +1,153 @@
+name: Preview
+
+# Gives every pull request a preview link, so a change can be seen before it merges (ADR-0030).
+#
+# A preview is a non-live version of the same Workers (`wrangler versions upload --preview-alias`),
+# reachable at a fixed address per pull request: https://pr-<number>-<worker>.<subdomain>.workers.dev.
+# Uploading a version does not deploy it: production keeps serving what `main` last deployed.
+#
+# The app's preview shares production's database and secrets (there is one environment, ADR-0028),
+# so this workflow never runs database migrations. Pull requests from forks get no preview: GitHub
+# withholds the Cloudflare secrets from them.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check out the pull request's commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - name: Check for credentials
+        id: creds
+        run: |
+          # Bots such as Dependabot run without repository secrets.
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@v4
+        if: steps.creds.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.creds.outputs.ok == 'true'
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install
+        if: steps.creds.outputs.ok == 'true'
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+        run: GITHUB_SHA="$SHA" pnpm build
+      - name: Upload the app as a preview version
+        id: app
+        if: steps.creds.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm --filter @slj/api exec wrangler versions upload --env production \
+            --preview-alias "pr-$PR" --tag "pr-$PR" --message "Preview of #$PR at ${SHA::7}" \
+            --var "APP_VERSION:pr-$PR-${SHA::7}" | tee "$RUNNER_TEMP/app.log"
+          url="$(grep -oE 'Version Preview Alias URL: https://[^ ]+' "$RUNNER_TEMP/app.log" | head -n 1 | sed 's/.*URL: //')"
+          [ -n "$url" ] || url="$(grep -oE 'Version Preview URL: https://[^ ]+' "$RUNNER_TEMP/app.log" | head -n 1 | sed 's/.*URL: //')"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Upload the landing page as a preview version
+        id: site
+        if: steps.creds.outputs.ok == 'true'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm --filter @slj/site exec wrangler versions upload \
+            --preview-alias "pr-$PR" --tag "pr-$PR" --message "Preview of #$PR at ${SHA::7}" \
+            | tee "$RUNNER_TEMP/site.log"
+          url="$(grep -oE 'Version Preview Alias URL: https://[^ ]+' "$RUNNER_TEMP/site.log" | head -n 1 | sed 's/.*URL: //')"
+          [ -n "$url" ] || url="$(grep -oE 'Version Preview URL: https://[^ ]+' "$RUNNER_TEMP/site.log" | head -n 1 | sed 's/.*URL: //')"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Comment the links on the pull request
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CREDS: ${{ steps.creds.outputs.ok }}
+          APP_OUTCOME: ${{ steps.app.outcome }}
+          APP_URL: ${{ steps.app.outputs.url }}
+          SITE_OUTCOME: ${{ steps.site.outcome }}
+          SITE_URL: ${{ steps.site.outputs.url }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          marker='<!-- slj-preview -->'
+          link() { # $1 name, $2 outcome, $3 url, $4 path to open
+            if [ "$2" = "success" ] && [ -n "$3" ]; then
+              echo "| $1 | [${3#https://}$4]($3$4) |"
+            elif [ "$2" = "success" ]; then
+              echo "| $1 | Uploaded, but Cloudflare returned no preview URL: preview URLs may be off for this Worker ([log]($RUN_URL)) |"
+            elif [ "$2" = "skipped" ] || [ -z "$2" ]; then
+              echo "| $1 | Not built ([log]($RUN_URL)) |"
+            else
+              echo "| $1 | Upload failed ([log]($RUN_URL)) |"
+            fi
+          }
+          {
+            echo "$marker"
+            echo "### Preview for ${SHA::7}"
+            echo
+            if [ "$CREDS" != "true" ]; then
+              echo "No preview: this run has no Cloudflare credentials (bot pull requests run without repository secrets)."
+            else
+              echo "| What | Link |"
+              echo "|---|---|"
+              link "Landing page" "$SITE_OUTCOME" "$SITE_URL" "/"
+              link "App" "$APP_OUTCOME" "$APP_URL" "/"
+              echo
+              echo "The same links update on every push to this pull request. Nothing here is live: production changes only when this merges."
+              echo
+              echo "**Careful with the app preview.** It uses the production database and secrets, and database migrations are not applied, so:"
+              echo "- Signing in sends you to the production app (Google accepts only the production address). Previews show signed-out screens."
+              echo "- Anything a preview writes lands in real data."
+              if git diff --name-only "$BASE_SHA" "$SHA" -- apps/api/migrations | grep -q .; then
+                echo "- :warning: This pull request adds a database migration. The app preview runs this code against the current schema, so screens that need the new tables or columns will fail until it merges."
+              fi
+            fi
+          } > "$RUNNER_TEMP/comment.md"
+
+          existing="$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" \
+            --jq "[.[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$marker\")))][0].id // empty")"
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F "body=@$RUNNER_TEMP/comment.md" > /dev/null
+          fi
+      - name: Fail when a preview could not be made
+        if: steps.app.outcome == 'failure' || steps.site.outcome == 'failure'
+        run: |
+          echo "At least one preview upload failed; see the steps above." >&2
+          exit 1
