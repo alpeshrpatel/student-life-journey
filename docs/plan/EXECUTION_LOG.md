@@ -1116,3 +1116,20 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — types.test.ts · AC2 PASS — exports test · AC3 PASS — rejects day 8 and BEFORE_ARRIVAL with 1
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R1-006 — Implement journey phase state
+- **Result:** DONE
+- **When:** 2026-12-01T22:21Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `ddb19eaca8` — `feat(domain): implement journey phase state (S-R1-006)`
+- **Size of change:** 3 files changed, 130 insertions(+); main areas: `packages/domain/src/journey`
+- **What changed:**
+  - Added `JourneyPhaseSchema`, `journeyPhaseFor` (four frozen state objects) and `currentDayIndex`, with the story's relevance table.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (88 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — boundary table test · AC2 PASS — relevance table (16 cases) · AC3 PASS — currentDayIndex 0 and -6 · AC4 PASS — currentDayIndex 3 and -7 are null
+- **Deviations:** none
+- **Follow-ups for the founder:** none

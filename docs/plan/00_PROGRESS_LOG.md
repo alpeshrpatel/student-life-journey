@@ -639,7 +639,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | — |
-| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | TODO | — | — |
+| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | — |
 | S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | TODO | — | — |
 | S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | TODO | — | — |
 | S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | TODO | — | — |
