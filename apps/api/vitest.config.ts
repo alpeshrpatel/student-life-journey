@@ -5,8 +5,8 @@ export default defineConfig({
   plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.jsonc" } })],
   test: {
     setupFiles: ["./test/setup.ts"],
-    // The first request in each test isolate loads Better Auth, which can take more than the
-    // default 5 s on a cold cache while files run in parallel.
+    // `test/setup.ts` warms each isolate (loads the Worker and Better Auth) in a hook with its
+    // own 120 s budget; tests still get 20 s for slow D1 work on a busy runner.
     testTimeout: 20_000,
   },
 });
