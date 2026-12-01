@@ -22,13 +22,14 @@ Built to the design the founder approved ("Tide Day"). **Where this section diff
 | Topic | As built |
 |---|---|
 | Order | Opening animation space → hero → "Three answers, then your first step" → journey → real cost → "What this is not" → start (replaces the three pillars) |
-| Switched off | Journey (needs the Plan screen) and real cost (needs the Housing screen): `sections` in `src/content/landing.ts`. Preview locally with `PUBLIC_PREVIEW_UPCOMING=1` |
+| Unbuilt features | Journey and real cost are shown, labelled "Coming soon", worded "We're building this" and without a link into the empty screen. Set `features.plan` / `features.housing` in `src/content/landing.ts` when a screen ships |
 | Offline | No offline claim anywhere until S-R2-002 to S-R2-004 are done |
 | Animation | Reserved space only; separate work under `apps/site/ANIMATION.md`. CSS and SVG only |
 | Links | Both start buttons go to `PUBLIC_APP_URL/signin` (AC1) |
-| Route line | Static; no scroll motion yet |
+| Motion | CSS only (`src/styles/motion.css`): the route fills with a traveller riding its end, tinted scenes open out, headings uncover, sections fan in and build up in order, the hero parts at different speeds on wide screens, the destination marker arrives; the example plan fills in on load. Off under reduced motion and where scroll-linked animation is unsupported. This replaces the "Visual rules" restraint on motion; still no carousel, library or video |
+| Header | Stays on screen (except on screens under 480 px tall), with a page progress bar |
 | Waitlist | No slot yet; S-R2-058 adds it to `components/start-cta.astro` |
-| Tests | `test/*.test.mjs` (AC1, AC2, AC5, AC6) and `e2e/landing.spec.ts` (AC3, AC4) |
+| Tests | `test/*.test.mjs` (AC1, AC2, AC5, AC6) and `e2e/landing.spec.ts` (AC3 from 320 px, AC4, motion, reduced motion) |
 
 ## 1. Why
 The open beta needs one public page that says what the product does, what it refuses to do, and where to start (`11_GO_TO_MARKET.md` §3 and §4). It replaces the "Coming soon" placeholder from S-R2-056.

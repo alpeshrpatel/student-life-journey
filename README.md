@@ -4,7 +4,7 @@ A relocation companion for students moving to a new city: it turns your route, d
 
 ## Status
 
-Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, the app is deployed on Cloudflare, and error tracking is wired up. The public **landing page** (`apps/site`) is built but not yet published; its opening animation is still to come. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, the app is deployed on Cloudflare, and error tracking is wired up. The public **landing page** (`apps/site`) is live at <https://slj-site.amargajananmohite200.workers.dev>; its opening animation is still to come. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 
 ## Quick start
 
@@ -87,7 +87,7 @@ legacy/
 | `production` | Cloudflare Worker `slj-production` with D1 (the app) | automatically, after CI passes on a push to `main` |
 | `production` | Cloudflare Worker `slj-site` (the landing page)      | same workflow, only when `DEPLOY_SITE` is `true`   |
 
-One Worker serves both the web app and the API ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). The landing page is a second, static Worker with no database or secrets ([ADR-0029](docs/plan/adr/ADR-0029-landing-page-worker.md)). To publish it, set the repository variable `DEPLOY_SITE` to `true`. Try branches locally before merging; a second hosted environment can be added later. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
+One Worker serves both the web app and the API ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). The landing page is a second, static Worker with no database or secrets ([ADR-0029](docs/plan/adr/ADR-0029-landing-page-worker.md)). It publishes with each deploy of `main` while the repository variable `DEPLOY_SITE` is `true`. Try branches locally before merging; a second hosted environment can be added later. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
 
 ## Safety rules
 

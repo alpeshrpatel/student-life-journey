@@ -1,6 +1,7 @@
 /**
  * Every word on the landing page, so a later translation is one file.
- * Each sentence must be true in the shipped app (11_GO_TO_MARKET.md §13).
+ * Each sentence must be true in the shipped app (11_GO_TO_MARKET.md §13). A section for a feature
+ * that has not shipped is labelled "Coming soon" and says so in its text.
  */
 export const landing = {
   meta: {
@@ -37,9 +38,13 @@ export const landing = {
       { title: "Your first step", body: "A countdown to arrival and what matters first." },
     ],
   },
-  /** Hidden until the Plan screen ships (R1). */
+  comingSoon: "Coming soon",
+  /** Describes the Plan screen (R1). */
   journey: {
     title: "Before you leave, arrival day, first week",
+    lead: "A short, ordered list for before arrival, your first 24 hours and your first week.",
+    soonLead:
+      "We're building this: a short, ordered list for before arrival, your first 24 hours and your first week.",
     phases: [
       {
         title: "Before you leave",
@@ -52,10 +57,12 @@ export const landing = {
       },
     ],
   },
-  /** Hidden until the Housing screen ships (R1). */
+  /** Describes the Housing screen (R1). */
   realCost: {
     title: "See the real cost",
     body: "Monthly cost and move-in cash for any listing, checked against your budget.",
+    soonBody:
+      "We're building this: monthly cost and move-in cash for any listing, checked against your budget.",
     link: "Check a listing",
     rows: [
       { label: "Rent", amount: 780 },
@@ -82,11 +89,17 @@ export const landing = {
   notFound: { title: "We can't find that page.", home: "Go to the home page" },
 } as const;
 
-/** What the page renders. A section goes live when the app can do what it describes. */
+/**
+ * What the app can do today. Set one to `true` when its screen ships: the "Coming soon" label goes,
+ * the wording changes to the present tense and any link into the screen appears.
+ */
+export const features = {
+  plan: false,
+  housing: false,
+};
+
 export const sections = {
   openingAnimation: true,
-  journey: false,
-  realCost: false,
   /** Privacy and Terms pages do not exist yet (S-R1-082): no empty links. */
   legalLinks: false,
 };

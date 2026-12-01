@@ -30,8 +30,26 @@ import { appLink } from "../lib/links.js";
 </header>
 
 <style>
+  /* Stays on screen, so "Open the app" is always one tap away. */
   .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     border-bottom: 2px solid var(--color-rule);
+    background: var(--color-ground);
+  }
+
+  /* How far down the page you are; empty where scroll-linked motion is unavailable. */
+  .header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--color-accent);
   }
 
   .header__inner {
@@ -61,6 +79,13 @@ import { appLink } from "../lib/links.js";
     height: 32px;
     background: var(--color-accent);
     color: var(--color-on-accent);
+  }
+
+  /* Short screens (a phone on its side) keep the height for content. */
+  @media (max-height: 479px) {
+    .header {
+      position: relative;
+    }
   }
 
   @media (max-width: 719px) {

@@ -37,7 +37,7 @@ not fixed pixel positions.
 | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
 | CSS and inline SVG only. No JavaScript, animation library, Lottie, video, `<canvas>` or SVG `<animate>` elements | The page ships no script (S-R2-057), and SVG's own animation ignores reduced motion | `test/build.test.mjs`                        |
 | The un-animated styles are a complete still picture                                                              | With reduced motion on, `site.css` switches every CSS animation off                 | Review: turn on "reduce motion" and look     |
-| HTML, CSS and inline SVG for the whole home page stay within 60 KB. About 21 KB is used today                    | Slow phone networks                                                                 | `test/build.test.mjs`                        |
+| HTML, CSS and inline SVG for the whole home page stay within 60 KB. About 32 KB is used today                    | Slow phone networks                                                                 | `test/build.test.mjs`                        |
 | Nothing loads from another host; no `data:` fonts                                                                | Content-Security-Policy in `public/_headers`                                        | `test/build.test.mjs`, `e2e/landing.spec.ts` |
 | Colours come from the design tokens                                                                              | One source: `apps/web/src/styles/tokens.css`                                        | Review                                       |
 | It does not push or resize the content around it                                                                 | The headline must not jump                                                          | `e2e/landing.spec.ts` (stage size)           |
@@ -55,6 +55,14 @@ not fixed pixel positions.
   app cannot do yet (no offline, listings or price claims).
 - **No illustrations of people or stock photos** (S-R2-057).
 - **Prefer** animating `transform` and `opacity`.
+
+## The rest of the page
+
+Everything below your stage already moves as the visitor scrolls: `src/styles/motion.css`. Leave
+that file alone. Your animation is the one that plays by itself at the start, so give it room: the
+example plan below it fills in during the first second. The header stays on screen while scrolling.
+If you link motion to scrolling inside the stage, note that `overflow: hidden` there makes the stage
+its own scroll area; use `overflow: clip`.
 
 ## Colours
 
