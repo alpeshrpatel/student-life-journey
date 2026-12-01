@@ -1,5 +1,5 @@
 /** The deployed app (`APP_BASE_URL` in apps/api/wrangler.jsonc). */
-const PRODUCTION_APP_URL = "https://slj-production.amargajananmohite200.workers.dev";
+const PRODUCTION_APP_URL = "https://slj-production.landed.workers.dev";
 
 /**
  * A link into the app. The page links to `/signin`, not `/`: signed-in visitors are redirected to

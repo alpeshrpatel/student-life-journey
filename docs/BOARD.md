@@ -32,7 +32,7 @@ Story-level status lives in the tracker (`python3 docs/plan/tools/tracker.py sum
 
 | ID | Item | Notes |
 |---|---|---|
-| S-R2-057 | Landing page opening animation | [PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14) open. The page is live at https://slj-site.amargajananmohite200.workers.dev |
+| S-R2-057 | Landing page opening animation | [PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14) open. The page is live at https://slj-site.landed.workers.dev |
 | Planning | Remaining stories and reports | 236 of 253 story files written. Missing: S-R3-033..040, S-R4-001..009, `12_BACKLOG_INDEX.md`, `99_FINAL_REPORT.md` |
 
 ## ⏭️ Next (in order)

@@ -27,6 +27,8 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
 - [ ] S-R0-047 — Set the VAPID variables on the app (production; ADR-0028) and be available to allow notifications — unblocks: S-R2-038
 - [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
+- [ ] S-R1-026 — Create Geoapify API key — read docs/plan/stories/R1/S-R1-026-create-geoapify-api-key.md — unblocks: S-R1-027
+- [ ] S-R1-083 — Create PostHog project — read docs/plan/stories/R1/S-R1-083-create-posthog-project.md — unblocks: S-R1-084
 
 Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R1 starts first. Their tracker status is unchanged, so stories that depend on them stay ineligible.
 
@@ -1097,6 +1099,8 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 ## Batch 08 — R1 — branch `claude/project-thread-alhquk-plan` — base `claude/project-thread-alhquk` — PR: pending
 
 Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 073), stacked on batch 07.
+
+> **Note (2026-12-01):** S-R1-005 to S-R1-010 were also built independently in PR #21 (branch `exec/batch-08-r1`, merged to `main` first: commits `161d47aff6`, `ddb19eaca8`, `e515f46a02`, `075a6004c8`, `d76b997d11`, `cfb06cf742`). This batch kept its own implementation of those files when `main` was merged in, because S-R1-011 to S-R1-020 build on it; the tracker rows above point to this batch's commits.
 
 ### S-R1-005 — Define task and plan types
 - **Result:** DONE
