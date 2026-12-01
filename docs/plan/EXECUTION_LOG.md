@@ -1169,3 +1169,21 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — uniqueness, 12 FIRST_24_HOURS, days 1–7 each 2+, 41 total · AC2 PASS — message presence and length test · AC3 PASS — forbidden words, currency and http scan · AC4 PASS — dayIndex null outside FIRST_7_DAYS
 - **Deviations:** none. Wording of the new titles and reasons is mine.
 - **Follow-ups for the founder:** read every title and reason in `packages/domain/src/i18n/en.ts` once (story step 3)
+
+### S-R1-009 — Implement baseline plan builder
+- **Result:** DONE
+- **When:** 2026-12-01T22:26Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `d76b997d11` — `feat(domain): implement baseline plan builder (S-R1-009)`
+- **Size of change:** 6 files changed, 218 insertions(+), 2 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/time`
+- **What changed:**
+  - Added `buildBaselinePlan`, `templateApplies` and `planContextKey`: a pure function from profile to `PlanDraft`, no clock and no AI.
+  - Added `addDays` to `time/dates.ts` and the two `plan.summary.*` English messages.
+  - Exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (143 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — dated tasks test · AC2 PASS — determinism test · AC3 PASS — SECURED test · AC4 PASS — WALKING-only test · AC5 PASS — arrivalTime changes the key
+- **Deviations:** none
+- **Follow-ups for the founder:** none
