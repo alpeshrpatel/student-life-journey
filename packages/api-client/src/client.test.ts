@@ -52,6 +52,77 @@ describe("createApiClient", () => {
     await expect(clientWith(fetchImpl).config()).resolves.toEqual(body);
   });
 
+  it("me() calls GET /api/v1/me and parses the me contract", async () => {
+    const body = {
+      user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
+      onboarded: false,
+    };
+    let url = "";
+    const fetchImpl = ((input: RequestInfo | URL) => {
+      url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).me()).resolves.toEqual(body);
+    expect(url).toBe("https://api.test/api/v1/me");
+  });
+
+  it("completeOnboarding() PUTs the JSON body and getRelocation() GETs the profile", async () => {
+    const relocation = {
+      origin: "Chicago",
+      destination: "Phoenix",
+      arrivalDate: "2026-11-16",
+      arrivalTime: "15:40",
+      monthlyBudgetMinor: 240000,
+      housingStatus: "SEARCHING",
+      housingBudgetMinor: 125000,
+      transportPrefs: ["PUBLIC_TRANSIT"],
+      homeLabel: null,
+      currency: "USD",
+      onboardingCompletedAt: "2026-11-30T19:00:00.000Z",
+    };
+    const calls: { url: string; method: string | undefined; body: unknown }[] = [];
+    const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push({
+        url: typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
+        method: init?.method,
+        body: typeof init?.body === "string" ? JSON.parse(init.body) : undefined,
+      });
+      return Promise.resolve(jsonResponse(relocation));
+    }) as typeof fetch;
+    const client = clientWith(fetchImpl);
+    const input = {
+      origin: "Chicago",
+      destination: "Phoenix",
+      arrivalDate: "2026-11-16",
+      monthlyBudgetMinor: 240000,
+      housingStatus: "SEARCHING" as const,
+      housingBudgetMinor: 125000,
+    };
+    await expect(client.completeOnboarding(input)).resolves.toEqual(relocation);
+    await expect(client.getRelocation()).resolves.toEqual(relocation);
+    expect(calls).toEqual([
+      { url: "https://api.test/api/v1/onboarding", method: "PUT", body: input },
+      { url: "https://api.test/api/v1/relocation", method: "GET", body: undefined },
+    ]);
+  });
+
+  it("dashboard() parses the dashboard contract", async () => {
+    const body = {
+      greetingName: "Alex",
+      origin: "Chicago",
+      destination: "Phoenix",
+      arrivalDate: "2026-11-16",
+      arrivalTime: null,
+      daysUntilArrival: 12,
+      housingStatus: "SECURED",
+      housingBudgetMinor: null,
+      currency: "USD",
+      topPriorities: [],
+    };
+    const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
+    await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
+  });
+
   it("AC2: a 404 envelope becomes an ApiClientError with the code and requestId", async () => {
     const envelope = { error: { code: "NOT_FOUND", message: "Task not found", requestId: "b0c1" } };
     const fetchImpl = (() => Promise.resolve(jsonResponse(envelope, 404))) as typeof fetch;

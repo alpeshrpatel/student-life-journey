@@ -17,5 +17,10 @@
       "migrations_dir": "migrations",
     },
   ],
-  "vars": { "ENVIRONMENT": "dev", "APP_BASE_URL": "http://localhost:5173", "FLAGS": "{}" },
+  "vars": {
+    "ENVIRONMENT": "dev",
+    "APP_BASE_URL": "http://localhost:5173",
+    "FLAGS": "{}",
+    "TEST_SUPPORT_TOKEN": "local-test-token",
+  },
 }

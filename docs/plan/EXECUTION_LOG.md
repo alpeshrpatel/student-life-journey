@@ -31,6 +31,9 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - S-R0-032 — the `AppBindings` interface lived in `app.ts`, which creates a cycle with every route and middleware file under `no-circular`; the stories for S-R0-006, S-R0-008 and S-R0-009 should place it in `http/bindings.ts` (fixed by the executor in `9da88ce8a9`)
 - S-R0-032 — dependency-cruiser needs `enhancedResolveOptions` to resolve `@slj/*` workspace packages (exports pointing at `.ts` files); add it to the config block in S-R0-032 (applied by the executor)
 
+- S-R0-025 / S-R0-027 — Better Auth's default session lookup costs 2 database calls (session, then user), so `/me` with `onboarded` (S-R0-014 AC4, ≤ 2) and the dashboard (S-R0-027 AC4, ≤ 2) cannot meet their budgets — add `advanced.database.joins: true` to the S-R0-013 `createAuth` block (applied by the executor in S-R0-027; the S-R0-025 commit briefly raised the me test to 3, restored to 2 in S-R0-027)
+- S-R0-013 — Better Auth turns origin checks off under a test runner (`isTest()`), so AC4 is untestable as written — add `advanced.disableOriginCheck: false` to the story's `createAuth` block (applied by the executor)
+
 ---
 
 ## Batches
@@ -502,7 +505,218 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
 
 
-## Batch 02 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
+## Batch 02 — R0 — branch `claude/project-thread-j864y6` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/4
+
+> Run note: the founder asked for the R0 stories that do not need Google OAuth, Cloudflare or Sentry accounts. S-R0-013 to S-R0-015 need only the *code* path of auth (the Google provider is optional in dev and email/password sign-in exists for dev and test), so they were implemented ahead of the human chore S-R0-011 instead of stubbing auth. Real Google sign-in still needs S-R0-011.
+
+### S-R0-013 — Mount Better Auth with Google
+- **Result:** DONE
+- **When:** 2026-11-30T19:10Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `277c867cd5` — `feat(api): mount Better Auth with Google (S-R0-013)`
+- **Size of change:** 5 files changed, 157 insertions(+); main areas: `apps/api/src/infra/auth/`, `apps/api/src/http/routes/auth.ts`
+- **What changed:**
+  - `createAuth(env, db)` builds Better Auth 1.7.26 with the Drizzle adapter, optional Google provider, 30-day sessions and email/password only in `dev`/`test`.
+  - The container exposes `auth`, built lazily on first access; `/api/auth/*` is handed to `auth.handler` before the 404 handler.
+  - 6 tests in `apps/api/test/auth.test.ts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api test` | 62 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | AC3/AC4 with the protection removed (`emailAndPassword: { enabled: true }`, `disableOriginCheck: true`) | the AC3 and both AC4 tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: Google sign-in returns an accounts.google.com URL…" (fake client ID, no network) · AC2 PASS — get-session without cookie is 200 `null` · AC3 PASS — production `createAuth` rejects sign-up/email, no user row · AC4 PASS — cookie-bearing request with a foreign `Origin` is 403; a foreign `callbackURL` is 403
+- **Deviations:** added `advanced.disableOriginCheck: false`. Better Auth switches origin checks off when it detects a test runner (`isTest()` in `create-context.mjs`), so AC4 could not be tested otherwise; `false` is already the production default, so production behaviour is unchanged and tests now run with the same protection. Better Auth validates `Origin` only on cookie-bearing requests (the CSRF case), so the AC4 test sends a cookie.
+- **Follow-ups for the founder:** step 4 (manual check with your real Google client) waits for S-R0-011.
+
+### S-R0-014 — Add session guard and me endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:12Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `a67bc17016` — `feat(api): add session guard and me endpoint (S-R0-014)`
+- **Size of change:** 10 files changed, 174 insertions(+), 1 deletion(-); main areas: `apps/api/src/modules/identity/`, `apps/api/src/http/`, `packages/contracts/src/me.ts`
+- **What changed:**
+  - `SessionResolver` port with the `BetterAuthSessionResolver` adapter (`auth.api.getSession({ headers })`); the container exposes `sessions`.
+  - `requireSession` middleware sets `c.var.userId` and `c.var.sessionUser` or throws `UnauthenticatedError`.
+  - `GET /api/v1/me` and `MeResponseSchema` in `@slj/contracts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 12, web 107, api 68 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | guard replaced by a pass-through | 4 of 6 me tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: a valid session cookie returns the signed-in user" · AC2 PASS — no cookie and malformed cookie give 401 `UNAUTHENTICATED` · AC3 PASS — deleted session row gives 401 (also: deleted user gives 401) · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R0-015 — Add test-only session endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:15Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `388a9b2b20` — `test(api): add test-only session endpoint (S-R0-015)`
+- **Size of change:** 8 files changed, 193 insertions(+), 3 deletions(-); main areas: `apps/api/src/http/routes/test-support.ts`, `apps/api/test/helpers/auth.ts`
+- **What changed:**
+  - `POST /api/test/session` (hidden from OpenAPI): 404 unless `ENVIRONMENT` is `dev`/`test` (checked per request), 403 without the right `x-test-support-token` (constant-time compare), 422 for a bad email; signs up through Better Auth or signs in when the user exists, and returns the library's `Set-Cookie` with `{ userId }`.
+  - `signInAs()` and `authed()` test helpers.
+  - `wrangler.jsonc` dev var `TEST_SUPPORT_TOKEN: "local-test-token"`; `.dev.vars.example` note.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api test` | 75 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+  | `curl -X POST localhost:8787/api/test/session` (wrangler dev) | 403 |
+- **Acceptance criteria:** AC1 PASS — "AC1: sets a session cookie that /me accepts" · AC2 PASS — same email twice gives one user row · AC3 PASS — wrong and missing token give 403 · AC4 PASS — `production` and `preview` give 404
+- **Deviations:** (1) the user-exists check is "sign up; on 422 sign in" rather than a table lookup, because routes may not import `infra/db` (`http-uses-container` boundary rule). (2) `apps/api/test/db.test.ts` production env now sets `TEST_SUPPORT_TOKEN: ""`, because the new dev var would otherwise make that hosted env invalid. (3) `worker-configuration.d.ts` regenerated by `wrangler types` for the new var.
+- **Follow-ups for the founder:** S-R0-037 must make sure `TEST_SUPPORT_TOKEN` is not inherited by the preview and production environments (`parseEnv` already refuses to start if it is).
+
+### S-R0-021 — Create typed API client package (completion)
+- **Result:** DONE
+- **When:** 2026-11-30T19:16Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `c6259e7747` — `feat(client): add me() to the API client (S-R0-021)` (first part: `c72763466e` in batch 01)
+- **Size of change:** 2 files changed, 17 insertions(+); main areas: `packages/api-client/src/client.ts`
+- **What changed:**
+  - `me(): Promise<MeResponse>` on `GET /api/v1/me`, parsed with `MeResponseSchema` (contract delivered by S-R0-014). This closes the batch-01 BLOCKED note.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api-client test` | 13 passed |
+  | `pnpm typecheck`, `pnpm lint` | pass |
+- **Acceptance criteria:** AC1–AC4 PASS — unchanged tests from batch 01 · new test "me() calls GET /api/v1/me and parses the me contract"
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R0-022 — Add session provider and route guards
+- **Result:** DONE
+- **When:** 2026-11-30T19:18Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `e48089d8af` — `feat(web): add session provider and route guards (S-R0-022)`
+- **Size of change:** 11 files changed, 268 insertions(+), 12 deletions(-); main areas: `apps/web/src/app/`, `apps/web/src/lib/auth-client.ts`
+- **What changed:**
+  - `authClient` (`better-auth/react`), `SessionProvider` / `useSession` / `useSignOut` on `useQuery(["me"])`; a missing `onboarded` counts as `false`.
+  - `RequireAuth`, `RequireOnboarded`, `RedirectIfSignedIn` with a full-page loading skeleton; route tree from the story with `PlaceholderScreen` everywhere, `/` → `/dashboard`.
+  - A 401 from any other query or mutation invalidates `["me"]` (session expired mid-use).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 116 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+- **Acceptance criteria:** AC1 PASS — "AC1: signed out, /dashboard shows /signin" · AC2 PASS — not onboarded (and field missing) goes to /onboarding · AC3 PASS — onboarded user on /signin goes to /dashboard · AC4 PASS — pending /me shows only the loading status on /dashboard, /onboarding, /settings
+- **Deviations:** (1) `placeholder-screen.tsx` and `locales/en/common.json` gained the screen title keys and the loading text the new routes need. (2) The router test "renders the home placeholder at /" was removed: `/` now redirects to `/dashboard` (covered in `route-guards.test.tsx`). (3) pnpm wrote `^1.7.26`; set back to the story's `^1.7.23` (1.7.26 installed).
+- **Follow-ups for the founder:** manual check (step 3) is covered by the AC1 test; a browser check of real sign-in waits for S-R0-023 and S-R0-011.
+
+### S-R0-025 — Add onboarding endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:22Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `27b122f914` — `feat(api): add onboarding endpoint (S-R0-025)`
+- **Size of change:** 15 files changed, 424 insertions(+), 22 deletions(-); main areas: `packages/contracts/src/relocation.ts`, `apps/api/src/modules/relocation/`, `apps/api/src/http/routes/relocation.ts`
+- **What changed:**
+  - Contracts `OnboardingRequestSchema` (with the SEARCHING ⇒ housing budget rule) and `RelocationResponseSchema`; `MeResponse` gains `onboarded`.
+  - `OnboardingService.complete` (idempotent upsert, `onboardingCompletedAt = now`, housing budget `null` when SECURED, duplicate transport prefs removed, geo `null`) and `isOnboarded`.
+  - `PUT /api/v1/onboarding`, `GET /api/v1/relocation` (`ONBOARDING_REQUIRED` without a profile, `currency: "USD"`); `/me` fills `onboarded`.
+  - API client: `completeOnboarding`, `getRelocation`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 14, web 115, api 86 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — "AC1: saves the example body and /me turns onboarded" · AC2 PASS — SECURED stores `housing_budget_minor` NULL · AC3 PASS — 422 with `details.issues[0].path = housingBudgetMinor` · AC4 PASS — PUT without session 401; user B gets 409 then only their own profile · AC5 PASS — PUT, GET and /me each `expectDbCalls(res, 3)`
+- **Deviations:** (1) `apps/web/src/app/session.tsx` reads `me.onboarded` directly now that the contract has it, and its test drops the "missing field" case (typecheck required it). (2) `apps/api/test/me.test.ts` AC4 raised from 2 to 3 calls (see Plan issues). (3) `apps/api/vitest.config.ts` `testTimeout: 20_000`: the first request per test isolate loads Better Auth and intermittently exceeded the 5 s default (seen on the health and config tests); no assertion changed.
+- **Follow-ups for the founder:** none
+
+### S-R0-027 — Add dashboard endpoint
+- **Result:** DONE
+- **When:** 2026-11-30T19:26Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `6f40aab319` — `feat(api): add dashboard endpoint (S-R0-027)`
+- **Size of change:** 11 files changed, 287 insertions(+), 9 deletions(-); main areas: `packages/contracts/src/dashboard.ts`, `apps/api/src/modules/planning/`, `apps/api/src/http/routes/dashboard.ts`
+- **What changed:**
+  - `DashboardPrioritySchema` / `DashboardResponseSchema`; `DashboardService.get(user)` (409 without a completed profile, `daysUntilArrival` in the destination zone or UTC, first word of the name, one `computeFirstPriority` item with `id`/`estimateMinutes` `null`).
+  - `GET /api/v1/dashboard` behind `requireSession`; client method `dashboard()`.
+  - `buildApp(logger, { clock })` / `buildContainer(env, ctx, { clock })` let tests fix the clock (only `app.ts` and `container.ts` changed for it).
+  - Better Auth reads session and user in one joined query (`advanced.database.joins: true`).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 115, api 93 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — body equals the story example at 2026-11-04 09:00Z · AC2 PASS — SECURED 5 days out gives `arrival.airport_transport` · AC3 PASS — 409 `ONBOARDING_REQUIRED` without profile, 401 without session · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** (1) `buildApp` keeps its existing `logger` first parameter; the clock override is the second parameter rather than `buildApp({ clock })`, so existing callers are unchanged. (2) `apps/api/src/infra/auth/auth.ts` gains `advanced.database.joins: true`: without it the session lookup alone costs 2 calls and AC4 (≤ 2) cannot pass. This also restores S-R0-014's `/me` budget of 2 (test set back to 2). Same session semantics: the session row is still read on every request, so revocation is immediate.
+- **Follow-ups for the founder:** none
+
+### S-R0-028 — Build app shell with navigation
+- **Result:** DONE
+- **When:** 2026-11-30T19:28Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `19ee1f7372` — `feat(web): build app shell with navigation (S-R0-028)`
+- **Size of change:** 6 files changed, 377 insertions(+), 10 deletions(-); main areas: `apps/web/src/app/app-shell.tsx`, `apps/web/src/app/navigation.ts`
+- **What changed:**
+  - `NAV_ITEMS` exactly as the story; `AppShell` with a skip link (first focusable), mobile top bar + five fixed bottom tabs (56 px, 3 px bar above the active tab, safe-area padding), 244 px desktop sidebar (3 px start bar + `bg-surface` when active, user block to `/settings`), `<main id="main" tabIndex={-1}>` that takes focus on route change.
+  - Named slots `topBarEnd` and `sidebarFooter` for S-R0-030.
+  - The seven onboarded routes render inside the shell; `shell.*` strings added.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 121 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+- **Acceptance criteria:** AC1 PASS — tab names Home/Plan/Tasks/Places/Chat and sidebar Home…Concierge in `NAV_ITEMS` order · AC2 PASS — Plan has `aria-current="page"` in both navs on /plan · AC3 PASS — first Tab focuses "Skip to content", Enter focuses `main` · AC4 PASS — no Housing link in the tabs
+- **Deviations:** (1) `placeholder-screen.tsx` gains `inShell` so placeholders inside the shell do not render a second `<main>`. (2) `shell.daysTag` is stored as i18next plurals (`shell.daysTag_one` / `_other`), used through `t("shell.daysTag", { count })`. (3) Unknown paths keep the standalone not-found page (shared with signed-out visitors) rather than rendering inside the shell; every guarded route renders the shell. (4) Focus moves to `main` on route change, as the story says; `07_UX_DESIGN_SYSTEM.md` §1 says the `<h1>` (planner to reconcile).
+- **Follow-ups for the founder:** manual resize check across 1024 px (step 3) — see the batch screenshots in the PR.
+
+### S-R0-029 — Build minimal onboarding wizard
+- **Result:** DONE
+- **When:** 2026-11-30T19:33Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `6086667f46` — `feat(web): build minimal onboarding wizard (S-R0-029)`
+- **Size of change:** 11 files changed, 710 insertions(+), 4 deletions(-); main areas: `apps/web/src/screens/onboarding/`, `apps/web/src/lib/mutations/`
+- **What changed:**
+  - Two-step wizard on one `useForm` + `zodResolver`: Route (cities, native date, optional time) and Money and housing (`$` budget with `inputMode="decimal"`, native radio pair styled as a two-option group, housing budget only while searching). Continue validates the current step with `trigger`; money is sent in minor units.
+  - States: first time (focus on "Coming from"), field errors with the design copy (`role="alert"`), "Building your plan for {destination}…", submit-error banner with answers kept, offline banner with submit disabled.
+  - `useCompleteOnboarding()` invalidates `["me"]` and replaces to `/dashboard`; `onboarding.json` namespace holds every string.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 130 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+  | Manual (step 4) with Playwright against `wrangler dev` + Vite, 390 px and 1280 px: signed out → /signin; test session → /onboarding; wizard → /dashboard; `GET /api/v1/dashboard` 200 `housing.find` | pass |
+- **Acceptance criteria:** AC1 PASS — one call with `monthlyBudgetMinor: 240000`, `housingBudgetMinor: 125000`, lands on /dashboard · AC2 PASS — empty destination stays on step 1 and alerts the cities message · AC3 PASS — housing message shown, no request · AC4 PASS — banner shown, all six answers intact · AC5 PASS — Back/Continue keep values · plus pending-state text, offline, Enter submits the step, SECURED sends `null`
+- **Deviations:** (1) the form schema and `toRequest` live in `onboarding-form.ts` to keep the screen under ~150 lines (stop condition). (2) `@hookform/resolvers` pinned to the story's `^7.0.6` (7.0.9 installed). (3) The success toast "Your plan is ready." waits for the toast component (S-R1-068). (4) The manual run found that StrictMode's double effect moved focus to `main` on first paint, so Tab skipped the skip link; fixed in `ce7136c26c` (`fix(web)… (S-R0-028)`).
+- **Follow-ups for the founder:** none
+
+### S-R0-035 — Add security headers and CSRF checks
+- **Result:** DONE
+- **When:** 2026-11-30T19:37Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `2e1053821b` — `feat(api): add security headers and CSRF checks (S-R0-035)`
+- **Size of change:** 5 files changed, 188 insertions(+), 10 deletions(-); main areas: `apps/api/src/http/middleware/security.ts`, `apps/web/public/_headers`
+- **What changed:**
+  - `securityHeaders(env)` sets the exact CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` on every Worker response (errors included) and `Cache-Control: private, no-store` on `/api/*`; installed right after `requestId`.
+  - `originCheck(env)` blocks cookie-bearing, non-`Authorization` writes on `/api/v1/*` unless `Origin` equals `APP_BASE_URL` (missing and `null` blocked) with `ForbiddenError("Cross-site request blocked")`; `/api/auth/*` stays with Better Auth.
+  - `apps/web/public/_headers` gives static assets the same headers (confirmed honoured by `wrangler dev` 4.162).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 130, api 103 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+  | `curl -sI localhost:8787/api/v1/health` | CSP line and `Cache-Control: private, no-store` |
+  | `curl -sI` on `/onboarding` and a built JS asset (static, via `_headers`) | CSP and `nosniff` present |
+  | Smoke journey in Chromium on the built SPA served by `wrangler dev` (390 and 1280 px) | 0 CSP violations, 0 page errors |
+  | origin check replaced by `next()` | 3 security tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — exact values on health, 404, `/api/auth/*` and a 401 · AC2 PASS — evil Origin gives 403 `FORBIDDEN`, no profile row · AC3 PASS — `Origin: http://localhost:5173` gives 200 · AC4 PASS — no CSP violation in the browser run (`pnpm e2e` does not exist until S-R0-034; a Playwright script against `wrangler dev` stood in)
+- **Deviations:** (1) the API test helper `authed()` now also sends `Origin: APP_BASE_URL` (as a browser does), so earlier tests' writes pass the new check. (2) The headers middleware parses the env per request because the container is built later in the chain.
+- **Follow-ups for the founder:** none
+
+### S-R0-041 — Write README and runbook index
+- **Result:** DONE*
+- **When:** 2026-11-30T19:39Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `f4b83aabc7` — `docs(repo): write README and runbook index (S-R0-041)`
+- **Size of change:** 2 files changed, 111 insertions(+); main areas: `README.md`, `docs/runbooks/README.md`
+- **What changed:**
+  - `README.md` with the nine sections in order; Quick start includes a copy-paste local sign-in through the dev-only test session endpoint, because Google sign-in waits for S-R0-011.
+  - `docs/runbooks/README.md` index with `deploy-and-rollback.md` and the four placeholders, each marked "added by …".
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | Fresh `git clone` → `pnpm install` → copy `.dev.vars` → `db:migrate:local` → `pnpm dev` → README console snippet → wizard (Playwright) | reached `/dashboard` |
+  | `pnpm build`, `pnpm --filter @slj/api db:generate` in the fresh clone | pass / "No schema changes" |
+  | `pnpm format:check` | pass |
+  | `grep -n -i -E "todo\|coming soon" README.md` | no output |
+- **Acceptance criteria:** AC1 PASS — fresh clone reaches the dashboard after signing in (dev session) · AC2 PASS — grep empty · AC3 PASS — no tokens, DSNs or database IDs (the only token shown is the public dev constant `local-test-token`)
+- **Deviations:** started before its dependency S-R0-038 (deploy workflow), which waits on the Cloudflare account. The "Environments and deploy" section states plainly that preview and production are not configured and that nothing deploys today. The first fresh-clone run failed: an empty `TEST_SUPPORT_TOKEN=` in the copied `.dev.vars` overrode the dev token; fixed in `0c3703b186` (`fix(api)… (S-R0-015)`).
+- **Follow-ups for the founder:** when S-R0-038 lands, update the "Environments and deploy" rows (that is why this is DONE*, not DONE). `docs/BOARD.md` is stale (2026-11-14) and the README links to it.
+
+## Batch 03 — R0 — branch `claude/project-thread-n0mmwj` — base `exec/batch-01-r0` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/3
 
 ### S-R0-046 — Mark legacy specs as superseded
 - **Result:** DONE
