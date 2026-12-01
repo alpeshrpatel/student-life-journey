@@ -47,6 +47,9 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R0-030 — the story has the screen check for `ONBOARDING_REQUIRED`, but `screens-use-hooks` forbids a screen importing the API client; it also omits the older tests that expect placeholder headings — place the check in the hook and list those tests (applied by the executor)
 - S-R0-038 — `workflow_run` on branch `main` also matches pull-request runs from forks, `GITHUB_SHA` there is not the tested commit, and `wrangler rollback` prompts — require `event == 'push'` from this repository, use the checked-out SHA, pass `--yes`; also state that Worker secrets must exist before the first run (applied by the executor)
 - S-R0-040 / S-R0-042 — SDK 11 has no `sendDefaultPii` (use `dataCollection`); D1 restore by `--timestamp` did not recover a marker row in two preview rehearsals (a bookmark did) — update both stories, ADR-0021 and `06_DATA_AND_AUTH.md` §8
+- S-R1-025 — the story header depends on S-R1-024 and reads files 024 creates, but the tracker row lists only 003 and 004 — either list 024 in the tracker or let 025 create `contracts/src/housing.ts`, the service and the route (the executor did the latter, copying `HousingEvaluationSchema` exactly)
+- S-R1-075 / S-R1-076 — the headers depend on S-R1-068 and S-R1-060, the tracker rows do not; S-R1-076 AC1 expects "$90.00 … $1,250.00" but `formatMoney`, which the story requires, prints "$90 … $1,250" for whole amounts — pick one and align the AC
+- S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
 
 ---
 
