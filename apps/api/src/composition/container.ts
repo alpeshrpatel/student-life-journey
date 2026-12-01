@@ -23,6 +23,7 @@ import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
 import { PlanService } from "../modules/planning/plan-service.js";
+import { TaskService } from "../modules/planning/task-service.js";
 import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
@@ -44,6 +45,7 @@ export interface Container {
   dispatcher: OutboxDispatcher<Container>;
   idempotency: IdempotencyRepository;
   plans: PlanService;
+  tasks: TaskService;
   onboarding: OnboardingService;
   dashboard: DashboardService;
   housing: HousingService;
@@ -92,6 +94,14 @@ export function buildContainer(
     dispatcher,
     idempotency: new DrizzleIdempotencyRepository(db),
     plans,
+    tasks: new TaskService({
+      tasks: taskRepo,
+      relocation: relocationRepo,
+      events,
+      uow,
+      clock,
+      ids: uuidGenerator,
+    }),
     onboarding: new OnboardingService({
       repo: relocationRepo,
       snapshots: new DrizzleOnboardingSnapshotReader(db),
