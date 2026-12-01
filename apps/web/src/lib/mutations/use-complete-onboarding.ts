@@ -11,7 +11,7 @@ export function useCompleteOnboarding() {
     mutationFn: (body: OnboardingRequestInput) => api.completeOnboarding(body),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["me"] });
-      await navigate("/dashboard", { replace: true });
+      await navigate("/dashboard", { replace: true, state: { justOnboarded: true } });
     },
   });
 }

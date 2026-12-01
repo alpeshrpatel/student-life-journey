@@ -5,6 +5,8 @@ import { firstName, formatDate, greetingKey } from "../../lib/format.js";
 export interface CountdownHeroProps {
   greetingName: string | null;
   daysUntilArrival: number;
+  /** Picks the line; defaults to one derived from `daysUntilArrival`. */
+  journeyPhase?: "PRE_ARRIVAL" | "ARRIVAL_DAY" | "FIRST_WEEK" | "SETTLING";
   destination: string;
   origin: string;
   arrivalDate: string;
@@ -20,15 +22,19 @@ export function CountdownHero(props: CountdownHeroProps): JSX.Element {
   const greeting = tCommon(greetingKey(new Date().getHours()));
   const name = firstName(props.greetingName);
 
+  const phase =
+    props.journeyPhase ??
+    (daysUntilArrival > 0 ? "PRE_ARRIVAL" : daysUntilArrival === 0 ? "ARRIVAL_DAY" : "FIRST_WEEK");
   let count: number | null = null;
   let sentence: string;
-  if (daysUntilArrival > 0) {
+  if (phase === "PRE_ARRIVAL") {
     count = daysUntilArrival;
     sentence = t("hero.before", { count, city });
-  } else if (daysUntilArrival === 0) {
+  } else if (phase === "ARRIVAL_DAY") {
     sentence = t("hero.today", { city });
   } else {
-    count = -daysUntilArrival;
+    // Day 1 is the arrival date (GLOSSARY "Day index").
+    count = 1 - daysUntilArrival;
     sentence = t("hero.after", { count, city });
   }
 
