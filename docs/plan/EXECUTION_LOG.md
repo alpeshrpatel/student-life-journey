@@ -1096,3 +1096,23 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
 
 ## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: pending
+
+### S-R1-005 — Define task and plan types
+- **Result:** DONE
+- **When:** 2026-12-01T22:20Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `161d47aff6` — `feat(domain): define task and plan types (S-R1-005)`
+- **Size of change:** 3 files changed, 127 insertions(+), 2 deletions(-); main areas: `packages/domain/src/tasks`, `packages/domain/src/index.ts`
+- **What changed:**
+  - Added `PlanPhaseSchema`, `TaskStatusSchema`, `TaskSourceSchema` and the `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary` types exactly as the story lists them.
+  - Added `isValidDayIndex` and `PRIORITY_ORDER`; exported everything from `@slj/domain`.
+  - Existing `PrioritySchema` and `TaskCategorySchema` unchanged.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (59 tests) |
+  | `pnpm typecheck` | pass |
+  | `pnpm lint` | pass |
+  | `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — types.test.ts · AC2 PASS — exports test · AC3 PASS — rejects day 8 and BEFORE_ARRIVAL with 1
+- **Deviations:** none
+- **Follow-ups for the founder:** none
