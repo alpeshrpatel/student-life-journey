@@ -107,7 +107,12 @@ for (const size of [
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     // At the bottom, every animation has reached its end.
     await expect
-      .poll(async () => (await page.evaluate(animationProgress)).filter((a) => a.progress < 0.999))
+      .poll(async () =>
+        (await page.evaluate(animationProgress)).filter(
+          // The opening animation (`l…` keyframes) loops on its own clock, with a Pause control.
+          (a) => a.progress < 0.999 && !/^l\d+ /.test(a.name),
+        ),
+      )
       .toEqual([]);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,

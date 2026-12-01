@@ -19,11 +19,11 @@ const links = [...html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)
   label: match[2].replace(/<[^>]+>/g, "").trim(),
 }));
 
-test("one h1 with the promise, and two start links into the app", () => {
+test("one h1 with the promise, and three start links (hero animation, hero, closing section) into the app", () => {
   const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((match) => match[1].trim());
   assert.deepEqual(h1, ["Know what to do next."]);
   const starts = links.filter((link) => link.label === landing.cta);
-  assert.equal(starts.length, 2);
+  assert.equal(starts.length, 3);
   for (const link of starts) assert.match(link.href, /^https?:\/\/[^/]+\/signin$/);
 });
 

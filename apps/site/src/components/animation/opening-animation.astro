@@ -1,35 +1,462 @@
 ---
 /**
- * Reserved space for the opening animation. This folder belongs to the animation work:
- * read apps/site/ANIMATION.md before changing anything here.
+ * The Landed hero: a chevron takes off from the destination bar, flies, drops three anchors and
+ * lands as the roof of the logo mark; the anchors unfold into cards and the lockup reveals.
+ * Read apps/site/ANIMATION.md before changing anything here; motion.ts explains the timeline.
  *
- * Keep: no props, the `data-slot` attribute, and the stage's size at both breakpoints.
+ * Keep: no props, the `data-slot` attribute, and the stage as that element's direct child.
  */
+import { landing } from "../../content/landing.js";
+import { appLink } from "../../lib/links.js";
+import { buildLayout, CARDS, LAYOUTS, motionCss, WINGS } from "./motion.js";
+import { WORDMARK } from "./wordmark.js";
+
+const SUBHEADLINE = "Everything you need for your first 30 days in a new city.";
+const layouts = LAYOUTS.map(buildLayout);
+const css = motionCss(layouts);
 ---
 
 <div class="opening wrap" data-slot="opening-animation">
-  <!-- The animation goes inside the stage. While it is empty it is decoration only. -->
-  <div class="opening__stage" aria-hidden="true"></div>
+  <div class="opening__stage landed">
+    <input class="landed__pause" id="landed-pause" type="checkbox" />
+    <svg class="landed__defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <path id="landed-wordmark" d={WORDMARK.path} />
+    </svg>
+    <div class="landed__scene">
+      {layouts.map((l) => (
+        <svg
+          class={`landed__art landed--${l.name}`}
+          viewBox={`0 0 ${l.width} ${l.height}`}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            class="landed__horizon"
+            d={`M${l.horizon.x1} ${l.horizon.y}H${l.horizon.x2}`}
+            pathLength="1"
+          />
+          <g class="landed__bar">
+            <rect
+              class="landed__bar-box"
+              x={l.bar.x}
+              y={l.bar.y}
+              width={l.bar.w}
+              height={l.bar.h}
+              rx={l.bar.h / 2}
+            />
+            <text class="landed__bar-text" x={l.bar.text.x} y={l.bar.text.y} font-size={l.bar.size}>
+              Where are you landing?
+            </text>
+          </g>
+          <path class="landed__contrail" d={l.flight} pathLength="1" />
+          {l.cards.map((card, i) => (
+            <g class={`landed__card-${i}`}>
+              <path
+                class="landed__tick"
+                d={`M${card.tick.x} ${card.tick.y}V${card.anchor.y}`}
+                pathLength="1"
+              />
+              <g class="landed__card">
+                <rect
+                  class="landed__card-box"
+                  x={card.x}
+                  y={card.y}
+                  width={card.w}
+                  height={card.h}
+                  rx="14"
+                />
+                <path
+                  class="landed__icon"
+                  d={CARDS[i]!.icon}
+                  pathLength="1"
+                  transform={`translate(${card.x + l.icon.x} ${card.y + l.icon.y}) scale(${l.icon.scale})`}
+                />
+                {l.cardDetail ? (
+                  <text class="landed__card-title" x={card.x + 16} y={card.y + 84}>
+                    {CARDS[i]!.title}
+                    {CARDS[i]!.detail.map((line, n) => (
+                      <tspan class="landed__card-detail" x={card.x + 16} y={card.y + 103 + n * 15}>
+                        {line}
+                      </tspan>
+                    ))}
+                  </text>
+                ) : (
+                  <text
+                    class="landed__card-title landed__card-title--small"
+                    x={card.x + 12}
+                    y={card.y + 62}
+                  >
+                    {CARDS[i]!.title}
+                  </text>
+                )}
+              </g>
+              <circle class="landed__anchor" cx={card.anchor.x} cy={card.anchor.y} r="4" />
+            </g>
+          ))}
+          <path class="landed__walls" d={l.walls} pathLength="1" />
+          <use
+            class="landed__wordmark"
+            href="#landed-wordmark"
+            transform={`translate(${l.wordmark.x} ${l.wordmark.baseline}) scale(${l.wordmark.size / 100})`}
+          />
+          <g class="landed__plane">
+            <path class="landed__wing-far" d={WINGS.far} />
+            <path class="landed__wing-near" d={WINGS.near} />
+          </g>
+        </svg>
+      ))}
+      <div class="landed__copy">
+        <p class="landed__sub">
+          <span class="visually-hidden">Landed. </span>
+          {SUBHEADLINE}
+        </p>
+        <a class="landed__cta" href={appLink("/signin")}>
+          {landing.cta}
+        </a>
+      </div>
+    </div>
+    <div class="landed__controls">
+      <label class="landed__control" for="landed-pause">
+        <span class="landed__when-playing">Pause</span>
+        <span class="landed__when-paused">Play</span>
+      </label>
+      <!-- Pressing it switches every animation off; letting go starts them again. No script. -->
+      <button class="landed__control landed__replay" type="button">
+        Replay
+      </button>
+    </div>
+  </div>
 </div>
+
+<style is:inline set:html={css}></style>
 
 <style>
   .opening {
     padding-block: var(--gutter);
   }
 
-  /* 1072 × 432 at full width, 350 × 320 on a 390 px phone. The ratio prevents layout shift. */
+  /*
+   * 1072 × 432 at full width, 350 × 320 on a 390 px phone. The ratio prevents layout shift.
+   * Landed brand colours live here, scoped to the stage, until the rest of the page is rebranded.
+   */
   .opening__stage {
+    --landed-paper: #faf9f6;
+    --landed-ink: #18181b;
+    --landed-ink-soft: #52525b;
+    --landed-accent: #2e6f40;
+    --landed-accent-hover: #255a34;
+    --landed-card: #ffffff;
+    --u: calc(100cqw / 1072);
+
     position: relative;
     width: 100%;
     aspect-ratio: 1072 / 432;
     overflow: hidden;
+    container-type: inline-size;
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    background: var(--landed-paper);
+    color: var(--landed-ink);
+  }
+
+  .landed__scene,
+  .landed__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .landed--narrow {
+    display: none;
+  }
+
+  /* --- Vector layers. Un-animated values are the final lockup. --- */
+
+  .landed__art :is(path, rect, circle) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .landed__horizon {
+    fill: none;
+    stroke: var(--landed-ink);
+    stroke-width: 1;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    stroke-opacity: 0.35;
+  }
+
+  .landed__bar {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .landed__bar-box {
+    fill: var(--landed-card);
+    stroke: var(--landed-ink);
+    stroke-width: 1.5;
+  }
+
+  .landed__bar-text {
+    fill: var(--landed-ink-soft);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+
+  .landed__contrail {
+    fill: none;
+    stroke: var(--landed-accent);
+    stroke-width: 2;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .landed__tick {
+    fill: none;
+    stroke: var(--hue);
+    stroke-width: 1.5;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+
+  .landed__anchor {
+    fill: var(--hue);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .landed__card {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* Each service has its own hue: a soft tint for the card, a deep shade for its lines. */
+  .landed__card-0 {
+    --hue: #c2410c;
+    --tint: #fdebe3;
+  }
+
+  .landed__card-1 {
+    --hue: #1d4ed8;
+    --tint: #e3edfc;
+  }
+
+  .landed__card-2 {
+    --hue: #a16207;
+    --tint: #fdf3c8;
+  }
+
+  .landed__card-box {
+    fill: var(--tint);
+    stroke: var(--hue);
+    stroke-width: 1.25;
+  }
+
+  .landed__icon {
+    fill: none;
+    stroke: var(--hue);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+
+  .landed__card-title {
+    fill: var(--landed-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .landed__card-title--small {
+    font-size: 13px;
+  }
+
+  .landed__card-detail {
+    fill: var(--landed-ink-soft);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .landed__walls {
+    fill: none;
+    stroke: var(--landed-ink);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+
+  .landed__wordmark {
+    fill: var(--landed-ink);
+  }
+
+  .landed__plane {
+    fill: var(--landed-accent);
+  }
+
+  /* A paper-coloured edge on the near wing shows the fold, in flight and as the roof's seam. */
+  .landed__wing-near {
+    stroke: var(--landed-paper);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+
+  .landed--wide .landed__plane {
+    transform: translate(100px, 190px) rotate(-90deg) scale(1.9);
+  }
+
+  .landed--narrow .landed__plane {
+    transform: translate(40px, 124px) rotate(-90deg) scale(1.35);
+  }
+
+  /* --- Lockup text and button (HTML, so the button is a real link). --- */
+
+  .landed__copy {
+    position: absolute;
+    top: calc(266 * var(--u));
+    left: calc(76 * var(--u));
+    width: calc(470 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: max(6px, calc(16 * var(--u)));
+  }
+
+  .landed__sub {
+    font-size: max(11px, calc(17 * var(--u)));
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--landed-ink-soft);
+  }
+
+  .landed__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: max(44px, calc(50 * var(--u)));
+    padding-inline: max(16px, calc(24 * var(--u)));
+    border-radius: 6px;
+    background: var(--landed-accent);
+    color: #ffffff;
+    font-size: max(14px, calc(16 * var(--u)));
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transform-origin: 0 50%;
+  }
+
+  .landed__cta:hover,
+  .landed__cta:focus-visible {
+    background: var(--landed-accent-hover);
+    color: #ffffff;
+  }
+
+  /* --- Pause (a checkbox) and Replay (a button, see :active below): no script needed. --- */
+
+  .landed__defs {
+    position: absolute;
+  }
+
+  .landed__pause {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
+
+  .landed__controls {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 2px;
+  }
+
+  .landed__control {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    color: var(--landed-ink-soft);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .landed__control:hover {
+    color: var(--landed-ink);
+    background: rgb(24 24 27 / 0.06);
+  }
+
+  .landed__pause:focus-visible ~ .landed__controls [for="landed-pause"] {
+    outline: 2px solid var(--landed-accent);
+    outline-offset: 2px;
+  }
+
+  .landed__when-paused,
+  .landed__pause:checked ~ .landed__controls .landed__when-playing {
+    display: none;
+  }
+
+  .landed__pause:checked ~ .landed__controls .landed__when-paused {
+    display: inline;
+  }
+
+  .landed:has(.landed__replay:active) .landed__scene * {
+    animation: none !important;
+  }
+
+  .landed__pause:checked ~ .landed__scene * {
+    animation-play-state: paused !important;
+  }
+
+  /* Reduced motion: site.css turns animations off, so the lockup shows at once; no controls. */
+  @media (prefers-reduced-motion: reduce) {
+    .landed__controls,
+    .landed__pause {
+      display: none;
+    }
   }
 
   @media (max-width: 559px) {
     .opening__stage {
+      --u: calc(100cqw / 350);
+
       aspect-ratio: 350 / 320;
+    }
+
+    .landed--wide {
+      display: none;
+    }
+
+    .landed--narrow {
+      display: block;
+    }
+
+    .landed__copy {
+      top: calc(182 * var(--u));
+      left: calc(24 * var(--u));
+      width: calc(302 * var(--u));
+      gap: max(8px, calc(12 * var(--u)));
+    }
+
+    .landed__sub {
+      font-size: max(12px, calc(14 * var(--u)));
+    }
+
+    .landed__controls {
+      top: auto;
+      bottom: 4px;
+      right: 4px;
     }
   }
 </style>
