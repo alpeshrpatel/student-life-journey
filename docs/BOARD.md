@@ -54,6 +54,7 @@ Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account
 
 | Date | What | Where |
 |---|---|---|
+| 2026-12-01 | One deployed environment: `preview` removed, `main` deploys to `slj-production` ([ADR-0028](plan/adr/ADR-0028-single-deployed-environment.md)); old preview Worker and database to delete by hand | this PR |
 | 2026-12-01 | Accounts ready: Google OAuth client, Cloudflare + D1 (`slj-preview`, `slj-prod`), Sentry projects (`slj-api`, `slj-web`). PRs #2, #4 (via #7) merged to `main`; preview and production Worker environments configured (S-R0-037); CODEOWNERS left without an owner by decision | [PR #7](https://github.com/alpeshrpatel/student-life-journey/pull/7) |
 | 2026-11-30 | R0 batch 02: auth code (S-R0-013–015), API client `me()`, session provider, onboarding + dashboard endpoints, app shell, onboarding wizard, security headers, README (S-R0-041, `DONE*`) | [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) |
 | 2026-11-30 | Board refreshed to match the repo; legacy specs marked superseded (S-R0-046) | this file; `docs/student_life_relocation_agent_*.md` |
@@ -71,6 +72,7 @@ Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account
 | Stray Teacher-Hub `docs/TechnicalArchitecture.docx` | No longer in the repo |
 | Which MVP doc is the plan of record | Focused MVP for product intent; long MVP is the vision doc. Both carry banners (S-R0-046) |
 | GitHub access for Claude | Connected; PRs #1 and #2 opened |
+| Preview and production, or one app | One app (`slj-production`) until real traffic justifies a second environment (ADR-0028, 2026-12-01) |
 
 ---
 

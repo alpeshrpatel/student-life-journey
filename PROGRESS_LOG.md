@@ -3,7 +3,7 @@
 > **Single entry point** for developers and agents. Read this first; it points to the detailed
 > planning log and board rather than duplicating them. It doubles as the TODO list.
 
-**Last updated:** 2026-12-01 · **Branch:** `exec/batch-06-r0` · **Phase:** R0 code complete; preview and production live; waiting on owner checks and three trials
+**Last updated:** 2026-12-01 · **Branch:** `exec/batch-06-r0` · **Phase:** R0 code complete; one live app (`slj-production`, ADR-0028); waiting on owner checks and three trials
 
 ## Where the detail lives
 | What | File |
@@ -18,16 +18,17 @@
 2. Update "Next / TODO" and the Changelog whenever the board changes; keep `docs/BOARD.md` consistent.
 
 ## Status
-- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 28 ADRs written
+- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 29 ADRs written
 - Last story written: S-R3-032; next to write: **S-R3-033**
 - Execution: R0 43 of 47 finished (see `tracker.py summary` for `DONE` vs `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 waiting on you (S-R0-045). Per-story detail in `EXECUTION_LOG.md`
 
 ## Next / TODO
-- [ ] Set `SENTRY_DSN` on both Workers, then send the two test errors (S-R0-040)
-- [ ] Sign in on production and preview with Google; then S-R0-045 (R0 release check)
-- [ ] S-R0-043 Worker CPU trial: needs your preview sign-in
+- [ ] Delete the old `slj-preview` Worker and D1 database, its Google callback URL, and the `preview` GitHub environment and `PRODUCTION_URL` variable (ADR-0028)
+- [ ] Set `SENTRY_DSN` on the Worker, then send the two test errors (S-R0-040; the API trigger `health?boom=1` only fires in `preview`, so it needs a follow-up)
+- [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
+- [ ] S-R0-043 Worker CPU trial: needs your sign-in on the app; its temporary routes now go to the live app
 - [ ] S-R0-044 mobile sign-in trial: needs Xcode, Android Studio, two OAuth clients
-- [ ] S-R0-047 web push trial: needs preview VAPID keys and a browser permission
+- [ ] S-R0-047 web push trial: needs VAPID keys on the app and a browser permission
 - [ ] Web bundle is 231.84 kB gzip, over the 200 kB R1 limit
 - [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
@@ -42,6 +43,7 @@
 - Delete or relocate `docs/TechnicalArchitecture.docx` (describes a different product)
 
 ## Changelog (newest first)
+- 2026-12-01 — One deployed environment (ADR-0028): `preview` removed from `wrangler.jsonc`, the deploy workflow, docs and runbook; `main` deploys to `slj-production`; manual deploys are `main` only; `PRODUCTION_URL` no longer used
 - 2026-12-01 — Batch 06: Workers Logs enabled; Playwright smoke test (S-R0-034), Sentry (S-R0-040), deploy and rollback runbook (S-R0-042); preview and production live; S-R0-037, 041 now `DONE`; S-R0-043, 044, 047 `BLOCKED`, 045 waiting on owner
 - 2026-12-01 — Batch 05: S-R0-038 deploy workflow `DONE*` (`8f975f7959`, not yet run on GitHub); preview deployed by hand with both database migrations; API unhealthy until the Worker secrets are set
 - 2026-12-01 — Batch 04: S-R0-023 sign-in screen `DONE` (`55742ee05a`; standard Google button `f42e23f074`; real Google sign-in confirmed) and S-R0-030 dashboard hero `DONE` (`634c1fcab5`); S-R0-037 tracker row completed (`630f7aa277`, PR #8)

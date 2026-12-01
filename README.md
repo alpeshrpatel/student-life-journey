@@ -4,7 +4,7 @@ A relocation companion for students moving to a new city: it turns your route, d
 
 ## Status
 
-Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, preview and production are deployed on Cloudflare, and error tracking is wired up. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, the app is deployed on Cloudflare, and error tracking is wired up. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 
 ## Quick start
 
@@ -30,7 +30,7 @@ await fetch("/api/test/session", {
 location.assign("/dashboard");
 ```
 
-You land on onboarding; after two steps you reach the dashboard. The endpoint exists only when `ENVIRONMENT` is `dev` or `test`, and the API refuses to start in preview or production if `TEST_SUPPORT_TOKEN` is set.
+You land on onboarding; after two steps you reach the dashboard. The endpoint exists only when `ENVIRONMENT` is `dev` or `test`, and the deployed Worker refuses to start if `TEST_SUPPORT_TOKEN` is set.
 
 ## Commands
 
@@ -80,10 +80,9 @@ legacy/
 | ------------ | ------------------------------------------ | -------------------------------------------------- |
 | `dev`        | your machine (`pnpm dev`)                  | not deployed                                       |
 | `test`       | `pnpm test`, `pnpm e2e` and CI             | not deployed                                       |
-| `preview`    | Cloudflare Worker `slj-preview` with D1    | by hand: the **Deploy** workflow, from any branch  |
 | `production` | Cloudflare Worker `slj-production` with D1 | automatically, after CI passes on a push to `main` |
 
-One Worker serves both the web app and the API. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
+There is one deployed app: a single Worker serves both the web app and the API. Try branches locally before merging; a second hosted environment can be added later ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
 
 ## Safety rules
 

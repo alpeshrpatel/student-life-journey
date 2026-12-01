@@ -85,6 +85,7 @@
 | 27 | `adr/ADR-0025-internationalisation.md` | DONE | A-01 |
 | 28 | `adr/ADR-0026-notifications-and-push.md` | DONE | Depends on spike S-R0-047 |
 | 29 | `adr/ADR-0027-name-licence-and-repository-visibility.md` | DONE | V-23 |
+| 29a | `adr/ADR-0028-single-deployed-environment.md` | DONE (2026-12-01) | Added after planning, at the founder's request |
 | 30 | `01_EXECUTIVE_BRIEF.md` | DONE | A-01, A-02, A-06, A-11, A-13 |
 | 31 | `02_PRODUCT_STRATEGY.md` | DONE | V-21 (competitor facts from third-party sources) |
 | 32 | `03_ARCHITECTURE.md` | DONE | — |
@@ -153,6 +154,7 @@ Each line is decided. Runner-up and flip trigger live in the named ADR.
 | 30 | Toolchain pins | Node 24 LTS, pnpm 12.18, TypeScript 6.0.x (TS 7 is outside typescript-eslint's range), ESLint 9.x (jsx-a11y does not yet accept 10), Prettier 3.10. | ADR-0010 |
 | 31 | Money and dates | Money is INTEGER minor units + ISO 4217 code. Arrival date is a local `YYYY-MM-DD` string plus destination IANA time zone. No `Float` money, no `Date` for calendar dates. | ADR-0003 |
 | 32 | Scope cuts | Interests are not collected. Life Readiness and My Life move to R2. "First five routes" and the embedded map are deferred. Housing listings search stays out (no invented listings). | `02_PRODUCT_STRATEGY.md`, `14_PARKING_LOT.md` |
+| 33 | Environments | One deployed environment (`production`, Worker `slj-production`, D1 `slj-prod`); no preview. A `staging` environment returns on a trigger. | ADR-0028 |
 
 ### 2.1 Conventions (one scheme, used everywhere)
 

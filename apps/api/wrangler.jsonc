@@ -30,30 +30,12 @@
     "FLAGS": "{}",
     "TEST_SUPPORT_TOKEN": "local-test-token",
   },
-  // Named environments do not inherit vars. TEST_SUPPORT_TOKEN is deliberately absent from
-  // preview and production (parseEnv refuses it there); wrangler warns about it, which is expected.
+  // One deployed environment: `production` (Worker slj-production, database slj-prod). The top
+  // level above is local development and tests only. Named environments do not inherit vars, so
+  // TEST_SUPPORT_TOKEN stays out of the deployed Worker (parseEnv refuses it there); wrangler warns
+  // about it, which is expected. A second environment (e.g. staging) can be added here later when
+  // real traffic justifies it: see docs/plan/adr/ADR-0028-single-deployed-environment.md.
   "env": {
-    "preview": {
-      "vars": {
-        "ENVIRONMENT": "preview",
-        "APP_BASE_URL": "https://slj-preview.amargajananmohite200.workers.dev",
-        "FLAGS": "{}",
-      },
-      "d1_databases": [
-        {
-          "binding": "DB",
-          "database_name": "slj-preview",
-          "database_id": "3cf294f7-8df4-47b1-9261-996b98bbd3fa",
-          "migrations_dir": "migrations",
-        },
-      ],
-      "assets": {
-        "directory": "../web/dist",
-        "binding": "ASSETS",
-        "not_found_handling": "single-page-application",
-        "run_worker_first": ["/api/*"],
-      },
-    },
     "production": {
       "vars": {
         "ENVIRONMENT": "production",

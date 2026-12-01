@@ -273,7 +273,7 @@ SQLite `CHECK` constraints for enum columns are added in the migration SQL by ha
 | Generate SQL | `pnpm --filter @slj/api db:generate -- --name <snake_name>` | Writes `apps/api/migrations/NNNN_<snake_name>.sql`; review and commit it |
 | Apply locally | `pnpm --filter @slj/api db:migrate:local` | `wrangler d1 migrations apply slj-local --local` |
 | Tests | automatic | `apps/api/test/setup.ts` applies all files to each isolated test database |
-| Apply to preview / production | deploy workflow (`04` §12) | `wrangler d1 migrations apply <db> --remote --env <env>`; a failed migration is rolled back by D1 |
+| Apply to production | deploy workflow (`04` §12) | `wrangler d1 migrations apply slj-prod --remote --env production`; a failed migration is rolled back by D1 |
 
 Rules: forward-only; never edit an applied migration; every migration is compatible with the previous and the next application version (expand, then contract one release later); destructive changes need a founder-reviewed story; before a risky migration note the Time Travel bookmark (`wrangler d1 time-travel info slj-prod`).
 

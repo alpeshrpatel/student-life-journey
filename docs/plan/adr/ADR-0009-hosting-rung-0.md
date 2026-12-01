@@ -57,7 +57,7 @@ Scores 1–5; maximum weighted total 85.
 |---|---|---|---|
 | API | Workers Free, Hono app in `apps/api` | 100,000 requests/day; 10 ms CPU per request | CPU cap also applies to cron invocations |
 | Web app | Workers static assets from `apps/web/dist`, SPA fallback | Asset requests do not invoke the Worker and are not billed | 20,000 files per version; 25 MiB per file |
-| Database | D1 Free (`slj-prod`, `slj-preview`) | 500 MB per database, 5M rows read/day, 100,000 rows written/day, 7-day Time Travel | 50 queries per invocation; writes fail after the daily cap until 00:00 UTC |
+| Database | D1 Free (`slj-prod`; one deployed environment per ADR-0028) | 500 MB per database, 5M rows read/day, 100,000 rows written/day, 7-day Time Travel | 50 queries per invocation; writes fail after the daily cap until 00:00 UTC |
 | Scheduling | Cron Triggers | 5 per account | We use 2 |
 | Async work | Outbox table + `ctx.waitUntil` (ADR-0017) | — | No queue product at rung 0 |
 | LLM | Workers AI free allocation + heuristic provider (ADR-0008) | 10,000 neurons/day | Requests beyond it fail on Free; the chain then falls to the heuristic provider |

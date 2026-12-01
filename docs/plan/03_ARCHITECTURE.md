@@ -76,7 +76,7 @@ flowchart TB
 | `packages/contracts` | Zod 4 | Request/response schemas, error codes, analytics events | Imported by web, api, api-client |
 | `packages/ai` | TypeScript | Router, agents, tools, guardrails, providers, prompts, evals | Imported by api |
 | `packages/api-client` | TypeScript | Typed `fetch` client | Imported by web |
-| D1 | SQLite | System of record | `slj-prod`, `slj-preview` |
+| D1 | SQLite | System of record | `slj-prod` (the only hosted database; ADR-0028) |
 
 ## 3. Components of `apps/api` (C4 level 3)
 
@@ -344,8 +344,7 @@ Decided in ADR-0023. Flags are defined in `apps/api/src/config/flags.ts`, valued
 |---|---|---|---|---|
 | `dev` | local `wrangler dev` (port 8787) behind Vite (port 5173) | local SQLite file | `http://localhost:5173` | Daily development |
 | `test` | `workerd` inside Vitest | isolated per test file | — | CI and local tests |
-| `preview` | `slj-preview` | `slj-preview` | `https://slj-preview.<subdomain>.workers.dev` | Pull-request verification; shared, last deploy wins |
-| `production` | `slj-production` | `slj-prod` | `https://slj-production.<subdomain>.workers.dev` until R2, then `https://app.studentlifejourney.com` | Real users |
+| `production` | `slj-production` | `slj-prod` | `https://slj-production.<subdomain>.workers.dev` until R2, then `https://app.studentlifejourney.com` | Real users; the only deployed environment (ADR-0028) |
 
 All variables and secrets are listed in ADR-0024. The Worker validates them with Zod on first use; `production` refuses weak or missing secrets.
 
