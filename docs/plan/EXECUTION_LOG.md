@@ -908,3 +908,4 @@ Observability configuration, at the founder's request (no story): commit `70bc9a
 - **Why blocked:** needs a VAPID key pair set on preview (founder; the executor does not enter keys) and notification permission granted in a real browser.
 - **Needed to unblock:** the founder available to set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on preview and to allow notifications in Chrome.
 
+- **S-R0-034:** now DONE. AC2 PASS — CI run 46619067746 on PR #11: end-to-end step 2 passed in 12 s (Chromium install 37 s).
