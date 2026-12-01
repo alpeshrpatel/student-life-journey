@@ -1,0 +1,103 @@
+name: Deploy
+
+# Production deploys after CI succeeds on a push to `main`. Preview (or production again) can be
+# deployed by hand. Needs the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID and the
+# variable PRODUCTION_URL. Worker secrets are set once with `wrangler secret put`, never here.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [preview, production]
+        default: preview
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    # `workflow_run` also fires for pull requests, including from a fork's branch named `main`.
+    # Only a green push to this repository may use the deploy credentials automatically.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
+    concurrency:
+      group: deploy-${{ inputs.environment || 'production' }}
+      cancel-in-progress: false
+    env:
+      TARGET: ${{ inputs.environment || 'production' }}
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        run: GITHUB_SHA="$(git rev-parse HEAD)" pnpm build
+      - name: Migrate the database
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          case "$TARGET" in
+            production) database=slj-prod ;;
+            preview) database=slj-preview ;;
+            *) echo "Unknown environment: $TARGET" >&2; exit 1 ;;
+          esac
+          pnpm --filter @slj/api exec wrangler d1 migrations apply "$database" --remote --env "$TARGET"
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          sha="$(git rev-parse HEAD)"
+          pnpm --filter @slj/api exec wrangler deploy --env "$TARGET" --var "APP_VERSION:${sha::7}" | tee "$RUNNER_TEMP/deploy.log"
+      - name: Smoke check
+        id: smoke
+        env:
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          if [ "$TARGET" = production ]; then
+            url="$PRODUCTION_URL"
+          else
+            url="$(grep -oE 'https://slj-preview\.[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -n 1)"
+          fi
+          if [ -z "$url" ]; then
+            echo "No URL to check for $TARGET" >&2
+            exit 1
+          fi
+          # One attempt and five retries, five seconds apart.
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 10 "$url/api/v1/health" | grep -q '"status":"ok"'; then
+              echo "Healthy after attempt $attempt"
+              exit 0
+            fi
+            [ "$attempt" -lt 6 ] && sleep 5
+          done
+          echo "Health check failed: $url/api/v1/health" >&2
+          exit 1
+      - name: Roll back
+        if: failure() && steps.smoke.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @slj/api exec wrangler rollback --env "$TARGET" --message "smoke failed" --yes
