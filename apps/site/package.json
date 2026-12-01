@@ -1,0 +1,21 @@
+{
+  "name": "@slj/site",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --port 4321",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "typecheck": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "test": "pnpm build && node --test \"test/*.test.mjs\"",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "astro": "^7.4.13",
+    "wrangler": "^4.162.0"
+  }
+}

@@ -15,6 +15,21 @@
 | Platforms | web |
 | Parallel-safe with | S-R2-009 to S-R2-055, S-R2-058 to S-R2-060 |
 
+## 0. As built (2026-12-01)
+
+Built to the design the founder approved ("Tide Day"). **Where this section differs from the text below, this section wins.**
+
+| Topic | As built |
+|---|---|
+| Order | Opening animation space → hero → "Three answers, then your first step" → journey → real cost → "What this is not" → start (replaces the three pillars) |
+| Switched off | Journey (needs the Plan screen) and real cost (needs the Housing screen): `sections` in `src/content/landing.ts`. Preview locally with `PUBLIC_PREVIEW_UPCOMING=1` |
+| Offline | No offline claim anywhere until S-R2-002 to S-R2-004 are done |
+| Animation | Reserved space only; separate work under `apps/site/ANIMATION.md`. CSS and SVG only |
+| Links | Both start buttons go to `PUBLIC_APP_URL/signin` (AC1) |
+| Route line | Static; no scroll motion yet |
+| Waitlist | No slot yet; S-R2-058 adds it to `components/start-cta.astro` |
+| Tests | `test/*.test.mjs` (AC1, AC2, AC5, AC6) and `e2e/landing.spec.ts` (AC3, AC4) |
+
 ## 1. Why
 The open beta needs one public page that says what the product does, what it refuses to do, and where to start (`11_GO_TO_MARKET.md` §3 and §4). It replaces the "Coming soon" placeholder from S-R2-056.
 

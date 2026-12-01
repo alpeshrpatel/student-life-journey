@@ -3,6 +3,9 @@ name: Deploy
 # There is one deployed app: the `production` Worker (slj-production). It deploys after CI succeeds
 # on a push to `main`, and can be redeployed by hand. Needs the secrets CLOUDFLARE_API_TOKEN and
 # CLOUDFLARE_ACCOUNT_ID. Worker secrets are set once with `wrangler secret put`, never here.
+#
+# The landing page is a second, static Worker (slj-site, ADR-0029). Its job runs after the app's,
+# and only when the repository variable DEPLOY_SITE is `true`.
 on:
   workflow_run:
     workflows: [CI]
@@ -87,3 +90,59 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: pnpm --filter @slj/api exec wrangler rollback --env "$TARGET" --message "smoke failed" --yes
+
+  site:
+    # Same trigger as `deploy` (it runs only when that job succeeded), plus the opt-in variable.
+    needs: deploy
+    if: vars.DEPLOY_SITE == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-site
+      cancel-in-progress: false
+    steps:
+      - name: Check out the tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        env:
+          # Both are optional repository variables; empty means the workers.dev addresses.
+          PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
+        run: pnpm --filter @slj/site build
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @slj/site exec wrangler deploy | tee "$RUNNER_TEMP/deploy-site.log"
+      - name: Smoke check
+        id: smoke
+        run: |
+          url="$(grep -oE 'https://slj-site\.[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy-site.log" | head -n 1)"
+          if [ -z "$url" ]; then
+            echo "No URL to check for slj-site" >&2
+            exit 1
+          fi
+          for attempt in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 10 "$url/" | grep -q 'Know what to do next'; then
+              echo "Healthy after attempt $attempt"
+              exit 0
+            fi
+            [ "$attempt" -lt 6 ] && sleep 5
+          done
+          echo "Page check failed: $url/" >&2
+          exit 1
+      - name: Roll back
+        if: failure() && steps.smoke.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm --filter @slj/site exec wrangler rollback --message "smoke failed" --yes

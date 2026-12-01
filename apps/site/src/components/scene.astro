@@ -1,0 +1,93 @@
+---
+/**
+ * One scroll of the storyboard. The route line on the left runs through every scene and ends at the
+ * destination marker beside the last button.
+ */
+interface Props {
+  id: string;
+  /** `start` begins the line, `end` finishes it at the element marked `data-destination`. */
+  route?: "start" | "middle" | "end";
+  tone?: "ground" | "surface";
+}
+
+const { id, route = "middle", tone = "ground" } = Astro.props;
+---
+
+<section
+  class:list={["scene", `scene--${route}`, `scene--${tone}`]}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="wrap scene__inner">
+    <div class="scene__rail" data-route aria-hidden="true"></div>
+    <div class="scene__body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .scene {
+    /* Distance from the top of the scene to the stop on the line. */
+    --pad: 64px;
+    --stop: calc(var(--pad) + 14px);
+    overflow: hidden;
+  }
+
+  .scene--surface {
+    background: var(--color-surface);
+  }
+
+  .scene__inner {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--rail-gap);
+  }
+
+  .scene__rail {
+    position: relative;
+  }
+
+  /* The line. */
+  .scene__rail::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - var(--line) / 2);
+    width: var(--line);
+    background: var(--color-accent);
+  }
+
+  /* The stop. */
+  .scene__rail::after {
+    content: "";
+    position: absolute;
+    top: var(--stop);
+    left: 0;
+    width: var(--rail);
+    height: var(--rail);
+    background: var(--color-accent);
+  }
+
+  .scene--start .scene__rail::before {
+    top: var(--stop);
+  }
+
+  /* The last scene draws its line and marker next to the button (start-cta.astro). */
+  .scene--end .scene__rail::before,
+  .scene--end .scene__rail::after {
+    content: none;
+  }
+
+  .scene__body {
+    min-width: 0;
+    padding-block: var(--pad);
+  }
+
+  @media (max-width: 719px) {
+    .scene {
+      --pad: 40px;
+      --stop: calc(var(--pad) + 6px);
+    }
+  }
+</style>

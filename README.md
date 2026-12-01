@@ -4,7 +4,7 @@ A relocation companion for students moving to a new city: it turns your route, d
 
 ## Status
 
-Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, the app is deployed on Cloudflare, and error tracking is wired up. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, the app is deployed on Cloudflare, and error tracking is wired up. The public **landing page** (`apps/site`) is built but not yet published; its opening animation is still to come. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 
 ## Quick start
 
@@ -18,6 +18,8 @@ pnpm dev
 ```
 
 Open <http://localhost:5173>. The web app (Vite) proxies `/api` to the API Worker on <http://localhost:8787>.
+
+**Landing page.** `pnpm dev:site` serves it on <http://localhost:4321>; its buttons lead to the local web app. It needs no database or secrets. The animation space has its own brief: [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md).
 
 **Signing in locally.** With a Google OAuth client in `apps/api/.dev.vars`, use **Continue with Google**. Without one, use the development-only session endpoint: open the browser console on <http://localhost:5173> and run
 
@@ -36,18 +38,19 @@ You land on onboarding; after two steps you reach the dashboard. The endpoint ex
 
 Run from the repository root.
 
-| Command                                   | What it does                                                                                       |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                | API Worker (`wrangler dev`, port 8787) and web app (Vite, port 5173) together                      |
-| `pnpm build`                              | Builds the web app, then dry-runs the Worker bundle (nothing is deployed)                          |
-| `pnpm typecheck`                          | TypeScript in every package                                                                        |
-| `pnpm lint`                               | ESLint over the repository                                                                         |
-| `pnpm format` / `pnpm format:check`       | Prettier write / check                                                                             |
-| `pnpm test`                               | Unit and integration tests in every package (API tests run on the Workers runtime with a local D1) |
-| `pnpm e2e`                                | Browser smoke test (once: `pnpm --filter @slj/web exec playwright install chromium`)               |
-| `pnpm depcruise`                          | Dependency boundary rules                                                                          |
-| `pnpm --filter @slj/api db:migrate:local` | Applies D1 migrations to the local database                                                        |
-| `pnpm --filter @slj/api db:generate`      | Generates a migration from the Drizzle schema                                                      |
+| Command                                   | What it does                                                                                                     |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                | API Worker (`wrangler dev`, port 8787) and web app (Vite, port 5173) together                                    |
+| `pnpm dev:site`                           | Landing page (Astro, port 4321)                                                                                  |
+| `pnpm build`                              | Builds the web app, dry-runs the Worker bundle and builds the landing page (nothing is deployed)                 |
+| `pnpm typecheck`                          | TypeScript in every package                                                                                      |
+| `pnpm lint`                               | ESLint over the repository                                                                                       |
+| `pnpm format` / `pnpm format:check`       | Prettier write / check                                                                                           |
+| `pnpm test`                               | Unit and integration tests in every package (API tests run on the Workers runtime with a local D1)               |
+| `pnpm e2e`                                | Browser tests for the app and the landing page (once: `pnpm --filter @slj/web exec playwright install chromium`) |
+| `pnpm depcruise`                          | Dependency boundary rules                                                                                        |
+| `pnpm --filter @slj/api db:migrate:local` | Applies D1 migrations to the local database                                                                      |
+| `pnpm --filter @slj/api db:generate`      | Generates a migration from the Drizzle schema                                                                    |
 
 CI (`.github/workflows/ci.yml`) runs format, lint, types, boundaries, tests, build, the browser smoke test, a production dependency audit and a secret scan on every pull request.
 
@@ -57,6 +60,7 @@ CI (`.github/workflows/ci.yml`) runs format, lint, types, boundaries, tests, bui
 apps/
   api/          @slj/api — Hono API on a Cloudflare Worker, D1 via Drizzle, Better Auth
   web/          @slj/web — Vite + React single-page app (also served by the Worker as static assets)
+  site/         @slj/site — public landing page: static Astro site, its own Worker
 packages/
   domain/       @slj/domain — pure rules: dates, first priority, shared enums
   contracts/    @slj/contracts — Zod request/response schemas shared by API and clients
@@ -76,13 +80,14 @@ legacy/
 
 ## Environments and deploy
 
-| Environment  | Where                                      | How it is deployed                                 |
-| ------------ | ------------------------------------------ | -------------------------------------------------- |
-| `dev`        | your machine (`pnpm dev`)                  | not deployed                                       |
-| `test`       | `pnpm test`, `pnpm e2e` and CI             | not deployed                                       |
-| `production` | Cloudflare Worker `slj-production` with D1 | automatically, after CI passes on a push to `main` |
+| Environment  | Where                                                | How it is deployed                                 |
+| ------------ | ---------------------------------------------------- | -------------------------------------------------- |
+| `dev`        | your machine (`pnpm dev`, `pnpm dev:site`)           | not deployed                                       |
+| `test`       | `pnpm test`, `pnpm e2e` and CI                       | not deployed                                       |
+| `production` | Cloudflare Worker `slj-production` with D1 (the app) | automatically, after CI passes on a push to `main` |
+| `production` | Cloudflare Worker `slj-site` (the landing page)      | same workflow, only when `DEPLOY_SITE` is `true`   |
 
-There is one deployed app: a single Worker serves both the web app and the API. Try branches locally before merging; a second hosted environment can be added later ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
+One Worker serves both the web app and the API ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). The landing page is a second, static Worker with no database or secrets ([ADR-0029](docs/plan/adr/ADR-0029-landing-page-worker.md)). To publish it, set the repository variable `DEPLOY_SITE` to `true`. Try branches locally before merging; a second hosted environment can be added later. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
 
 ## Safety rules
 

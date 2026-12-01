@@ -264,6 +264,13 @@ Each screen: **Purpose · Primary action · Hierarchy · States · Accessibility
 | Update required | R3 | Full screen when below `minClientVersion`: "Please update to continue." + store button |
 | Invite | R3 | "Know someone who's moving too?" + copy link + share sheet |
 
+### Landing page (`apps/site`, its own Worker)
+
+- **Purpose:** say what the product does before asking anyone to sign in. **Primary action:** "Start my plan — free" (opens `/signin` in the app).
+- **Design:** "Tide Day" (chosen 2026-12-01): the light tokens, Archivo with wider headlines, light theme only. A route line runs down the left of the page and ends at an amber destination marker beside the last button.
+- **Order:** header ("Open the app") → opening animation (reserved space, `apps/site/ANIMATION.md`) → promise with a labelled example → "Three answers, then your first step" → journey phases (off until the Plan screen ships) → real cost example (off until the Housing screen ships) → "What this is not" → "Start before you pack" → footer.
+- **Rules:** one `<h1>`; no script; targets at least 44 px; no sideways scroll at 360 px; copy lives in `apps/site/src/content/landing.ts`.
+
 ## 3. Design-to-release map
 
 The design shows more than the first releases build. Stories must not build ahead.

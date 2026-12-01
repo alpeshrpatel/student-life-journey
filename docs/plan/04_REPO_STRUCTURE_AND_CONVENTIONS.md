@@ -115,7 +115,7 @@ student-life-journey/
 │   │   ├── vite.config.ts
 │   │   └── vitest.config.ts
 │   ├── mobile/                                 [R2] capacitor.config.ts, ios/, android/, .maestro/ (R3)
-│   └── site/                                   [R2] Astro: src/pages, src/content/cities (R3), src/layouts
+│   └── site/                                   Astro landing page (own Worker): src/{pages,components,content,layouts}, test/, e2e/; src/content/cities (R3)
 ├── packages/
 │   ├── domain/                                 # @slj/domain — pure rules
 │   │   ├── src/
@@ -481,6 +481,8 @@ Hooks are a convenience; CI is the gate.
 | 2 | Migrate production database | `pnpm --filter @slj/api exec wrangler d1 migrations apply slj-prod --remote --env production` |
 | 3 | Deploy | `pnpm --filter @slj/api exec wrangler deploy --env production` |
 | 4 | Smoke check | `curl -fsS "<URL printed by wrangler deploy>/api/v1/health"` (fails the job on a non-200 answer) |
+
+A second job, `site`, then builds `apps/site` and runs `pnpm --filter @slj/site exec wrangler deploy`, checks the page and rolls back on failure. It runs only when the repository variable `DEPLOY_SITE` is `true` (ADR-0029).
 
 A manual run of the same workflow (`workflow_dispatch`, `main` only) redeploys production. There is no preview environment (ADR-0028). Rollback is in `docs/runbooks/deploy-and-rollback.md` (S-R0-042) and `10_RELEASE_PLAN.md` §6.
 

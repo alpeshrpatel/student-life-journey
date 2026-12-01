@@ -13,6 +13,7 @@
 | Deciders | Founder |
 | Supersedes | The `preview` rows of ADR-0003 and of `08_HOSTING_AND_SCALING_LADDER.md` |
 | Related | ADR-0003, ADR-0009, ADR-0024, S-R0-037, S-R0-038, S-R0-042 |
+| Amended by | ADR-0029 (2026-12-01): the landing page is a second, static Worker. The app is still one Worker with one database |
 
 ## Context
 

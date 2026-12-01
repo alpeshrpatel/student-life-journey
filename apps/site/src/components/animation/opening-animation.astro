@@ -1,0 +1,35 @@
+---
+/**
+ * Reserved space for the opening animation. This folder belongs to the animation work:
+ * read apps/site/ANIMATION.md before changing anything here.
+ *
+ * Keep: no props, the `data-slot` attribute, and the stage's size at both breakpoints.
+ */
+---
+
+<div class="opening wrap" data-slot="opening-animation">
+  <!-- The animation goes inside the stage. While it is empty it is decoration only. -->
+  <div class="opening__stage" aria-hidden="true"></div>
+</div>
+
+<style>
+  .opening {
+    padding-block: var(--gutter);
+  }
+
+  /* 1072 × 432 at full width, 350 × 320 on a 390 px phone. The ratio prevents layout shift. */
+  .opening__stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1072 / 432;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  @media (max-width: 559px) {
+    .opening__stage {
+      aspect-ratio: 350 / 320;
+    }
+  }
+</style>

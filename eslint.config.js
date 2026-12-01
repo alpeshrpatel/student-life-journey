@@ -1,4 +1,5 @@
 import { defineConfig } from "eslint/config";
+import astro from "eslint-plugin-astro";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -12,6 +13,7 @@ export default defineConfig(
       "legacy/**",
       "**/dist/**",
       "**/.wrangler/**",
+      "**/.astro/**",
       "**/coverage/**",
       "apps/api/worker-configuration.d.ts",
       "apps/mobile/ios/**",
@@ -127,6 +129,8 @@ export default defineConfig(
       ],
     },
   },
+  // 6c. Landing page: Astro components (accessibility is checked with axe in apps/site/e2e)
+  astro.configs.recommended,
   // 7. Tests
   {
     files: ["**/*.test.{ts,tsx}", "**/e2e/**", "**/test/**"],
