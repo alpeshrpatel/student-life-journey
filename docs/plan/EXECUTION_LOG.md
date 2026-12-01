@@ -16,11 +16,11 @@
 When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/plan/tools/tracker.py set <id> DONE`. -->
 
 - [x] S-R0-011 — Create Google OAuth web client — read docs/plan/stories/R0/S-R0-011-create-google-oauth-web-client.md — unblocks: S-R0-013
-- [ ] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
+- [x] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
 - [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
 - [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
-- [ ] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
+- [x] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
 
 ## Plan issues found
 
@@ -38,6 +38,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - S-R0-023 — `signIn.social` without `errorCallbackURL` sends failed Google callbacks to `/api/auth/error`, not back to the screen — add `errorCallbackURL: "/signin"` to the story (applied by the executor)
 - S-R0-030 — the story has the screen check for `ONBOARDING_REQUIRED`, but `screens-use-hooks` forbids a screen importing the API client; it also omits the older tests that expect placeholder headings — place the check in the hook and list those tests (applied by the executor)
 - S-R0-038 — `workflow_run` on branch `main` also matches pull-request runs from forks, `GITHUB_SHA` there is not the tested commit, and `wrangler rollback` prompts — require `event == 'push'` from this repository, use the checked-out SHA, pass `--yes`; also state that Worker secrets must exist before the first run (applied by the executor)
+- S-R0-040 / S-R0-042 — SDK 11 has no `sendDefaultPii` (use `dataCollection`); D1 restore by `--timestamp` did not recover a marker row in two preview rehearsals (a bookmark did) — update both stories, ADR-0021 and `06_DATA_AND_AUTH.md` §8
 
 ---
 
@@ -856,3 +857,25 @@ Observability configuration, at the founder's request (no story): commit `70bc9a
 - **Acceptance criteria:** AC1 PASS locally against the capture server; NOT RUNNABLE LOCALLY in Sentry itself (the `SENTRY_DSN` Worker secret is not set) · AC2 PASS — scrubber tests in API and web · AC3 PASS — "AC3: reports nothing for 404 and 422" and the capture run · AC4 PASS — tests and e2e run without a DSN
 - **Deviations:** (1) SDK 11.20 has no `sendDefaultPii` and collects request data by default; `dataCollection` switches every category off. (2) The scrubber also drops the URL query and the `referer` header; `maxBreadcrumbs: 0`. (3) Files outside the list: `health.ts` (the boom trigger the design notes ask for), `app/app-error.tsx`, `router.tsx` (the router catches render errors before any root boundary), `common.json`, `vite-env.d.ts`, two web tests. (4) No compatibility flag was needed.
 - **Follow-ups for the founder:** set `SENTRY_DSN` for both Workers, then run the two test errors (steps 3 and 4); preview web errors are labelled `production` because both builds use Vite's production mode; the web bundle grew to 231.84 kB gzip, over the 200 kB limit in the R1 exit criteria.
+
+### S-R0-042 — Write deploy and rollback runbook
+- **Result:** DONE
+- **When:** 2026-12-01T09:39Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-06-r0`
+- **Code commit:** `663f691f0a` — `docs(repo): write deploy and rollback runbook (S-R0-042)`
+- **Size of change:** 2 files changed, 177 insertions(+), 1 deletion(-); main areas: `docs/runbooks/`
+- **What changed:**
+  - Runbook for normal deploy, code rollback, kill switch, database restore, secrets and the after-rollback checklist; index updated.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | preview: deploy `8696eff`, then `wrangler rollback --env preview … --yes` | health back to `89707fb` 8 s after the command started |
+  | preview D1: insert marker, note bookmark, delete, restore by bookmark | marker recovered |
+  | preview D1: restore by timestamp, two attempts | **marker not recovered** either time; database intact (2 migrations) |
+  | `deployments list`, row-count query, `/api/v1/config`, `pnpm format:check` | work / pass |
+- **Acceptance criteria:** AC1 PASS — the runbook command returned preview to the previous version in under a minute (run by the executor, not a second person) · AC2 PASS using a bookmark · AC3 PASS — no secrets or IDs in the runbook; production database untouched
+- **Deviations:** the restore section leads with bookmarks instead of the story's `--timestamp` command, which failed twice in rehearsal; the timestamp form is documented with its checks.
+- **Follow-ups for the founder:** consider printing a D1 bookmark in the deploy workflow before migrations; the plan's "any minute in the last 7 days" restore claim needs rechecking before S-R2-026; `signupsOpen` is not enforced by the server.
+
+### S-R0-038 / S-R0-037 — live checks after the merge of PR #10
+- **S-R0-037:** now DONE. Preview and production: health 200, `/` 200, `POST /api/test/session` 404, `/api/v1/me` 401, Google redirect URL on the right host. AC4 (missing secret gives 500) was seen before the secrets were set.
+- **S-R0-038:** stays DONE*. AC1 PASS — production run 46614976013 (third attempt) succeeded and health shows `89707fb`. The first attempt failed for missing Worker secrets, the second on a Cloudflare 10500 error. AC2 PASS — manual preview run 46616603418. AC4 PASS — run 46616975378 on branch `spike/s-r0-038-smoke-fail`: smoke failed, rollback succeeded, job red, preview healthy. AC3 NOT RUNNABLE — no red CI run on `main` has happened.
