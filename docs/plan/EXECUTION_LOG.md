@@ -920,7 +920,7 @@ At the founder's request (no story): one Worker and one app instead of preview a
 - Not changed: `apps/api/src` (the `preview` value stays valid in `EnvironmentSchema`); `health?boom=1` still fires only in `preview`, so S-R0-040 step 3 needs a follow-up decision.
 - **Follow-ups for the founder:** delete the `slj-preview` Worker and D1 database, its Google callback URL, the GitHub `preview` environment and the `PRODUCTION_URL` variable.
 
-## Landing page — S-R2-056, S-R2-057 — branch `feat/landing-site` — base `main` — PR: pending
+## Landing page — S-R2-056, S-R2-057 — branch `feat/landing-site` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/13
 
 Built ahead of R2 at the founder's request; S-R2-056 no longer depends on S-R2-029 (ADR-0029). Each story's "As built" section lists the differences from its text.
 

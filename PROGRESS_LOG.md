@@ -24,6 +24,7 @@
 - Landing page: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`, built early at the founder's request; the opening animation is separate work ([`apps/site/ANIMATION.md`](apps/site/ANIMATION.md))
 
 ## Next / TODO
+- [ ] Review and merge [PR #13](https://github.com/alpeshrpatel/student-life-journey/pull/13) (landing page; merging does not publish it)
 - [ ] Opening animation (second web agent): follow [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md); change only `apps/site/src/components/animation/`
 - [ ] Publish the landing page: set the repository variable `DEPLOY_SITE` to `true` (runbook section 7), after the animation lands; then check the live headers and 404 (S-R2-056 AC2)
 - [ ] Once the site is live, send signed-out visitors on the app's `/` to it (new story; today `/` still shows sign-in)
