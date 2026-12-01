@@ -8,7 +8,7 @@ There is **one deployed app**, plus a static landing page (section 7):
 |---|---|---|---|
 | production | `slj-production` | `slj-prod` | `https://slj-production.<subdomain>.workers.dev` |
 
-The exact URL is `APP_BASE_URL` in `apps/api/wrangler.jsonc`. Commands on your machine need `wrangler login` once. Try unmerged branches locally (`pnpm dev`, `pnpm e2e`); a second hosted environment can be added when real traffic justifies it ([ADR-0028](../plan/adr/ADR-0028-single-deployed-environment.md)).
+The account's `workers.dev` subdomain is `landed` (changed from `amargajananmohite200` on 2026-12-01), so the app is `https://slj-production.landed.workers.dev` and the landing page `https://slj-site.landed.workers.dev`. The exact app URL is `APP_BASE_URL` in `apps/api/wrangler.jsonc`; it is also the sign-in base URL and the only origin allowed to send cookie-authenticated writes, so it must change whenever the subdomain does, together with the redirect URI `<APP_BASE_URL>/api/auth/callback/google` in the Google OAuth client. The deploy and preview workflows read the address from Wrangler's output and need no change. Commands on your machine need `wrangler login` once. Try unmerged branches locally (`pnpm dev`, `pnpm e2e`); a second hosted environment can be added when real traffic justifies it ([ADR-0028](../plan/adr/ADR-0028-single-deployed-environment.md)).
 
 ## 1. Normal deploy
 

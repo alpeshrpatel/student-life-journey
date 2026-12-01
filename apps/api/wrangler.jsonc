@@ -42,7 +42,7 @@
     "production": {
       "vars": {
         "ENVIRONMENT": "production",
-        "APP_BASE_URL": "https://slj-production.amargajananmohite200.workers.dev",
+        "APP_BASE_URL": "https://slj-production.landed.workers.dev",
         "FLAGS": "{}",
       },
       "d1_databases": [
