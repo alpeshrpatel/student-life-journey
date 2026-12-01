@@ -1022,3 +1022,16 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — `query-keys.test.ts` · AC2 PASS — `use-config.test.tsx` · AC3 PASS — `session.test.tsx` · AC4 PASS — `providers.test.tsx`
 - **Deviations:** `FlagKey` is declared in the web app (`FLAG_KEYS`, mirroring `apps/api/src/config/flags.ts`) because the web app cannot import the API package. `api.config()` already existed, so the client was not changed. The optional ESLint rule against literal query keys was not added (review instead).
 - **Follow-ups for the founder:** none
+
+### S-R1-066 — Build segmented control and chips
+- **Result:** DONE
+- **When:** 2026-12-01T13:17Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ecb820bb74` — `feat(web): build segmented control and chips (S-R1-066)`
+- **Size of change:**  4 files changed, 322 insertions(+)
+- **What changed:**
+  - `ui/segmented-control.tsx`: radio variant (radiogroup, roving tab stop, arrow keys) and tabs variant (tablist, Home/End, `aria-controls`); equal columns, 44 px, selected bar in accent.
+  - `ui/chip.tsx`: `Chip` (checkbox or radio role, 44 px, 2 px corners) and `ChipGroup`.
+- **Verification:** `vitest run src/ui` 41 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS · AC5 PASS (source scans in both test files)
+- **Deviations:** callbacks are declared as properties (`onChange: (value: T) => void`, `onToggle: () => void`) instead of method signatures, because the `@typescript-eslint/unbound-method` lint rule rejects method signatures; the call shape is the same.
+- **Follow-ups for the founder:** none
