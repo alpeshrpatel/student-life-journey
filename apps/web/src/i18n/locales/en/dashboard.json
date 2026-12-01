@@ -1,0 +1,25 @@
+{
+  "loading": "Loading your plan…",
+  "hero": {
+    "before_one": "{{count}} day until you land in {{city}}",
+    "before_other": "{{count}} days until you land in {{city}}",
+    "today": "Today you land in {{city}}",
+    "after": "Day {{count}} in {{city}}",
+    "route": "{{origin}} → {{destination}}"
+  },
+  "priorities": {
+    "title": "Top priorities",
+    "emptyTitle": "All caught up.",
+    "emptyBody": "Open the Plan tab for what's next in your journey."
+  },
+  "priority": {
+    "CRITICAL": "Critical",
+    "HIGH": "High",
+    "MEDIUM": "Medium",
+    "LOW": "Low"
+  },
+  "error": {
+    "title": "We couldn't load your plan.",
+    "body": "Check your connection and try again."
+  }
+}

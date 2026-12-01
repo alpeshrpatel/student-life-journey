@@ -3,6 +3,9 @@ import { type JSX, type ReactNode, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { cn } from "../lib/cn.js";
+import { formatDate } from "../lib/format.js";
+import { useDashboard } from "../lib/queries/use-dashboard.js";
+import { Tag } from "../ui/tag.js";
 import { NAV_ITEMS } from "./navigation.js";
 import { useSession } from "./session.js";
 
@@ -24,8 +27,49 @@ function BrandTile(): JSX.Element {
   );
 }
 
+/** "N days" in the mobile top bar; nothing until loaded, or once the arrival day has passed. */
+function DaysTag(): JSX.Element | null {
+  const { t } = useTranslation();
+  const { data } = useDashboard();
+  if (data === undefined || data.daysUntilArrival < 0) return null;
+  return <Tag tone="accent">{t("shell.daysTag", { count: data.daysUntilArrival })}</Tag>;
+}
+
+/** Sidebar summary of the arrival: day count, date and route. */
+function ArrivalBlock(): JSX.Element | null {
+  const { t, i18n } = useTranslation();
+  const { data } = useDashboard();
+  if (data === undefined) return null;
+  const date = formatDate(data.arrivalDate, i18n.language);
+  return (
+    <div className="flex flex-col gap-1 border-t border-rule px-5 py-4 text-small">
+      <span className="text-eyebrow font-semibold uppercase text-ink-secondary">
+        {t("shell.arrival")}
+      </span>
+      {data.daysUntilArrival >= 0 && (
+        <span className="text-screen font-extrabold text-accent">
+          {t("shell.daysTag", { count: data.daysUntilArrival })}
+        </span>
+      )}
+      <span className="text-ink-secondary">
+        {data.arrivalTime === null ? date : `${date} · ${data.arrivalTime}`}
+      </span>
+      <span className="break-words text-ink-secondary">
+        {t("hero.route", {
+          ns: "dashboard",
+          origin: data.origin,
+          destination: data.destination,
+        })}
+      </span>
+    </div>
+  );
+}
+
 /** Chrome around every signed-in, onboarded screen: skip link, top bar + bottom tabs, sidebar. */
-export function AppShell({ topBarEnd, sidebarFooter }: AppShellProps): JSX.Element {
+export function AppShell({
+  topBarEnd = <DaysTag />,
+  sidebarFooter = <ArrivalBlock />,
+}: AppShellProps): JSX.Element {
   const { t } = useTranslation();
   const session = useSession();
   const { pathname } = useLocation();
