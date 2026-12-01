@@ -1062,3 +1062,17 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1–AC5 PASS — `state-block.test.tsx` (plus axe for each kind)
 - **Deviations:** `QueryBoundary` takes an optional `loadingLabel` (the dashboard keeps "Loading your plan…"); `StateBlock` takes an optional `busy` for the retry button, as the story allows.
 - **Follow-ups for the founder:** none
+
+### S-R1-075 — Build housing evaluate form
+- **Result:** DONE
+- **When:** 2026-12-01T13:23Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `393218dbc8` — `feat(web): build housing evaluate form (S-R1-075)`
+- **Size of change:**  11 files changed, 709 insertions(+), 6 deletions(-)
+- **What changed:**
+  - `/housing` now shows "Housing & cost check": listing name, six monthly fields, six move-in fields (blank deposit = one month of rent, reported as assumed), the five safety checkboxes and "Run the numbers". The server computes everything.
+  - `lib/money-input.ts`: `parseMoneyInput` ("1,100", "1100.50", "1.100,50" for `de`, JPY without decimals), `minorToInputText`, `currencyDigits`.
+  - `useEvaluateHousing` posts with `?explain=0`; a failed request shows an urgent banner with "Try again" and keeps the typed values.
+- **Verification:** `pnpm --filter @slj/web test` 223 pass (money-input table 24, form 7); typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `housing-form.test.tsx` (AC6 with axe; colour contrast not computed under jsdom)
+- **Deviations:** the schema is a factory `housingFormSchema(currency, locale)` (parsing depends on both) instead of a constant `HousingFormSchema`. The API client method gained an optional `{ explain }` argument for the `?explain=0` query the story names (the API ignores it until S-R1-060). Currency and budget come from `useDashboard()` (the `me` response has no profile). Risk keys are listed in the web app because it does not import `@slj/domain`. Built before S-R1-068 was listed as done in the tracker header order; S-R1-068 is done in this batch.
+- **Follow-ups for the founder:** none
