@@ -5,10 +5,17 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-repository.js";
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
 import { createUnitOfWork, type DbUnitOfWork } from "../infra/db/unit-of-work.js";
+import { createEventBus, type EventBus } from "../modules/events/event-bus.js";
+import { registerHandlers } from "../modules/events/handlers/index.js";
+import {
+  createOutboxDispatcher,
+  type OutboxDispatcher,
+} from "../modules/events/outbox-dispatcher.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
@@ -28,6 +35,9 @@ export interface Container {
   relocationRepo: RelocationRepository;
   taskRepo: TaskRepository;
   planRepo: PlanRepository;
+  /** Publishes domain events into the caller's unit of work (transactional outbox). */
+  events: EventBus;
+  dispatcher: OutboxDispatcher<Container>;
   onboarding: OnboardingService;
   dashboard: DashboardService;
   housing: HousingService;
@@ -48,14 +58,17 @@ export function buildContainer(
   ctx: ExecutionContext,
   overrides: ContainerOverrides = {},
 ): Container {
-  void ctx; // reserved for `ctx.waitUntil` once background work exists
+  void ctx; // background work is scheduled with c.executionCtx in app.ts
   const env = parseEnv({ ...rawEnv });
   const counting = countingD1(rawEnv.DB);
   const db = createDb(counting.d1);
   let auth: Auth | undefined;
   const relocationRepo = new DrizzleRelocationRepository(db);
   const clock = overrides.clock ?? systemClock;
-  return {
+  const outboxRepo = new DrizzleOutboxRepository(db);
+  const dispatcher = createOutboxDispatcher<Container>(outboxRepo, clock, () => container);
+  registerHandlers(dispatcher);
+  const container: Container = {
     env,
     db,
     uow: () => createUnitOfWork(db),
@@ -64,6 +77,8 @@ export function buildContainer(
     relocationRepo,
     taskRepo: new DrizzleTaskRepository(db),
     planRepo: new DrizzlePlanRepository(db),
+    events: createEventBus(outboxRepo, clock, uuidGenerator),
+    dispatcher,
     onboarding: new OnboardingService(relocationRepo, clock),
     dashboard: new DashboardService(relocationRepo, clock),
     housing: new HousingService(relocationRepo),
@@ -76,4 +91,5 @@ export function buildContainer(
     },
     dbCalls: () => counting.calls(),
   };
+  return container;
 }

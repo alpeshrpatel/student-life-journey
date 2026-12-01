@@ -38,6 +38,17 @@ export function buildApp(
       const container = buildContainer(c.env, c.executionCtx, overrides);
       c.set("container", container);
       await originCheck(container.env)(c, next);
+      if (container.events.published > 0) {
+        // Deliver this request's events after the response; the cron picks up anything left (ADR-0017).
+        c.executionCtx.waitUntil(
+          container.dispatcher.drain(5).catch((err: unknown) => {
+            logger.log("error", {
+              event: "outbox.drain_failed",
+              error: err instanceof Error ? err.message : String(err),
+            });
+          }),
+        );
+      }
       const environment = container.env.ENVIRONMENT;
       if (environment === "dev" || environment === "test") {
         c.res.headers.set("x-db-calls", String(container.dbCalls()));
