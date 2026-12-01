@@ -2,40 +2,50 @@ import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
 import { SignInScreen } from "../screens/signin/signin-screen.js";
+import { RouteError } from "./app-error.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
 import { RedirectIfSignedIn, RequireAuth, RequireOnboarded } from "./route-guards.js";
 
 export const routes: RouteObject[] = [
   {
-    element: <RedirectIfSignedIn />,
-    children: [{ path: "/signin", element: <SignInScreen /> }],
-  },
-  {
-    element: <RequireAuth />,
+    // One error screen for every route.
+    errorElement: <RouteError />,
     children: [
-      { path: "/onboarding", element: <OnboardingScreen /> },
       {
-        element: <RequireOnboarded />,
+        element: <RedirectIfSignedIn />,
+        children: [{ path: "/signin", element: <SignInScreen /> }],
+      },
+      {
+        element: <RequireAuth />,
         children: [
+          { path: "/onboarding", element: <OnboardingScreen /> },
           {
-            element: <AppShell />,
+            element: <RequireOnboarded />,
             children: [
-              { path: "/dashboard", element: <DashboardScreen /> },
-              { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
-              { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" inShell /> },
-              { path: "/housing", element: <PlaceholderScreen titleKey="housing" inShell /> },
-              { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
-              { path: "/concierge", element: <PlaceholderScreen titleKey="concierge" inShell /> },
-              { path: "/settings", element: <PlaceholderScreen titleKey="settings" inShell /> },
+              {
+                element: <AppShell />,
+                children: [
+                  { path: "/dashboard", element: <DashboardScreen /> },
+                  { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
+                  { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" inShell /> },
+                  { path: "/housing", element: <PlaceholderScreen titleKey="housing" inShell /> },
+                  { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
+                  {
+                    path: "/concierge",
+                    element: <PlaceholderScreen titleKey="concierge" inShell />,
+                  },
+                  { path: "/settings", element: <PlaceholderScreen titleKey="settings" inShell /> },
+                ],
+              },
             ],
           },
         ],
       },
+      { path: "/", element: <Navigate to="/dashboard" replace /> },
+      { path: "*", element: <PlaceholderScreen titleKey="notFound" /> },
     ],
   },
-  { path: "/", element: <Navigate to="/dashboard" replace /> },
-  { path: "*", element: <PlaceholderScreen titleKey="notFound" /> },
 ];
 
 export const router = createBrowserRouter(routes);

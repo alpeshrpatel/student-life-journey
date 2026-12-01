@@ -4,7 +4,7 @@ A relocation companion for students moving to a new city: it turns your route, d
 
 ## Status
 
-Release **R0 (walking skeleton)** is in progress: Google-ready sign-in, onboarding, the dashboard API, the app shell and security headers work locally; hosting, Google credentials and error reporting wait on account setup. The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+Release **R0 (walking skeleton)** is in progress: Google sign-in, onboarding and the dashboard work, preview and production are deployed on Cloudflare, and error tracking is wired up. The remaining items are checks and trials listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 
 ## Quick start
 
@@ -19,7 +19,7 @@ pnpm dev
 
 Open <http://localhost:5173>. The web app (Vite) proxies `/api` to the API Worker on <http://localhost:8787>.
 
-**Signing in locally.** Google sign-in needs your own OAuth client (story S-R0-011). Until then, use the development-only session endpoint: open the browser console on <http://localhost:5173> and run
+**Signing in locally.** With a Google OAuth client in `apps/api/.dev.vars`, use **Continue with Google**. Without one, use the development-only session endpoint: open the browser console on <http://localhost:5173> and run
 
 ```js
 await fetch("/api/test/session", {
@@ -44,11 +44,12 @@ Run from the repository root.
 | `pnpm lint`                               | ESLint over the repository                                                                         |
 | `pnpm format` / `pnpm format:check`       | Prettier write / check                                                                             |
 | `pnpm test`                               | Unit and integration tests in every package (API tests run on the Workers runtime with a local D1) |
+| `pnpm e2e`                                | Browser smoke test (once: `pnpm --filter @slj/web exec playwright install chromium`)               |
 | `pnpm depcruise`                          | Dependency boundary rules                                                                          |
 | `pnpm --filter @slj/api db:migrate:local` | Applies D1 migrations to the local database                                                        |
 | `pnpm --filter @slj/api db:generate`      | Generates a migration from the Drizzle schema                                                      |
 
-CI (`.github/workflows/ci.yml`) runs format, lint, types, boundaries, tests, build, a production dependency audit and a secret scan on every pull request.
+CI (`.github/workflows/ci.yml`) runs format, lint, types, boundaries, tests, build, the browser smoke test, a production dependency audit and a secret scan on every pull request.
 
 ## Repository map
 
@@ -75,14 +76,14 @@ legacy/
 
 ## Environments and deploy
 
-| Environment  | Where                            | State                                                                                                                     |
-| ------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `dev`        | your machine (`pnpm dev`)        | works today                                                                                                               |
-| `test`       | `pnpm test` and CI               | works today                                                                                                               |
-| `preview`    | Cloudflare, per pull request     | not configured: needs the Cloudflare account (S-R0-036), environment config (S-R0-037) and the deploy workflow (S-R0-038) |
-| `production` | Cloudflare, deployed from `main` | not configured: same three stories                                                                                        |
+| Environment  | Where                                      | How it is deployed                                 |
+| ------------ | ------------------------------------------ | -------------------------------------------------- |
+| `dev`        | your machine (`pnpm dev`)                  | not deployed                                       |
+| `test`       | `pnpm test`, `pnpm e2e` and CI             | not deployed                                       |
+| `preview`    | Cloudflare Worker `slj-preview` with D1    | by hand: the **Deploy** workflow, from any branch  |
+| `production` | Cloudflare Worker `slj-production` with D1 | automatically, after CI passes on a push to `main` |
 
-Once S-R0-038 lands, every merge to `main` deploys to production automatically. Nothing deploys today.
+One Worker serves both the web app and the API. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
 
 ## Safety rules
 

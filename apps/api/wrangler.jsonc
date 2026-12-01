@@ -3,6 +3,13 @@
   "name": "slj",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
+  // Workers Logs for every environment (the key is inherited). Only the app's own structured log
+  // lines are kept: Cloudflare's invocation logs record full request URLs, which on the sign-in
+  // callback carry the OAuth code and state.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 },
+  },
   "assets": {
     "directory": "../web/dist",
     "binding": "ASSETS",

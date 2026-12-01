@@ -617,20 +617,20 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-031 | Add CI workflow | 2 | S | S-R0-006, S-R0-016 | DONE* | dbc97ceb18 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-032 | Add dependency boundary checks | 2 | S | S-R0-031 | DONE | d37cd66db5 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-033 | Add commit hooks and commit linting | 1 | XS | S-R0-003 | DONE | 8ca1e1d674 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
-| S-R0-034 | Add Playwright smoke journey | 3 | M | S-R0-015, S-R0-029, S-R0-030 | TODO | — | — |
+| S-R0-034 | Add Playwright smoke journey | 3 | M | S-R0-015, S-R0-029, S-R0-030 | DONE | 9043b5fa89 | https://github.com/alpeshrpatel/student-life-journey/pull/11 |
 | S-R0-035 | Add security headers and CSRF checks | 2 | S | S-R0-013 | DONE | 2e1053821b | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-036 | Create Cloudflare account and databases | HUMAN | S | — | DONE | — | human |
-| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE* | 630f7aa277 | https://github.com/alpeshrpatel/student-life-journey/pull/8 |
+| S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE | 630f7aa277 | https://github.com/alpeshrpatel/student-life-journey/pull/8 |
 | S-R0-038 | Add deploy workflow | 3 | M | S-R0-031, S-R0-037 | DONE* | 8f975f7959 | https://github.com/alpeshrpatel/student-life-journey/pull/10 |
 | S-R0-039 | Create Sentry project | HUMAN | XS | — | DONE | — | human |
-| S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | TODO | — | — |
-| S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE* | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
-| S-R0-042 | Write deploy and rollback runbook | 2 | S | S-R0-038 | TODO | — | — |
-| S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | TODO | — | — |
-| S-R0-044 | Prove Capacitor Google sign-in | 3 | M | S-R0-013, S-R0-038 | TODO | — | — |
-| S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | TODO | — | — |
+| S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | DONE* | 4fe523f679 | https://github.com/alpeshrpatel/student-life-journey/pull/11 |
+| S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
+| S-R0-042 | Write deploy and rollback runbook | 2 | S | S-R0-038 | DONE | 663f691f0a | https://github.com/alpeshrpatel/student-life-journey/pull/11 |
+| S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | BLOCKED | — | — |
+| S-R0-044 | Prove Capacitor Google sign-in | 3 | M | S-R0-013, S-R0-038 | BLOCKED | — | — |
+| S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | WAITING HUMAN | — | — |
 | S-R0-046 | Mark legacy specs as superseded | 1 | XS | S-R0-041 | DONE | b08192c3f8 | https://github.com/alpeshrpatel/student-life-journey/pull/3 |
-| S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | TODO | — | — |
+| S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | BLOCKED | — | — |
 | S-R1-001 | Add Money value object | 1 | S | S-R0-004 | TODO | — | — |
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | TODO | — | — |
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | TODO | — | — |

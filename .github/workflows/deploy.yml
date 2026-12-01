@@ -52,6 +52,8 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
       - name: Build
+        env:
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
         run: GITHUB_SHA="$(git rev-parse HEAD)" pnpm build
       - name: Migrate the database
         env:
