@@ -1096,7 +1096,7 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
 
-## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: pending
+## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/21
 
 ### S-R1-005 — Define task and plan types
 - **Result:** DONE

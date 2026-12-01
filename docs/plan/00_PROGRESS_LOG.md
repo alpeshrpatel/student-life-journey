@@ -638,12 +638,12 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
-| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | — |
-| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | — |
-| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e515f46a02 | — |
-| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 075a6004c8 | — |
-| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | d76b997d11 | — |
-| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | cfb06cf742 | — |
+| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e515f46a02 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 075a6004c8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | d76b997d11 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
+| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | cfb06cf742 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
 | S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | TODO | — | — |
 | S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | TODO | — | — |
 | S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | TODO | — | — |
