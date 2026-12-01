@@ -1,4 +1,4 @@
-import type { DomainMessages } from "./index.js";
+import type { DomainMessages } from "./types.js";
 
 export const en: DomainMessages = {
   "task.before.housing.find.title": "Find and confirm a place to live",
@@ -128,4 +128,6 @@ export const en: DomainMessages = {
     "Your plan for {destination}: {count} steps. Housing comes first — it blocks most of the rest.",
   "plan.summary.secured":
     "Your plan for {destination}: {count} steps, from the days before you fly to your first week.",
+  "plan.lateArrival.tomorrowSuffix": " Do this tomorrow morning — you arrive late.",
+  "plan.lateArrival.summarySuffix": " You arrive late, so tonight is only the essentials.",
 };

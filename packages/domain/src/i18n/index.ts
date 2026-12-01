@@ -1,8 +1,9 @@
 import { en } from "./en.js";
+import type { DomainMessages } from "./types.js";
 
 /** "es" and "zh-Hans" are added by S-R3-033. */
 export type DomainLocale = "en";
-export type DomainMessages = Record<string, string>;
+export type { DomainMessages } from "./types.js";
 
 const CATALOGUES: Record<DomainLocale, DomainMessages> = { en };
 

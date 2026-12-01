@@ -88,3 +88,8 @@ export {
   templateApplies,
 } from "./planning/build-baseline-plan.js";
 export type { BaselinePlanInput } from "./planning/build-baseline-plan.js";
+export {
+  LATE_ARRIVAL_TONIGHT_KEYS,
+  applyLateArrival,
+  isLateArrival,
+} from "./planning/late-arrival.js";
