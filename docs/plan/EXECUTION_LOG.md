@@ -814,3 +814,25 @@ Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit
 - **Deviations:** (1) The job also requires the CI run to be a `push` from this repository: `workflow_run` fires for pull requests too, including a fork's branch named `main`. (2) The commit comes from `git rev-parse HEAD`, not `GITHUB_SHA`, which in `workflow_run` is not necessarily the tested commit. (3) `wrangler rollback` gets `--yes` so it cannot wait for a prompt. (4) Cloudflare secrets are passed only to the migrate, deploy and rollback steps. (5) The preview URL for the smoke check is read from the deploy output (only `PRODUCTION_URL` exists as a variable). (6) Two tests added in `apps/api/test/health.test.ts`.
 - **Follow-ups for the founder:** set the three Worker secrets for preview and production before merging; add the two `workers.dev` callback URLs to the Google client; run AC1 to AC4 after the merge; README "Environments and deploy" and `docs/BOARD.md` are out of date; consider limiting the `production` GitHub environment to `main`, because a manual run can deploy any branch.
 
+
+## Batch 06 — R0 — branch `exec/batch-06-r0` — base `main` — PR: pending
+
+Observability configuration, at the founder's request (no story): commit `70bc9a1216` turns on Workers Logs for all environments with invocation logs off, because those record full URLs including the OAuth callback's code and state. Dry-run passes for preview and production.
+
+### S-R0-034 — Add Playwright smoke journey
+- **Result:** DONE*
+- **When:** 2026-12-01T09:21Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Code commit:** `9043b5fa89` — `test(web): add Playwright smoke journey (S-R0-034)`
+- **Size of change:** 9 files changed, 120 insertions(+), 3 deletions(-); main areas: `apps/web/e2e/`, CI
+- **What changed:**
+  - `pnpm e2e` builds the web app, starts the Worker with a local database and runs two browser tests at 390 px.
+  - CI installs Chromium, runs the tests after the build and uploads the report on failure.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm e2e` | 2 passed |
+  | dashboard route made to throw | journey fails at the heading assertion; 2 pass after restoring |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise`, `pnpm test` | pass |
+- **Acceptance criteria:** AC1 PASS locally — no server started by hand (a clean checkout is shown by CI) · AC2 NOT RUNNABLE LOCALLY — needs the pull request run · AC3 PASS — see above
+- **Deviations:** (1) `dev:e2e` also sets `APP_BASE_URL:http://localhost:8787`; without it the origin check rejects the browser's writes. (2) `apps/web/tsconfig.json` includes `e2e` and `playwright.config.ts` so lint can type-check them. (3) CI runs Playwright through `pnpm --filter @slj/web exec`.
+- **Follow-ups for the founder:** none
