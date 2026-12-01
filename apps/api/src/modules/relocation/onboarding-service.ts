@@ -1,7 +1,7 @@
 import type { Clock, HousingStatus, IsoDate, TransportPref } from "@slj/domain";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
 import type { EventBus } from "../events/event-bus.js";
-import type { PlanService } from "../planning/plan-service.js";
+import { PLAN_LOCALE, type PlanService } from "../planning/plan-service.js";
 import type { OnboardingSnapshotReader, RelocationProfile, RelocationRepository } from "./ports.js";
 
 export interface OnboardingInput {
@@ -14,9 +14,6 @@ export interface OnboardingInput {
   housingBudgetMinor: number | null;
   transportPrefs: TransportPref[];
 }
-
-/** Locale of generated plan text until the user profile table exists (S-R1-022). */
-const PLAN_LOCALE = "en";
 
 export interface OnboardingDeps {
   repo: RelocationRepository;

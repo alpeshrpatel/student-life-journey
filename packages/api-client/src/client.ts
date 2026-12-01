@@ -15,6 +15,8 @@ import {
   type RelocationResponse,
   RelocationResponseSchema,
   type CreateTaskRequestInput,
+  type PlanResponse,
+  PlanResponseSchema,
   type TaskDto,
   type TaskListResponse,
   TaskListResponseSchema,
@@ -61,6 +63,8 @@ export interface ApiClient {
   createTask(body: CreateTaskRequestInput, opts?: { idempotencyKey?: string }): Promise<TaskDto>;
   updateTask(id: string, body: UpdateTaskRequest): Promise<TaskDto>;
   deleteTask(id: string): Promise<void>;
+  getPlan(): Promise<PlanResponse>;
+  regeneratePlan(): Promise<PlanResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -166,5 +170,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     deleteTask: async (id) => {
       await request("DELETE", `/api/v1/tasks/${encodeURIComponent(id)}`, z.undefined());
     },
+    getPlan: () => request("GET", "/api/v1/plan", PlanResponseSchema),
+    regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
   };
 }

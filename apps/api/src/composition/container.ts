@@ -80,7 +80,16 @@ export function buildContainer(
   const planRepo = new DrizzlePlanRepository(db);
   const events = createEventBus(outboxRepo, clock, uuidGenerator);
   const uow = () => createUnitOfWork(db);
-  const plans = new PlanService(taskRepo, planRepo, events, clock, uuidGenerator);
+  const snapshots = new DrizzleOnboardingSnapshotReader(db);
+  const plans = new PlanService({
+    tasks: taskRepo,
+    plans: planRepo,
+    snapshots,
+    events,
+    uow,
+    clock,
+    ids: uuidGenerator,
+  });
   const container: Container = {
     env,
     db,
@@ -104,7 +113,7 @@ export function buildContainer(
     }),
     onboarding: new OnboardingService({
       repo: relocationRepo,
-      snapshots: new DrizzleOnboardingSnapshotReader(db),
+      snapshots,
       plans,
       events,
       uow,
