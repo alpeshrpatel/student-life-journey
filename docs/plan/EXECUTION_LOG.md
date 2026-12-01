@@ -50,6 +50,7 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R1-025 — the story header depends on S-R1-024 and reads files 024 creates, but the tracker row lists only 003 and 004 — either list 024 in the tracker or let 025 create `contracts/src/housing.ts`, the service and the route (the executor did the latter, copying `HousingEvaluationSchema` exactly)
 - S-R1-075 / S-R1-076 — the headers depend on S-R1-068 and S-R1-060, the tracker rows do not; S-R1-076 AC1 expects "$90.00 … $1,250.00" but `formatMoney`, which the story requires, prints "$90 … $1,250" for whole amounts — pick one and align the AC
 - S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
+- S-R1-007 — AC4 asks for "never lower at 3 days than at 20" and section 6 loops days 0–30, but with the S-R1-006 relevance table a BEFORE_ARRIVAL task scores 5 points less on arrival day (14 + 12) than one day before (13 + 18) — test days 1–30 (as the executor did) or raise ARRIVAL_DAY → BEFORE_ARRIVAL relevance to 17 or more
 
 ---
 
@@ -1117,4 +1118,15 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Verification:** domain tests 84 pass; typecheck and lint pass.
 - **Acceptance criteria:** AC1–AC4 PASS — `journey/phase.test.ts` (full 16-cell relevance table)
 - **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-007 — Implement priority specifications
+- **Result:** DONE
+- **When:** 2026-12-01T13:32Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e8bd3f8df3` — `feat(domain): implement priority specifications (S-R1-007)`
+- **Size of change:**  5 files changed, 295 insertions(+)
+- **What changed:** six priority specifications (safety, arrival dependency, deadline, financial impact, housing blocker, phase relevance), `BASE_POINTS`, `scoreTask` with a per-spec breakdown and `rankTasks` (score, then priority, then sort order).
+- **Verification:** domain tests 96 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS for days 1–30 (see deviation)
+- **Deviations:** the AC4 loop runs over days 1–30, not 0–30: on arrival day the S-R1-006 table lowers BEFORE_ARRIVAL relevance from 18 to 12, so the score drops by 5 versus one day earlier. Logged under "Plan issues found". An extra test checks arrival day still beats 20 days out.
 - **Follow-ups for the founder:** none
