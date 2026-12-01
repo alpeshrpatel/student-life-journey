@@ -139,4 +139,8 @@ export const en: DomainMessages = {
   "day.money.title": "Money",
   "day.neighbourhood.title": "Neighbourhood",
   "day.life.title": "Life",
+  "plan.summary.searching":
+    "Your plan for {destination}: {count} steps. Housing comes first — it blocks most of the rest.",
+  "plan.summary.secured":
+    "Your plan for {destination}: {count} steps, from the days before you fly to your first week.",
 };
