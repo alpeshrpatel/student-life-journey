@@ -20,7 +20,7 @@
 ## Status
 - Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
 - R0: 43 of 47 finished (40 `DONE`, 3 `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 `WAITING HUMAN` (S-R0-045). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met
-- R1: 29 of 95 finished. Batch 07 ([PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19), merged): the Housing & cost check screen (S-R1-001 to 004, 025, 065, 066, 068, 069, 075, 076 `DONE*`). Batch 08 ([PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20), draft): the plan and tasks engine, the ranked Dashboard and the Tasks screen (S-R1-005 to 014, 016 to 020, 067, 072, 073). 18 stories cannot start until S-R0-043 is `DONE`
+- R1: 29 of 95 finished. Batch 07 ([PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19), merged): the Housing & cost check screen (S-R1-001 to 004, 025, 065, 066, 068, 069, 075, 076 `DONE*`). Batch 08 ([PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20), merged): the plan and tasks engine, the ranked Dashboard and the Tasks screen (S-R1-005 to 014, 016 to 020, 067, 072, 073). 18 stories cannot start until S-R0-043 is `DONE`
 - R2: 2 of 62 finished: landing page S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`), both `DONE*`, built early at the founder's request
 - Production health answered 200 on 2026-12-01 (version `90d5198`)
 - Per-story detail: `EXECUTION_LOG.md`; counts: `python3 docs/plan/tools/tracker.py summary`
@@ -28,7 +28,9 @@
 ## Next / TODO
 
 ### R1 (current)
-- [ ] Review and merge [PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20) (batch 08: plan, tasks, Dashboard and Tasks screens). Merging applies migrations 0002 to 0004 to `slj-prod` automatically
+- [x] Merge [PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20) (batch 08). The deploy of `4c6849f` succeeded on 2026-12-01, which applies migrations 0002 to 0004 to `slj-prod`; open the live app once to confirm the dashboard and Tasks screen work with your account
+- [ ] Read the task titles and reasons in `packages/domain/src/i18n/en.ts` (S-R1-008 asks for a human read)
+- [ ] Delete the merged branches `exec/batch-08-r1` and `fix/gitleaks-template-keys` on GitHub
 - [ ] Decide whether housing tasks due after arrival should outrank pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task)
 - [ ] S-R1-015 (outbox cron drain) is still TODO; today the outbox drains after each response only
 - [ ] Decide where Housing lives in the mobile bottom tabs (today only reachable from the desktop sidebar or by URL)
@@ -63,6 +65,7 @@
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
 ## Changelog (newest first)
+- 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys (gitleaks 8.24 read them as API keys). PR #21 (the same S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in. PR #20 merged; the deploy succeeded
 - 2026-12-01 — R1 batch 08 (PR #20): task and plan tables, transactional outbox, idempotency keys, onboarding writes the baseline plan, `/api/v1/tasks` and `/api/v1/plan`, ranked dashboard, the Tasks screen and the real Dashboard; PR #19 merged
 - 2026-12-01 — Cloudflare `workers.dev` subdomain changed to `landed`: `APP_BASE_URL`, the landing page's app link and site URL, tests and docs now use `*.landed.workers.dev` (old addresses no longer resolve); the founder adds the new Google OAuth redirect URI
 - 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states (toast, banner, state blocks, query keys) and the `/housing` screen
