@@ -606,14 +606,14 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-020 | Add i18n scaffolding | 1 | S | S-R0-016 | DONE | e68c439b6d | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-021 | Create typed API client package | 2 | S | S-R0-005, S-R0-016 | DONE | c6259e7747 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-022 | Add session provider and route guards | 2 | S | S-R0-014, S-R0-021 | DONE | e48089d8af | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
-| S-R0-023 | Build sign-in screen | 1 | S | S-R0-018, S-R0-020, S-R0-022 | DONE* | 55742ee05a | — |
+| S-R0-023 | Build sign-in screen | 1 | S | S-R0-018, S-R0-020, S-R0-022 | DONE* | 55742ee05a | https://github.com/alpeshrpatel/student-life-journey/pull/9 |
 | S-R0-024 | Add relocation profile table and repository | 2 | M | S-R0-012 | DONE | 318bc24327 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-025 | Add onboarding endpoint | 2 | M | S-R0-004, S-R0-014, S-R0-024 | DONE | 27b122f914 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-026 | Compute first priority in domain | 1 | S | S-R0-004 | DONE | 2158cf0b72 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-027 | Add dashboard endpoint | 2 | S | S-R0-025, S-R0-026 | DONE | 6f40aab319 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-028 | Build app shell with navigation | 2 | M | S-R0-018, S-R0-022 | DONE | 19ee1f7372 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-029 | Build minimal onboarding wizard | 2 | M | S-R0-019, S-R0-022, S-R0-025 | DONE | 6086667f46 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
-| S-R0-030 | Build dashboard hero with priority | 2 | S | S-R0-027, S-R0-028 | DONE | 634c1fcab5 | — |
+| S-R0-030 | Build dashboard hero with priority | 2 | S | S-R0-027, S-R0-028 | DONE | 634c1fcab5 | https://github.com/alpeshrpatel/student-life-journey/pull/9 |
 | S-R0-031 | Add CI workflow | 2 | S | S-R0-006, S-R0-016 | DONE* | dbc97ceb18 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-032 | Add dependency boundary checks | 2 | S | S-R0-031 | DONE | d37cd66db5 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |
 | S-R0-033 | Add commit hooks and commit linting | 1 | XS | S-R0-003 | DONE | 8ca1e1d674 | https://github.com/alpeshrpatel/student-life-journey/pull/2 |

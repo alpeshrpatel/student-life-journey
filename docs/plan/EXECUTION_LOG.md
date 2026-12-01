@@ -738,7 +738,7 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Deviations:** Done ahead of its dependency S-R0-041 (README), which waits on deploy (S-R0-038). The banners do not reference the README, so nothing is lost. In the long vision document a blank line was added after the banner so the `##` subtitle stays a separate block.
 - **Follow-ups for the founder:** none
 
-## Batch 04 — R0 — branch `exec/batch-04-r0` — base `main` — PR: pending
+## Batch 04 — R0 — branch `exec/batch-04-r0` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/9
 
 Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit hash; the row was completed with `tracker.py` (commit `630f7aa277`, PR #8, already merged). (2) The founder's untracked `CLAUDE.md` was left untouched and never staged. (3) `PROGRESS_LOG.md` was updated because the repository's `CLAUDE.md` requires it; `docs/BOARD.md` was not touched.
 
