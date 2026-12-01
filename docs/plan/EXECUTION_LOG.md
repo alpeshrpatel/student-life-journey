@@ -1281,3 +1281,24 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Notes:** `/tasks` replaces the placeholder. `useTasks` fetches every task once; the screen filters in memory (To do = OPEN, Completed = DONE, DISMISSED hidden). Header h1 + "{open} open · {done} done" + Add task (aria-expanded, focus moves into the form and back to the button on close). `AddTaskForm`: sr-only label "New task", placeholder, 3–80 chars via zod, `useCreateTask` with a per-attempt Idempotency-Key, toast "Task added", inline failure and 429 limit copy. Groups per plan phase with h2 + count; phases after the journey's focus phase start collapsed behind "Show n tasks". Rows use `useSetTaskStatus`.
 - **Tests:** `tasks-screen.test.tsx` — 8 tests (AC1–AC6, 429 message, empty states per filter). Web 268 pass; gates clean.
 - **Deviations:** (1) `isRateLimited` lives in `use-create-task.ts` because screens may not import `@slj/api-client` (depcruise `screens-use-hooks`). (2) Group headings add a screen-reader-only ", " before the count so they read "Before arrival, 2". (3) The add-form title rule is a local zod schema mirroring `CreateTaskRequestSchema`'s title with copy keys for the messages.
+
+## Batch 09 — R1 — branch `exec/batch-09-r1` — base `main` — PR: pending
+
+### S-R1-015 — Add cron outbox dispatcher
+- **Result:** DONE*
+- **When:** 2026-12-01T23:41Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-09-r1`
+- **Code commit:** `c7c962dc97` — `feat(api): add cron outbox dispatcher (S-R1-015)`
+- **Size of change:** 9 files changed, 240 insertions(+), 12 deletions(-); main areas: `apps/api/src/cron/`, `apps/api/src/infra/db/repositories/outbox-repository.ts`, `apps/api/wrangler.jsonc`
+- **What changed:**
+  - `handleScheduled` exported from the Worker (inside the Sentry wrapper): the minute cron releases stuck `PROCESSING` rows (older than 10 min) and drains 10 events; the 03:00 cron runs `runDailyMaintenance` (deletes `DONE` outbox rows older than 7 days)
+  - `OutboxRepository` gained `releaseStuck` and `deleteDoneBefore`; `claim` now takes `now` and records it in `processed_at` so stuck rows can be told from fresh ones; `retryAt` clears it
+  - `triggers.crons` added at top level and in `env.production` (there is no `env.preview` since ADR-0028); `outbox` added to the container; Worker types regenerated
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm typecheck` / `pnpm lint` / `pnpm depcruise` | pass |
+  | `pnpm test` | pass (api 181, web 268, domain 124, contracts 7, api-client 15) |
+  | `wrangler deploy --dry-run --env production` | passes, but this Wrangler version does not print cron triggers |
+- **Acceptance criteria:** AC1 PASS — `scheduled.test.ts` "minute cron processes a pending event" · AC2 PASS — stuck-for-11-minutes test · AC3 PASS — daily cron deletes only the 8-day-old row · AC4 PASS — 2-minute-old `PROCESSING` row untouched · dry-run "lists both cron triggers" NOT RUNNABLE LOCALLY — output does not show triggers; the live cron firing needs a deploy
+- **Deviations:** (1) Log lines use `event: "cron"` instead of `msg: "cron"` because `LogFields` requires `event`. (2) `claim(id, now)` signature and `processed_at` set on claim, because the table has no other claim timestamp (no migration needed). (3) Tests use real-time-relative rows rather than a fixed clock, as `handleScheduled`'s signature takes no clock.
+- **Follow-ups for the founder:** after the next deploy, confirm both triggers under Workers → slj-production → Settings → Triggers

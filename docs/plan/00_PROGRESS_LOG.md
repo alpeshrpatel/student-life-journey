@@ -648,7 +648,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | DONE | 6ea512ede2 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | DONE | fd358ca509 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | DONE | e75b654aac | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
-| S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | TODO | — | — |
+| S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | DONE* | c7c962dc97 | — |
 | S-R1-016 | Add idempotency middleware | 2 | S | S-R1-013 | DONE | b8088b0f5a | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | DONE | b7952ab72e | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | DONE | b9662fe61f | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
