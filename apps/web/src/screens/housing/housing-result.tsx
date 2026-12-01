@@ -101,7 +101,7 @@ export const HousingResult = forwardRef<HTMLHeadingElement, HousingResultProps>(
 
     return (
       <div className="flex flex-col gap-6">
-        <h2 ref={headingRef} tabIndex={-1} className="text-title font-extrabold">
+        <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-20 text-title font-extrabold">
           {t("result.heading")}
         </h2>
         <span className="sr-only" role="status">
