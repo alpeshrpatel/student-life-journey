@@ -1187,3 +1187,22 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — dated tasks test · AC2 PASS — determinism test · AC3 PASS — SECURED test · AC4 PASS — WALKING-only test · AC5 PASS — arrivalTime changes the key
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R1-010 — Add late-arrival plan rules
+- **Result:** DONE
+- **When:** 2026-12-01T22:29Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `cfb06cf742` — `feat(domain): add late-arrival plan rules (S-R1-010)`
+- **Size of change:** 8 files changed, 140 insertions(+), 12 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
+- **What changed:**
+  - Added `isLateArrival`, `LATE_ARRIVAL_TONIGHT_KEYS` and `applyLateArrival`; `buildBaselinePlan` calls it last. Keys, phases and `sortOrder` are unchanged.
+  - Added the two `plan.lateArrival.*` English messages.
+  - Moved `BaselinePlanInput` to `planning/baseline-plan-input.ts` (still re-exported from `build-baseline-plan.ts` and the package index) and `DomainMessages` to `i18n/types.ts` to remove two import cycles.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (156 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` / `pnpm depcruise` | pass |
+  | `pnpm test` | pass on rerun; the first run had one timeout in `apps/api/test/security.test.ts` (AC1, 20 s) under load, unrelated and passing alone |
+- **Acceptance criteria:** AC1 PASS — pharmacy and grocery due 2026-11-17, six tonight tasks due 2026-11-16 · AC2 PASS — food and water CRITICAL, summary suffix · AC3 PASS — 15:40 and null unchanged · AC4 PASS — keys, phases, sortOrder equal
+- **Deviations:** the `BaselinePlanInput` interface lives in its own file (the story put it in `build-baseline-plan.ts`) because `no-circular` failed otherwise; the `i18n/types.ts` split also repairs a cycle introduced by S-R1-008, which I should have caught when I ran its gates (I skipped `pnpm depcruise` then)
+- **Follow-ups for the founder:** none
