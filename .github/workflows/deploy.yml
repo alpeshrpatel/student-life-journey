@@ -87,7 +87,7 @@ jobs:
           fi
           # One attempt and five retries, five seconds apart.
           for attempt in 1 2 3 4 5 6; do
-            if curl -fsS --max-time 10 "$url/api/v1/health" | grep -q '"status":"ok"'; then
+            if curl -fsS --max-time 10 "$url/api/v1/does-not-exist" | grep -q '"status":"ok"'; then
               echo "Healthy after attempt $attempt"
               exit 0
             fi
