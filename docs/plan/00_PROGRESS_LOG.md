@@ -651,7 +651,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | TODO | — | — |
 | S-R1-016 | Add idempotency middleware | 2 | S | S-R1-013 | DONE | b8088b0f5a | — |
 | S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | DONE | b7952ab72e | — |
-| S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | IN PROGRESS | — | — |
+| S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | DONE | b9662fe61f | — |
 | S-R1-019 | Add plan API | 2 | S | S-R1-017, S-R1-018 | TODO | — | — |
 | S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | TODO | — | — |
 | S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | TODO | — | — |
