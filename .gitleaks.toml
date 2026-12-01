@@ -1,0 +1,12 @@
+title = "Student Life Journey gitleaks config"
+
+[extend]
+useDefault = true
+
+# Baseline plan template keys (packages/domain/src/planning/templates.ts) look like
+# generic API keys to the entropy rule, for example "day0.food_and_water". They are public,
+# stable identifiers, not secrets. Only strings of exactly that shape are ignored.
+[[allowlists]]
+description = "Baseline plan template keys"
+regexTarget = "match"
+regexes = ['''(before|day0|week\.d[1-7]|ongoing)\.[a-z0-9_]+(\.[a-z0-9_]+)*''']
