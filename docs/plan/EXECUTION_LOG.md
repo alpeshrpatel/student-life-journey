@@ -35,6 +35,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - S-R0-025 / S-R0-027 — Better Auth's default session lookup costs 2 database calls (session, then user), so `/me` with `onboarded` (S-R0-014 AC4, ≤ 2) and the dashboard (S-R0-027 AC4, ≤ 2) cannot meet their budgets — add `advanced.database.joins: true` to the S-R0-013 `createAuth` block (applied by the executor in S-R0-027; the S-R0-025 commit briefly raised the me test to 3, restored to 2 in S-R0-027)
 - S-R0-013 — Better Auth turns origin checks off under a test runner (`isTest()`), so AC4 is untestable as written — add `advanced.disableOriginCheck: false` to the story's `createAuth` block (applied by the executor)
 - S-R0-023 — `signIn.social` without `errorCallbackURL` sends failed Google callbacks to `/api/auth/error`, not back to the screen — add `errorCallbackURL: "/signin"` to the story (applied by the executor)
+- S-R0-030 — the story has the screen check for `ONBOARDING_REQUIRED`, but `screens-use-hooks` forbids a screen importing the API client; it also omits the older tests that expect placeholder headings — place the check in the hook and list those tests (applied by the executor)
 
 ---
 
@@ -738,6 +739,8 @@ The "PR: pending" part is replaced by the pull request link when the PR is opene
 - **Follow-ups for the founder:** none
 
 ## Batch 04 — R0 — branch `exec/batch-04-r0` — base `main` — PR: pending
+
+Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit hash; the row was completed with `tracker.py` (commit `630f7aa277`, PR #8, already merged). (2) The founder's untracked `CLAUDE.md` was left untouched and never staged. (3) `PROGRESS_LOG.md` was updated because the repository's `CLAUDE.md` requires it; `docs/BOARD.md` was not touched.
 
 ### S-R0-023 — Build sign-in screen
 - **Result:** DONE*
