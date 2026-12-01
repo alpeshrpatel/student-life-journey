@@ -63,3 +63,5 @@ export {
   riskWarning,
 } from "./housing/risk-checklist.js";
 export type { HousingEvaluation, RiskKey } from "./housing/risk-checklist.js";
+export { JourneyPhaseSchema, currentDayIndex, journeyPhaseFor } from "./journey/phase.js";
+export type { JourneyPhase, JourneyPhaseState } from "./journey/phase.js";
