@@ -971,3 +971,15 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS — "sums monthly fields in order" · AC2 PASS — "sums move-in with first month rent" · AC3 PASS — "schema rejects fractions and negatives"
 - **Deviations:** none. The legacy "deposit assumed at one month of rent" default is not ported (not in the story).
 - **Follow-ups for the founder:** none
+
+### S-R1-003 — Add affordability verdict rules
+- **Result:** DONE
+- **When:** 2026-12-01T13:11Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ba385ae467` — `feat(domain): add affordability verdict rules (S-R1-003)`
+- **Size of change:**  4 files changed, 199 insertions(+)
+- **What changed:**
+  - `assessAffordability`: verdict COMPATIBLE / TIGHT (≤110%) / OVER / UNKNOWN from the housing budget only, `budgetUsedPct`, `overByMinor` and the five cost flags in table order.
+- **Verification:** `pnpm --filter @slj/domain test` pass (10 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "COMPATIBLE at exactly the budget" · AC2 PASS — "TIGHT at exactly 110%…" · AC3 PASS — "UNKNOWN without a housing budget" · AC4 PASS — "never falls back to the monthly budget"
+- **Deviations:** none
+- **Follow-ups for the founder:** none

@@ -636,7 +636,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | BLOCKED | — | — |
 | S-R1-001 | Add Money value object | 1 | S | S-R0-004 | DONE | d494d38629 | — |
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | — |
-| S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | TODO | — | — |
+| S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | — |
 | S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | TODO | — | — |
 | S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | TODO | — | — |
 | S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | TODO | — | — |
