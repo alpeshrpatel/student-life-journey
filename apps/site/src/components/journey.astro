@@ -1,5 +1,5 @@
 ---
-import { landing } from "../content/landing.js";
+import { features, landing } from "../content/landing.js";
 import Scene from "./scene.astro";
 
 const { journey } = landing;
@@ -7,7 +7,13 @@ const { journey } = landing;
 
 <Scene id="journey">
   <div class="journey">
-    <h2 id="journey-title">{journey.title}</h2>
+    <div class="journey__intro">
+      <div class="heading-row">
+        <h2 id="journey-title">{journey.title}</h2>
+        {!features.plan && <span class="tag">{landing.comingSoon}</span>}
+      </div>
+      <p class="muted">{features.plan ? journey.lead : journey.soonLead}</p>
+    </div>
     <div class="journey__phases">
       {journey.phases.map((phase) => (
         <div class="journey__phase">
@@ -30,6 +36,13 @@ const { journey } = landing;
     gap: 40px;
   }
 
+  .journey__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: var(--text-lead);
+  }
+
   .journey__phases {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -46,8 +59,21 @@ const { journey } = landing;
   }
 
   .journey__phase li {
+    position: relative;
     padding-block: 12px;
+    padding-left: 20px;
     border-top: 1px solid var(--color-rule);
+  }
+
+  /* A stop for each item, echoing the route. */
+  .journey__phase li::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 4px);
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--color-accent);
   }
 
   @media (max-width: 719px) {

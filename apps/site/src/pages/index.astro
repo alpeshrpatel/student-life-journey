@@ -8,17 +8,14 @@ import Steps from "../components/steps.astro";
 import WorkedExample from "../components/worked-example.astro";
 import { landing, sections } from "../content/landing.js";
 import Base from "../layouts/base.astro";
-
-// Lets a developer see the sections that wait for app features. Never set on a deploy.
-const preview = import.meta.env.PUBLIC_PREVIEW_UPCOMING === "1";
 ---
 
 <Base title={landing.meta.title} description={landing.meta.description} canonicalPath="/">
   {sections.openingAnimation && <OpeningAnimation />}
   <Hero />
   <Steps />
-  {(sections.journey || preview) && <Journey />}
-  {(sections.realCost || preview) && <WorkedExample />}
+  <Journey />
+  <WorkedExample />
   <Boundaries />
   <StartCta />
 </Base>

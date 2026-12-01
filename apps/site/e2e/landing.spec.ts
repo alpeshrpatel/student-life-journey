@@ -1,7 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
 const SIZES = [
+  { name: "phone-320", width: 320, height: 640 },
   { name: "phone-360", width: 360, height: 800 },
   { name: "phone-390", width: 390, height: 844 },
   { name: "tablet-768", width: 768, height: 1024 },
@@ -20,6 +21,8 @@ for (const size of SIZES) {
     });
     page.on("request", (request) => hosts.add(new URL(request.url()).host));
 
+    // Checked standing still, so every section is in its finished state. Motion is tested below.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
 
@@ -59,6 +62,128 @@ for (const slot of [
     expect(Math.round(box?.height ?? 0)).toBe(slot.height);
   });
 }
+
+test("with reduced motion nothing animates and nothing is hidden", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  const faded = await page.evaluate(
+    () =>
+      [...document.querySelectorAll("main *")].filter((el) => getComputedStyle(el).opacity !== "1")
+        .length,
+  );
+  expect(faded).toBe(0);
+});
+
+/** How far along each animation on the page is, from 0 to 1. */
+function animationProgress(): { name: string; progress: number }[] {
+  return document.getAnimations().map((animation) => {
+    const effect = animation.effect as KeyframeEffect;
+    const target = effect.target!;
+    return {
+      name: `${(animation as CSSAnimation).animationName} on ${target.className}${effect.pseudoElement ?? ""}`,
+      progress: effect.getComputedTiming().progress ?? 0,
+    };
+  });
+}
+
+// A tall screen matters: the page runs out of scroll before the last elements travel far.
+for (const size of [
+  { width: 390, height: 844 },
+  { width: 1280, height: 800 },
+  { width: 1280, height: 1400 },
+]) {
+  test(`scrolling plays the page and finishes it at ${size.width} × ${size.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size);
+    await page.goto("/");
+
+    // At the top, some of the page has still to play.
+    const atTop = await page.evaluate(animationProgress);
+    expect(atTop.length).toBeGreaterThan(30);
+    expect(atTop.filter((a) => a.progress < 1).length).toBeGreaterThan(10);
+
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    // At the bottom, every animation has reached its end.
+    await expect
+      .poll(async () => (await page.evaluate(animationProgress)).filter((a) => a.progress < 0.999))
+      .toEqual([]);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+/** The colour of one screen pixel, as `r,g,b`. */
+async function pixel(page: Page, x: number, y: number): Promise<string> {
+  const shot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
+  return page.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const context = document.createElement("canvas").getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    return context.getImageData(0, 0, 1, 1).data.slice(0, 3).join(",");
+  }, shot.toString("base64"));
+}
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`the route is teal all the way to the destination (motion: ${motion})`, async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto("/");
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const action = (await page.locator("[data-destination]").boundingBox())!;
+    const rail = (await page.locator("[data-route]").last().boundingBox())!;
+    const x = Math.floor(rail.x + rail.width / 2);
+    // Just above the marker (last scene), and in the scene before it.
+    for (const above of [60, 160, 320]) {
+      const y = Math.floor(action.y + action.height / 2 - above);
+      await expect.poll(() => pixel(page, x, y), `${above} px above`).toBe("34,106,102");
+    }
+  });
+}
+
+test("a traveller rides the end of the route while scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  // Positions before the last scene, where the destination marker takes over.
+  for (const y of [900, 1400, 1900]) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    // Exactly one traveller shows, on the line 85% of the way down the screen.
+    await expect
+      .poll(async () => {
+        const visible = await page.evaluate(() =>
+          [...document.querySelectorAll(".scene__tip")].flatMap((tip) => {
+            const style = getComputedStyle(tip, "::after");
+            return style.opacity === "1"
+              ? [tip.getBoundingClientRect().top + parseFloat(style.top)]
+              : [];
+          }),
+        );
+        return visible.map((at) => Math.abs(at - 800 * 0.85) < 8);
+      }, `scrolled to ${y}`)
+      .toEqual([true]);
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const shown = await page.evaluate(
+    () =>
+      [...document.querySelectorAll(".scene__tip")].filter(
+        (tip) => getComputedStyle(tip, "::after").opacity !== "0",
+      ).length,
+  );
+  expect(shown).toBe(0);
+});
+
+test("the header stays on screen while scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(page.getByRole("link", { name: "Open the app" })).toBeInViewport();
+});
 
 test("the example countdown reads as one sentence", async ({ page }) => {
   await page.goto("/");

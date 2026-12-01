@@ -21,6 +21,8 @@ html {
   background: var(--color-ground);
   color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
+  /* Focused and linked content is not hidden under the sticky header. */
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -94,7 +96,7 @@ a:hover {
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 1;
+  z-index: 20;
   padding: 12px 16px;
   background: var(--color-ground);
 }
@@ -109,6 +111,22 @@ a:hover {
   color: var(--color-ink-secondary);
 }
 
+.heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
 /* Link buttons: one solid accent element per screen. */
 .button,
 .button-outline {
@@ -121,7 +139,24 @@ a:hover {
   font-weight: 800;
   font-size: 1.0625rem;
   text-decoration: none;
-  transition: background-color var(--duration-fast, 120ms);
+  transition:
+    background-color var(--duration-fast, 120ms),
+    translate var(--duration-fast, 120ms),
+    box-shadow var(--duration-fast, 120ms);
+}
+
+/* Pointer feedback: the button lifts, then settles when pressed. */
+@media (hover: hover) {
+  .button:hover {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.button:active,
+.button-outline:active {
+  translate: 0 1px;
+  box-shadow: none;
 }
 
 .button {

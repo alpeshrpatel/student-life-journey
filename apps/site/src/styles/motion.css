@@ -1,0 +1,420 @@
+/*
+ * All motion below the opening animation, in one place. CSS only.
+ *
+ * Rule: the un-animated styles are the finished page. Everything here applies only when the visitor
+ * accepts motion, so reduced motion and older browsers get the complete page, standing still.
+ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 56px;
+  }
+}
+
+/* A heading uncovers from left to right while it rises. */
+@keyframes unveil {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: 0 40px;
+  }
+  to {
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+
+/* A tinted scene opens out to the full width. */
+@keyframes open-band {
+  from {
+    clip-path: inset(0 3% round var(--radius-lg));
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@keyframes ride {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  0.5%,
+  99.5% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes lag {
+  to {
+    translate: 0 48px;
+  }
+}
+
+@keyframes lead {
+  to {
+    translate: 0 -56px;
+  }
+}
+
+@keyframes from-left {
+  from {
+    opacity: 0;
+    translate: -64px 24px;
+    rotate: -3deg;
+  }
+}
+
+@keyframes from-right {
+  from {
+    opacity: 0;
+    translate: 64px 24px;
+    rotate: 3deg;
+  }
+}
+
+@keyframes from-below {
+  from {
+    opacity: 0;
+    translate: 0 80px;
+    scale: 0.92;
+  }
+}
+
+/* A number rolls up into view. */
+@keyframes roll-up {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 100%;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes sweep {
+  from {
+    background-size: 0% 40%;
+  }
+}
+
+@keyframes approach {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fill-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reach-stop {
+  from {
+    background-color: var(--color-track);
+    scale: 0.5;
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes route-arrives {
+  from {
+    translate: 0 -280px;
+  }
+}
+
+@keyframes destination {
+  from {
+    scale: 0.3;
+    box-shadow: 0 0 0 0 var(--color-urgent);
+  }
+  60% {
+    box-shadow: 0 0 0 10px var(--color-urgent-tint-strong);
+  }
+  to {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+/* ---------- Once, on load: the example plan fills in, below the opening animation. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .example__count {
+    animation: rise var(--duration-slow, 400ms) var(--ease-standard, ease-out) 200ms backwards;
+  }
+
+  .example__priority {
+    animation: slide-in var(--duration-slow, 400ms) var(--ease-standard, ease-out) 500ms backwards;
+  }
+}
+
+/* The total keeps a highlight; it sweeps in when motion is on. */
+.cost__row--total dd {
+  background: linear-gradient(var(--color-selected), var(--color-selected)) left 85% / 100% 40%
+    no-repeat;
+}
+
+/* ---------- Linked to scrolling: it moves only as far as the visitor scrolls. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .header::after,
+    .scene--surface,
+    .scene__fill,
+    .scene__tip::after,
+    .scene__rail::after,
+    .scene h2,
+    .journey__intro p,
+    .cost__text > p,
+    .steps__list li,
+    .steps__list li::before,
+    .steps__number,
+    .journey__phase,
+    .journey__phase li,
+    .journey__phase li::before,
+    .cost__card,
+    .cost__row,
+    .cost__row--total::before,
+    .cost__row--total dd,
+    .boundaries__list,
+    .boundaries__list::before,
+    .start__action .button,
+    .start__action::before,
+    .start__action::after {
+      animation-duration: 1ms; /* Replaced by the scroll range; Firefox needs a value. */
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+
+    /* The page progress bar under the header. */
+    .header::after {
+      animation-name: fill-bar;
+      animation-timeline: scroll(root);
+    }
+
+    /* The route: it fills down to a line 85% of the way down the screen. */
+    .scene__fill {
+      animation-name: draw-y;
+      animation-timeline: view(block 85% 15%);
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scene__tip {
+      view-timeline-name: --leg;
+      view-timeline-inset: 85% 15%;
+    }
+
+    .scene__tip::after {
+      animation-name: ride;
+      animation-timeline: --leg;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scene__rail::after {
+      animation-name: reach-stop;
+      animation-timeline: view(block 85% 15%);
+      animation-range: cover 0% cover 100%;
+    }
+
+    .scene--surface {
+      animation-name: open-band;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* Headings and their text. */
+    .scene:not(.scene--start, .scene--end) h2 {
+      animation-name: unveil;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .journey__intro p,
+    .cost__text > p {
+      animation-name: rise;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+
+    /* Three answers: each arrives in turn, draws its rule, then rolls up its number. */
+    .steps__list li {
+      animation-name: rise;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+
+    .steps__list li:nth-child(2) {
+      animation-range: entry 40% cover 27%;
+    }
+
+    .steps__list li:nth-child(3) {
+      animation-range: entry 80% cover 32%;
+    }
+
+    .steps__list li::before,
+    .boundaries__list::before {
+      transform-origin: left;
+      animation-name: draw-x;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .steps__number {
+      animation-name: roll-up;
+      animation-timeline: view();
+      animation-range: entry 60% cover 30%;
+    }
+
+    /* The journey: the three phases fan in, then their items tick into place. */
+    .journey__phase {
+      animation-name: from-left;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .journey__phase:nth-child(2) {
+      animation-name: from-below;
+      animation-range: entry 20% cover 27%;
+    }
+
+    .journey__phase:nth-child(3) {
+      animation-name: from-right;
+      animation-range: entry 40% cover 30%;
+    }
+
+    .journey__phase li {
+      animation-name: slide-in;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .journey__phase li::before {
+      animation-name: grow-in;
+      animation-timeline: view();
+      animation-range: entry 100% cover 32%;
+    }
+
+    /* The real cost: the card comes forward, the rows add up, and the total comes last. */
+    .cost__card {
+      animation-name: from-below;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .cost__row {
+      animation-name: slide-in;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .cost__row--total::before {
+      transform-origin: left;
+      animation-name: draw-x;
+      animation-timeline: view();
+      animation-range: entry 100% cover 28%;
+    }
+
+    .cost__row--total dd {
+      animation-name: grow-in, sweep;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 100% cover 30%,
+        cover 24% cover 40%;
+    }
+
+    /* The limits close in from both sides. */
+    .boundaries__list {
+      animation-name: from-left;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .boundaries__list:nth-child(2) {
+      animation-name: from-right;
+    }
+
+    /* Arrival. Ranges end as the button comes fully into view: the page may stop scrolling there. */
+    .start h2 {
+      transform-origin: left center;
+      animation-name: approach;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    .start__action {
+      view-timeline-name: --arrival;
+    }
+
+    .start__action .button {
+      animation-name: rise;
+      animation-timeline: --arrival;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .start__action::before {
+      animation-name: route-arrives;
+      animation-timeline: --arrival;
+      animation-range: entry 0% entry 80%;
+    }
+
+    .start__action::after {
+      animation-name: destination;
+      animation-timeline: --arrival;
+      animation-range: entry 60% contain 8%;
+    }
+  }
+
+  /* Side by side only: the hero's two halves leave at different speeds. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 900px) {
+      .scene--start {
+        view-timeline-name: --hero;
+      }
+
+      .hero__text,
+      .example {
+        animation-duration: 1ms;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+
+      .hero__text {
+        animation-name: lag;
+      }
+
+      .example {
+        animation-name: lead;
+      }
+    }
+  }
+}

@@ -18,7 +18,10 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
   aria-labelledby={`${id}-title`}
 >
   <div class="wrap scene__inner">
-    <div class="scene__rail" data-route aria-hidden="true"></div>
+    <div class="scene__rail" data-route aria-hidden="true">
+      <span class="scene__fill"></span>
+      <span class="scene__tip"></span>
+    </div>
     <div class="scene__body">
       <slot />
     </div>
@@ -28,9 +31,11 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
 <style>
   .scene {
     /* Distance from the top of the scene to the stop on the line. */
-    --pad: 64px;
+    --pad: clamp(56px, 5.5vw, 72px);
     --stop: calc(var(--pad) + 14px);
-    overflow: hidden;
+    /* `clip`, not `hidden`: `hidden` would make each scene its own scroll area and stop the
+       scroll-linked motion. */
+    overflow: clip;
   }
 
   .scene--surface {
@@ -47,15 +52,50 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
     position: relative;
   }
 
-  /* The line. */
-  .scene__rail::before {
-    content: "";
+  /* The line: a pale track, covered by the travelled part, which grows as the page scrolls. */
+  .scene__rail::before,
+  .scene__fill {
     position: absolute;
     top: 0;
     bottom: 0;
     left: calc(50% - var(--line) / 2);
     width: var(--line);
+  }
+
+  .scene__rail::before {
+    content: "";
+    background: var(--color-track);
+  }
+
+  .scene__fill {
+    transform-origin: top;
     background: var(--color-accent);
+  }
+
+  /* The traveller: rides the end of the line while this leg fills. Invisible standing still. */
+  .scene__tip {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+  }
+
+  .scene__tip::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    background: var(--color-accent);
+    box-shadow:
+      0 0 0 3px var(--color-ground),
+      0 0 0 7px var(--color-selected),
+      var(--shadow-md);
+    opacity: 0;
+    rotate: 45deg;
   }
 
   /* The stop. */
@@ -69,7 +109,9 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
     background: var(--color-accent);
   }
 
-  .scene--start .scene__rail::before {
+  .scene--start .scene__rail::before,
+  .scene--start .scene__fill,
+  .scene--start .scene__tip {
     top: var(--stop);
   }
 
@@ -79,6 +121,11 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
     content: none;
   }
 
+  .scene--end .scene__fill,
+  .scene--end .scene__tip {
+    display: none;
+  }
+
   .scene__body {
     min-width: 0;
     padding-block: var(--pad);
@@ -86,7 +133,7 @@ const { id, route = "middle", tone = "ground" } = Astro.props;
 
   @media (max-width: 719px) {
     .scene {
-      --pad: 40px;
+      --pad: 44px;
       --stop: calc(var(--pad) + 6px);
     }
   }
