@@ -943,3 +943,19 @@ Built ahead of R2 at the founder's request; S-R2-056 no longer depends on S-R2-0
 - **Live:** the page was published after PR #13 (`DEPLOY_SITE` `true`). Headers and the 404 page checked on the live address, which meets S-R2-056 AC2 apart from the preview-only header; AC3 still needs the domain.
 - **Found and fixed:** the destination marker did not finish on tall screens; the pale track covered the arriving route in the last scene. Both now have browser tests.
 - **Not verified:** Safari and Firefox.
+
+## Batch 07 — R1 — branch `claude/project-thread-alhquk` — base `main` — PR: pending
+
+Founder asked to work on release 2 (read as R1) with user-visible features first. This batch takes the shortest path to a working screen: housing maths, the evaluate endpoint and the evaluate form (S-R1-001 to 004, 025, 065, 066, 075).
+
+### S-R1-001 — Add Money value object
+- **Result:** DONE
+- **When:** 2026-12-01T13:10Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `d494d38629` — `feat(domain): add Money value object (S-R1-001)`
+- **Size of change:**  3 files changed, 181 insertions(+)
+- **What changed:**
+  - `packages/domain/src/money/money.ts`: integer minor-unit Money with `money`, `addMoney`, `sumMinor`, `scaleMinor`, `percentOf`, `minorUnitDigits`, `toMinor`, `toMajor`; exported from the package index.
+- **Verification:** `pnpm --filter @slj/domain test` pass (7 new tests); `pnpm typecheck`, `eslint packages/domain` pass.
+- **Acceptance criteria:** AC1 PASS — "converts major to minor…" · AC2 PASS — "percentOf rounds and guards zero" · AC3 PASS — "rejects mixed currencies" · AC4 PASS — "rejects non-integers and bad currency codes"
+- **Deviations:** `scaleMinor` also throws on a zero denominator (not specified).
+- **Follow-ups for the founder:** none
