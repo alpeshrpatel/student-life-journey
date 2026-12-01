@@ -1231,3 +1231,12 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Notes:** Contracts `TaskSchema`, `TaskListResponseSchema`, `TaskListQuerySchema`, `CreateTaskRequestSchema`, `UpdateTaskRequestSchema` copied from the story. `TaskService` (list, create, update, remove) with ownership in every WHERE, 404 on zero rows, `TaskStatusChanged` published in the same unit of work only when the status actually changes (repeat DONE returns the same state). Routes GET/POST/PATCH/DELETE `/api/v1/tasks`; POST is behind `idempotent()`. Client gains `listTasks`, `createTask` (optional idempotencyKey), `updateTask`, `deleteTask`.
 - **Tests:** `apps/api/test/tasks.test.ts` — 9 tests (AC1–AC6, rename/delete own task, validation, phase from journey, ONBOARDING_REQUIRED). Whole workspace: domain 132, contracts 7, api-client 15, web 237, api 165 pass; gates clean.
 - **Note on AC6:** every route is ≤ 3 DB calls without an `Idempotency-Key`. A POST with a key adds the key lookup and the save (5 calls on a first request, 2 on a replay); the test asserts AC6 on a plain POST.
+
+### S-R1-019 — Add plan API
+- **Result:** DONE
+- **When:** 2026-12-01T14:06Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `30cb33b879` — `feat(api): add plan API (S-R1-019)`
+- **Size of change:**  10 files changed, 374 insertions(+), 27 deletions(-)
+- **Notes:** `PlanResponseSchema` copied from the story. `PlanService.get` (one read batch; a profile with no plan gets a baseline plan with trigger onboarding once) and `.regenerate` (trigger manual, always a new version and enhancement request; responds from in-memory state, no re-read). `stageBaseline` now also returns `summary` and the applied task list. Routes `GET /api/v1/plan` and `POST /api/v1/plan/regenerate`; client `getPlan`, `regeneratePlan`.
+- **Tests:** `apps/api/test/plan.test.ts` — 6 tests (AC1–AC5, late-arrival flag, R0 user without a plan). API 24 files / 171 tests; gates clean.
+- **Deviation:** `PlanService` now takes a deps object (snapshot reader and unit-of-work factory added); `PLAN_LOCALE` moved from the onboarding service into `plan-service.ts`.
