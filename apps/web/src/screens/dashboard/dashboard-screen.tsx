@@ -1,10 +1,11 @@
-import type { DashboardPriority } from "@slj/contracts";
+import type { DashboardPriority, DashboardResponse } from "@slj/contracts";
 import type { JSX } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate } from "react-router";
 import { cn } from "../../lib/cn.js";
 import { isOnboardingRequired, useDashboard } from "../../lib/queries/use-dashboard.js";
-import { Button } from "../../ui/button.js";
+import { QueryBoundary } from "../../ui/query-boundary.js";
+import { Skeleton } from "../../ui/skeleton.js";
 import { CountdownHero } from "./countdown-hero.js";
 
 const MARKER: Record<DashboardPriority["priority"], string> = {
@@ -29,44 +30,36 @@ function PriorityRow({ item }: { item: DashboardPriority }): JSX.Element {
 }
 
 function DashboardSkeleton(): JSX.Element {
-  const { t } = useTranslation("dashboard");
   return (
-    <div className="flex flex-col gap-4 p-6" aria-busy="true">
-      <span className="sr-only" role="status">
-        {t("loading")}
-      </span>
-      <div className="flex animate-pulse flex-col gap-4" aria-hidden="true">
-        <div data-skeleton="numeral" className="h-16 w-24 bg-surface" />
-        <div data-skeleton="line" className="h-5 w-64 max-w-full bg-surface" />
-        <div data-skeleton="line" className="h-4 w-48 max-w-full bg-surface" />
-        <div data-skeleton="row" className="mt-4 h-20 w-full bg-surface" />
-      </div>
+    <div className="flex flex-col gap-4 p-6">
+      <Skeleton block className="w-24" />
+      <Skeleton lines={2} className="w-64 max-w-full" />
+      <Skeleton block className="mt-4" />
     </div>
   );
 }
 
 export function DashboardScreen(): JSX.Element {
   const { t } = useTranslation("dashboard");
-  const { t: tCommon } = useTranslation();
-  const { data, error, refetch } = useDashboard();
-
-  if (isOnboardingRequired(error)) {
+  const query = useDashboard();
+  if (isOnboardingRequired(query.error)) {
     return <Navigate to="/onboarding" replace />;
   }
+  return (
+    <QueryBoundary
+      query={query}
+      skeleton={<DashboardSkeleton />}
+      errorTitle={t("error.title")}
+      errorMessage={t("error.body")}
+      loadingLabel={t("loading")}
+    >
+      {(data) => <DashboardContent data={data} />}
+    </QueryBoundary>
+  );
+}
 
-  if (data === undefined) {
-    if (error === null) return <DashboardSkeleton />;
-    return (
-      <div className="flex flex-col items-start gap-3 p-6 text-ink">
-        <div role="alert" className="flex flex-col gap-1">
-          <h1 className="text-title font-extrabold">{t("error.title")}</h1>
-          <p className="text-body text-ink-secondary">{t("error.body")}</p>
-        </div>
-        <Button onClick={() => void refetch()}>{tCommon("actions.retry")}</Button>
-      </div>
-    );
-  }
-
+function DashboardContent({ data }: { data: DashboardResponse }): JSX.Element {
+  const { t } = useTranslation("dashboard");
   return (
     <div className="flex max-w-xl flex-col gap-8 p-6 text-ink">
       <CountdownHero

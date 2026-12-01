@@ -4,6 +4,7 @@ import auth from "./locales/en/auth.json";
 import common from "./locales/en/common.json";
 import dashboard from "./locales/en/dashboard.json";
 import errors from "./locales/en/errors.json";
+import housing from "./locales/en/housing.json";
 import onboarding from "./locales/en/onboarding.json";
 
 export const SUPPORTED_LOCALES = ["en"] as const;
@@ -12,8 +13,8 @@ void i18next.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   defaultNS: "common",
-  ns: ["common", "auth", "dashboard", "errors", "onboarding"],
-  resources: { en: { common, auth, dashboard, errors, onboarding } },
+  ns: ["common", "auth", "dashboard", "errors", "housing", "onboarding"],
+  resources: { en: { common, auth, dashboard, errors, housing, onboarding } },
   interpolation: { escapeValue: false },
 });
 

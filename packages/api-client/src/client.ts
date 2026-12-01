@@ -4,6 +4,9 @@ import {
   type DashboardResponse,
   DashboardResponseSchema,
   ErrorEnvelopeSchema,
+  type EvaluateHousingRequestInput,
+  type EvaluateHousingResponse,
+  EvaluateHousingResponseSchema,
   type HealthResponse,
   HealthResponseSchema,
   type MeResponse,
@@ -42,6 +45,11 @@ export interface ApiClient {
   completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
   getRelocation(): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
+  /** `explain: false` asks for the numbers only (query `?explain=0`). */
+  evaluateHousing(
+    body: EvaluateHousingRequestInput,
+    opts?: { explain?: boolean },
+  ): Promise<EvaluateHousingResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -124,5 +132,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
     getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
     dashboard: () => request("GET", "/api/v1/dashboard", DashboardResponseSchema),
+    evaluateHousing: (body, opts = {}) =>
+      request(
+        "POST",
+        opts.explain === false ? "/api/v1/housing/evaluate?explain=0" : "/api/v1/housing/evaluate",
+        EvaluateHousingResponseSchema,
+        { body },
+      ),
   };
 }

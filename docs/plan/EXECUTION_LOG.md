@@ -47,6 +47,9 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R0-030 — the story has the screen check for `ONBOARDING_REQUIRED`, but `screens-use-hooks` forbids a screen importing the API client; it also omits the older tests that expect placeholder headings — place the check in the hook and list those tests (applied by the executor)
 - S-R0-038 — `workflow_run` on branch `main` also matches pull-request runs from forks, `GITHUB_SHA` there is not the tested commit, and `wrangler rollback` prompts — require `event == 'push'` from this repository, use the checked-out SHA, pass `--yes`; also state that Worker secrets must exist before the first run (applied by the executor)
 - S-R0-040 / S-R0-042 — SDK 11 has no `sendDefaultPii` (use `dataCollection`); D1 restore by `--timestamp` did not recover a marker row in two preview rehearsals (a bookmark did) — update both stories, ADR-0021 and `06_DATA_AND_AUTH.md` §8
+- S-R1-025 — the story header depends on S-R1-024 and reads files 024 creates, but the tracker row lists only 003 and 004 — either list 024 in the tracker or let 025 create `contracts/src/housing.ts`, the service and the route (the executor did the latter, copying `HousingEvaluationSchema` exactly)
+- S-R1-075 / S-R1-076 — the headers depend on S-R1-068 and S-R1-060, the tracker rows do not; S-R1-076 AC1 expects "$90.00 … $1,250.00" but `formatMoney`, which the story requires, prints "$90 … $1,250" for whole amounts — pick one and align the AC
+- S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
 
 ---
 
@@ -943,3 +946,149 @@ Built ahead of R2 at the founder's request; S-R2-056 no longer depends on S-R2-0
 - **Live:** the page was published after PR #13 (`DEPLOY_SITE` `true`). Headers and the 404 page checked on the live address, which meets S-R2-056 AC2 apart from the preview-only header; AC3 still needs the domain.
 - **Found and fixed:** the destination marker did not finish on tall screens; the pale track covered the arriving route in the last scene. Both now have browser tests.
 - **Not verified:** Safari and Firefox.
+
+## Batch 07 — R1 — branch `claude/project-thread-alhquk` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/19
+
+Founder asked to work on release 2 (read as R1) with user-visible features first. This batch takes the shortest path to a working screen: housing maths, the evaluate endpoint and the evaluate form (S-R1-001 to 004, 025, 065, 066, 075).
+
+### S-R1-001 — Add Money value object
+- **Result:** DONE
+- **When:** 2026-12-01T13:10Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `d494d38629` — `feat(domain): add Money value object (S-R1-001)`
+- **Size of change:**  3 files changed, 181 insertions(+)
+- **What changed:**
+  - `packages/domain/src/money/money.ts`: integer minor-unit Money with `money`, `addMoney`, `sumMinor`, `scaleMinor`, `percentOf`, `minorUnitDigits`, `toMinor`, `toMajor`; exported from the package index.
+- **Verification:** `pnpm --filter @slj/domain test` pass (7 new tests); `pnpm typecheck`, `eslint packages/domain` pass.
+- **Acceptance criteria:** AC1 PASS — "converts major to minor…" · AC2 PASS — "percentOf rounds and guards zero" · AC3 PASS — "rejects mixed currencies" · AC4 PASS — "rejects non-integers and bad currency codes"
+- **Deviations:** `scaleMinor` also throws on a zero denominator (not specified).
+- **Follow-ups for the founder:** none
+
+### S-R1-002 — Port housing cost calculators
+- **Result:** DONE
+- **When:** 2026-12-01T13:10Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `8d59844b11` — `refactor(domain): port housing cost calculators (S-R1-002)`
+- **Size of change:**  5 files changed, 160 insertions(+)
+- **What changed:**
+  - `packages/domain/src/housing/`: `HousingInputsSchema` (integer minor units), `monthlyCost` and `moveInCost` ported from the legacy calculator to integer maths.
+- **Verification:** `pnpm --filter @slj/domain test` pass (6 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "sums monthly fields in order" · AC2 PASS — "sums move-in with first month rent" · AC3 PASS — "schema rejects fractions and negatives"
+- **Deviations:** none. The legacy "deposit assumed at one month of rent" default is not ported (not in the story).
+- **Follow-ups for the founder:** none
+
+### S-R1-003 — Add affordability verdict rules
+- **Result:** DONE
+- **When:** 2026-12-01T13:11Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ba385ae467` — `feat(domain): add affordability verdict rules (S-R1-003)`
+- **Size of change:**  4 files changed, 199 insertions(+)
+- **What changed:**
+  - `assessAffordability`: verdict COMPATIBLE / TIGHT (≤110%) / OVER / UNKNOWN from the housing budget only, `budgetUsedPct`, `overByMinor` and the five cost flags in table order.
+- **Verification:** `pnpm --filter @slj/domain test` pass (10 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "COMPATIBLE at exactly the budget" · AC2 PASS — "TIGHT at exactly 110%…" · AC3 PASS — "UNKNOWN without a housing budget" · AC4 PASS — "never falls back to the monthly budget"
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-004 — Add listing risk checklist rules
+- **Result:** DONE
+- **When:** 2026-12-01T13:12Z · **Tier / size:** 1 / XS · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `6c6acff7ee` — `feat(domain): add listing risk checklist rules (S-R1-004)`
+- **Size of change:**  4 files changed, 132 insertions(+)
+- **What changed:**
+  - `risk-checklist.ts`: five `RISK_KEYS`, the mandated `RISK_WARNING`, `riskWarning` and `evaluateHousing` (affordability + ordered, de-duplicated risk keys, currency, rough).
+- **Verification:** `pnpm --filter @slj/domain test` pass (5 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "returns the mandated warning" · AC2 PASS — "de-duplicates and orders" · AC3 PASS — "null when empty" and "module source has no reassurance words"
+- **Deviations:** added `packages/domain/src/raw.d.ts` (a `*?raw` module declaration) so the `?raw` import the story asks for typechecks.
+- **Follow-ups for the founder:** none
+
+### S-R1-025 — Add housing evaluate endpoint
+- **Result:** DONE
+- **When:** 2026-12-01T13:13Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `8c297be466` — `feat(api): add housing evaluate endpoint (S-R1-025)`
+- **Size of change:**  8 files changed, 316 insertions(+)
+- **What changed:**
+  - `POST /api/v1/housing/evaluate` (session required): loads the relocation profile, runs `evaluateHousing` from `@slj/domain`, returns `{ evaluation, explanation: null }`; writes nothing.
+  - Contracts `packages/contracts/src/housing.ts`: `HousingEvaluationSchema` (copied from S-R1-024) plus the evaluate request/response and explanation schemas. Client method `evaluateHousing`.
+- **Verification:** `vitest run test/housing-evaluate.test.ts` 9 pass; `pnpm typecheck`, lint, contracts and api-client tests pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS (path `inputs.rent`) · AC4 PASS (row count over every table unchanged) · AC5 PASS (`x-db-calls` ≤ 2)
+- **Deviations:** built before S-R1-024 (story header lists 024 as a dependency; the tracker does not). This story therefore creates `packages/contracts/src/housing.ts`, `modules/housing/housing-service.ts` and `routes/housing.ts`, with `HousingEvaluationSchema` copied exactly from S-R1-024; S-R1-024 will extend these files. AC4 counts rows in every table instead of only `housing_option`, which does not exist yet. Currency is fixed to `USD` like the other routes until S-R1-022.
+- **Follow-ups for the founder:** none
+
+### S-R1-065 — Add query keys and config hook
+- **Result:** DONE
+- **When:** 2026-12-01T13:16Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `da432c716f` — `feat(web): add query keys and config hook (S-R1-065)`
+- **Size of change:**  9 files changed, 368 insertions(+), 18 deletions(-)
+- **What changed:**
+  - `lib/query-keys.ts`: every query key plus the `invalidates` map and `invalidate()` helper; `use-dashboard` and the session use it.
+  - `lib/queries/use-config.ts`: flags, legal versions and minimum client version, with safe defaults (all flags off except `signupsOpen`) while loading or on error.
+  - Query client defaults (`staleTime` 30 s, `gcTime` 5 min, no retry on 4xx, one retry otherwise); the session clears cached data when the signed-in user changes; sign-out already cleared the cache.
+- **Verification:** `pnpm --filter @slj/web test` 164 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — `query-keys.test.ts` · AC2 PASS — `use-config.test.tsx` · AC3 PASS — `session.test.tsx` · AC4 PASS — `providers.test.tsx`
+- **Deviations:** `FlagKey` is declared in the web app (`FLAG_KEYS`, mirroring `apps/api/src/config/flags.ts`) because the web app cannot import the API package. `api.config()` already existed, so the client was not changed. The optional ESLint rule against literal query keys was not added (review instead).
+- **Follow-ups for the founder:** none
+
+### S-R1-066 — Build segmented control and chips
+- **Result:** DONE
+- **When:** 2026-12-01T13:17Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ecb820bb74` — `feat(web): build segmented control and chips (S-R1-066)`
+- **Size of change:**  4 files changed, 322 insertions(+)
+- **What changed:**
+  - `ui/segmented-control.tsx`: radio variant (radiogroup, roving tab stop, arrow keys) and tabs variant (tablist, Home/End, `aria-controls`); equal columns, 44 px, selected bar in accent.
+  - `ui/chip.tsx`: `Chip` (checkbox or radio role, 44 px, 2 px corners) and `ChipGroup`.
+- **Verification:** `vitest run src/ui` 41 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS · AC5 PASS (source scans in both test files)
+- **Deviations:** callbacks are declared as properties (`onChange: (value: T) => void`, `onToggle: () => void`) instead of method signatures, because the `@typescript-eslint/unbound-method` lint rule rejects method signatures; the call shape is the same.
+- **Follow-ups for the founder:** none
+
+### S-R1-068 — Build toast and banner
+- **Result:** DONE
+- **When:** 2026-12-01T13:19Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `c29f1bbf56` — `feat(web): build toast and banner (S-R1-068)`
+- **Size of change:**  9 files changed, 365 insertions(+), 1 deletion(-)
+- **What changed:**
+  - `ui/toast.tsx`: `ToastProvider`, `useToast`, `ToastViewport` (always-mounted polite status region; one toast at a time; 4 s, or 8 s with an action; pauses on hover or focus; Escape dismisses). Wired into `Providers` and the app shell.
+  - `ui/banner.tsx`: `info` (note) and `urgent` (status) banners; callers may pass `role="alert"`.
+  - `axe-core` added as a web dev dependency with a small `src/test/axe.ts` helper for the axe checks the R1 stories ask for.
+- **Verification:** `pnpm --filter @slj/web test` 183 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS — `toast.test.tsx`, `banner.test.tsx` · AC5 PASS — source scan test over `src/**/*.{ts,tsx}`
+- **Deviations:** no slide-in animation (it would need new keyframes in the stylesheet, which this story does not list); the toast appears without motion, which also satisfies reduced motion. Listeners for pause/resume/Escape are attached with `addEventListener` because the jsx-a11y lint rules reject handlers on a non-interactive element. Colour contrast is not checked by axe under jsdom (no layout).
+- **Follow-ups for the founder:** none
+
+### S-R1-069 — Build state blocks
+- **Result:** DONE
+- **When:** 2026-12-01T13:21Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `64af2d22b4` — `feat(web): build state blocks (S-R1-069)`
+- **Size of change:**  6 files changed, 219 insertions(+), 30 deletions(-)
+- **What changed:**
+  - `ui/state-block.tsx` (empty / error / offline between rules; error is `role="alert"`), `ui/skeleton.tsx` (line and block placeholders, pulse off under reduced motion), `ui/query-boundary.tsx` (pending → skeleton + hidden "Loading…"; error without data → retry block; empty; stale data wins over a failed refetch).
+  - The dashboard now uses `QueryBoundary` and `Skeleton`; its R0 tests pass unchanged.
+- **Verification:** `pnpm --filter @slj/web test` 192 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `state-block.test.tsx` (plus axe for each kind)
+- **Deviations:** `QueryBoundary` takes an optional `loadingLabel` (the dashboard keeps "Loading your plan…"); `StateBlock` takes an optional `busy` for the retry button, as the story allows.
+- **Follow-ups for the founder:** none
+
+### S-R1-075 — Build housing evaluate form
+- **Result:** DONE
+- **When:** 2026-12-01T13:23Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `393218dbc8` — `feat(web): build housing evaluate form (S-R1-075)`
+- **Size of change:**  11 files changed, 709 insertions(+), 6 deletions(-)
+- **What changed:**
+  - `/housing` now shows "Housing & cost check": listing name, six monthly fields, six move-in fields (blank deposit = one month of rent, reported as assumed), the five safety checkboxes and "Run the numbers". The server computes everything.
+  - `lib/money-input.ts`: `parseMoneyInput` ("1,100", "1100.50", "1.100,50" for `de`, JPY without decimals), `minorToInputText`, `currencyDigits`.
+  - `useEvaluateHousing` posts with `?explain=0`; a failed request shows an urgent banner with "Try again" and keeps the typed values.
+- **Verification:** `pnpm --filter @slj/web test` 223 pass (money-input table 24, form 7); typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `housing-form.test.tsx` (AC6 with axe; colour contrast not computed under jsdom)
+- **Deviations:** the schema is a factory `housingFormSchema(currency, locale)` (parsing depends on both) instead of a constant `HousingFormSchema`. The API client method gained an optional `{ explain }` argument for the `?explain=0` query the story names (the API ignores it until S-R1-060). Currency and budget come from `useDashboard()` (the `me` response has no profile). Risk keys are listed in the web app because it does not import `@slj/domain`. Built before S-R1-068 was listed as done in the tracker header order; S-R1-068 is done in this batch.
+- **Follow-ups for the founder:** none
+
+### S-R1-076 — Build housing result panel
+- **Result:** DONE*
+- **When:** 2026-12-01T13:25Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `6a908ed9c3` — `feat(web): build housing result panel (S-R1-076)`
+- **Size of change:**  4 files changed, 425 insertions(+), 12 deletions(-)
+- **What changed:**
+  - `HousingResult`: verdict in words (banner), monthly and move-in breakdowns with totals and "assumed" tags, cost-flag sentences, the server's risk warning as `role="alert"`, the explanation block (skeleton while loading, tips, AI meta line) and the fixed disclaimer; a hidden status line announces the result; on narrow screens the result heading is scrolled to and focused.
+  - `/housing` shows the panel after "Run the numbers" (replacing the minimal total line from S-R1-075).
+- **Verification:** `pnpm --filter @slj/web test` 237 pass (14 new); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS (with the wording below) · AC2 PASS · AC3 PASS · AC4 PARTLY — the component shows totals beside the explanation skeleton and swaps in the text (tested), but the screen does not yet make the second request with the explanation, because S-R1-060 (explanations) is not built; today the explanation block stays hidden · AC5 PASS · AC6 PASS · AC7 PASS (axe per verdict; contrast not computed under jsdom)
+- **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
+- **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.

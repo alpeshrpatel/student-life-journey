@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
 import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
+import { HousingScreen } from "../screens/housing/housing-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
 import { SignInScreen } from "../screens/signin/signin-screen.js";
 import { RouteError } from "./app-error.js";
@@ -29,7 +30,7 @@ export const routes: RouteObject[] = [
                   { path: "/dashboard", element: <DashboardScreen /> },
                   { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
                   { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" inShell /> },
-                  { path: "/housing", element: <PlaceholderScreen titleKey="housing" inShell /> },
+                  { path: "/housing", element: <HousingScreen /> },
                   { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
                   {
                     path: "/concierge",

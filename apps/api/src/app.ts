@@ -11,6 +11,7 @@ import { registerAuthRoutes } from "./http/routes/auth.js";
 import { registerDashboardRoutes } from "./http/routes/dashboard.js";
 import { registerConfigRoutes } from "./http/routes/config.js";
 import { registerHealthRoutes } from "./http/routes/health.js";
+import { registerHousingRoutes } from "./http/routes/housing.js";
 import { registerMeRoutes } from "./http/routes/me.js";
 import { registerRelocationRoutes } from "./http/routes/relocation.js";
 import { registerTestSupportRoutes } from "./http/routes/test-support.js";
@@ -51,6 +52,7 @@ export function buildApp(
   registerMeRoutes(app);
   registerRelocationRoutes(app);
   registerDashboardRoutes(app);
+  registerHousingRoutes(app);
   // Answers 404 unless ENVIRONMENT is dev or test (checked per request).
   registerTestSupportRoutes(app);
   return app;

@@ -16,3 +16,16 @@ export type {
 } from "./relocation.js";
 export { DashboardPrioritySchema, DashboardResponseSchema } from "./dashboard.js";
 export type { DashboardPriority, DashboardResponse } from "./dashboard.js";
+export {
+  EvaluateHousingRequestSchema,
+  EvaluateHousingResponseSchema,
+  HousingEvaluationSchema,
+  HousingExplanationSchema,
+} from "./housing.js";
+export type {
+  EvaluateHousingRequest,
+  EvaluateHousingRequestInput,
+  EvaluateHousingResponse,
+  HousingEvaluation,
+  HousingExplanation,
+} from "./housing.js";

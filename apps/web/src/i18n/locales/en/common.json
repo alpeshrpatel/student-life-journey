@@ -53,5 +53,9 @@
     "arrival": "Arrival",
     "settings": "Settings",
     "primaryNav": "Primary"
+  },
+  "state": {
+    "retry": "Try again",
+    "loading": "Loading…"
   }
 }

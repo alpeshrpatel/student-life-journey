@@ -12,3 +12,35 @@ export { computeFirstPriority } from "./priority/first-priority.js";
 export type { FirstPriorityInput, PriorityItem } from "./priority/first-priority.js";
 export { PrioritySchema, TaskCategorySchema } from "./tasks/types.js";
 export type { Priority, TaskCategory } from "./tasks/types.js";
+export {
+  addMoney,
+  minorUnitDigits,
+  money,
+  percentOf,
+  scaleMinor,
+  sumMinor,
+  toMajor,
+  toMinor,
+} from "./money/money.js";
+export type { Money } from "./money/money.js";
+export {
+  HousingFieldSchema,
+  HousingInputsSchema,
+  MONTHLY_FIELDS,
+  MOVE_IN_FIELDS,
+} from "./housing/types.js";
+export type { CostBreakdown, CostLine, HousingField, HousingInputs } from "./housing/types.js";
+export { monthlyCost } from "./housing/cost.js";
+export { moveInCost } from "./housing/move-in.js";
+export { CostFlagSchema, VerdictSchema } from "./housing/types.js";
+export type { CostFlag, Verdict } from "./housing/types.js";
+export { assessAffordability } from "./housing/affordability.js";
+export type { Affordability, AffordabilityInput } from "./housing/affordability.js";
+export {
+  RISK_KEYS,
+  RISK_WARNING,
+  RiskKeySchema,
+  evaluateHousing,
+  riskWarning,
+} from "./housing/risk-checklist.js";
+export type { HousingEvaluation, RiskKey } from "./housing/risk-checklist.js";
