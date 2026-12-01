@@ -20,7 +20,7 @@
 ## Status
 - Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
 - R0: 43 of 47 finished (40 `DONE`, 3 `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 `WAITING HUMAN` (S-R0-045). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met
-- R1: 0 of 95 started; first story S-R1-001. 18 stories cannot start until S-R0-043 is `DONE`
+- R1: 11 of 95 finished in batch 07 ([PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19), draft): the Housing & cost check screen works end to end (S-R1-001 to 004, 025, 065, 066, 068, 069, 075, 076 `DONE*`). 18 stories cannot start until S-R0-043 is `DONE`
 - R2: 2 of 62 finished: landing page S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`), both `DONE*`, built early at the founder's request
 - Production health answered 200 on 2026-12-01 (version `90d5198`)
 - Per-story detail: `EXECUTION_LOG.md`; counts: `python3 docs/plan/tools/tracker.py summary`
@@ -28,10 +28,12 @@
 ## Next / TODO
 
 ### R1 (current)
-- [ ] Merge this documentation update, then run `/run-stories R1` (first batch starts at S-R1-001)
+- [ ] Review and merge [PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19) (housing screen); next batch: plan, tasks and dashboard (S-R1-005 to 020, 067, 072, 073)
+- [ ] Decide where Housing lives in the mobile bottom tabs (today only reachable from the desktop sidebar or by URL)
+- [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
 - [ ] Before S-R1-058: finish S-R0-043. The R1 entry criteria also ask for a recorded choice between streamed and non-streamed replies. It holds back S-R1-058 to 061, 074, 076 to 078, 080, 085 to 091, 094 and 095
 - [ ] Human chores that can start now: S-R1-026 (Geoapify API key) and S-R1-083 (PostHog project)
-- [ ] Web bundle is 231.84 kB gzip (last measured), over the 200 kB R1 limit
+- [ ] Web bundle is 238.26 kB gzip (measured 2026-12-01 on PR #19), over the 200 kB R1 limit
 
 ### R0 deferred (founder will do these later; decided 2026-12-01)
 - [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
@@ -58,6 +60,7 @@
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
 ## Changelog (newest first)
+- 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states (toast, banner, state blocks, query keys) and the `/housing` screen
 - 2026-12-01 — Docs brought up to date; founder deferred the open R0 stories (S-R0-043, 044, 045, 047) and moved on to R1
 - 2026-12-01 — PR #16 merged: preview links on every pull request (ADR-0030)
 - 2026-12-01 — PR #15 merged: all six landing page scenes with scroll motion
