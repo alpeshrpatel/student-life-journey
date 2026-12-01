@@ -919,3 +919,18 @@ At the founder's request (no story): one Worker and one app instead of preview a
 - Docs: README, runbook, ADR-0003, ADR-0009, `03`, `04`, `06`, `08`, `09`, `10`, board and progress log. History above is left as written.
 - Not changed: `apps/api/src` (the `preview` value stays valid in `EnvironmentSchema`); `health?boom=1` still fires only in `preview`, so S-R0-040 step 3 needs a follow-up decision.
 - **Follow-ups for the founder:** delete the `slj-preview` Worker and D1 database, its Google callback URL, the GitHub `preview` environment and the `PRODUCTION_URL` variable.
+
+## Landing page — S-R2-056, S-R2-057 — branch `feat/landing-site` — base `main` — PR: pending
+
+Built ahead of R2 at the founder's request; S-R2-056 no longer depends on S-R2-029 (ADR-0029). Each story's "As built" section lists the differences from its text.
+
+### S-R2-056 — Scaffold marketing site
+- **Result:** DONE* · **Commit:** `f8dbf7ae7a`
+- **Evidence:** AC1 PASS (`pnpm --filter @slj/site test`, 15 tests). AC4 not applicable: tokens are read from `apps/web`, which is unchanged. AC5 and AC6 PASS (`test/build.test.mjs`). Security headers and the 404 page PASS under local `wrangler dev` (`e2e/landing.spec.ts`); `wrangler deploy --dry-run` succeeds.
+- **Open:** AC2 needs the first deploy (and has no preview host); AC3 needs the domain.
+
+### S-R2-057 — Build landing page
+- **Result:** DONE* · **Commit:** `acbfb0d9ca`
+- **Evidence:** AC1, AC2, AC5, AC6 PASS (`test/landing.test.mjs`, `test/build.test.mjs`); AC3 and AC4 PASS (8 browser tests: 360, 390, 768 and 1280 px, axe, stage size, headers). AC2 is checked on the content: the section is switched off.
+- **Open:** opening animation (separate work); journey and real cost stay off until those screens ship; not published (`DEPLOY_SITE` unset).
+- **Local check note:** `pnpm e2e` for the app failed on this machine because a developer server was already on port 8787 and was reused; no app source changed, CI is the check. One API test timed out once under full parallel load and passed on rerun.

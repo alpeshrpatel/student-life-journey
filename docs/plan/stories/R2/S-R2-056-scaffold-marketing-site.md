@@ -9,11 +9,26 @@
 | Type | infra |
 | Size | M (≤half day) |
 | Priority | P1 |
-| Depends on | S-R2-029 |
+| Depends on | — |
 | Blocks | S-R2-057, S-R2-058, S-R3-008 |
 | Executor tier | Tier-2 — a standard static-site scaffold with given structure and deploy target |
 | Platforms | web |
 | Parallel-safe with | S-R2-009 to S-R2-028, S-R2-030 to S-R2-055, S-R2-059, S-R2-060 |
+
+## 0. As built (2026-12-01)
+
+Built early at the founder's request (ADR-0029). **Where this section differs from the text below, this section wins.**
+
+| Topic | As built |
+|---|---|
+| Domain | Not required. Worker `slj-site` on `workers.dev`; attaching the apex and `www` (AC3) follows S-R2-029 |
+| Environments | One (`production`, ADR-0028); no preview, so AC2's `X-Robots-Tag` does not apply |
+| Deploy | Job `site` in `deploy.yml`, after the app, only when the repository variable `DEPLOY_SITE` is `true` |
+| Tokens | Read at build time from `apps/web/src/styles/tokens.css` (`src/lib/tokens.ts`); no `packages/ui-tokens`; `apps/web` untouched |
+| Theme and font | Light only; self-hosted Archivo variable (Latin about 90 KB, limit 100 KB); 60 KB budget for HTML, CSS and JavaScript |
+| Layout | Header link goes to `/signin`; footer has the disclaimer only until legal pages (S-R1-082) and a support address exist |
+| Headers | `connect-src` and `form-action` are `'self'`; S-R2-058 adds the app host |
+| Version | Astro 7.4 |
 
 ## 1. Why
 The app at `app.<domain>` is behind sign-in and invisible to search engines. The apex domain needs a fast static site for the landing page, the waitlist and, in R3, city guides (`11_GO_TO_MARKET.md` §3; `03_ARCHITECTURE.md` §2: `apps/site`, Astro 7, static assets on the apex domain).

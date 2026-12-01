@@ -2,7 +2,7 @@
 
 For shipping the app and undoing a bad release. Commands run from the repository root. Transcripts are from a rehearsal on 2026-12-01 with Wrangler 4.165.0, made on the former `slj-preview` Worker (since removed, see ADR-0028); IDs are redacted.
 
-There is **one deployed app**:
+There is **one deployed app**, plus a static landing page (section 7):
 
 | Environment | Worker | Database | URL |
 |---|---|---|---|
@@ -173,3 +173,27 @@ Never set `TEST_SUPPORT_TOKEN` on a Worker.
 - [ ] The incident is noted in `docs/runbooks/incidents.md` (create it with the first one)
 
 Logs: Cloudflare dashboard → Workers → the Worker → Logs. Search for the `requestId` from an error response.
+
+## 7. Landing page (`slj-site`)
+
+A static Worker: no database, secrets or migrations (ADR-0029).
+
+**Turn publishing on** (once, repository admin or a maintainer allowed to set variables):
+
+```bash
+gh variable set DEPLOY_SITE --body true
+gh workflow run deploy.yml --ref main
+```
+
+Optional variables `PUBLIC_APP_URL` and `PUBLIC_SITE_URL` replace the `workers.dev` addresses built into the page. The job runs after the app's deploy job, checks that the page contains its headline, and rolls back if it does not.
+
+**Check a change before merging:** `pnpm --filter @slj/site e2e`.
+
+**Roll back by hand:**
+
+```bash
+pnpm --filter @slj/site exec wrangler deployments list
+pnpm --filter @slj/site exec wrangler rollback
+```
+
+**Stop publishing:** `gh variable delete DEPLOY_SITE`. This leaves the live page as it is.

@@ -15,6 +15,8 @@
 | Platforms | backend, web |
 | Parallel-safe with | S-R2-009 to S-R2-055, S-R2-057, S-R2-059, S-R2-060 |
 
+> **Note (2026-12-01):** the site now exists (ADR-0029) with no script. The form goes in `apps/site/src/components/start-cta.astro`; its script and the app host must be added to `apps/site/public/_headers`, and the "no script" tests in `apps/site/test/` updated.
+
 ## 1. Why
 When sign-ups are closed (`signupsOpen: false`, used on traffic days and between beta batches) visitors need a way to leave an email so they can be invited in batches of 50 (`11_GO_TO_MARKET.md` §10).
 

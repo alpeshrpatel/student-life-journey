@@ -55,7 +55,7 @@ flowchart TB
     d1[("D1 database\nSQLite")]
     wai["Workers AI\n(OpenAI-compatible endpoint)"]
   end
-  site["apps/site — static Astro site (R2)"]
+  site["Worker 'slj-site'\napps/site — static landing page"]
   ext["External services\nGoogle, Apple, Geoapify, OpenAI, Gemini, Resend, FCM, PostHog, Sentry"]
 
   spa -- "same origin: /api/v1, /api/auth (cookie)" --> worker
@@ -71,7 +71,7 @@ flowchart TB
 | `apps/web` | Vite 8, React 19, Tailwind 4 | All product screens; offline cache; platform adapters | Static files inside the Worker; also bundled into shells |
 | `apps/api` | Hono 4 on Workers | REST API, auth, application services, AI wiring, cron | Worker `slj-<env>` |
 | `apps/mobile` (R2) | Capacitor 8 | Native container, sign-in, push, secure storage | App Store, Google Play |
-| `apps/site` (R2) | Astro 7 | Landing page, legal pages, city guides | Static assets on the apex domain |
+| `apps/site` | Astro 7 | Landing page now; legal pages and city guides later | Worker `slj-site`, static assets only (ADR-0029); `workers.dev` until the apex domain |
 | `packages/domain` | TypeScript + Zod | Pure rules: money, dates, priority, baseline plan, housing math, readiness | Imported by web, api, ai |
 | `packages/contracts` | Zod 4 | Request/response schemas, error codes, analytics events | Imported by web, api, api-client |
 | `packages/ai` | TypeScript | Router, agents, tools, guardrails, providers, prompts, evals | Imported by api |
@@ -345,6 +345,8 @@ Decided in ADR-0023. Flags are defined in `apps/api/src/config/flags.ts`, valued
 | `dev` | local `wrangler dev` (port 8787) behind Vite (port 5173) | local SQLite file | `http://localhost:5173` | Daily development |
 | `test` | `workerd` inside Vitest | isolated per test file | — | CI and local tests |
 | `production` | `slj-production` | `slj-prod` | `https://slj-production.<subdomain>.workers.dev` until R2, then `https://app.studentlifejourney.com` | Real users; the only deployed environment (ADR-0028) |
+
+The landing page is a separate static Worker, `slj-site`, with one deployed environment and no variables or secrets at run time (ADR-0029). Its build reads the optional `PUBLIC_APP_URL` and `PUBLIC_SITE_URL`.
 
 All variables and secrets are listed in ADR-0024. The Worker validates them with Zod on first use; `production` refuses weak or missing secrets.
 

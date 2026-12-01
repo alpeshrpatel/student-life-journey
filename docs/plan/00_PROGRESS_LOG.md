@@ -86,6 +86,7 @@
 | 28 | `adr/ADR-0026-notifications-and-push.md` | DONE | Depends on spike S-R0-047 |
 | 29 | `adr/ADR-0027-name-licence-and-repository-visibility.md` | DONE | V-23 |
 | 29a | `adr/ADR-0028-single-deployed-environment.md` | DONE (2026-12-01) | Added after planning, at the founder's request |
+| 29b | `adr/ADR-0029-landing-page-worker.md` | DONE (2026-12-01) | Added after planning, at the founder's request |
 | 30 | `01_EXECUTIVE_BRIEF.md` | DONE | A-01, A-02, A-06, A-11, A-13 |
 | 31 | `02_PRODUCT_STRATEGY.md` | DONE | V-21 (competitor facts from third-party sources) |
 | 32 | `03_ARCHITECTURE.md` | DONE | — |
@@ -498,7 +499,7 @@ Counts: R0 47 · R1 95 · R2 62 · R3 40 · R4 9 · total 253. Sizes: XS under 3
 | S-R2-053 | Add Sentry to mobile shell | Observability | feature | XS | 2 | 043 |
 | S-R2-054 | Ship Android internal test build | Mobile Shell | chore | S | HUMAN | 046, 049 |
 | S-R2-055 | Ship iOS TestFlight build | Mobile Shell | chore | S | HUMAN | 047, 049 |
-| S-R2-056 | Scaffold marketing site | Growth | infra | M | 2 | 029 |
+| S-R2-056 | Scaffold marketing site | Growth | infra | M | 2 | — |
 | S-R2-057 | Build landing page | Growth | feature | M | 2 | 056 |
 | S-R2-058 | Add waitlist endpoint and form | Growth | feature | S | 2 | 056 |
 | S-R2-059 | Add in-app feedback form | Growth | feature | S | 2 | S-R1-081 |
@@ -783,8 +784,8 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-053 | Add Sentry to mobile shell | 2 | XS | S-R2-043 | TODO | — | — |
 | S-R2-054 | Ship Android internal test build | HUMAN | S | S-R2-041, S-R2-046, S-R2-049 | TODO | — | — |
 | S-R2-055 | Ship iOS TestFlight build | HUMAN | S | S-R2-040, S-R2-047, S-R2-049 | TODO | — | — |
-| S-R2-056 | Scaffold marketing site | 2 | M | S-R2-029 | TODO | — | — |
-| S-R2-057 | Build landing page | 2 | M | S-R2-056 | TODO | — | — |
+| S-R2-056 | Scaffold marketing site | 2 | M | — | DONE* | f8dbf7ae7a | — |
+| S-R2-057 | Build landing page | 2 | M | S-R2-056 | DONE* | acbfb0d9ca | — |
 | S-R2-058 | Add waitlist endpoint and form | 2 | S | S-R2-056 | TODO | — | — |
 | S-R2-059 | Add in-app feedback form | 2 | S | S-R1-081 | TODO | — | — |
 | S-R2-060 | Add account linking in settings | 2 | S | S-R2-032, S-R2-047 | TODO | — | — |

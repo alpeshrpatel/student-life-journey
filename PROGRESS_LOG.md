@@ -3,7 +3,7 @@
 > **Single entry point** for developers and agents. Read this first; it points to the detailed
 > planning log and board rather than duplicating them. It doubles as the TODO list.
 
-**Last updated:** 2026-12-01 · **Branch:** `exec/batch-06-r0` · **Phase:** R0 code complete; one live app (`slj-production`, ADR-0028); waiting on owner checks and three trials
+**Last updated:** 2026-12-01 · **Branch:** `feat/landing-site` · **Phase:** R0 code complete; one live app (`slj-production`, ADR-0028); landing page built, not yet published (ADR-0029)
 
 ## Where the detail lives
 | What | File |
@@ -18,11 +18,16 @@
 2. Update "Next / TODO" and the Changelog whenever the board changes; keep `docs/BOARD.md` consistent.
 
 ## Status
-- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 29 ADRs written
+- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 30 ADRs written
 - Last story written: S-R3-032; next to write: **S-R3-033**
 - Execution: R0 43 of 47 finished (see `tracker.py summary` for `DONE` vs `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 waiting on you (S-R0-045). Per-story detail in `EXECUTION_LOG.md`
+- Landing page: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`, built early at the founder's request; the opening animation is separate work ([`apps/site/ANIMATION.md`](apps/site/ANIMATION.md))
 
 ## Next / TODO
+- [ ] Opening animation (second web agent): follow [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md); change only `apps/site/src/components/animation/`
+- [ ] Publish the landing page: set the repository variable `DEPLOY_SITE` to `true` (runbook section 7), after the animation lands; then check the live headers and 404 (S-R2-056 AC2)
+- [ ] Once the site is live, send signed-out visitors on the app's `/` to it (new story; today `/` still shows sign-in)
+- [ ] Landing page follow-ups: switch on the journey and real cost sections when Plan and Housing ship; check their wording then; add Privacy and Terms links after S-R1-082; route line scroll motion (optional)
 - [ ] Delete the old `slj-preview` Worker and D1 database, its Google callback URL, and the `preview` GitHub environment and `PRODUCTION_URL` variable (ADR-0028)
 - [ ] Set `SENTRY_DSN` on the Worker, then send the two test errors (S-R0-040; the API trigger `health?boom=1` only fires in `preview`, so it needs a follow-up)
 - [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
@@ -43,6 +48,7 @@
 - Delete or relocate `docs/TechnicalArchitecture.docx` (describes a different product)
 
 ## Changelog (newest first)
+- 2026-12-01 — Landing page built in `apps/site` as its own Worker (ADR-0029), "Tide Day" design: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`; animation space reserved; deploy job off until `DEPLOY_SITE` is `true`; README and reference docs updated; `frontend-design` skill added
 - 2026-12-01 — One deployed environment (ADR-0028): `preview` removed from `wrangler.jsonc`, the deploy workflow, docs and runbook; `main` deploys to `slj-production`; manual deploys are `main` only; `PRODUCTION_URL` no longer used
 - 2026-12-01 — Batch 06: Workers Logs enabled; Playwright smoke test (S-R0-034), Sentry (S-R0-040), deploy and rollback runbook (S-R0-042); preview and production live; S-R0-037, 041 now `DONE`; S-R0-043, 044, 047 `BLOCKED`, 045 waiting on owner
 - 2026-12-01 — Batch 05: S-R0-038 deploy workflow `DONE*` (`8f975f7959`, not yet run on GitHub); preview deployed by hand with both database migrations; API unhealthy until the Worker secrets are set
