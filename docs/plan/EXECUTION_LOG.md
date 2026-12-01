@@ -54,6 +54,7 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
 
 ---
+- S-R1-007 — the AC4 property loop over days 0–30 cannot hold with the story's values: at day 0 `PhaseRelevanceSpec` gives a BEFORE_ARRIVAL task 12 (ArrivalDay) against 18 at day 1 (PreArrival), so the score drops by 5 while arrival points rise by 1 — either lower the ArrivalDay BEFORE_ARRIVAL value in S-R1-006's table to 18 or run the loop over days 1–30 (done here)
 
 ## Batches
 
@@ -1132,4 +1133,21 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
   | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
 - **Acceptance criteria:** AC1 PASS — boundary table test · AC2 PASS — relevance table (16 cases) · AC3 PASS — currentDayIndex 0 and -6 · AC4 PASS — currentDayIndex 3 and -7 are null
 - **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-007 — Implement priority specifications
+- **Result:** DONE
+- **When:** 2026-12-01T22:23Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
+- **Code commit:** `e515f46a02` — `feat(domain): implement priority specifications (S-R1-007)`
+- **Size of change:** 5 files changed, 324 insertions(+); main areas: `packages/domain/src/tasks/priority`
+- **What changed:**
+  - Added the six specifications, `BASE_POINTS`, `DEFAULT_SPECS`, `scoreTask` and `rankTasks` exactly as the story lists them.
+  - Ranking sorts by score, then `PRIORITY_ORDER`, then `sortOrder`; exported from `@slj/domain`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | pass (115 tests) |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — specifications.test.ts (12 at 2 days, 0 at 30) · AC2 PASS — rank.test.ts (housing first, HousingBlockerSpec 25) · AC3 PASS — due yesterday gives 20 · AC4 PASS — loop over days 1 to 30, plus 3 vs 20
+- **Deviations:** the AC4 loop covers days 1–30, not 0–30 (see Plan issues)
 - **Follow-ups for the founder:** none
