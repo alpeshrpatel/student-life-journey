@@ -13,6 +13,8 @@
     "enabled": true,
     "logs": { "enabled": true, "invocation_logs": false, "head_sampling_rate": 1 },
   },
+  // Minute cron: retry outbox events and release stuck ones; 03:00 UTC: daily clean-up (ADR-0017).
+  "triggers": { "crons": ["* * * * *", "0 3 * * *"] },
   "assets": {
     "directory": "../web/dist",
     "binding": "ASSETS",
@@ -40,6 +42,7 @@
   // real traffic justifies it: see docs/plan/adr/ADR-0028-single-deployed-environment.md.
   "env": {
     "production": {
+      "triggers": { "crons": ["* * * * *", "0 3 * * *"] },
       "vars": {
         "ENVIRONMENT": "production",
         "APP_BASE_URL": "https://slj-production.landed.workers.dev",

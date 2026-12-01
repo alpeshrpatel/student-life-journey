@@ -19,6 +19,7 @@ import {
   createOutboxDispatcher,
   type OutboxDispatcher,
 } from "../modules/events/outbox-dispatcher.js";
+import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
@@ -44,6 +45,7 @@ export interface Container {
   planRepo: PlanRepository;
   /** Publishes domain events into the caller's unit of work (transactional outbox). */
   events: EventBus;
+  outbox: OutboxRepository;
   dispatcher: OutboxDispatcher<Container>;
   idempotency: IdempotencyRepository;
   plans: PlanService;
@@ -104,6 +106,7 @@ export function buildContainer(
     taskRepo,
     planRepo,
     events,
+    outbox: outboxRepo,
     dispatcher,
     idempotency: new DrizzleIdempotencyRepository(db),
     plans,

@@ -20,10 +20,14 @@ export interface OutboxRepository {
   add(uow: UnitOfWork, record: NewOutboxRecord): void;
   /** PENDING events with availableAt <= now, oldest first (1 call). */
   listDue(now: number, max: number): Promise<OutboxRecord[]>;
-  /** PENDING → PROCESSING and attempts + 1. Returns the new attempt count, or null when another invocation took it. */
-  claim(id: string): Promise<number | null>;
+  /** PENDING → PROCESSING (claim time recorded in `processed_at`) and attempts + 1. Returns the new attempt count, or null when another invocation took it. */
+  claim(id: string, now: number): Promise<number | null>;
   markDone(id: string, now: number): Promise<void>;
   /** Back to PENDING, due again at `availableAt`. */
   retryAt(id: string, availableAt: number, error: string): Promise<void>;
   markFailed(id: string, error: string, now: number): Promise<void>;
+  /** PROCESSING rows claimed before `before` go back to PENDING (a crashed invocation). Returns the count (1 call). */
+  releaseStuck(before: number): Promise<number>;
+  /** Deletes DONE rows processed before `before`. Returns the count (1 call). */
+  deleteDoneBefore(before: number): Promise<number>;
 }
