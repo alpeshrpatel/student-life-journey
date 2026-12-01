@@ -1204,3 +1204,12 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Notes:** `outbox_event` copied from 06 §2 (migration `0003_outbox_event.sql`, CHECK on status by hand). `EventBus.publish` adds the insert to the caller's unit of work; `OutboxDispatcher.drain(max)` lists due rows (1 call), claims each with a guarded UPDATE … RETURNING, runs handlers, then DONE / retry with 1-5-15-60 min backoff / FAILED after 5 attempts (error capped at 500 chars). Unknown types fail with "unknown type"; no handlers → DONE. `app.ts` schedules `drain(5)` via `waitUntil` only when the request published an event. `registerHandlers` registers nothing yet.
 - **Tests:** `apps/api/test/outbox.test.ts` — 7 tests (AC1–AC5, no-handler DONE, unknown type FAILED). API suite 20 files / 145 tests pass; typecheck, lint, depcruise, format clean.
 - **Deviation:** the spec's handler context is `{ eventId, container: Container }`, but `modules/` may not import `composition/` (modules-are-pure). `EventHandler`, `OutboxDispatcher` and `createOutboxDispatcher` take the container type as a parameter `C`; the container wires `OutboxDispatcher<Container>`, so handlers still get the typed container. The repository port lives in `modules/events/ports.ts` (not in the file list) for the same reason.
+
+### S-R1-016 — Add idempotency middleware
+- **Result:** DONE
+- **When:** 2026-12-01T13:53Z · **Tier / size:** Tier-2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b8088b0f5a` — `feat(api): add idempotency middleware (S-R1-016)`
+- **Size of change:**  12 files changed, 1179 insertions(+), 3 deletions(-)
+- **Notes:** `idempotency_key` copied from 06 §2 into `schema/outbox.ts` (migration `0004_idempotency_key.sql`). `idempotent()` hashes method, path and raw body with SHA-256, replays a stored 2xx with `Idempotent-Replay: true`, throws `IdempotencyConflictError` (409) on a hash mismatch, stores only 2xx bodies up to 64 KB with ON CONFLICT DO NOTHING. No route opts in yet.
+- **Tests:** `apps/api/test/idempotency.test.ts` — 6 tests (AC1–AC5 with a throwaway counting route, per-user scope, malformed keys → 422). Replay uses 2 DB calls. API suite 21 files / 151 tests pass; gates clean.
+- **Deviation:** the repository port is in `modules/idempotency/ports.ts` (not in the file list) so the container can type it. `src/cron/scheduled.ts` does not exist yet, so the 24-hour cleanup step is left to S-R1-015; the repository exposes `deleteOlderThan(before)` for it.
