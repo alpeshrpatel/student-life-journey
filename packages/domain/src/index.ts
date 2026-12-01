@@ -78,3 +78,7 @@ export {
 export type { PrioritySpec, RankContext, RankableTask } from "./tasks/priority/specifications.js";
 export { rankTasks, scoreTask } from "./tasks/priority/rank.js";
 export type { ScoredTask } from "./tasks/priority/rank.js";
+export { domainMessage } from "./i18n/index.js";
+export type { DomainLocale, DomainMessages } from "./i18n/index.js";
+export { DAY_THEMES, TASK_TEMPLATES } from "./planning/templates.js";
+export type { TaskTemplate, TemplateCondition } from "./planning/template-types.js";
