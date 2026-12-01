@@ -1163,3 +1163,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1–AC4 PASS — `planning/late-arrival.test.ts`
 - **Deviations:** `BaselinePlanInput` moved to `planning/plan-input.ts` (re-exported from `build-baseline-plan.ts`) and the domain message types to `i18n/types.ts`, to remove two import cycles that `depcruise` rejects (the second came from S-R1-008).
 - **Follow-ups for the founder:** none
+
+### S-R1-011 — Implement plan reconciliation
+- **Result:** DONE
+- **When:** 2026-12-01T13:36Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `58899252b7` — `feat(domain): implement plan reconciliation (S-R1-011)`
+- **Size of change:**  3 files changed, 205 insertions(+)
+- **What changed:** `reconcilePlan`: new template keys are inserted, OPEN baseline/AI tasks follow the new draft, OPEN baseline tasks that left the draft are dismissed; DONE, DISMISSED, USER and AI tasks are never dismissed or re-opened; duplicate draft keys throw.
+- **Verification:** domain tests 132 pass; typecheck, lint and depcruise pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `planning/reconcile.test.ts` (plus the housing-flip and arrival-date scenarios)
+- **Deviations:** none
+- **Follow-ups for the founder:** none
