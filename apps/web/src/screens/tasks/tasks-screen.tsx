@@ -1,0 +1,196 @@
+import type { TaskDto } from "@slj/contracts";
+import { type JSX, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useSetTaskStatus } from "../../lib/mutations/use-set-task-status.js";
+import { useDashboard } from "../../lib/queries/use-dashboard.js";
+import { useTasks } from "../../lib/queries/use-tasks.js";
+import { Button } from "../../ui/button.js";
+import { QueryBoundary } from "../../ui/query-boundary.js";
+import { SegmentedControl } from "../../ui/segmented-control.js";
+import { Skeleton } from "../../ui/skeleton.js";
+import { StateBlock } from "../../ui/state-block.js";
+import { TaskRow } from "../../ui/task-row.js";
+import { AddTaskForm } from "./add-task-form.js";
+
+const PHASES = ["BEFORE_ARRIVAL", "FIRST_24_HOURS", "FIRST_7_DAYS", "ONGOING"] as const;
+type Phase = (typeof PHASES)[number];
+type Filter = "OPEN" | "DONE";
+
+/** The plan phase each journey phase focuses on (07 §2.5). */
+const FOCUS: Record<string, Phase> = {
+  PRE_ARRIVAL: "BEFORE_ARRIVAL",
+  ARRIVAL_DAY: "FIRST_24_HOURS",
+  FIRST_WEEK: "FIRST_7_DAYS",
+  SETTLING: "ONGOING",
+};
+
+function TasksSkeleton(): JSX.Element {
+  return (
+    <div className="flex flex-col gap-4 py-4">
+      {[0, 1, 2, 3].map((i) => (
+        <Skeleton key={i} lines={2} />
+      ))}
+    </div>
+  );
+}
+
+export function TasksScreen(): JSX.Element {
+  const { t } = useTranslation("tasks");
+  const query = useTasks();
+  const dashboard = useDashboard();
+  const [filter, setFilter] = useState<Filter>("OPEN");
+  const [adding, setAdding] = useState(false);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const tasks = query.data?.tasks ?? [];
+  const open = tasks.filter((task) => task.status === "OPEN").length;
+  const done = tasks.filter((task) => task.status === "DONE").length;
+  const focus = FOCUS[dashboard.data?.journeyPhase ?? "PRE_ARRIVAL"] ?? "BEFORE_ARRIVAL";
+
+  return (
+    <div className="flex max-w-xl flex-col gap-6 p-6 text-ink">
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-screen font-extrabold">{t("title")}</h1>
+          {query.data === undefined ? null : (
+            <p className="text-meta text-ink-secondary">{t("counts", { open, done })}</p>
+          )}
+        </div>
+        <Button
+          ref={addButton}
+          variant="secondary"
+          aria-expanded={adding}
+          onClick={() => {
+            setAdding((value) => !value);
+          }}
+        >
+          {t("add.open")}
+        </Button>
+      </header>
+      {adding ? (
+        <AddTaskForm
+          onClose={() => {
+            setAdding(false);
+            addButton.current?.focus();
+          }}
+        />
+      ) : null}
+      <SegmentedControl<Filter>
+        label={t("filter.label")}
+        options={[
+          { value: "OPEN", label: t("filter.open") },
+          { value: "DONE", label: t("filter.done") },
+        ]}
+        value={filter}
+        onChange={setFilter}
+      />
+      <QueryBoundary
+        query={query}
+        skeleton={<TasksSkeleton />}
+        errorTitle={t("error.title")}
+        errorMessage={t("error.body")}
+        loadingLabel={t("loading")}
+      >
+        {(data) => <TaskGroups tasks={data.tasks} filter={filter} focus={focus} />}
+      </QueryBoundary>
+    </div>
+  );
+}
+
+function TaskGroups({
+  tasks,
+  filter,
+  focus,
+}: {
+  tasks: TaskDto[];
+  filter: Filter;
+  focus: Phase;
+}): JSX.Element {
+  const { t } = useTranslation("tasks");
+  const visible = tasks.filter((task) => task.status === filter);
+  if (visible.length === 0) {
+    return (
+      <StateBlock kind="empty" title={filter === "OPEN" ? t("empty.open") : t("empty.done")} />
+    );
+  }
+  const focusIndex = PHASES.indexOf(focus);
+  return (
+    <div className="flex flex-col gap-6">
+      {PHASES.map((phase, index) => {
+        const items = visible.filter((task) => task.phase === phase);
+        if (items.length === 0) return null;
+        return (
+          <PhaseGroup
+            key={`${filter}-${phase}`}
+            phase={phase}
+            items={items}
+            collapsed={filter === "OPEN" && index > focusIndex}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function PhaseGroup({
+  phase,
+  items,
+  collapsed: startCollapsed,
+}: {
+  phase: Phase;
+  items: TaskDto[];
+  collapsed: boolean;
+}): JSX.Element {
+  const { t } = useTranslation("tasks");
+  const setStatus = useSetTaskStatus();
+  const [collapsed, setCollapsed] = useState(startCollapsed);
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const headingId = `tasks-phase-${phase}`;
+  const listId = `${headingId}-list`;
+  const pendingId = setStatus.isPending ? setStatus.variables.id : null;
+
+  return (
+    <section aria-labelledby={headingId}>
+      <h2
+        id={headingId}
+        className="flex items-baseline justify-between border-b-2 border-rule pb-2 text-eyebrow font-semibold uppercase"
+      >
+        <span>{t(`phase.${phase}`)}</span>
+        <span className="text-ink-secondary">
+          <span className="sr-only">{t("group.countSeparator")}</span>
+          {items.length}
+        </span>
+      </h2>
+      {collapsed ? (
+        <button
+          type="button"
+          aria-expanded={false}
+          aria-controls={listId}
+          onClick={() => {
+            setCollapsed(false);
+          }}
+          className="min-h-11 py-2 text-body font-bold text-accent"
+        >
+          {t("group.show", { count: items.length })}
+        </button>
+      ) : (
+        <ul id={listId}>
+          {items.map((task) => (
+            <li key={task.id}>
+              <TaskRow
+                task={task}
+                expanded={expanded === task.id}
+                pending={pendingId === task.id}
+                onToggleReason={() => {
+                  setExpanded((current) => (current === task.id ? null : task.id));
+                }}
+                onToggleDone={(status) => {
+                  setStatus.mutate({ id: task.id, status, title: task.title });
+                }}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}

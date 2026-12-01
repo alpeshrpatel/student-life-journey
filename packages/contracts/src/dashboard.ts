@@ -1,5 +1,6 @@
 import {
   HousingStatusSchema,
+  JourneyPhaseSchema,
   IsoDateSchema,
   PrioritySchema,
   TaskCategorySchema,
@@ -28,5 +29,18 @@ export const DashboardResponseSchema = z.object({
   housingBudgetMinor: z.number().int().nullable(),
   currency: z.string().length(3),
   topPriorities: z.array(DashboardPrioritySchema).max(4),
+  // R1 additions (S-R1-020)
+  journeyPhase: JourneyPhaseSchema,
+  lateArrival: z.boolean(),
+  openTaskCount: z.number().int(),
+  doneTaskCount: z.number().int(),
+  nextAction: z
+    .object({
+      taskId: z.string(),
+      title: z.string(),
+      reason: z.string().nullable(),
+      screen: z.enum(["housing", "places", "tasks"]),
+    })
+    .nullable(),
 });
 export type DashboardResponse = z.infer<typeof DashboardResponseSchema>;

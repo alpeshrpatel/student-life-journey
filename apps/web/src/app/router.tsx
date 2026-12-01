@@ -3,6 +3,7 @@ import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
 import { HousingScreen } from "../screens/housing/housing-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
 import { SignInScreen } from "../screens/signin/signin-screen.js";
+import { TasksScreen } from "../screens/tasks/tasks-screen.js";
 import { RouteError } from "./app-error.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
@@ -29,7 +30,7 @@ export const routes: RouteObject[] = [
                 children: [
                   { path: "/dashboard", element: <DashboardScreen /> },
                   { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
-                  { path: "/tasks", element: <PlaceholderScreen titleKey="tasks" inShell /> },
+                  { path: "/tasks", element: <TasksScreen /> },
                   { path: "/housing", element: <HousingScreen /> },
                   { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
                   {

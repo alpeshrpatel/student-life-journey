@@ -1,29 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { PRIORITY_ORDER, PlanPhaseSchema, TaskStatusSchema, isValidDayIndex } from "../index.js";
-import type { Priority } from "../index.js";
+import { PlanPhaseSchema, TaskStatusSchema } from "../index.js";
+import { PRIORITY_ORDER, isValidDayIndex, type Priority } from "./types.js";
 
-describe("isValidDayIndex", () => {
-  it("accepts 1..7 for FIRST_7_DAYS and null elsewhere", () => {
+describe("task and plan types", () => {
+  it("AC1: valid day indexes", () => {
     expect(isValidDayIndex("FIRST_7_DAYS", 3)).toBe(true);
+    expect(isValidDayIndex("FIRST_7_DAYS", null)).toBe(false);
     expect(isValidDayIndex("ONGOING", null)).toBe(true);
   });
-  it("rejects null for FIRST_7_DAYS", () => {
-    expect(isValidDayIndex("FIRST_7_DAYS", null)).toBe(false);
+
+  it("AC2: schemas resolve from the package index", () => {
+    expect(PlanPhaseSchema.options).toContain("FIRST_24_HOURS");
+    expect(TaskStatusSchema.parse("DONE")).toBe("DONE");
   });
-  it("rejects out-of-range days and a day on other phases", () => {
+
+  it("AC3: rejects out-of-range or misplaced day indexes", () => {
     expect(isValidDayIndex("FIRST_7_DAYS", 8)).toBe(false);
     expect(isValidDayIndex("FIRST_7_DAYS", 0)).toBe(false);
     expect(isValidDayIndex("BEFORE_ARRIVAL", 1)).toBe(false);
   });
-});
 
-describe("exports", () => {
-  it("resolves the phase and status schemas", () => {
-    expect(PlanPhaseSchema.options).toHaveLength(4);
-    expect(TaskStatusSchema.options).toEqual(["OPEN", "DONE", "DISMISSED"]);
-  });
   it("PRIORITY_ORDER sorts CRITICAL first", () => {
-    const sorted = (Object.keys(PRIORITY_ORDER) as Priority[]).sort(
+    const sorted = (["LOW", "CRITICAL", "MEDIUM", "HIGH"] as Priority[]).sort(
       (a, b) => PRIORITY_ORDER[a] - PRIORITY_ORDER[b],
     );
     expect(sorted).toEqual(["CRITICAL", "HIGH", "MEDIUM", "LOW"]);

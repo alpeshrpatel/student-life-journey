@@ -1,46 +1,68 @@
 import type { DashboardResponse } from "@slj/contracts";
-import { type Clock, computeFirstPriority, daysUntilArrival } from "@slj/domain";
-import { OnboardingRequiredError } from "../../shared/errors.js";
+import type { Task } from "@slj/domain";
 import type { SessionUser } from "../identity/ports.js";
-import type { RelocationRepository } from "../relocation/ports.js";
+import type { UserContextService, UserSnapshot } from "./user-context-service.js";
 
-/** Currency is fixed until S-R1-022 derives it from the destination. */
-const CURRENCY = "USD";
+const TOP_PRIORITIES = 4;
 
 function firstWord(name: string | null): string | null {
   const word = name?.trim().split(/\s+/)[0];
   return word === undefined || word === "" ? null : word;
 }
 
-/** The home screen: where and when the move is, and the one thing to do next. */
+type NextScreen = NonNullable<DashboardResponse["nextAction"]>["screen"];
+
+/** Where the dashboard's "Do this next" button goes. */
+export function screenFor(task: Task, snapshot: UserSnapshot): NextScreen {
+  if (task.category === "HOUSING" && snapshot.relocation.housingStatus === "SEARCHING") {
+    return "housing";
+  }
+  const key = task.templateKey ?? "";
+  if (key.startsWith("day0.locate_") || key.startsWith("week.d6.")) return "places";
+  return "tasks";
+}
+
+/** The home screen: where and when the move is, and the ranked things to do next. */
 export class DashboardService {
-  constructor(
-    private readonly relocation: RelocationRepository,
-    private readonly clock: Clock,
-  ) {}
+  constructor(private readonly context: UserContextService) {}
 
   async get(user: SessionUser): Promise<DashboardResponse> {
-    const profile = await this.relocation.findByUser(user.id);
-    if (profile?.onboardingCompletedAt == null) {
-      throw new OnboardingRequiredError();
-    }
-    const days = daysUntilArrival(profile.arrivalDate, this.clock.now(), profile.destinationTz);
-    const first = computeFirstPriority({
-      housingStatus: profile.housingStatus,
-      daysUntilArrival: days,
-      destination: profile.destination,
-    });
+    const snapshot = await this.context.load(user);
+    const profile = snapshot.relocation;
+    const top = snapshot.ranked.slice(0, TOP_PRIORITIES).map(({ task }) => task);
+    const next = top[0];
     return {
       greetingName: firstWord(user.name),
       origin: profile.origin,
       destination: profile.destination,
       arrivalDate: profile.arrivalDate,
       arrivalTime: profile.arrivalTime,
-      daysUntilArrival: days,
+      daysUntilArrival: snapshot.daysUntilArrival,
       housingStatus: profile.housingStatus,
       housingBudgetMinor: profile.housingBudgetMinor,
-      currency: CURRENCY,
-      topPriorities: [{ id: null, ...first, estimateMinutes: null }],
+      currency: snapshot.currency,
+      topPriorities: top.map((task) => ({
+        id: task.id,
+        key: task.templateKey ?? task.id,
+        title: task.title,
+        reason: task.reason ?? "",
+        priority: task.priority,
+        category: task.category,
+        estimateMinutes: task.estimateMinutes,
+      })),
+      journeyPhase: snapshot.journey.phase,
+      lateArrival: snapshot.lateArrival,
+      openTaskCount: snapshot.openTasks.length,
+      doneTaskCount: snapshot.doneCount,
+      nextAction:
+        next === undefined
+          ? null
+          : {
+              taskId: next.id,
+              title: next.title,
+              reason: next.reason,
+              screen: screenFor(next, snapshot),
+            },
     };
   }
 }

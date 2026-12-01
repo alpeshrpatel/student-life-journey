@@ -23,8 +23,10 @@ export const PlanPhaseSchema = z.enum([
   "ONGOING",
 ]);
 export type PlanPhase = z.infer<typeof PlanPhaseSchema>;
+
 export const TaskStatusSchema = z.enum(["OPEN", "DONE", "DISMISSED"]);
 export type TaskStatus = z.infer<typeof TaskStatusSchema>;
+
 export const TaskSourceSchema = z.enum(["BASELINE", "AI", "USER"]);
 export type TaskSource = z.infer<typeof TaskSourceSchema>;
 
@@ -35,18 +37,22 @@ export interface Task {
   reason: string | null;
   priority: Priority;
   phase: PlanPhase;
-  dayIndex: number | null; // 1–7 only when phase is FIRST_7_DAYS
+  /** 1–7 only when phase is FIRST_7_DAYS. */
+  dayIndex: number | null;
   category: TaskCategory;
   status: TaskStatus;
   source: TaskSource;
-  templateKey: string | null; // set for BASELINE and AI tasks, null for USER tasks
+  /** Set for BASELINE and AI tasks, null for USER tasks. */
+  templateKey: string | null;
   estimateMinutes: number | null;
-  dueDate: string | null; // YYYY-MM-DD
+  /** YYYY-MM-DD */
+  dueDate: string | null;
   sortOrder: number;
   completedAt: number | null;
   createdAt: number;
   updatedAt: number;
 }
+
 export type NewTask = Omit<Task, "completedAt">;
 
 export interface PlanTaskDraft {
@@ -61,10 +67,12 @@ export interface PlanTaskDraft {
   dueDate: string | null;
   sortOrder: number;
 }
+
 export interface PlanDraft {
   summary: string;
   tasks: PlanTaskDraft[];
 }
+
 export interface TaskSummary {
   id: string;
   title: string;
@@ -76,7 +84,7 @@ export interface TaskSummary {
   score?: number;
 }
 
-/** FIRST_7_DAYS requires a day 1..7; every other phase requires null. */
+/** FIRST_7_DAYS needs a day 1–7; every other phase needs null. */
 export function isValidDayIndex(phase: PlanPhase, dayIndex: number | null): boolean {
   if (phase === "FIRST_7_DAYS") {
     return dayIndex !== null && Number.isInteger(dayIndex) && dayIndex >= 1 && dayIndex <= 7;

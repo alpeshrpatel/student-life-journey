@@ -14,46 +14,47 @@ export interface JourneyPhaseState {
   readonly heroKey: "preArrival" | "arrivalDay" | "firstWeek" | "settling";
 }
 
-function makeState(
+function state(
   phase: JourneyPhase,
   focusPlanPhase: PlanPhase,
   heroKey: JourneyPhaseState["heroKey"],
-  points: Record<PlanPhase, number>,
+  table: Record<PlanPhase, number>,
 ): JourneyPhaseState {
   return Object.freeze({
     phase,
     focusPlanPhase,
     heroKey,
-    relevance: (taskPhase: PlanPhase): number => points[taskPhase],
+    relevance: (taskPhase: PlanPhase) => table[taskPhase],
   });
 }
 
-const PRE_ARRIVAL = makeState("PRE_ARRIVAL", "BEFORE_ARRIVAL", "preArrival", {
+// Overdue earlier-phase tasks stay relevant, so they never drop to 0 after their phase.
+const PRE_ARRIVAL = state("PRE_ARRIVAL", "BEFORE_ARRIVAL", "preArrival", {
   BEFORE_ARRIVAL: 18,
   FIRST_24_HOURS: 6,
   FIRST_7_DAYS: 2,
   ONGOING: 0,
 });
-const ARRIVAL_DAY = makeState("ARRIVAL_DAY", "FIRST_24_HOURS", "arrivalDay", {
+const ARRIVAL_DAY = state("ARRIVAL_DAY", "FIRST_24_HOURS", "arrivalDay", {
   BEFORE_ARRIVAL: 12,
   FIRST_24_HOURS: 18,
   FIRST_7_DAYS: 6,
   ONGOING: 0,
 });
-const FIRST_WEEK = makeState("FIRST_WEEK", "FIRST_7_DAYS", "firstWeek", {
+const FIRST_WEEK = state("FIRST_WEEK", "FIRST_7_DAYS", "firstWeek", {
   BEFORE_ARRIVAL: 8,
   FIRST_24_HOURS: 14,
   FIRST_7_DAYS: 18,
   ONGOING: 4,
 });
-const SETTLING = makeState("SETTLING", "ONGOING", "settling", {
+const SETTLING = state("SETTLING", "ONGOING", "settling", {
   BEFORE_ARRIVAL: 4,
   FIRST_24_HOURS: 6,
   FIRST_7_DAYS: 10,
   ONGOING: 12,
 });
 
-/** days > 0 PreArrival; 0 ArrivalDay; -1..-7 FirstWeek; < -7 Settling. */
+/** State for the mover's place in the journey (GLOSSARY "Journey phase"). */
 export function journeyPhaseFor(daysUntilArrival: number): JourneyPhaseState {
   if (daysUntilArrival > 0) return PRE_ARRIVAL;
   if (daysUntilArrival === 0) return ARRIVAL_DAY;

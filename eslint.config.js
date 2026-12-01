@@ -66,7 +66,7 @@ export default defineConfig(
         "error",
         {
           selector: "CallExpression[callee.property.name='transaction']",
-          message: "D1 has no interactive transactions; use UnitOfWork",
+          message: "Use UnitOfWork (D1 batch). db.transaction() does not work on D1 (ADR-0004).",
         },
       ],
     },

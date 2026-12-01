@@ -7,6 +7,7 @@ import { RouterProvider } from "react-router/dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "./router.js";
 import { SessionProvider } from "./session.js";
+import { ToastProvider } from "../ui/toast.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
@@ -21,6 +22,11 @@ const DASHBOARD = {
   housingBudgetMinor: 125000,
   currency: "USD",
   topPriorities: [],
+  journeyPhase: "PRE_ARRIVAL",
+  lateArrival: false,
+  openTaskCount: 0,
+  doneTaskCount: 0,
+  nextAction: null,
 };
 const HOME = "12 days until you land in Phoenix";
 
@@ -40,9 +46,11 @@ function renderAt(path: string) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <RouterProvider router={router} />
-      </SessionProvider>
+      <ToastProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </ToastProvider>
     </QueryClientProvider>,
   );
   return router;

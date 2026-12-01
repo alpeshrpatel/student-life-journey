@@ -8,6 +8,7 @@ import { RouterProvider } from "react-router/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "../../app/router.js";
 import { SessionProvider } from "../../app/session.js";
+import { ToastProvider } from "../../ui/toast.js";
 
 const { me, completeOnboarding } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
@@ -30,6 +31,11 @@ vi.mock("../../lib/api.js", () => ({
         housingBudgetMinor: 125000,
         currency: "USD",
         topPriorities: [],
+        journeyPhase: "PRE_ARRIVAL",
+        lateArrival: false,
+        openTaskCount: 0,
+        doneTaskCount: 0,
+        nextAction: null,
       }),
   },
 }));
@@ -55,9 +61,11 @@ async function renderWizard() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <RouterProvider router={router} />
-      </SessionProvider>
+      <ToastProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </ToastProvider>
     </QueryClientProvider>,
   );
   await screen.findByRole("heading", { name: "Set up your move" });

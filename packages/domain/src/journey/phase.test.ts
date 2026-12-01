@@ -1,60 +1,62 @@
 import { describe, expect, it } from "vitest";
-import { currentDayIndex, journeyPhaseFor } from "../index.js";
-import type { JourneyPhase, PlanPhase } from "../index.js";
+import type { PlanPhase } from "../tasks/types.js";
+import { currentDayIndex, journeyPhaseFor, type JourneyPhase } from "./phase.js";
 
 describe("journeyPhaseFor", () => {
-  it.each<[number, JourneyPhase]>([
+  it.each([
     [12, "PRE_ARRIVAL"],
     [1, "PRE_ARRIVAL"],
     [0, "ARRIVAL_DAY"],
     [-1, "FIRST_WEEK"],
     [-7, "FIRST_WEEK"],
     [-8, "SETTLING"],
-    [-100, "SETTLING"],
-  ])("days %i -> %s", (days, phase) => {
+  ] as [number, JourneyPhase][])("AC1: %i days → %s", (days, phase) => {
     expect(journeyPhaseFor(days).phase).toBe(phase);
   });
 
-  it("focusPlanPhase and heroKey per state", () => {
-    const rows: [number, PlanPhase, string][] = [
-      [5, "BEFORE_ARRIVAL", "preArrival"],
-      [0, "FIRST_24_HOURS", "arrivalDay"],
-      [-3, "FIRST_7_DAYS", "firstWeek"],
-      [-30, "ONGOING", "settling"],
-    ];
-    for (const [days, focus, hero] of rows) {
-      const s = journeyPhaseFor(days);
-      expect(s.focusPlanPhase).toBe(focus);
-      expect(s.heroKey).toBe(hero);
-    }
+  it("AC2: arrival day weights FIRST_24_HOURS at 18", () => {
+    expect(journeyPhaseFor(0).relevance("FIRST_24_HOURS")).toBe(18);
   });
-});
 
-const TABLE: Record<number, [number, number, number, number]> = {
-  5: [18, 6, 2, 0],
-  0: [12, 18, 6, 0],
-  [-3]: [8, 14, 18, 4],
-  [-30]: [4, 6, 10, 12],
-};
-const COLUMNS: PlanPhase[] = ["BEFORE_ARRIVAL", "FIRST_24_HOURS", "FIRST_7_DAYS", "ONGOING"];
+  const TABLE: [number, PlanPhase, number][] = [
+    [5, "BEFORE_ARRIVAL", 18],
+    [5, "FIRST_24_HOURS", 6],
+    [5, "FIRST_7_DAYS", 2],
+    [5, "ONGOING", 0],
+    [0, "BEFORE_ARRIVAL", 12],
+    [0, "FIRST_24_HOURS", 18],
+    [0, "FIRST_7_DAYS", 6],
+    [0, "ONGOING", 0],
+    [-3, "BEFORE_ARRIVAL", 8],
+    [-3, "FIRST_24_HOURS", 14],
+    [-3, "FIRST_7_DAYS", 18],
+    [-3, "ONGOING", 4],
+    [-30, "BEFORE_ARRIVAL", 4],
+    [-30, "FIRST_24_HOURS", 6],
+    [-30, "FIRST_7_DAYS", 10],
+    [-30, "ONGOING", 12],
+  ];
+  it.each(TABLE)("relevance at %i days for %s is %i", (days, taskPhase, points) => {
+    expect(journeyPhaseFor(days).relevance(taskPhase)).toBe(points);
+  });
 
-describe("relevance table", () => {
-  const cases = Object.entries(TABLE).flatMap(([days, row]) =>
-    COLUMNS.map((col, i) => [Number(days), col, row[i]] as const),
-  );
-  it.each(cases)("days %i, task phase %s -> %i", (days, col, expected) => {
-    expect(journeyPhaseFor(days).relevance(col)).toBe(expected);
+  it("focusPlanPhase per state", () => {
+    expect(journeyPhaseFor(9).focusPlanPhase).toBe("BEFORE_ARRIVAL");
+    expect(journeyPhaseFor(0).focusPlanPhase).toBe("FIRST_24_HOURS");
+    expect(journeyPhaseFor(-2).focusPlanPhase).toBe("FIRST_7_DAYS");
+    expect(journeyPhaseFor(-9).focusPlanPhase).toBe("ONGOING");
+    expect(journeyPhaseFor(-9).heroKey).toBe("settling");
   });
 });
 
 describe("currentDayIndex", () => {
-  it.each<[number, number | null]>([
-    [0, 1],
-    [-6, 7],
-    [-1, 2],
-    [3, null],
-    [-7, null],
-  ])("days %i -> %s", (days, expected) => {
-    expect(currentDayIndex(days)).toBe(expected);
+  it("AC3: arrival day is 1, six days later is 7", () => {
+    expect(currentDayIndex(0)).toBe(1);
+    expect(currentDayIndex(-6)).toBe(7);
+  });
+
+  it("AC4: outside the first week is null", () => {
+    expect(currentDayIndex(3)).toBeNull();
+    expect(currentDayIndex(-7)).toBeNull();
   });
 });

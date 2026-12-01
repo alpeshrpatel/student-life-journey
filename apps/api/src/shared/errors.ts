@@ -45,6 +45,12 @@ export class ConflictError extends AppError {
   }
 }
 
+export class IdempotencyConflictError extends AppError {
+  constructor() {
+    super("IDEMPOTENCY_CONFLICT", "This Idempotency-Key was already used with a different request");
+  }
+}
+
 export class OnboardingRequiredError extends AppError {
   constructor() {
     super("ONBOARDING_REQUIRED", "Finish onboarding first");

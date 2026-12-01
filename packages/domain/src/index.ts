@@ -1,6 +1,6 @@
 export type { IdGenerator } from "./ids.js";
 export type { Clock } from "./time/clock.js";
-export { addDays, daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
+export { daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
 export {
   HousingStatusSchema,
   IsoDateSchema,
@@ -8,8 +8,6 @@ export {
   TransportPrefSchema,
 } from "./relocation/types.js";
 export type { HousingStatus, IsoDate, TransportPref } from "./relocation/types.js";
-export { computeFirstPriority } from "./priority/first-priority.js";
-export type { FirstPriorityInput, PriorityItem } from "./priority/first-priority.js";
 export {
   PRIORITY_ORDER,
   PlanPhaseSchema,
@@ -80,8 +78,9 @@ export { rankTasks, scoreTask } from "./tasks/priority/rank.js";
 export type { ScoredTask } from "./tasks/priority/rank.js";
 export { domainMessage } from "./i18n/index.js";
 export type { DomainLocale, DomainMessages } from "./i18n/index.js";
-export { DAY_THEMES, TASK_TEMPLATES } from "./planning/templates.js";
 export type { TaskTemplate, TemplateCondition } from "./planning/template-types.js";
+export { DAY_THEMES, TASK_TEMPLATES } from "./planning/templates.js";
+export { addDays } from "./time/dates.js";
 export {
   buildBaselinePlan,
   planContextKey,
@@ -93,3 +92,5 @@ export {
   applyLateArrival,
   isLateArrival,
 } from "./planning/late-arrival.js";
+export { reconcilePlan } from "./planning/reconcile.js";
+export type { ExistingTaskRef, ReconcileResult, TaskUpdate } from "./planning/reconcile.js";

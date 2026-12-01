@@ -12,7 +12,7 @@ export interface TaskTemplate {
   category: TaskCategory;
   priority: Priority;
   estimateMinutes: number | null;
-  /** Relative to the arrival date: -3 = three days before; 0 = arrival day; null = no due date. */
+  /** Relative to the arrival date: −3 = three days before; 0 = arrival day; null = no due date. */
   dueOffsetDays: number | null;
   when: TemplateCondition;
   /** Sort order inside its phase (and day). */

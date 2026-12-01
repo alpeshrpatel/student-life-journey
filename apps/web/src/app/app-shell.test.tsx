@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NAV_ITEMS } from "./navigation.js";
 import { routes } from "./router.js";
 import { SessionProvider } from "./session.js";
+import { ToastProvider } from "../ui/toast.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
@@ -19,9 +20,11 @@ async function renderAt(path: string) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <RouterProvider router={router} />
-      </SessionProvider>
+      <ToastProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </ToastProvider>
     </QueryClientProvider>,
   );
   await screen.findAllByRole("navigation", { name: "Primary" });

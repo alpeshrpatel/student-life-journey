@@ -638,22 +638,22 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | DONE | 8d59844b11 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | DONE | ba385ae467 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-004 | Add listing risk checklist rules | 1 | XS | S-R1-003 | DONE | 6c6acff7ee | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
-| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 161d47aff6 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | ddb19eaca8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e515f46a02 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 075a6004c8 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | d76b997d11 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | cfb06cf742 | https://github.com/alpeshrpatel/student-life-journey/pull/21 |
-| S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | TODO | — | — |
-| S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | TODO | — | — |
-| S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | TODO | — | — |
-| S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | TODO | — | — |
+| S-R1-005 | Define task and plan types | 1 | S | S-R0-004 | DONE | 0483b93a69 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-006 | Implement journey phase state | 1 | S | S-R1-005 | DONE | d98ba3cb7a | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-007 | Implement priority specifications | 2 | M | S-R1-005, S-R1-006 | DONE | e8bd3f8df3 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-008 | Author baseline task templates | 2 | M | S-R1-005 | DONE | 0056a5f63e | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | b1727f4bd4 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | b67b960199 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | DONE | 58899252b7 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | DONE | 6ea512ede2 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | DONE | fd358ca509 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | DONE | e75b654aac | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | TODO | — | — |
-| S-R1-016 | Add idempotency middleware | 2 | S | S-R1-013 | TODO | — | — |
-| S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | TODO | — | — |
-| S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | TODO | — | — |
-| S-R1-019 | Add plan API | 2 | S | S-R1-017, S-R1-018 | TODO | — | — |
-| S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | TODO | — | — |
+| S-R1-016 | Add idempotency middleware | 2 | S | S-R1-013 | DONE | b8088b0f5a | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | DONE | b7952ab72e | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | DONE | b9662fe61f | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-019 | Add plan API | 2 | S | S-R1-017, S-R1-018 | DONE | 30cb33b879 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | DONE | 5e9eb907dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | TODO | — | — |
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | TODO | — | — |
 | S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |
@@ -700,13 +700,13 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-064 | Author quality golden set | 2 | S | S-R1-062 | TODO | — | — |
 | S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-066 | Build segmented control and chips | 1 | S | S-R0-018 | DONE | ecb820bb74 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
-| S-R1-067 | Build checkbox and task row | 1 | S | S-R0-018, S-R0-020 | TODO | — | — |
+| S-R1-067 | Build checkbox and task row | 1 | S | S-R0-018, S-R0-020 | DONE | e6ba533ba4 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | DONE | c29f1bbf56 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-069 | Build state blocks | 1 | S | S-R0-018 | DONE | 64af2d22b4 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-070 | Build dialog primitive | 2 | S | S-R0-018 | TODO | — | — |
 | S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | TODO | — | — |
-| S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | TODO | — | — |
-| S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
+| S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | DONE | b81b2ecb8d | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
+| S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | b5c89ea7dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
 | S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |

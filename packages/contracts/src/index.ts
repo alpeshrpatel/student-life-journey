@@ -29,3 +29,20 @@ export type {
   HousingEvaluation,
   HousingExplanation,
 } from "./housing.js";
+export {
+  CreateTaskRequestSchema,
+  TaskListQuerySchema,
+  TaskListResponseSchema,
+  TaskSchema,
+  UpdateTaskRequestSchema,
+} from "./tasks.js";
+export type {
+  CreateTaskRequest,
+  CreateTaskRequestInput,
+  TaskDto,
+  TaskListQuery,
+  TaskListResponse,
+  UpdateTaskRequest,
+} from "./tasks.js";
+export { PlanResponseSchema } from "./plan.js";
+export type { PlanResponse } from "./plan.js";

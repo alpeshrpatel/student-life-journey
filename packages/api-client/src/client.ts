@@ -14,8 +14,16 @@ import {
   type OnboardingRequestInput,
   type RelocationResponse,
   RelocationResponseSchema,
+  type CreateTaskRequestInput,
+  type PlanResponse,
+  PlanResponseSchema,
+  type TaskDto,
+  type TaskListResponse,
+  TaskListResponseSchema,
+  TaskSchema,
+  type UpdateTaskRequest,
 } from "@slj/contracts";
-import type { z } from "zod";
+import { z } from "zod";
 import { ApiClientError } from "./errors.js";
 
 export interface ApiClientOptions {
@@ -50,6 +58,13 @@ export interface ApiClient {
     body: EvaluateHousingRequestInput,
     opts?: { explain?: boolean },
   ): Promise<EvaluateHousingResponse>;
+  listTasks(filter?: { status?: TaskDto["status"] }): Promise<TaskListResponse>;
+  /** Send a fresh `idempotencyKey` per user action so a retried request creates one task. */
+  createTask(body: CreateTaskRequestInput, opts?: { idempotencyKey?: string }): Promise<TaskDto>;
+  updateTask(id: string, body: UpdateTaskRequest): Promise<TaskDto>;
+  deleteTask(id: string): Promise<void>;
+  getPlan(): Promise<PlanResponse>;
+  regeneratePlan(): Promise<PlanResponse>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -139,5 +154,23 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         EvaluateHousingResponseSchema,
         { body },
       ),
+    listTasks: (filter = {}) =>
+      request(
+        "GET",
+        filter.status === undefined ? "/api/v1/tasks" : `/api/v1/tasks?status=${filter.status}`,
+        TaskListResponseSchema,
+      ),
+    createTask: (body, opts = {}) =>
+      request("POST", "/api/v1/tasks", TaskSchema, {
+        body,
+        ...(opts.idempotencyKey === undefined ? {} : { idempotencyKey: opts.idempotencyKey }),
+      }),
+    updateTask: (id, body) =>
+      request("PATCH", `/api/v1/tasks/${encodeURIComponent(id)}`, TaskSchema, { body }),
+    deleteTask: async (id) => {
+      await request("DELETE", `/api/v1/tasks/${encodeURIComponent(id)}`, z.undefined());
+    },
+    getPlan: () => request("GET", "/api/v1/plan", PlanResponseSchema),
+    regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
   };
 }

@@ -1,126 +1,141 @@
 import type { DomainMessages } from "./types.js";
 
+/** English domain messages. Placeholders use `{name}`. */
 export const en: DomainMessages = {
-  "task.before.housing.find.title": "Find and confirm a place to live",
+  "task.before.housing.find.title": "Find a place to live in {destination}",
   "task.before.housing.find.reason":
-    "Arriving without a confirmed home is the biggest risk of your move. Compare options against your budget.",
-  "task.before.housing.confirm_move_in.title": "Confirm your move-in time and how you get the keys",
+    "You arrive soon without a confirmed home, and almost everything else depends on having one.",
+  "task.before.housing.confirm_move_in.title": "Confirm your move-in time and key handover",
   "task.before.housing.confirm_move_in.reason":
-    "Check the exact arrival time and key handover with the host so nobody is left waiting.",
-  "task.before.travel.airport_transfer.title": "Plan how you get from arrival point to your home",
+    "A confirmed time and a plan for the keys mean you won't be stuck outside on arrival day.",
+  "task.before.travel.airport_transfer.title": "Plan your trip from the airport or station to home",
   "task.before.travel.airport_transfer.reason":
-    "Decide the route and a backup before you land, so you are not choosing while tired.",
+    "Knowing the route and roughly what it costs before you land saves stress when you're tired.",
   "task.before.travel.documents_copies.title":
     "Keep copies of your travel and housing documents offline",
   "task.before.travel.documents_copies.reason":
-    "Photos of your documents on your phone work when there is no signal or the battery is low.",
-  "task.before.connectivity.plan_first_day.title": "Plan how you get online on your first day",
+    "If your phone dies or you lose signal, you still have your bookings, lease and ID details.",
+  "task.before.connectivity.plan_first_day.title": "Plan how you'll get online on day one",
   "task.before.connectivity.plan_first_day.reason":
-    "Check that your phone works abroad and find out where to get a local connection.",
-  "task.before.money.first_week_cash_plan.title": "Plan how you pay for your first week",
+    "Choose roaming, a local SIM or an eSIM so maps and messages work the moment you land.",
+  "task.before.money.first_week_cash_plan.title": "Plan how you'll pay for your first week",
   "task.before.money.first_week_cash_plan.reason":
-    "Know which payment methods you can use on day one and how much you will need.",
-  "task.before.food.first_meal_plan.title": "Decide where your first meal will come from",
+    "Check that your card works in {destination} and keep a small amount of local cash as a backup.",
+  "task.before.food.first_meal_plan.title": "Plan your first meal after you arrive",
   "task.before.food.first_meal_plan.reason":
-    "A simple plan for your first meal avoids a hungry search after a long journey.",
-  "task.before.safety.emergency_contacts.title": "Write down who to call if something goes wrong",
+    "Pack a snack and note one place near your home that is open when you land.",
+  "task.before.safety.emergency_contacts.title":
+    "Save local emergency numbers and a trusted contact",
   "task.before.safety.emergency_contacts.reason":
-    "Keep a trusted person and your host's number where you can reach them without data.",
-  "task.day0.reach_accommodation.title": "Reach your accommodation safely",
+    "Have these ready before you need them, not while searching on a weak connection.",
+  "task.day0.reach_accommodation.title": "Reach your accommodation",
   "task.day0.reach_accommodation.reason":
-    "Getting to a safe place to rest is the first goal of the day.",
-  "task.day0.confirm_check_in.title": "Confirm check-in and collect your keys",
+    "Getting there is the first job of the day; everything else can wait until you're inside.",
+  "task.day0.confirm_check_in.title": "Confirm your check-in and get your keys",
   "task.day0.confirm_check_in.reason":
-    "Make sure you can get in and know who to contact if something is wrong.",
-  "task.day0.connect_internet.title": "Get your phone and internet working",
+    "Make sure you can get in tonight and that the place matches what you agreed.",
+  "task.day0.connect_internet.title": "Connect to the internet",
   "task.day0.connect_internet.reason":
-    "Maps, messages and payments depend on a connection. Use Wi-Fi first if you need it.",
-  "task.day0.tell_family_arrived.title": "Tell family or a trusted contact you arrived",
-  "task.day0.tell_family_arrived.reason": "A short message lets people know you are safe.",
-  "task.day0.food_and_water.title": "Get something to eat and drink",
+    "Wi-Fi or mobile data lets you find your way, message home and solve problems as they come.",
+  "task.day0.tell_contact.title": "Tell family or a trusted contact you've arrived",
+  "task.day0.tell_contact.reason":
+    "A quick message means someone knows where you are and that you got there.",
+  "task.day0.food_and_water.title": "Get food and water",
   "task.day0.food_and_water.reason":
-    "Eat and drink something before you do anything else on your list.",
-  "task.day0.locate_grocery.title": "Locate the nearest grocery store",
-  "task.day0.locate_grocery.reason":
-    "Knowing where basics are sold makes the next few days easier.",
-  "task.day0.locate_pharmacy.title": "Locate a pharmacy or urgent care nearby",
-  "task.day0.locate_pharmacy.reason":
-    "Find it now, while you are well, so you do not search when you need it.",
-  "task.day0.charge_devices.title": "Charge your phone and other devices",
+    "A long travel day drains you. Eat something and keep water at home for the night.",
+  "task.day0.find_grocery.title": "Locate the nearest grocery store",
+  "task.day0.find_grocery.reason":
+    "Knowing where to buy basics makes tomorrow morning much easier.",
+  "task.day0.find_pharmacy.title": "Locate a pharmacy or urgent care nearby",
+  "task.day0.find_pharmacy.reason":
+    "If you feel unwell after travelling, you'll know where to go without searching.",
+  "task.day0.charge_devices.title": "Charge your phone and devices",
   "task.day0.charge_devices.reason":
-    "Your phone is your map, wallet and lifeline. Start tomorrow with a full battery.",
-  "task.day0.save_address_offline.title": "Save your home address offline",
-  "task.day0.save_address_offline.reason":
-    "Keep the address as a screenshot or note that opens without a connection.",
-  "task.day0.save_emergency_contacts.title": "Save your emergency contacts",
-  "task.day0.save_emergency_contacts.reason":
-    "Look up the local emergency number and store it with your trusted contacts.",
-  "task.day0.route_home.title": "Understand the route home",
+    "Your phone is your map and your lifeline in a new city; start tomorrow at full battery.",
+  "task.day0.save_address.title": "Save your home address offline",
+  "task.day0.save_address.reason":
+    "Write it down or take a screenshot so you can always get back, even with no signal.",
+  "task.day0.save_emergency.title": "Save emergency contacts on your phone",
+  "task.day0.save_emergency.reason":
+    "Add the local emergency number and your landlord or host so they're one tap away.",
+  "task.day0.route_home.title": "Learn the route home from the nearest main street",
   "task.day0.route_home.reason":
-    "Walk or ride it once while you have energy, so you can always find your way back.",
+    "Walking it once with a map makes coming back later much less stressful.",
   "task.day0.prepare_tomorrow.title": "Prepare for tomorrow",
-  "task.day0.prepare_tomorrow.reason": "Pick the two or three things you will do first and rest.",
-  "task.week.d1.unpack_essentials.title": "Unpack the essentials you need tonight",
+  "task.day0.prepare_tomorrow.reason":
+    "Note the two or three things you need first thing tomorrow, then get some rest.",
+  "task.week.d1.unpack_essentials.title": "Unpack the essentials",
   "task.week.d1.unpack_essentials.reason":
-    "Find your bedding, toiletries and chargers first. The rest can wait.",
-  "task.week.d1.safety_check_home.title": "Check your home's locks, exits and contact numbers",
-  "task.week.d1.safety_check_home.reason":
-    "Know how to lock up, how to leave quickly and who to call about problems.",
-  "task.week.d2.buy_home_basics.title": "List and buy the home basics you are missing",
-  "task.week.d2.buy_home_basics.reason":
-    "Bedding, bathroom and kitchen basics make the home comfortable.",
-  "task.week.d2.clean_and_organise.title": "Clean and organise your kitchen and bathroom",
-  "task.week.d2.clean_and_organise.reason": "A clean start is easier to keep clean.",
-  "task.week.d3.grocery_shop.title": "Do your first full grocery shop",
-  "task.week.d3.grocery_shop.reason":
-    "Buy for a few days of simple meals so you are not tempted to eat out each time.",
-  "task.week.d3.meal_plan.title": "Write a simple meal plan for the week",
-  "task.week.d3.meal_plan.reason": "Planning a few meals saves money and time.",
-  "task.week.d4.learn_transit.title": "Learn how to pay for and use public transport",
-  "task.week.d4.learn_transit.reason":
-    "Find out how tickets or passes work and take one practice trip.",
-  "task.week.d4.bike_setup.title": "Set up your bike: lock, lights and a safe route",
-  "task.week.d4.bike_setup.reason":
-    "Plan the routes you will ride and secure the bike every time you park.",
-  "task.week.d4.car_setup.title": "Find out the local rules for driving and parking",
-  "task.week.d4.car_setup.reason":
-    "Check the rules before you drive so you do not pay for avoidable mistakes.",
-  "task.week.d4.backup_transport.title": "Choose a backup way to get around",
-  "task.week.d4.backup_transport.reason":
-    "Keep a second option for when your usual route is not available.",
-  "task.week.d5.monthly_budget.title": "Set up a simple monthly budget",
-  "task.week.d5.monthly_budget.reason":
-    "Write down what comes in and what must go out, then see what is left.",
-  "task.week.d5.payment_setup.title": "Check how you will pay for everyday things",
-  "task.week.d5.payment_setup.reason":
-    "Find out which cards, apps or cash you can use and what they cost.",
-  "task.week.d6.explore_essentials.title": "Find your grocery store, pharmacy and bank",
-  "task.week.d6.explore_essentials.reason":
-    "Walk around your neighbourhood and note where the essentials are.",
-  "task.week.d6.healthcare_info.title": "Find out where to get healthcare if you are unwell",
-  "task.week.d6.healthcare_info.reason":
-    "Write down the nearest clinic and how to book a visit before you need one.",
-  "task.week.d7.laundry_and_cleaning.title": "Do your first laundry and set a cleaning routine",
-  "task.week.d7.laundry_and_cleaning.reason": "Choose a day each week for laundry and cleaning.",
-  "task.week.d7.week_review.title": "Review your first week and plan the next",
-  "task.week.d7.week_review.reason":
-    "Note what worked, what surprised you, and what to do next week.",
-  "task.ongoing.weekly_grocery_routine.title": "Keep a weekly grocery routine",
-  "task.ongoing.weekly_grocery_routine.reason": "Shop on the same day each week from a short list.",
-  "task.ongoing.laundry_routine.title": "Keep a laundry routine",
-  "task.ongoing.laundry_routine.reason": "A regular day for laundry keeps it from piling up.",
-  "task.ongoing.monthly_budget_check.title": "Check your budget once a month",
-  "task.ongoing.monthly_budget_check.reason":
-    "Compare what you spent with your plan and adjust the next month.",
-  "task.ongoing.emergency_info_current.title": "Keep your emergency information up to date",
-  "task.ongoing.emergency_info_current.reason":
-    "Check your contacts and addresses after any change.",
-  "task.ongoing.review_recurring_bills.title": "Review your recurring bills",
-  "task.ongoing.review_recurring_bills.reason": "Cancel what you do not use and note due dates.",
+    "Set up your bed, toiletries and chargers first so the place feels usable.",
+  "task.week.d1.check_home.title": "Check your home for problems and photograph them",
+  "task.week.d1.check_home.reason":
+    "Photos of any damage on day one help protect your deposit when you move out.",
+  "task.week.d1.rest.title": "Rest and drink plenty of water",
+  "task.week.d1.rest.reason":
+    "Travel fatigue is real. A slower first day helps you make better decisions all week.",
+  "task.week.d2.home_basics.title": "Buy the home basics you're missing",
+  "task.week.d2.home_basics.reason":
+    "Bedding, towels, cleaning supplies and a few kitchen items make the place livable.",
+  "task.week.d2.learn_utilities.title": "Learn how heating, water and rubbish work",
+  "task.week.d2.learn_utilities.reason":
+    "Ask your landlord or host now so small problems don't turn into expensive ones.",
+  "task.week.d3.first_grocery_run.title": "Do your first full grocery shop",
+  "task.week.d3.first_grocery_run.reason":
+    "Stocking up once usually costs less than eating out for every meal in your first week.",
+  "task.week.d3.simple_meals.title": "Plan three simple meals you can cook",
+  "task.week.d3.simple_meals.reason":
+    "Easy go-to meals keep you fed and on budget while you settle in.",
+  "task.week.d4.transit_pass.title": "Get a transit card or set up the transit app",
+  "task.week.d4.transit_pass.reason":
+    "Paying the right way for buses and trains is usually cheaper than single tickets.",
+  "task.week.d4.bike_route.title": "Plan a bike route to the places you go most",
+  "task.week.d4.bike_route.reason":
+    "Quieter streets and secure parking make cycling a daily habit rather than a risk.",
+  "task.week.d4.car_rules.title": "Check local driving and parking rules",
+  "task.week.d4.car_rules.reason":
+    "Licence, parking and insurance rules differ between places; learn them before you drive.",
+  "task.week.d4.test_trip.title": "Make a practice trip to a place you'll visit often",
+  "task.week.d4.test_trip.reason": "A trial run shows the real travel time before it matters.",
+  "task.week.d4.walk_map.title": "Map what is within walking distance of home",
+  "task.week.d4.walk_map.reason":
+    "Knowing what is a short walk away saves time and fares every day.",
+  "task.week.d5.track_spending.title": "Compare your first days of spending to your budget",
+  "task.week.d5.track_spending.reason":
+    "An early check shows where money is going while it's still easy to adjust.",
+  "task.week.d5.bank_options.title": "Look into a local bank account or a low-fee card",
+  "task.week.d5.bank_options.reason":
+    "Fees on every purchase add up; a local option can cut that cost.",
+  "task.week.d6.explore.title": "Walk around your neighbourhood",
+  "task.week.d6.explore.reason":
+    "Spot the nearest cafe, park, laundry and late-night shop so the area feels familiar.",
+  "task.week.d6.clinic.title": "Find a doctor or clinic you could visit",
+  "task.week.d6.clinic.reason":
+    "Knowing where to get routine care saves a scramble when you actually need it.",
+  "task.week.d7.review_week.title": "Review your first week",
+  "task.week.d7.review_week.reason":
+    "Note what worked and what surprised you, then adjust next week's plan.",
+  "task.week.d7.community.title": "Find one group or activity to join",
+  "task.week.d7.community.reason":
+    "A regular activity is one of the fastest ways to meet people and feel at home.",
+  "task.ongoing.grocery_routine.title": "Set a weekly grocery routine",
+  "task.ongoing.grocery_routine.reason":
+    "A regular shop keeps food costs predictable and saves last-minute trips.",
+  "task.ongoing.laundry_routine.title": "Set a laundry routine",
+  "task.ongoing.laundry_routine.reason":
+    "Picking a regular day keeps clean clothes from becoming a weekly emergency.",
+  "task.ongoing.budget_check.title": "Check your budget each month",
+  "task.ongoing.budget_check.reason":
+    "A monthly look at spending catches drift early and keeps rent covered.",
+  "task.ongoing.emergency_info.title": "Keep your emergency information current",
+  "task.ongoing.emergency_info.reason":
+    "Update your contacts and saved address whenever something changes.",
+  "task.ongoing.recurring_bills.title": "Review your recurring bills",
+  "task.ongoing.recurring_bills.reason":
+    "Phone, internet and subscriptions creep up; a quick review can lower them.",
   "day.survive.title": "Survive",
   "day.home.title": "Home",
   "day.food.title": "Food",
-  "day.mobility.title": "Mobility",
+  "day.mobility.title": "Getting around",
   "day.money.title": "Money",
   "day.neighbourhood.title": "Neighbourhood",
   "day.life.title": "Life",

@@ -5,10 +5,28 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
+import { DrizzleOnboardingSnapshotReader } from "../infra/db/repositories/onboarding-snapshot-reader.js";
+import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-repository.js";
+import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
+import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { DrizzleUserContextReader } from "../infra/db/repositories/user-context-reader.js";
+import { createUnitOfWork, type DbUnitOfWork } from "../infra/db/unit-of-work.js";
+import { createEventBus, type EventBus } from "../modules/events/event-bus.js";
+import { registerHandlers } from "../modules/events/handlers/index.js";
+import {
+  createOutboxDispatcher,
+  type OutboxDispatcher,
+} from "../modules/events/outbox-dispatcher.js";
+import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
+import { PlanService } from "../modules/planning/plan-service.js";
+import { TaskService } from "../modules/planning/task-service.js";
+import { UserContextService } from "../modules/planning/user-context-service.js";
+import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
 import { systemClock } from "../shared/clock.js";
@@ -17,9 +35,20 @@ import { uuidGenerator } from "../shared/ids.js";
 export interface Container {
   env: AppEnv;
   db: Db;
+  /** A fresh unit of work (one atomic D1 batch) for this request. */
+  uow: () => DbUnitOfWork;
   clock: Clock;
   ids: IdGenerator;
   relocationRepo: RelocationRepository;
+  taskRepo: TaskRepository;
+  planRepo: PlanRepository;
+  /** Publishes domain events into the caller's unit of work (transactional outbox). */
+  events: EventBus;
+  dispatcher: OutboxDispatcher<Container>;
+  idempotency: IdempotencyRepository;
+  plans: PlanService;
+  userContext: UserContextService;
+  tasks: TaskService;
   onboarding: OnboardingService;
   dashboard: DashboardService;
   housing: HousingService;
@@ -40,21 +69,62 @@ export function buildContainer(
   ctx: ExecutionContext,
   overrides: ContainerOverrides = {},
 ): Container {
-  void ctx; // reserved for `ctx.waitUntil` once background work exists
+  void ctx; // background work is scheduled with c.executionCtx in app.ts
   const env = parseEnv({ ...rawEnv });
   const counting = countingD1(rawEnv.DB);
   const db = createDb(counting.d1);
   let auth: Auth | undefined;
   const relocationRepo = new DrizzleRelocationRepository(db);
   const clock = overrides.clock ?? systemClock;
-  return {
+  const outboxRepo = new DrizzleOutboxRepository(db);
+  const dispatcher = createOutboxDispatcher<Container>(outboxRepo, clock, () => container);
+  registerHandlers(dispatcher);
+  const taskRepo = new DrizzleTaskRepository(db);
+  const planRepo = new DrizzlePlanRepository(db);
+  const events = createEventBus(outboxRepo, clock, uuidGenerator);
+  const uow = () => createUnitOfWork(db);
+  const snapshots = new DrizzleOnboardingSnapshotReader(db);
+  const userContext = new UserContextService(new DrizzleUserContextReader(db), clock);
+  const plans = new PlanService({
+    tasks: taskRepo,
+    plans: planRepo,
+    snapshots,
+    events,
+    uow,
+    clock,
+    ids: uuidGenerator,
+  });
+  const container: Container = {
     env,
     db,
+    uow,
     clock,
     ids: uuidGenerator,
     relocationRepo,
-    onboarding: new OnboardingService(relocationRepo, clock),
-    dashboard: new DashboardService(relocationRepo, clock),
+    taskRepo,
+    planRepo,
+    events,
+    dispatcher,
+    idempotency: new DrizzleIdempotencyRepository(db),
+    plans,
+    userContext,
+    tasks: new TaskService({
+      tasks: taskRepo,
+      relocation: relocationRepo,
+      events,
+      uow,
+      clock,
+      ids: uuidGenerator,
+    }),
+    onboarding: new OnboardingService({
+      repo: relocationRepo,
+      snapshots,
+      plans,
+      events,
+      uow,
+      clock,
+    }),
+    dashboard: new DashboardService(userContext),
     housing: new HousingService(relocationRepo),
     get auth(): Auth {
       auth ??= createAuth(env, db);
@@ -65,4 +135,5 @@ export function buildContainer(
     },
     dbCalls: () => counting.calls(),
   };
+  return container;
 }

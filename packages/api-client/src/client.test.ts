@@ -118,6 +118,11 @@ describe("createApiClient", () => {
       housingBudgetMinor: null,
       currency: "USD",
       topPriorities: [],
+      journeyPhase: "PRE_ARRIVAL",
+      lateArrival: false,
+      openTaskCount: 0,
+      doneTaskCount: 0,
+      nextAction: null,
     };
     const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
     await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);

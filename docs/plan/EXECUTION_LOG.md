@@ -52,9 +52,9 @@ Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R
 - S-R1-025 — the story header depends on S-R1-024 and reads files 024 creates, but the tracker row lists only 003 and 004 — either list 024 in the tracker or let 025 create `contracts/src/housing.ts`, the service and the route (the executor did the latter, copying `HousingEvaluationSchema` exactly)
 - S-R1-075 / S-R1-076 — the headers depend on S-R1-068 and S-R1-060, the tracker rows do not; S-R1-076 AC1 expects "$90.00 … $1,250.00" but `formatMoney`, which the story requires, prints "$90 … $1,250" for whole amounts — pick one and align the AC
 - S-R1-066 — `@typescript-eslint/unbound-method` rejects the method-style props in the interface (`onChange(value: T): void`) — write callbacks as properties in the story (applied by the executor)
+- S-R1-007 — AC4 asks for "never lower at 3 days than at 20" and section 6 loops days 0–30, but with the S-R1-006 relevance table a BEFORE_ARRIVAL task scores 5 points less on arrival day (14 + 12) than one day before (13 + 18) — test days 1–30 (as the executor did) or raise ARRIVAL_DAY → BEFORE_ARRIVAL relevance to 17 or more
 
 ---
-- S-R1-007 — the AC4 property loop over days 0–30 cannot hold with the story's values: at day 0 `PhaseRelevanceSpec` gives a BEFORE_ARRIVAL task 12 (ArrivalDay) against 18 at day 1 (PreArrival), so the score drops by 5 while arrival points rise by 1 — either lower the ArrivalDay BEFORE_ARRIVAL value in S-R1-006's table to 18 or run the loop over days 1–30 (done here)
 
 ## Batches
 
@@ -1096,113 +1096,188 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
 
-## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/21
+## Batch 08 — R1 — branch `claude/project-thread-alhquk-plan` — base `claude/project-thread-alhquk` — PR: pending
+
+Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 073), stacked on batch 07.
+
+> **Note (2026-12-01):** S-R1-005 to S-R1-010 were also built independently in PR #21 (branch `exec/batch-08-r1`, merged to `main` first: commits `161d47aff6`, `ddb19eaca8`, `e515f46a02`, `075a6004c8`, `d76b997d11`, `cfb06cf742`). This batch kept its own implementation of those files when `main` was merged in, because S-R1-011 to S-R1-020 build on it; the tracker rows above point to this batch's commits.
 
 ### S-R1-005 — Define task and plan types
 - **Result:** DONE
-- **When:** 2026-12-01T22:20Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `161d47aff6` — `feat(domain): define task and plan types (S-R1-005)`
-- **Size of change:** 3 files changed, 127 insertions(+), 2 deletions(-); main areas: `packages/domain/src/tasks`, `packages/domain/src/index.ts`
-- **What changed:**
-  - Added `PlanPhaseSchema`, `TaskStatusSchema`, `TaskSourceSchema` and the `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary` types exactly as the story lists them.
-  - Added `isValidDayIndex` and `PRIORITY_ORDER`; exported everything from `@slj/domain`.
-  - Existing `PrioritySchema` and `TaskCategorySchema` unchanged.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (59 tests) |
-  | `pnpm typecheck` | pass |
-  | `pnpm lint` | pass |
-  | `pnpm format:check` | pass |
-- **Acceptance criteria:** AC1 PASS — types.test.ts · AC2 PASS — exports test · AC3 PASS — rejects day 8 and BEFORE_ARRIVAL with 1
+- **When:** 2026-12-01T13:30Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0483b93a69` — `feat(domain): define task and plan types (S-R1-005)`
+- **Size of change:**  3 files changed, 133 insertions(+), 2 deletions(-)
+- **What changed:** plan phase, task status and source schemas; `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary`; `isValidDayIndex`; `PRIORITY_ORDER`.
+- **Verification:** domain tests 58 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC3 PASS — `tasks/types.test.ts`
 - **Deviations:** none
 - **Follow-ups for the founder:** none
 
 ### S-R1-006 — Implement journey phase state
 - **Result:** DONE
-- **When:** 2026-12-01T22:21Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `ddb19eaca8` — `feat(domain): implement journey phase state (S-R1-006)`
-- **Size of change:** 3 files changed, 130 insertions(+); main areas: `packages/domain/src/journey`
-- **What changed:**
-  - Added `JourneyPhaseSchema`, `journeyPhaseFor` (four frozen state objects) and `currentDayIndex`, with the story's relevance table.
-  - Exported from `@slj/domain`.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (88 tests) |
-  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
-- **Acceptance criteria:** AC1 PASS — boundary table test · AC2 PASS — relevance table (16 cases) · AC3 PASS — currentDayIndex 0 and -6 · AC4 PASS — currentDayIndex 3 and -7 are null
+- **When:** 2026-12-01T13:30Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `d98ba3cb7a` — `feat(domain): implement journey phase state (S-R1-006)`
+- **Size of change:**  3 files changed, 133 insertions(+)
+- **What changed:** `journey/phase.ts`: four frozen journey-phase states (focus plan phase, relevance table, hero key), `journeyPhaseFor`, `currentDayIndex`.
+- **Verification:** domain tests 84 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `journey/phase.test.ts` (full 16-cell relevance table)
 - **Deviations:** none
 - **Follow-ups for the founder:** none
 
 ### S-R1-007 — Implement priority specifications
 - **Result:** DONE
-- **When:** 2026-12-01T22:23Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `e515f46a02` — `feat(domain): implement priority specifications (S-R1-007)`
-- **Size of change:** 5 files changed, 324 insertions(+); main areas: `packages/domain/src/tasks/priority`
-- **What changed:**
-  - Added the six specifications, `BASE_POINTS`, `DEFAULT_SPECS`, `scoreTask` and `rankTasks` exactly as the story lists them.
-  - Ranking sorts by score, then `PRIORITY_ORDER`, then `sortOrder`; exported from `@slj/domain`.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (115 tests) |
-  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
-- **Acceptance criteria:** AC1 PASS — specifications.test.ts (12 at 2 days, 0 at 30) · AC2 PASS — rank.test.ts (housing first, HousingBlockerSpec 25) · AC3 PASS — due yesterday gives 20 · AC4 PASS — loop over days 1 to 30, plus 3 vs 20
-- **Deviations:** the AC4 loop covers days 1–30, not 0–30 (see Plan issues)
+- **When:** 2026-12-01T13:32Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e8bd3f8df3` — `feat(domain): implement priority specifications (S-R1-007)`
+- **Size of change:**  5 files changed, 295 insertions(+)
+- **What changed:** six priority specifications (safety, arrival dependency, deadline, financial impact, housing blocker, phase relevance), `BASE_POINTS`, `scoreTask` with a per-spec breakdown and `rankTasks` (score, then priority, then sort order).
+- **Verification:** domain tests 96 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS for days 1–30 (see deviation)
+- **Deviations:** the AC4 loop runs over days 1–30, not 0–30: on arrival day the S-R1-006 table lowers BEFORE_ARRIVAL relevance from 18 to 12, so the score drops by 5 versus one day earlier. Logged under "Plan issues found". An extra test checks arrival day still beats 20 days out.
 - **Follow-ups for the founder:** none
 
 ### S-R1-008 — Author baseline task templates
 - **Result:** DONE
-- **When:** 2026-12-01T22:25Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `075a6004c8` — `feat(domain): author baseline task templates (S-R1-008)`
-- **Size of change:** 6 files changed, 742 insertions(+); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
-- **What changed:**
-  - Added `TaskTemplate` and `TemplateCondition` types, `TASK_TEMPLATES` (41: 8 before arrival, 12 first 24 hours, 16 first 7 days, 5 ongoing) and `DAY_THEMES`.
-  - Added the English message catalogue (`task.<key>.title` / `.reason`, `day.<theme>.title`) and `domainMessage` with English fallback and `{name}` replacement.
-  - Exported from `@slj/domain`.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (127 tests) |
-  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
-- **Acceptance criteria:** AC1 PASS — uniqueness, 12 FIRST_24_HOURS, days 1–7 each 2+, 41 total · AC2 PASS — message presence and length test · AC3 PASS — forbidden words, currency and http scan · AC4 PASS — dayIndex null outside FIRST_7_DAYS
-- **Deviations:** none. Wording of the new titles and reasons is mine.
-- **Follow-ups for the founder:** read every title and reason in `packages/domain/src/i18n/en.ts` once (story step 3)
+- **When:** 2026-12-01T13:33Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0056a5f63e` — `feat(domain): author baseline task templates (S-R1-008)`
+- **Size of change:**  6 files changed, 752 insertions(+)
+- **What changed:** 43 task templates (8 before arrival, 12 first 24 hours, 18 first week across the seven day themes, 5 ongoing) with English titles and reasons in a domain message catalogue (`domainMessage`, English fallback, `{name}` placeholders).
+- **Verification:** domain tests 102 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `planning/templates.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** read every task title and reason once (`packages/domain/src/i18n/en.ts`); the story asks for a human read.
 
 ### S-R1-009 — Implement baseline plan builder
 - **Result:** DONE
-- **When:** 2026-12-01T22:26Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `d76b997d11` — `feat(domain): implement baseline plan builder (S-R1-009)`
-- **Size of change:** 6 files changed, 218 insertions(+), 2 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/time`
-- **What changed:**
-  - Added `buildBaselinePlan`, `templateApplies` and `planContextKey`: a pure function from profile to `PlanDraft`, no clock and no AI.
-  - Added `addDays` to `time/dates.ts` and the two `plan.summary.*` English messages.
-  - Exported from `@slj/domain`.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (143 tests) |
-  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
-- **Acceptance criteria:** AC1 PASS — dated tasks test · AC2 PASS — determinism test · AC3 PASS — SECURED test · AC4 PASS — WALKING-only test · AC5 PASS — arrivalTime changes the key
+- **When:** 2026-12-01T13:34Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b1727f4bd4` — `feat(domain): implement baseline plan builder (S-R1-009)`
+- **Size of change:**  6 files changed, 186 insertions(+), 1 deletion(-)
+- **What changed:** `buildBaselinePlan` (templates filtered by housing and transport, localized text, due dates from the arrival date, phase/day/order sort keys, summary), `templateApplies`, `planContextKey`, and `addDays`.
+- **Verification:** domain tests 113 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `build-baseline-plan.test.ts`; `addDays` cases in `dates.test.ts`
 - **Deviations:** none
 - **Follow-ups for the founder:** none
 
 ### S-R1-010 — Add late-arrival plan rules
 - **Result:** DONE
-- **When:** 2026-12-01T22:29Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-08-r1`
-- **Code commit:** `cfb06cf742` — `feat(domain): add late-arrival plan rules (S-R1-010)`
-- **Size of change:** 8 files changed, 140 insertions(+), 12 deletions(-); main areas: `packages/domain/src/planning`, `packages/domain/src/i18n`
-- **What changed:**
-  - Added `isLateArrival`, `LATE_ARRIVAL_TONIGHT_KEYS` and `applyLateArrival`; `buildBaselinePlan` calls it last. Keys, phases and `sortOrder` are unchanged.
-  - Added the two `plan.lateArrival.*` English messages.
-  - Moved `BaselinePlanInput` to `planning/baseline-plan-input.ts` (still re-exported from `build-baseline-plan.ts` and the package index) and `DomainMessages` to `i18n/types.ts` to remove two import cycles.
-- **Verification:**
-  | Command | Result |
-  |---|---|
-  | `pnpm --filter @slj/domain test` | pass (156 tests) |
-  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` / `pnpm depcruise` | pass |
-  | `pnpm test` | pass on rerun; the first run had one timeout in `apps/api/test/security.test.ts` (AC1, 20 s) under load, unrelated and passing alone |
-- **Acceptance criteria:** AC1 PASS — pharmacy and grocery due 2026-11-17, six tonight tasks due 2026-11-16 · AC2 PASS — food and water CRITICAL, summary suffix · AC3 PASS — 15:40 and null unchanged · AC4 PASS — keys, phases, sortOrder equal
-- **Deviations:** the `BaselinePlanInput` interface lives in its own file (the story put it in `build-baseline-plan.ts`) because `no-circular` failed otherwise; the `i18n/types.ts` split also repairs a cycle introduced by S-R1-008, which I should have caught when I ran its gates (I skipped `pnpm depcruise` then)
+- **When:** 2026-12-01T13:35Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b67b960199` — `feat(domain): add late-arrival plan rules (S-R1-010)`
+- **Size of change:**  8 files changed, 138 insertions(+), 14 deletions(-)
+- **What changed:** `isLateArrival` (21:00–05:59), `LATE_ARRIVAL_TONIGHT_KEYS`, `applyLateArrival` (other first-24-hour tasks move to the next morning with a suffix; food and water turns critical; summary suffix), called at the end of `buildBaselinePlan`.
+- **Verification:** domain tests 124 pass; typecheck, lint and `pnpm depcruise` pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `planning/late-arrival.test.ts`
+- **Deviations:** `BaselinePlanInput` moved to `planning/plan-input.ts` (re-exported from `build-baseline-plan.ts`) and the domain message types to `i18n/types.ts`, to remove two import cycles that `depcruise` rejects (the second came from S-R1-008).
 - **Follow-ups for the founder:** none
+
+### S-R1-011 — Implement plan reconciliation
+- **Result:** DONE
+- **When:** 2026-12-01T13:36Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `58899252b7` — `feat(domain): implement plan reconciliation (S-R1-011)`
+- **Size of change:**  3 files changed, 205 insertions(+)
+- **What changed:** `reconcilePlan`: new template keys are inserted, OPEN baseline/AI tasks follow the new draft, OPEN baseline tasks that left the draft are dismissed; DONE, DISMISSED, USER and AI tasks are never dismissed or re-opened; duplicate draft keys throw.
+- **Verification:** domain tests 132 pass; typecheck, lint and depcruise pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `planning/reconcile.test.ts` (plus the housing-flip and arrival-date scenarios)
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### S-R1-013 — Add atomic batch unit of work
+- **Result:** DONE
+- **When:** 2026-12-01T13:38Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `fd358ca509` — `feat(api): add atomic batch unit of work (S-R1-013)`
+- **Size of change:**  4 files changed, 132 insertions(+), 1 deletion(-)
+- **What changed:** `infra/db/unit-of-work.ts` (`createUnitOfWork`, `changesOf`): statements collected and committed as one D1 batch; empty commit makes no call; a second commit throws. Container `uow()` factory. The existing lint ban on `.transaction(` now carries the ADR-0004 message.
+- **Verification:** `vitest run test/unit-of-work.test.ts` 6 pass; typecheck and lint pass; a probe file calling `db.transaction()` failed lint with the ADR-0004 message and was deleted.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS (probe file, see above) · AC5 PASS
+- **Deviations:** the tests use a Drizzle table definition for the probe table instead of `db.run(sql…)`, because Drizzle 0.45 cannot batch a raw `run` with bound parameters (it has no prepared statement); repositories use query builders, which batch correctly.
+- **Follow-ups for the founder:** none
+
+### S-R1-012 — Add task and plan tables
+- **Result:** DONE
+- **When:** 2026-12-01T13:45Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `6ea512ede2` — `feat(api): add task and plan tables (S-R1-012)`
+- **Size of change:**  14 files changed, 1394 insertions(+), 15 deletions(-)
+- **Notes:** Schema copied from 06 §2; migration `0002_task_and_plan.sql` generated, with CHECK constraints added by hand for trigger, priority, phase, category, status, source and `day_index BETWEEN 1 AND 7`. `TaskRepository` (inserts chunked 5 rows per statement, ownership in every WHERE, `deleteUserTask` limited to source USER) and `PlanRepository` (`pruneOld` via a max-version subquery) wired into the container; `aTask`/`aPlan` builders added.
+- **Tests:** `apps/api/test/task-repository.test.ts` — 11 tests: AC1 (60 tasks, 12 statements, 1 DB call), AC2, AC3, AC4, AC5, null templateKeys allowed, listByUser filter/order, update and dismissMany, day_index CHECK, PlanRepository latest and pruneOld. API suite 19 files pass; typecheck, lint, depcruise, format clean.
+- **Deviation:** the story's port sketch (and 06 §6) has `modules/planning/ports.ts` import `UnitOfWork` from `infra/db`, which the `modules-are-pure` depcruise rule forbids. The Drizzle-free port (`size`, `commit`, plus `changesOf`) now lives in `apps/api/src/shared/unit-of-work.ts`; `infra/db/unit-of-work.ts` re-exports it and adds `DbUnitOfWork` (with `add`) and `asDbUnitOfWork`, which repositories use to reach the batch.
+- **Plan issue:** 06 §6 sketch places the UnitOfWork port in infra; suggest moving it to `shared/` in the doc.
+
+### S-R1-014 — Add outbox table and event bus
+- **Result:** DONE
+- **When:** 2026-12-01T13:50Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e75b654aac` — `feat(api): add outbox table and event bus (S-R1-014)`
+- **Size of change:**  15 files changed, 1375 insertions(+), 4 deletions(-)
+- **Notes:** `outbox_event` copied from 06 §2 (migration `0003_outbox_event.sql`, CHECK on status by hand). `EventBus.publish` adds the insert to the caller's unit of work; `OutboxDispatcher.drain(max)` lists due rows (1 call), claims each with a guarded UPDATE … RETURNING, runs handlers, then DONE / retry with 1-5-15-60 min backoff / FAILED after 5 attempts (error capped at 500 chars). Unknown types fail with "unknown type"; no handlers → DONE. `app.ts` schedules `drain(5)` via `waitUntil` only when the request published an event. `registerHandlers` registers nothing yet.
+- **Tests:** `apps/api/test/outbox.test.ts` — 7 tests (AC1–AC5, no-handler DONE, unknown type FAILED). API suite 20 files / 145 tests pass; typecheck, lint, depcruise, format clean.
+- **Deviation:** the spec's handler context is `{ eventId, container: Container }`, but `modules/` may not import `composition/` (modules-are-pure). `EventHandler`, `OutboxDispatcher` and `createOutboxDispatcher` take the container type as a parameter `C`; the container wires `OutboxDispatcher<Container>`, so handlers still get the typed container. The repository port lives in `modules/events/ports.ts` (not in the file list) for the same reason.
+
+### S-R1-016 — Add idempotency middleware
+- **Result:** DONE
+- **When:** 2026-12-01T13:53Z · **Tier / size:** Tier-2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b8088b0f5a` — `feat(api): add idempotency middleware (S-R1-016)`
+- **Size of change:**  12 files changed, 1179 insertions(+), 3 deletions(-)
+- **Notes:** `idempotency_key` copied from 06 §2 into `schema/outbox.ts` (migration `0004_idempotency_key.sql`). `idempotent()` hashes method, path and raw body with SHA-256, replays a stored 2xx with `Idempotent-Replay: true`, throws `IdempotencyConflictError` (409) on a hash mismatch, stores only 2xx bodies up to 64 KB with ON CONFLICT DO NOTHING. No route opts in yet.
+- **Tests:** `apps/api/test/idempotency.test.ts` — 6 tests (AC1–AC5 with a throwaway counting route, per-user scope, malformed keys → 422). Replay uses 2 DB calls. API suite 21 files / 151 tests pass; gates clean.
+- **Deviation:** the repository port is in `modules/idempotency/ports.ts` (not in the file list) so the container can type it. `src/cron/scheduled.ts` does not exist yet, so the 24-hour cleanup step is left to S-R1-015; the repository exposes `deleteOlderThan(before)` for it.
+
+### S-R1-017 — Generate baseline plan at onboarding
+- **Result:** DONE
+- **When:** 2026-12-01T13:57Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b7952ab72e` — `feat(api): generate baseline plan at onboarding (S-R1-017)`
+- **Size of change:**  12 files changed, 414 insertions(+), 50 deletions(-)
+- **Notes:** `PlanService.stageBaseline` builds the baseline draft, reconciles it against existing tasks, stages inserts/updates/dismissals, plan row (contextHash = SHA-256 of `planContextKey`), prune to 10 versions and `PlanEnhancementRequested`. `OnboardingService.complete` now does one read batch (profile, tasks, latest plan), stages the profile upsert + plan (+ `OnboardingCompleted` for a first onboarding) and commits once. Repeating the same body writes no new plan version or event.
+- **Tests:** `apps/api/test/onboarding-plan.test.ts` — 5 tests (AC1+AC5 ≤ 4 DB calls, AC2, AC3, AC4, DONE stays DONE). Existing onboarding/dashboard/me tests pass; API suite 22 files / 156 tests; gates clean.
+- **Deviations:** (1) `StageBaselineArgs` gains optional `latestContextHash` so the service can skip the plan row when the context is unchanged (the spec requires the skip but the exact args lack the hash). (2) The single read batch is `DrizzleOnboardingSnapshotReader` behind a new `OnboardingSnapshotReader` port in `modules/relocation/ports.ts`; repositories export their row mappers (`toTask`, `toPlanRecord`, `toRelocationProfile`) for it. (3) `OnboardingService` takes a deps object. (4) AC4 simulates the failing insert with a temporary SQLite trigger, because a seeded duplicate key is visible to the read and reconciliation skips it. (5) SHA-256 helper moved to `shared/hash.ts` and reused by the idempotency middleware.
+
+### S-R1-018 — Add tasks API
+- **Result:** DONE
+- **When:** 2026-12-01T14:02Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b9662fe61f` — `feat(api): add tasks API (S-R1-018)`
+- **Size of change:**  9 files changed, 568 insertions(+), 2 deletions(-)
+- **Notes:** Contracts `TaskSchema`, `TaskListResponseSchema`, `TaskListQuerySchema`, `CreateTaskRequestSchema`, `UpdateTaskRequestSchema` copied from the story. `TaskService` (list, create, update, remove) with ownership in every WHERE, 404 on zero rows, `TaskStatusChanged` published in the same unit of work only when the status actually changes (repeat DONE returns the same state). Routes GET/POST/PATCH/DELETE `/api/v1/tasks`; POST is behind `idempotent()`. Client gains `listTasks`, `createTask` (optional idempotencyKey), `updateTask`, `deleteTask`.
+- **Tests:** `apps/api/test/tasks.test.ts` — 9 tests (AC1–AC6, rename/delete own task, validation, phase from journey, ONBOARDING_REQUIRED). Whole workspace: domain 132, contracts 7, api-client 15, web 237, api 165 pass; gates clean.
+- **Note on AC6:** every route is ≤ 3 DB calls without an `Idempotency-Key`. A POST with a key adds the key lookup and the save (5 calls on a first request, 2 on a replay); the test asserts AC6 on a plain POST.
+
+### S-R1-019 — Add plan API
+- **Result:** DONE
+- **When:** 2026-12-01T14:06Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `30cb33b879` — `feat(api): add plan API (S-R1-019)`
+- **Size of change:**  10 files changed, 374 insertions(+), 27 deletions(-)
+- **Notes:** `PlanResponseSchema` copied from the story. `PlanService.get` (one read batch; a profile with no plan gets a baseline plan with trigger onboarding once) and `.regenerate` (trigger manual, always a new version and enhancement request; responds from in-memory state, no re-read). `stageBaseline` now also returns `summary` and the applied task list. Routes `GET /api/v1/plan` and `POST /api/v1/plan/regenerate`; client `getPlan`, `regeneratePlan`.
+- **Tests:** `apps/api/test/plan.test.ts` — 6 tests (AC1–AC5, late-arrival flag, R0 user without a plan). API 24 files / 171 tests; gates clean.
+- **Deviation:** `PlanService` now takes a deps object (snapshot reader and unit-of-work factory added); `PLAN_LOCALE` moved from the onboarding service into `plan-service.ts`.
+
+### S-R1-020 — Rank dashboard priorities
+- **Result:** DONE
+- **When:** 2026-12-01T14:12Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `5e9eb907dd` — `feat(api): rank dashboard priorities (S-R1-020)`
+- **Size of change:**  13 files changed, 312 insertions(+), 198 deletions(-)
+- **Notes:** `UserContextService.load` reads profile, open tasks and the DONE count in one batch (`DrizzleUserContextReader`) and ranks every open task in memory. `DashboardService` maps the first four ranked tasks to `topPriorities` (`id` = task id, `key` = templateKey or id) and adds `journeyPhase`, `lateArrival`, `openTaskCount`, `doneTaskCount`, `nextAction` (screen housing / places / tasks). `first-priority.ts` and its test deleted; export removed (AC4: no `computeFirstPriority` outside legacy/docs/progress log).
+- **Tests:** `apps/api/test/dashboard-ranked.test.ts` — 5 tests (AC1+AC5, four priorities, AC2, AC3, ARRIVAL_DAY in destination zone). `dashboard.test.ts` updated to the ranked world. Domain 124 (8 first-priority tests removed), contracts 7, api-client 15, web 237, api 176 pass; gates clean. `security.test.ts` AC1 failed once under the full parallel run and passed twice alone (looks like a load flake; watch in CI).
+- **Deviations:** (1) `DashboardPriority.reason` stays a non-null string, so a USER task's null reason maps to "". (2) The new contract fields are required, so the dashboard fixtures in `apps/web/src/screens/dashboard/dashboard-screen.test.tsx` and `packages/api-client/src/client.test.ts` gained the five fields (test data only; no web source touched). (3) `UserContextReader` lives in `user-context-service.ts` because putting it in `planning/ports.ts` creates a cycle with `relocation/ports.ts`.
+
+### S-R1-067 — Build checkbox and task row
+- **Result:** DONE
+- **When:** 2026-12-01T14:14Z · **Tier / size:** Tier-1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e6ba533ba4` — `feat(web): build checkbox and task row (S-R1-067)`
+- **Size of change:**  8 files changed, 421 insertions(+), 3 deletions(-)
+- **Notes:** `Checkbox` (native input, 22 px box in a 44 px label hit area, Lucide Check, sr-only label option), `PriorityMarker` (decorative 8 px square per priority), `TaskRow` (checkbox named Complete/Reopen: title, marker + title, meta line with phase / priority word / ~n min / Due date, Due today or Overdue in text / added by you / Done, chevron `aria-expanded` + `aria-controls` reason panel, pending → 70% opacity + Saving… tag). New `tasks` i18n namespace.
+- **Tests:** `checkbox.test.tsx` (4) and `task-row.test.tsx` (8: AC1–AC6, Overdue / Due today, phase + added by you + Saving…). Web 249 pass; gates clean.
+- **Deviations:** (1) `TaskRow` takes an optional `today` (YYYY-MM-DD, default the device's local date, `localToday()`) so due text is testable. (2) Added `row.dueToday` ("Due today") to the key list; the spec names the copy but not its key. (3) The reason toggle shows a chevron with the "Why is this important?" label as screen-reader text, to keep the row one line on mobile.
+
+### S-R1-072 — Build dashboard screen
+- **Result:** DONE
+- **When:** 2026-12-01T14:20Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b81b2ecb8d` — `feat(web): build dashboard screen (S-R1-072)`
+- **Size of change:**  14 files changed, 629 insertions(+), 87 deletions(-)
+- **Notes:** Hero line by `journeyPhase` (day k = 1 − daysUntilArrival), urgent housing banner with "Fix this" → /housing while SEARCHING, `NextActionCard` (accent block, Open Housing / Places / Tasks), `PriorityList` of up to four `TaskRow`s with one reason open at a time, `useSetTaskStatus` (optimistic update of tasks / dashboard / plan caches, rollback + "That didn't save. Try again.", "Done" toast with Undo, invalidate taskChanged). First visit after onboarding toasts "Your plan is ready." once and opens the first reason.
+- **Tests:** `use-set-task-status.test.tsx` (3) and `dashboard-screen.test.tsx` (19: R0 cases updated plus R1 AC1, AC2, AC3, AC5 both ways, AC6, first-time toast, R0 user without tasks). Web 260 pass; gates clean.
+- **Deviations:** (1) `use-complete-onboarding.ts` now navigates with `state: { justOnboarded: true }` (needed for the first-time toast; not in the file list). (2) The /plan screen is still a placeholder, so an R0 profile with no tasks gets a "Build my plan" action that calls `GET /api/v1/plan` (which creates the plan) instead of the "Open your plan" link. (3) Because the dashboard now uses toasts, `app-shell`, `route-guards` and `onboarding-screen` tests wrap their render in `ToastProvider`, and two dashboard fixtures gained the five R1 fields. (4) The Next link is styled inline (ground fill, accent text) because `buttonStyles` is not exported and `ui/*` is off limits.
+- **Plan issue:** the R0 hero test expected "Day 3" for daysUntilArrival −3; 07 §2.3 and this story define day k = 1 − daysUntilArrival, so −3 is now "Day 4" (test updated).
+
+### S-R1-073 — Build tasks screen
+- **Result:** DONE
+- **When:** 2026-12-01T14:26Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b5c89ea7dd` — `feat(web): build tasks screen (S-R1-073)`
+- **Size of change:**  8 files changed, 573 insertions(+), 2 deletions(-)
+- **Notes:** `/tasks` replaces the placeholder. `useTasks` fetches every task once; the screen filters in memory (To do = OPEN, Completed = DONE, DISMISSED hidden). Header h1 + "{open} open · {done} done" + Add task (aria-expanded, focus moves into the form and back to the button on close). `AddTaskForm`: sr-only label "New task", placeholder, 3–80 chars via zod, `useCreateTask` with a per-attempt Idempotency-Key, toast "Task added", inline failure and 429 limit copy. Groups per plan phase with h2 + count; phases after the journey's focus phase start collapsed behind "Show n tasks". Rows use `useSetTaskStatus`.
+- **Tests:** `tasks-screen.test.tsx` — 8 tests (AC1–AC6, 429 message, empty states per filter). Web 268 pass; gates clean.
+- **Deviations:** (1) `isRateLimited` lives in `use-create-task.ts` because screens may not import `@slj/api-client` (depcruise `screens-use-hooks`). (2) Group headings add a screen-reader-only ", " before the count so they read "Before arrival, 2". (3) The add-form title rule is a local zod schema mirroring `CreateTaskRequestSchema`'s title with copy keys for the messages.

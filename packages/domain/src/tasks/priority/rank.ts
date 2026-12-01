@@ -1,6 +1,11 @@
 import { PRIORITY_ORDER } from "../types.js";
-import { BASE_POINTS, DEFAULT_SPECS } from "./specifications.js";
-import type { PrioritySpec, RankContext, RankableTask } from "./specifications.js";
+import {
+  BASE_POINTS,
+  DEFAULT_SPECS,
+  type PrioritySpec,
+  type RankableTask,
+  type RankContext,
+} from "./specifications.js";
 
 export interface ScoredTask<T> {
   task: T;
@@ -8,17 +13,18 @@ export interface ScoredTask<T> {
   breakdown: { name: string; points: number }[];
 }
 
+/** Base points for the priority plus every spec's points. */
 export function scoreTask<T extends RankableTask>(
   task: T,
   ctx: RankContext,
   specs: readonly PrioritySpec[] = DEFAULT_SPECS,
 ): ScoredTask<T> {
-  const breakdown = specs.map((spec) => ({ name: spec.name, points: spec.points(task, ctx) }));
+  const breakdown = specs.map((s) => ({ name: s.name, points: s.points(task, ctx) }));
   const score = breakdown.reduce((sum, item) => sum + item.points, BASE_POINTS[task.priority]);
   return { task, score, breakdown };
 }
 
-/** Sorts by score desc, then priority, then sortOrder asc. Pass OPEN tasks only. */
+/** Score descending, then priority, then sortOrder; pass OPEN tasks only. */
 export function rankTasks<T extends RankableTask>(
   tasks: readonly T[],
   ctx: RankContext,

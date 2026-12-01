@@ -1,4 +1,6 @@
-import type { HousingStatus, IsoDate, TransportPref } from "@slj/domain";
+import type { HousingStatus, IsoDate, Task, TransportPref } from "@slj/domain";
+import type { UnitOfWork } from "../../shared/unit-of-work.js";
+import type { PlanRecord } from "../planning/ports.js";
 
 export interface RelocationProfile {
   userId: string;
@@ -31,4 +33,17 @@ export interface RelocationRepository {
   findByUser(userId: string): Promise<RelocationProfile | null>;
   /** Inserts or updates the profile in one statement; `createdAt` is kept on update. */
   upsert(userId: string, input: RelocationProfileInput, now: number): Promise<RelocationProfile>;
+  /** Same insert-or-update as `upsert`, added to `uow` (createdAt is kept on update). */
+  stageUpsert(uow: UnitOfWork, profile: RelocationProfile): void;
+}
+
+/** Everything onboarding needs before writing, read in one database call. */
+export interface OnboardingSnapshot {
+  profile: RelocationProfile | null;
+  tasks: Task[];
+  latestPlan: PlanRecord | null;
+}
+
+export interface OnboardingSnapshotReader {
+  load(userId: string): Promise<OnboardingSnapshot>;
 }

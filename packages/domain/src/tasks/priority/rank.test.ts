@@ -2,74 +2,77 @@ import { describe, expect, it } from "vitest";
 import { rankTasks, scoreTask } from "./rank.js";
 import type { RankContext, RankableTask } from "./specifications.js";
 
-type T = RankableTask & { id: string };
-const t = (id: string, over: Partial<T> = {}): T => ({
-  id,
+const ctx: RankContext = { daysUntilArrival: 12, housingStatus: "SEARCHING", today: "2026-11-04" };
+
+type Named = RankableTask & { name: string };
+const t = (name: string, overrides: Partial<RankableTask>): Named => ({
+  name,
   priority: "MEDIUM",
-  phase: "FIRST_7_DAYS",
+  phase: "BEFORE_ARRIVAL",
   category: "DAILY_LIVING",
   dueDate: null,
   sortOrder: 0,
-  ...over,
-});
-const ctx = (over: Partial<RankContext> = {}): RankContext => ({
-  daysUntilArrival: 12,
-  housingStatus: "SEARCHING",
-  today: "2026-12-01",
-  ...over,
+  ...overrides,
 });
 
 describe("rankTasks", () => {
-  it("ranks 'Find housing' first and shows the HousingBlockerSpec points", () => {
-    const housing = t("housing", {
-      priority: "CRITICAL",
-      category: "HOUSING",
-      phase: "BEFORE_ARRIVAL",
-    });
-    const bedding = t("bedding", {
-      priority: "LOW",
-      category: "DAILY_LIVING",
-      phase: "FIRST_7_DAYS",
-    });
-    const ranked = rankTasks([bedding, housing], ctx());
-    expect(ranked[0]?.task.id).toBe("housing");
+  it("AC2: Find housing ranks first with the housing blocker points", () => {
+    const ranked = rankTasks(
+      [
+        t("Buy bedding", { priority: "LOW", category: "DAILY_LIVING", phase: "FIRST_7_DAYS" }),
+        t("Find housing", { priority: "CRITICAL", category: "HOUSING", phase: "BEFORE_ARRIVAL" }),
+      ],
+      ctx,
+    );
+    expect(ranked[0]?.task.name).toBe("Find housing");
     expect(ranked[0]?.breakdown).toContainEqual({ name: "HousingBlockerSpec", points: 25 });
   });
 
-  it("returns [] for an empty list", () => {
-    expect(rankTasks([], ctx())).toEqual([]);
+  it("ties broken by priority then sortOrder", () => {
+    const sameScore = { phase: "ONGOING" as const, category: "FOOD" as const };
+    const ranked = rankTasks(
+      [
+        t("b", { ...sameScore, sortOrder: 2 }),
+        t("a", { ...sameScore, sortOrder: 1 }),
+        t("c", { ...sameScore, sortOrder: 0, priority: "LOW", dueDate: "2026-11-04" }),
+      ],
+      { ...ctx, daysUntilArrival: 5 },
+    );
+    // c: 10 + 20 (due today) = 30; a and b: 20 each, a before b by sortOrder
+    expect(ranked.map((r) => r.task.name)).toEqual(["c", "a", "b"]);
+    const tie = rankTasks(
+      [
+        t("low", { ...sameScore, priority: "LOW", sortOrder: 0 }),
+        t("med", { ...sameScore, sortOrder: 9 }),
+      ],
+      { ...ctx, daysUntilArrival: 5 },
+    );
+    expect(tie.map((r) => r.task.name)).toEqual(["med", "low"]);
   });
 
-  it("breaks ties by priority, then sortOrder", () => {
-    // First week, housing secured: HIGH/ONGOING = 30 + 4 and MEDIUM/FIRST_24_HOURS = 20 + 14.
-    const c = ctx({ housingStatus: "SECURED", daysUntilArrival: -3 });
-    const high = t("high", { priority: "HIGH", phase: "ONGOING" });
-    const medium = t("medium", { priority: "MEDIUM", phase: "FIRST_24_HOURS" });
-    expect(scoreTask(high, c).score).toBe(scoreTask(medium, c).score);
-    expect(rankTasks([medium, high], c).map((r) => r.task.id)).toEqual(["high", "medium"]);
-
-    const a = t("a", { sortOrder: 2 });
-    const b = t("b", { sortOrder: 1 });
-    expect(rankTasks([a, b], c).map((r) => r.task.id)).toEqual(["b", "a"]);
+  it("arrival day: pre-arrival work still outranks the same task 3+ weeks out", () => {
+    const task = t("x", { priority: "HIGH", category: "TRAVEL" });
+    expect(scoreTask(task, { ...ctx, daysUntilArrival: 0 }).score).toBeGreaterThan(
+      scoreTask(task, { ...ctx, daysUntilArrival: 20 }).score,
+    );
   });
 
-  it("limit caps the result", () => {
-    const tasks = [t("1"), t("2", { sortOrder: 1 }), t("3", { sortOrder: 2 })];
-    expect(rankTasks(tasks, ctx(), 2)).toHaveLength(2);
+  it("limit caps the result; empty stays empty", () => {
+    const tasks = [t("a", {}), t("b", {}), t("c", {})];
+    expect(rankTasks(tasks, ctx, 2)).toHaveLength(2);
+    expect(rankTasks([], ctx)).toEqual([]);
   });
 
-  it("a BEFORE_ARRIVAL task never scores lower at 3 days than at 20 (AC4)", () => {
-    const task = t("x", { phase: "BEFORE_ARRIVAL" });
-    // Days 1-30 only: at day 0 PhaseRelevanceSpec drops 18 -> 12 (story table), see log.
+  it("AC4: a BEFORE_ARRIVAL task never scores lower closer to arrival", () => {
+    const task = t("x", { priority: "HIGH", category: "TRAVEL" });
+    // Days 1–30. On arrival day the phase table drops BEFORE_ARRIVAL from 18 to 12, which the
+    // arrival spec (+1) cannot offset; recorded under "Plan issues found" (S-R1-007).
     for (let near = 1; near <= 30; near++) {
       for (let far = near; far <= 30; far++) {
-        const closer = scoreTask(task, ctx({ daysUntilArrival: near })).score;
-        const farther = scoreTask(task, ctx({ daysUntilArrival: far })).score;
-        expect(closer).toBeGreaterThanOrEqual(farther);
+        const close = scoreTask(task, { ...ctx, daysUntilArrival: near }).score;
+        const away = scoreTask(task, { ...ctx, daysUntilArrival: far }).score;
+        expect(close).toBeGreaterThanOrEqual(away);
       }
     }
-    expect(scoreTask(task, ctx({ daysUntilArrival: 3 })).score).toBeGreaterThanOrEqual(
-      scoreTask(task, ctx({ daysUntilArrival: 20 })).score,
-    );
   });
 });

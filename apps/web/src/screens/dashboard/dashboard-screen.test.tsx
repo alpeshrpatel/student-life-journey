@@ -1,21 +1,40 @@
 import { ApiClientError } from "@slj/api-client";
-import type { DashboardResponse, MeResponse } from "@slj/contracts";
+import type { DashboardResponse, MeResponse, PlanResponse, TaskDto } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "../../app/router.js";
 import { SessionProvider } from "../../app/session.js";
+import { expectNoAxeViolations } from "../../test/axe.js";
+import { ToastProvider } from "../../ui/toast.js";
 
-const { me, dashboard } = vi.hoisted(() => ({
+const { me, dashboard, updateTask, getPlan } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
   dashboard: vi.fn<() => Promise<DashboardResponse>>(),
+  updateTask: vi.fn<(id: string, body: { status?: string }) => Promise<TaskDto>>(),
+  getPlan: vi.fn<() => Promise<PlanResponse>>(),
 }));
 
-vi.mock("../../lib/api.js", () => ({ api: { me, dashboard } }));
+vi.mock("../../lib/api.js", () => ({ api: { me, dashboard, updateTask, getPlan } }));
 vi.mock("../../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
+
+const priority = (
+  n: number,
+  title: string,
+  overrides: Partial<DashboardResponse["topPriorities"][number]> = {},
+) => ({
+  id: `t_${String(n)}`,
+  key: `before.k${String(n)}`,
+  title,
+  reason: `Why ${title}`,
+  priority: "HIGH" as const,
+  category: "DAILY_LIVING" as const,
+  estimateMinutes: 10,
+  ...overrides,
+});
 
 const DATA: DashboardResponse = {
   greetingName: "Alex Rivera",
@@ -28,26 +47,57 @@ const DATA: DashboardResponse = {
   housingBudgetMinor: 125000,
   currency: "USD",
   topPriorities: [
-    {
-      id: null,
-      key: "housing.find",
-      title: "Find housing",
+    priority(1, "Find housing", {
+      key: "before.housing.find",
       reason: "You arrive in Phoenix in 12 days without secured housing.",
       priority: "CRITICAL",
       category: "HOUSING",
       estimateMinutes: null,
-    },
+    }),
+    priority(2, "Book airport transport"),
+    priority(3, "Order a SIM card"),
+    priority(4, "Pack documents"),
   ],
+  journeyPhase: "PRE_ARRIVAL",
+  lateArrival: false,
+  openTaskCount: 30,
+  doneTaskCount: 0,
+  nextAction: {
+    taskId: "t_1",
+    title: "Find housing",
+    reason: "You arrive in Phoenix in 12 days without secured housing.",
+    screen: "housing",
+  },
 };
 
-function renderDashboard() {
-  const router = createMemoryRouter(routes, { initialEntries: ["/dashboard"] });
+const taskDto = (id: string, status: TaskDto["status"]): TaskDto => ({
+  id,
+  title: "x",
+  reason: null,
+  priority: "HIGH",
+  phase: "BEFORE_ARRIVAL",
+  dayIndex: null,
+  category: "DAILY_LIVING",
+  status,
+  source: "BASELINE",
+  estimateMinutes: null,
+  dueDate: null,
+  sortOrder: 1,
+  completedAt: null,
+});
+
+function renderDashboard(state?: unknown) {
+  const router = createMemoryRouter(routes, {
+    initialEntries: [state === undefined ? "/dashboard" : { pathname: "/dashboard", state }],
+  });
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={queryClient}>
-      <SessionProvider>
-        <RouterProvider router={router} />
-      </SessionProvider>
+      <ToastProvider>
+        <SessionProvider>
+          <RouterProvider router={router} />
+        </SessionProvider>
+      </ToastProvider>
     </QueryClientProvider>,
   );
   return router;
@@ -60,6 +110,8 @@ describe("DashboardScreen", () => {
   beforeEach(() => {
     me.mockReset();
     dashboard.mockReset();
+    updateTask.mockReset();
+    getPlan.mockReset();
     me.mockResolvedValue({
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: true,
@@ -74,11 +126,8 @@ describe("DashboardScreen", () => {
     expect(main().getByText(/, Alex$/)).toBeInTheDocument();
     expect(main().getByText("Mon, Nov 16 · 15:40")).toBeInTheDocument();
     expect(main().getByText("Chicago → Phoenix")).toBeInTheDocument();
-    expect(main().getByRole("heading", { name: "Find housing" })).toBeInTheDocument();
+    expect(main().getByRole("checkbox", { name: "Complete: Find housing" })).toBeInTheDocument();
     expect(main().getByText("Critical")).toBeInTheDocument();
-    expect(
-      main().getByText("You arrive in Phoenix in 12 days without secured housing."),
-    ).toBeInTheDocument();
   });
 
   it("fills the shell with the days tag and the arrival block", async () => {
@@ -114,23 +163,25 @@ describe("DashboardScreen", () => {
 
   it.each([
     [0, "Today you land in Phoenix"],
-    [-3, "Day 3 in Phoenix"],
+    [-2, "Day 3 in Phoenix"],
     [1, "1 day until you land in Phoenix"],
   ])("AC4: %i days until arrival reads %s", async (daysUntilArrival, heading) => {
-    dashboard.mockResolvedValue({ ...DATA, daysUntilArrival });
+    const journeyPhase =
+      daysUntilArrival > 0 ? "PRE_ARRIVAL" : daysUntilArrival === 0 ? "ARRIVAL_DAY" : "FIRST_WEEK";
+    dashboard.mockResolvedValue({ ...DATA, daysUntilArrival, journeyPhase });
     renderDashboard();
     expect(await h1(heading)).toBeInTheDocument();
   });
 
   it("hides the days tag after arrival", async () => {
-    dashboard.mockResolvedValue({ ...DATA, daysUntilArrival: -3 });
+    dashboard.mockResolvedValue({ ...DATA, daysUntilArrival: -3, journeyPhase: "FIRST_WEEK" });
     renderDashboard();
-    await h1("Day 3 in Phoenix");
+    await h1("Day 4 in Phoenix");
     expect(screen.queryByText(/-3/)).not.toBeInTheDocument();
   });
 
   it("AC5: shows the empty copy when there are no priorities", async () => {
-    dashboard.mockResolvedValue({ ...DATA, topPriorities: [] });
+    dashboard.mockResolvedValue({ ...DATA, topPriorities: [], nextAction: null });
     renderDashboard();
     expect(await screen.findByText("All caught up.")).toBeInTheDocument();
     expect(
@@ -150,5 +201,95 @@ describe("DashboardScreen", () => {
     const router = renderDashboard();
     expect(await h1("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
+  });
+
+  it("R1 AC1: four rows with Complete names and a Next card to Housing", async () => {
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    expect(main().getAllByRole("checkbox", { name: /^Complete: / })).toHaveLength(4);
+    const next = within(main().getByRole("region", { name: "Find housing" }));
+    expect(next.getByRole("link", { name: "Open Housing" })).toHaveAttribute("href", "/housing");
+  });
+
+  it("R1 AC2: completing hides the row at once, PATCHes, and Undo PATCHes OPEN", async () => {
+    let resolve: (task: TaskDto) => void = () => undefined;
+    updateTask.mockImplementationOnce(
+      () =>
+        new Promise<TaskDto>((r) => {
+          resolve = r;
+        }),
+    );
+    updateTask.mockResolvedValueOnce(taskDto("t_2", "OPEN"));
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    await userEvent.click(
+      main().getByRole("checkbox", { name: "Complete: Book airport transport" }),
+    );
+    expect(main().queryByRole("checkbox", { name: "Complete: Book airport transport" })).toBeNull();
+    expect(updateTask).toHaveBeenCalledWith("t_2", { status: "DONE" });
+    resolve(taskDto("t_2", "DONE"));
+    const undo = await screen.findByRole("button", { name: "Undo" });
+    expect(screen.getByText("Done")).toBeInTheDocument();
+    await userEvent.click(undo);
+    await waitFor(() => {
+      expect(updateTask).toHaveBeenLastCalledWith("t_2", { status: "OPEN" });
+    });
+  });
+
+  it("R1 AC3: a failed PATCH brings the row back with a toast", async () => {
+    updateTask.mockRejectedValueOnce(new ApiClientError(500, "INTERNAL", "boom"));
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    await userEvent.click(main().getByRole("checkbox", { name: "Complete: Order a SIM card" }));
+    expect(await screen.findByText("That didn't save. Try again.")).toBeInTheDocument();
+    expect(
+      main().getByRole("checkbox", { name: "Complete: Order a SIM card" }),
+    ).toBeInTheDocument();
+  });
+
+  it("R1 AC5: the housing banner shows while searching and not when SECURED", async () => {
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    expect(main().getByText("Housing not secured — evaluate your options")).toBeInTheDocument();
+    expect(main().getByRole("link", { name: "Fix this" })).toHaveAttribute("href", "/housing");
+  });
+
+  it("R1 AC5 (negative): SECURED shows no housing banner", async () => {
+    dashboard.mockResolvedValue({ ...DATA, housingStatus: "SECURED", housingBudgetMinor: null });
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    expect(main().queryByText("Housing not secured — evaluate your options")).toBeNull();
+  });
+
+  it("R1 AC6: no axe violations and exactly one h1", async () => {
+    renderDashboard();
+    await h1("12 days until you land in Phoenix");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    await expectNoAxeViolations(screen.getByRole("main"));
+  });
+
+  it("first-time toast shows once and the first reason is open", async () => {
+    const router = renderDashboard({ justOnboarded: true });
+    expect(await screen.findByText("Your plan is ready.")).toBeInTheDocument();
+    expect(
+      main().getByText("You arrive in Phoenix in 12 days without secured housing."),
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(router.state.location.state).toBeNull();
+    });
+  });
+
+  it("an R0 profile without tasks offers to build the plan", async () => {
+    dashboard.mockResolvedValue({
+      ...DATA,
+      topPriorities: [],
+      nextAction: null,
+      openTaskCount: 0,
+      doneTaskCount: 0,
+    });
+    getPlan.mockReturnValue(new Promise<PlanResponse>(() => undefined));
+    renderDashboard();
+    await userEvent.click(await screen.findByRole("button", { name: "Build my plan" }));
+    expect(getPlan).toHaveBeenCalledTimes(1);
   });
 });

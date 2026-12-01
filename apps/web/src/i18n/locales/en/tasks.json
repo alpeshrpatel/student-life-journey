@@ -1,0 +1,61 @@
+{
+  "row": {
+    "complete": "Complete: {{title}}",
+    "reopen": "Reopen: {{title}}",
+    "why": "Why is this important?",
+    "done": "Done",
+    "overdue": "Overdue",
+    "due": "Due {{date}}",
+    "dueToday": "Due today",
+    "addedByYou": "added by you",
+    "minutes": "~{{count}} min",
+    "saving": "Saving…"
+  },
+  "priority": {
+    "CRITICAL": "Critical",
+    "HIGH": "High",
+    "MEDIUM": "Medium",
+    "LOW": "Low"
+  },
+  "phase": {
+    "BEFORE_ARRIVAL": "Before arrival",
+    "FIRST_24_HOURS": "First 24 hours",
+    "FIRST_7_DAYS": "First 7 days",
+    "ONGOING": "Ongoing"
+  },
+  "title": "Tasks",
+  "counts": "{{open}} open · {{done}} done",
+  "loading": "Loading your tasks…",
+  "filter": {
+    "label": "Show",
+    "open": "To do",
+    "done": "Completed"
+  },
+  "group": {
+    "show_one": "Show {{count}} task",
+    "show_other": "Show {{count}} tasks",
+    "countSeparator": ", "
+  },
+  "empty": {
+    "open": "Nothing open — nice work.",
+    "done": "No completed tasks yet."
+  },
+  "error": {
+    "title": "We couldn't load your tasks.",
+    "body": "Check your connection and try again."
+  },
+  "add": {
+    "open": "Add task",
+    "formLabel": "Add a task",
+    "label": "New task",
+    "placeholder": "What needs doing?",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "added": "Task added",
+    "failed": "We couldn't add that. Try again.",
+    "limit": "You've added a lot of tasks today. Try again tomorrow.",
+    "tooShort": "Use at least 3 characters.",
+    "tooLong": "Keep it under 80 characters."
+  }
+}

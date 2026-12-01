@@ -14,6 +14,8 @@ import { registerHealthRoutes } from "./http/routes/health.js";
 import { registerHousingRoutes } from "./http/routes/housing.js";
 import { registerMeRoutes } from "./http/routes/me.js";
 import { registerRelocationRoutes } from "./http/routes/relocation.js";
+import { registerPlanRoutes } from "./http/routes/plan.js";
+import { registerTaskRoutes } from "./http/routes/tasks.js";
 import { registerTestSupportRoutes } from "./http/routes/test-support.js";
 import { parseEnv } from "./config/env.js";
 import { NotFoundError } from "./shared/errors.js";
@@ -38,6 +40,17 @@ export function buildApp(
       const container = buildContainer(c.env, c.executionCtx, overrides);
       c.set("container", container);
       await originCheck(container.env)(c, next);
+      if (container.events.published > 0) {
+        // Deliver this request's events after the response; the cron picks up anything left (ADR-0017).
+        c.executionCtx.waitUntil(
+          container.dispatcher.drain(5).catch((err: unknown) => {
+            logger.log("error", {
+              event: "outbox.drain_failed",
+              error: err instanceof Error ? err.message : String(err),
+            });
+          }),
+        );
+      }
       const environment = container.env.ENVIRONMENT;
       if (environment === "dev" || environment === "test") {
         c.res.headers.set("x-db-calls", String(container.dbCalls()));
@@ -53,6 +66,8 @@ export function buildApp(
   registerRelocationRoutes(app);
   registerDashboardRoutes(app);
   registerHousingRoutes(app);
+  registerTaskRoutes(app);
+  registerPlanRoutes(app);
   // Answers 404 unless ENVIRONMENT is dev or test (checked per request).
   registerTestSupportRoutes(app);
   return app;

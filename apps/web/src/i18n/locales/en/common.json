@@ -57,5 +57,10 @@
   "state": {
     "retry": "Try again",
     "loading": "Loading…"
+  },
+  "taskStatus": {
+    "done": "Done",
+    "undo": "Undo",
+    "failed": "That didn't save. Try again."
   }
 }
