@@ -1,0 +1,26 @@
+{
+  "row": {
+    "complete": "Complete: {{title}}",
+    "reopen": "Reopen: {{title}}",
+    "why": "Why is this important?",
+    "done": "Done",
+    "overdue": "Overdue",
+    "due": "Due {{date}}",
+    "dueToday": "Due today",
+    "addedByYou": "added by you",
+    "minutes": "~{{count}} min",
+    "saving": "Saving…"
+  },
+  "priority": {
+    "CRITICAL": "Critical",
+    "HIGH": "High",
+    "MEDIUM": "Medium",
+    "LOW": "Low"
+  },
+  "phase": {
+    "BEFORE_ARRIVAL": "Before arrival",
+    "FIRST_24_HOURS": "First 24 hours",
+    "FIRST_7_DAYS": "First 7 days",
+    "ONGOING": "Ongoing"
+  }
+}
