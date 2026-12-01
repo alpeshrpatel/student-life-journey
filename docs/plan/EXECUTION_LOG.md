@@ -1174,3 +1174,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1–AC6 PASS — `planning/reconcile.test.ts` (plus the housing-flip and arrival-date scenarios)
 - **Deviations:** none
 - **Follow-ups for the founder:** none
+
+### S-R1-013 — Add atomic batch unit of work
+- **Result:** DONE
+- **When:** 2026-12-01T13:38Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `fd358ca509` — `feat(api): add atomic batch unit of work (S-R1-013)`
+- **Size of change:**  4 files changed, 132 insertions(+), 1 deletion(-)
+- **What changed:** `infra/db/unit-of-work.ts` (`createUnitOfWork`, `changesOf`): statements collected and committed as one D1 batch; empty commit makes no call; a second commit throws. Container `uow()` factory. The existing lint ban on `.transaction(` now carries the ADR-0004 message.
+- **Verification:** `vitest run test/unit-of-work.test.ts` 6 pass; typecheck and lint pass; a probe file calling `db.transaction()` failed lint with the ADR-0004 message and was deleted.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS (probe file, see above) · AC5 PASS
+- **Deviations:** the tests use a Drizzle table definition for the probe table instead of `db.run(sql…)`, because Drizzle 0.45 cannot batch a raw `run` with bound parameters (it has no prepared statement); repositories use query builders, which batch correctly.
+- **Follow-ups for the founder:** none
