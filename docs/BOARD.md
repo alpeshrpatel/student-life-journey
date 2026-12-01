@@ -27,7 +27,7 @@ Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account
 
 | ID | Item | Notes |
 |---|---|---|
-| S-R2-057 | Landing page opening animation (second web agent) | Brief: `apps/site/ANIMATION.md`. Page structure is built; publish by setting `DEPLOY_SITE` to `true` when ready |
+| S-R2-057 | Landing page opening animation (second web agent) | Brief: `apps/site/ANIMATION.md`. The page is live at https://slj-site.amargajananmohite200.workers.dev with an empty panel until this lands |
 | R0 | Walking skeleton on branch `exec/batch-01-r0` ([PR #2](https://github.com/alpeshrpatel/student-life-journey/pull/2)), batch 02 in [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) | pnpm monorepo, Hono API on Cloudflare Workers + D1/Drizzle, Better Auth (email/password in dev, Google once S-R0-011 is done), onboarding and dashboard API, app shell, README. Still unblocked: S-R0-023 sign-in screen, S-R0-030 dashboard hero, S-R0-034 Playwright smoke |
 | Planning | Remaining stories and reports | 236 of 253 story files written. Missing: S-R3-033..040, S-R4-001..009, `12_BACKLOG_INDEX.md`, `99_FINAL_REPORT.md` |
 
@@ -55,7 +55,8 @@ Nothing is blocked on accounts any more: Google OAuth client, Cloudflare account
 
 | Date | What | Where |
 |---|---|---|
-| 2026-12-01 | Landing page built as its own Worker, `slj-site` ([ADR-0029](plan/adr/ADR-0029-landing-page-worker.md)): S-R2-056 and S-R2-057 `DONE*`; not yet published | [PR #13](https://github.com/alpeshrpatel/student-life-journey/pull/13) |
+| 2026-12-01 | Landing page: all six scenes, CSS scroll motion, "Coming soon" on unbuilt features | [PR #15](https://github.com/alpeshrpatel/student-life-journey/pull/15) |
+| 2026-12-01 | Landing page built as its own Worker, `slj-site` ([ADR-0029](plan/adr/ADR-0029-landing-page-worker.md)): S-R2-056 and S-R2-057 `DONE*` | [PR #13](https://github.com/alpeshrpatel/student-life-journey/pull/13) |
 | 2026-12-01 | One deployed environment: `preview` removed, `main` deploys to `slj-production` ([ADR-0028](plan/adr/ADR-0028-single-deployed-environment.md)); old preview Worker and database to delete by hand | this PR |
 | 2026-12-01 | Accounts ready: Google OAuth client, Cloudflare + D1 (`slj-preview`, `slj-prod`), Sentry projects (`slj-api`, `slj-web`). PRs #2, #4 (via #7) merged to `main`; preview and production Worker environments configured (S-R0-037); CODEOWNERS left without an owner by decision | [PR #7](https://github.com/alpeshrpatel/student-life-journey/pull/7) |
 | 2026-11-30 | R0 batch 02: auth code (S-R0-013–015), API client `me()`, session provider, onboarding + dashboard endpoints, app shell, onboarding wizard, security headers, README (S-R0-041, `DONE*`) | [PR #4](https://github.com/alpeshrpatel/student-life-journey/pull/4) |

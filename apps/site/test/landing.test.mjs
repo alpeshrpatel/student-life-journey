@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { landing, sections } from "../src/content/landing.ts";
+import { features, landing } from "../src/content/landing.ts";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 
@@ -42,13 +42,16 @@ test("the worked example adds up and is labelled as an example", () => {
   assert.match(caption, /example/i);
 });
 
-test("sections for features that have not shipped are not on the page", () => {
-  assert.equal(sections.journey, false);
-  assert.equal(sections.realCost, false);
-  for (const hidden of [landing.journey.title, landing.realCost.title, landing.realCost.link]) {
-    assert.ok(!text.includes(hidden), hidden);
+test("features that have not shipped are labelled Coming soon and lead nowhere", () => {
+  assert.deepEqual(features, { plan: false, housing: false });
+  assert.equal(text.split(landing.comingSoon).length - 1, 2);
+  for (const shown of [landing.journey.soonLead, landing.realCost.soonBody]) {
+    assert.ok(text.includes(shown), shown);
   }
-  assert.doesNotMatch(text, /offline|listing's real cost/i);
+  // No present-tense promise and no link into a screen that is still empty.
+  assert.ok(!text.includes(landing.realCost.link));
+  assert.ok(!links.some((link) => /\/(plan|housing)$/.test(link.href)));
+  assert.doesNotMatch(text, /offline/i);
 });
 
 test("no forbidden claim appears", () => {

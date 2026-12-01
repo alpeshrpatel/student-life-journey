@@ -3,7 +3,7 @@
  * script (ANIMATION.md), so the flight, the spring and the replay are all precomputed here and
  * written out as plain `@keyframes`.
  *
- * Timeline (one 6 s pass, then it rests on the lockup):
+ * Timeline (written for the brief's 6 s, played at SPEED = 0.8, so 4.8 s; then it rests):
  *   0.0–1.5  takeoff: the chevron tilts up out of the destination bar and climbs.
  *   1.5–3.0  flight and descent: the contrail draws, then drops three anchor points.
  *   3.0–4.5  touchdown: the chevron springs into the roof of the mark; three cards unfold.
@@ -385,22 +385,22 @@ const COMMON_TRACKS: Track[] = [
 ];
 
 /**
- * All the motion CSS. Each keyframe set is written twice (`-a`, `-b`): ticking "Replay" swaps the
- * names, which restarts every animation without a script.
+ * Plays the whole timeline faster or slower without touching the keyframes. 0.8 brings the 6 s
+ * brief to 4.8 s: ANIMATION.md asks for 5 s or less, and the page's scroll test expects every
+ * animation finished within about five seconds of load.
  */
+export const SPEED = 0.8;
+
+/** All the motion CSS. Replay is handled in the component (it switches animations off while pressed). */
 export function motionCss(layouts: ReturnType<typeof buildLayout>[]) {
   const tracks = [...COMMON_TRACKS, ...layouts.flatMap((layout) => layout.tracks)];
   const css: string[] = [];
-  for (const variant of ["a", "b"]) {
-    for (const [name, frames] of Object.entries(SHARED))
-      css.push(`@keyframes l-${name}-${variant}{${frames}}`);
-    for (const track of tracks.filter((t) => t.frames))
-      css.push(`@keyframes l-${track.name}-${variant}{${track.frames}}`);
-  }
+  for (const [name, frames] of Object.entries(SHARED)) css.push(`@keyframes l-${name}{${frames}}`);
+  for (const track of tracks.filter((t) => t.frames))
+    css.push(`@keyframes l-${track.name}{${track.frames}}`);
   for (const track of tracks) {
     css.push(
-      `${track.selector}{animation:l-${track.name}-a ${track.duration}s ${track.easing ?? EASE} ${r(track.delay * 100) / 100}s both}`,
-      `.landed__replay:checked~.landed__scene ${track.selector}{animation-name:l-${track.name}-b}`,
+      `${track.selector}{animation:l-${track.name} ${r(track.duration * SPEED * 100) / 100}s ${track.easing ?? EASE} ${r(track.delay * SPEED * 100) / 100}s both}`,
     );
   }
   return css.join("\n");

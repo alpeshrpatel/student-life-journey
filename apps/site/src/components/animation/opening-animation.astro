@@ -18,8 +18,10 @@ const css = motionCss(layouts);
 
 <div class="opening wrap" data-slot="opening-animation">
   <div class="opening__stage landed">
-    <input class="landed__replay" id="landed-replay" type="checkbox" role="button" />
     <input class="landed__pause" id="landed-pause" type="checkbox" />
+    <svg class="landed__defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <path id="landed-wordmark" d={WORDMARK.path} />
+    </svg>
     <div class="landed__scene">
       {layouts.map((l) => (
         <svg
@@ -92,9 +94,9 @@ const css = motionCss(layouts);
             </g>
           ))}
           <path class="landed__walls" d={l.walls} pathLength="1" />
-          <path
+          <use
             class="landed__wordmark"
-            d={WORDMARK.path}
+            href="#landed-wordmark"
             transform={`translate(${l.wordmark.x} ${l.wordmark.baseline}) scale(${l.wordmark.size / 100})`}
           />
           <path class="landed__plane" d={CHEVRON} />
@@ -115,9 +117,10 @@ const css = motionCss(layouts);
         <span class="landed__when-playing">Pause</span>
         <span class="landed__when-paused">Play</span>
       </label>
-      <label class="landed__control" for="landed-replay">
+      <!-- Pressing it switches every animation off; letting go starts them again. No script. -->
+      <button class="landed__control landed__replay" type="button">
         Replay
-      </label>
+      </button>
     </div>
   </div>
 </div>
@@ -176,7 +179,7 @@ const css = motionCss(layouts);
     stroke-width: 1;
     stroke-dasharray: 1 1;
     stroke-dashoffset: 0;
-    opacity: 0.35;
+    stroke-opacity: 0.35;
   }
 
   .landed__bar {
@@ -324,15 +327,18 @@ const css = motionCss(layouts);
     color: #ffffff;
   }
 
-  /* --- Replay and pause: checkboxes, so they work without a script. --- */
+  /* --- Pause (a checkbox) and Replay (a button, see :active below): no script needed. --- */
 
-  .landed__replay,
+  .landed__defs {
+    position: absolute;
+  }
+
   .landed__pause {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: 0;
-    opacity: 0;
+    clip-path: inset(50%);
     pointer-events: none;
   }
 
@@ -349,8 +355,11 @@ const css = motionCss(layouts);
     align-items: center;
     min-height: 32px;
     padding: 0 10px;
+    border: 0;
     border-radius: 16px;
+    background: none;
     color: var(--landed-ink-soft);
+    font-family: inherit;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -362,7 +371,6 @@ const css = motionCss(layouts);
     background: rgb(24 24 27 / 0.06);
   }
 
-  .landed__replay:focus-visible ~ .landed__controls [for="landed-replay"],
   .landed__pause:focus-visible ~ .landed__controls [for="landed-pause"] {
     outline: 2px solid var(--landed-accent);
     outline-offset: 2px;
@@ -377,6 +385,10 @@ const css = motionCss(layouts);
     display: inline;
   }
 
+  .landed:has(.landed__replay:active) .landed__scene * {
+    animation: none !important;
+  }
+
   .landed__pause:checked ~ .landed__scene * {
     animation-play-state: paused !important;
   }
@@ -384,7 +396,6 @@ const css = motionCss(layouts);
   /* Reduced motion: site.css turns animations off, so the lockup shows at once; no controls. */
   @media (prefers-reduced-motion: reduce) {
     .landed__controls,
-    .landed__replay,
     .landed__pause {
       display: none;
     }

@@ -8,6 +8,7 @@ import Scene from "./scene.astro";
   <div class="start">
     <h2 id="start-title">{landing.start.title}</h2>
     <div class="start__action" data-destination>
+      <span class="start__track" aria-hidden="true"></span>
       <a class="button" href={appLink("/signin")}>
         {landing.cta}
       </a>
@@ -37,19 +38,29 @@ import Scene from "./scene.astro";
   }
 
   /* The route arrives: line from above, ending at the destination marker. */
+  .start__track,
   .start__action::before {
-    content: "";
     position: absolute;
     bottom: 50%;
     left: calc(-1 * var(--to-rail) - var(--line) / 2);
     width: var(--line);
     height: 100vh;
+  }
+
+  .start__track {
+    background: var(--color-track);
+  }
+
+  .start__action::before {
+    content: "";
+    z-index: 1; /* Above the track, which comes later in the document. */
     background: var(--color-accent);
   }
 
   .start__action::after {
     content: "";
     position: absolute;
+    z-index: 2;
     top: calc(50% - var(--marker) / 2);
     left: calc(-1 * var(--to-rail) - var(--marker) / 2);
     width: var(--marker);

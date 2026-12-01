@@ -39,11 +39,23 @@ const { steps } = landing;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding-top: 18px;
-    border-top: 2px solid var(--color-ink);
+    position: relative;
+    padding-top: 20px;
+  }
+
+  /* The rule is a ::before so it can draw itself (styles/motion.css). */
+  .steps__list li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--color-ink);
   }
 
   .steps__number {
+    align-self: flex-start;
     color: var(--color-accent);
     font-size: 2.5rem;
     font-weight: 800;
