@@ -15,7 +15,10 @@ const healthRoute = createRoute({
 });
 
 export function registerHealthRoutes(app: OpenAPIHono<AppBindings>): void {
-  app.openapi(healthRoute, (c) =>
-    c.json({ status: "ok" as const, version: pkg.version, time: new Date().toISOString() }, 200),
-  );
+  app.openapi(healthRoute, (c) => {
+    // The deploy workflow passes the commit as APP_VERSION; it is absent locally.
+    const { APP_VERSION } = c.env as Env & { APP_VERSION?: string };
+    const version = APP_VERSION ?? pkg.version;
+    return c.json({ status: "ok" as const, version, time: new Date().toISOString() }, 200);
+  });
 }
