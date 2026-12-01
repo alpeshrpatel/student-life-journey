@@ -623,7 +623,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-037 | Configure preview and production environments | 2 | S | S-R0-010, S-R0-036 | DONE* | 630f7aa277 | https://github.com/alpeshrpatel/student-life-journey/pull/8 |
 | S-R0-038 | Add deploy workflow | 3 | M | S-R0-031, S-R0-037 | DONE* | 8f975f7959 | https://github.com/alpeshrpatel/student-life-journey/pull/10 |
 | S-R0-039 | Create Sentry project | HUMAN | XS | — | DONE | — | human |
-| S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | IN PROGRESS | — | — |
+| S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | DONE* | 4fe523f679 | — |
 | S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE* | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-042 | Write deploy and rollback runbook | 2 | S | S-R0-038 | TODO | — | — |
 | S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | TODO | — | — |

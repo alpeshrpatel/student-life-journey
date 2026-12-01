@@ -836,3 +836,23 @@ Observability configuration, at the founder's request (no story): commit `70bc9a
 - **Acceptance criteria:** AC1 PASS locally — no server started by hand (a clean checkout is shown by CI) · AC2 NOT RUNNABLE LOCALLY — needs the pull request run · AC3 PASS — see above
 - **Deviations:** (1) `dev:e2e` also sets `APP_BASE_URL:http://localhost:8787`; without it the origin check rejects the browser's writes. (2) `apps/web/tsconfig.json` includes `e2e` and `playwright.config.ts` so lint can type-check them. (3) CI runs Playwright through `pnpm --filter @slj/web exec`.
 - **Follow-ups for the founder:** none
+
+### S-R0-040 — Add Sentry to API and web
+- **Result:** DONE*
+- **When:** 2026-12-01T09:26Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-06-r0`
+- **Code commit:** `4fe523f679` — `feat(repo): add Sentry to API and web (S-R0-040)`
+- **Size of change:** 17 files changed, 642 insertions(+), 61 deletions(-); main areas: `apps/api/src/infra/observability/`, `apps/web/src/`
+- **What changed:**
+  - The Worker reports unhandled errors and 5xx responses with a `requestId` tag; the web app reports render and uncaught errors and shows "Something went wrong on our side." with Reload.
+  - Every data-collection category is off, breadcrumbs and tracing are off, and events are scrubbed.
+  - `health?boom=1` throws in preview only; the deploy build receives `VITE_SENTRY_DSN`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 155, api 112 passed |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise`, `pnpm e2e` | pass |
+  | local Worker as preview with a DSN pointing at a local capture server | exactly 1 event for 404 + 401 + boom: environment `preview`, release set, `requestId` tag; no cookie, token, query code, user or IP |
+  | status check removed from the error handler | the AC3 test fails as intended |
+- **Acceptance criteria:** AC1 PASS locally against the capture server; NOT RUNNABLE LOCALLY in Sentry itself (the `SENTRY_DSN` Worker secret is not set) · AC2 PASS — scrubber tests in API and web · AC3 PASS — "AC3: reports nothing for 404 and 422" and the capture run · AC4 PASS — tests and e2e run without a DSN
+- **Deviations:** (1) SDK 11.20 has no `sendDefaultPii` and collects request data by default; `dataCollection` switches every category off. (2) The scrubber also drops the URL query and the `referer` header; `maxBreadcrumbs: 0`. (3) Files outside the list: `health.ts` (the boom trigger the design notes ask for), `app/app-error.tsx`, `router.tsx` (the router catches render errors before any root boundary), `common.json`, `vite-env.d.ts`, two web tests. (4) No compatibility flag was needed.
+- **Follow-ups for the founder:** set `SENTRY_DSN` for both Workers, then run the two test errors (steps 3 and 4); preview web errors are labelled `production` because both builds use Vite's production mode; the web bundle grew to 231.84 kB gzip, over the 200 kB limit in the R1 exit criteria.
