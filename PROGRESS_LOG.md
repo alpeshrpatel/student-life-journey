@@ -36,6 +36,7 @@
 - [ ] Web bundle is 238.26 kB gzip (measured 2026-12-01 on PR #19), over the 200 kB R1 limit
 
 ### R0 deferred (founder will do these later; decided 2026-12-01)
+- [ ] Google OAuth client: add redirect URI `https://slj-production.landed.workers.dev/api/auth/callback/google` and origin `https://slj-production.landed.workers.dev` (subdomain changed 2026-12-01); remove the old `amargajananmohite200` entries
 - [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
 - [ ] S-R0-043 Worker CPU trial: needs your sign-in on the app; its temporary routes go to the live app
 - [ ] S-R0-044 mobile sign-in trial: needs Xcode, Android Studio, two OAuth clients (needed before S-R2-043)
@@ -44,7 +45,7 @@
 
 ### Landing page
 - [ ] Opening animation: [PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14) is open. Decide on its colours, 6 s length and new wording, then update [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md)
-- [x] Publish the landing page: `DEPLOY_SITE` is `true`, live at <https://slj-site.amargajananmohite200.workers.dev>; headers and 404 checked on 2026-12-01 (S-R2-056 AC2)
+- [x] Publish the landing page: `DEPLOY_SITE` is `true`, live at <https://slj-site.landed.workers.dev>; headers and 404 checked on 2026-12-01 (S-R2-056 AC2)
 - [ ] Send signed-out visitors on the app's `/` to the landing page (new story; today `/` still shows sign-in)
 - [ ] Follow-ups: when Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
 
@@ -60,6 +61,7 @@
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
 ## Changelog (newest first)
+- 2026-12-01 — Cloudflare `workers.dev` subdomain changed to `landed`: `APP_BASE_URL`, the landing page's app link and site URL, tests and docs now use `*.landed.workers.dev` (old addresses no longer resolve); the founder adds the new Google OAuth redirect URI
 - 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states (toast, banner, state blocks, query keys) and the `/housing` screen
 - 2026-12-01 — Docs brought up to date; founder deferred the open R0 stories (S-R0-043, 044, 045, 047) and moved on to R1
 - 2026-12-01 — PR #16 merged: preview links on every pull request (ADR-0030)
