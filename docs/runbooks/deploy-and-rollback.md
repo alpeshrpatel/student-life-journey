@@ -159,6 +159,8 @@ pnpm --filter @slj/api exec wrangler secret put <NAME> --env production    # set
 
 A new Worker secret applies at once, without a deploy.
 
+If `secret put` refuses with "the latest version of your Worker isn't currently deployed", a pull request preview (section 8) uploaded a newer version. Redeploy `main` (`gh workflow run deploy.yml --ref main`), then set the secret, or set it in the Cloudflare dashboard. Do not use `wrangler versions secret put` with `versions deploy`: that version would carry the preview's code.
+
 - **`BETTER_AUTH_SECRET`:** at least 32 characters (`openssl rand -base64 48`). Rotating it signs everyone out.
 - **Google client secret:** create the new one in Google, set it on the Worker, then delete the old one.
 - **Cloudflare token:** create a new token (Workers Scripts: Edit, D1: Edit, Account Settings: Read), update the GitHub secret, run a manual deploy of `main`, then delete the old token.
@@ -197,3 +199,18 @@ pnpm --filter @slj/site exec wrangler rollback
 ```
 
 **Stop publishing:** `gh variable delete DEPLOY_SITE`. This leaves the live page as it is.
+
+## 8. Pull request previews
+
+Every pull request from a branch of this repository gets a comment from the **Preview** workflow with two links, updated on each push ([ADR-0030](../plan/adr/ADR-0030-pull-request-previews.md)):
+
+| What | Address |
+|---|---|
+| Landing page | `https://pr-<number>-slj-site.<subdomain>.workers.dev` |
+| App | `https://pr-<number>-slj-production.<subdomain>.workers.dev` |
+
+These are uploaded versions, not deployments: production does not change until the pull request merges.
+
+- The app preview uses the **production database and secrets**. Migrations are not applied, signing in sends you to the production app, and anything it writes is real data.
+- Pull requests from forks and from bots without secrets get no preview.
+- No preview link in the comment: check that preview URLs are on (Cloudflare dashboard → Workers → the Worker → Settings → Domains & Routes → Preview URLs). `preview_urls: true` in `wrangler.jsonc` turns them back on at the next deploy from `main`.

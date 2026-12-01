@@ -4,6 +4,8 @@
   // One deployed environment, like the app (ADR-0028).
   "name": "slj-site",
   "compatibility_date": "2026-11-01",
+  // Pull requests get preview URLs for non-live versions (ADR-0030).
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
