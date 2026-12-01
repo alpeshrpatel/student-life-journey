@@ -12,3 +12,14 @@ export { computeFirstPriority } from "./priority/first-priority.js";
 export type { FirstPriorityInput, PriorityItem } from "./priority/first-priority.js";
 export { PrioritySchema, TaskCategorySchema } from "./tasks/types.js";
 export type { Priority, TaskCategory } from "./tasks/types.js";
+export {
+  addMoney,
+  minorUnitDigits,
+  money,
+  percentOf,
+  scaleMinor,
+  sumMinor,
+  toMajor,
+  toMinor,
+} from "./money/money.js";
+export type { Money } from "./money/money.js";
