@@ -3,7 +3,7 @@
 > **Single entry point** for developers and agents. Read this first; it points to the detailed
 > planning log and board rather than duplicating them. It doubles as the TODO list.
 
-**Last updated:** 2026-12-01 · **Branch:** `feat/landing-motion` · **Phase:** R0 code complete; one live app (`slj-production`, ADR-0028); landing page live (ADR-0029)
+**Last updated:** 2026-12-01 · **Phase:** moving to R1. R0 is built and deployed; its open checks are deferred (see "R0 deferred"). Live: `slj-production` (ADR-0028) and the landing page (ADR-0029)
 
 ## Where the detail lives
 | What | File |
@@ -18,36 +18,49 @@
 2. Update "Next / TODO" and the Changelog whenever the board changes; keep `docs/BOARD.md` consistent.
 
 ## Status
-- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 30 ADRs written
-- Last story written: S-R3-032; next to write: **S-R3-033**
-- Execution: R0 43 of 47 finished (see `tracker.py summary` for `DONE` vs `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 waiting on you (S-R0-045). Per-story detail in `EXECUTION_LOG.md`
-- Landing page: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`, built early at the founder's request; the opening animation is separate work ([`apps/site/ANIMATION.md`](apps/site/ANIMATION.md))
+- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
+- R0: 43 of 47 finished (40 `DONE`, 3 `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 `WAITING HUMAN` (S-R0-045). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met
+- R1: 0 of 95 started; first story S-R1-001. 18 stories cannot start until S-R0-043 is `DONE`
+- R2: 2 of 62 finished: landing page S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`), both `DONE*`, built early at the founder's request
+- Production health answered 200 on 2026-12-01 (version `90d5198`)
+- Per-story detail: `EXECUTION_LOG.md`; counts: `python3 docs/plan/tools/tracker.py summary`
 
 ## Next / TODO
-- [ ] Opening animation (second web agent): follow [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md); change only `apps/site/src/components/animation/`
-- [x] Publish the landing page: `DEPLOY_SITE` is `true`, live at <https://slj-site.amargajananmohite200.workers.dev>; headers and 404 checked on 2026-12-01 (S-R2-056 AC2)
-- [ ] Once the site is live, send signed-out visitors on the app's `/` to it (new story; today `/` still shows sign-in)
-- [ ] Landing page follow-ups: when Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
-- [ ] Delete the old `slj-preview` Worker and D1 database, its Google callback URL, and the `preview` GitHub environment and `PRODUCTION_URL` variable (ADR-0028)
-- [ ] Set `SENTRY_DSN` on the Worker, then send the two test errors (S-R0-040; the API trigger `health?boom=1` only fires in `preview`, so it needs a follow-up)
+
+### R1 (current)
+- [ ] Merge this documentation update, then run `/run-stories R1` (first batch starts at S-R1-001)
+- [ ] Before S-R1-058: finish S-R0-043. The R1 entry criteria also ask for a recorded choice between streamed and non-streamed replies. It holds back S-R1-058 to 061, 074, 076 to 078, 080, 085 to 091, 094 and 095
+- [ ] Human chores that can start now: S-R1-026 (Geoapify API key) and S-R1-083 (PostHog project)
+- [ ] Web bundle is 231.84 kB gzip (last measured), over the 200 kB R1 limit
+
+### R0 deferred (founder will do these later; decided 2026-12-01)
 - [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
-- [ ] S-R0-043 Worker CPU trial: needs your sign-in on the app; its temporary routes now go to the live app
-- [ ] S-R0-044 mobile sign-in trial: needs Xcode, Android Studio, two OAuth clients
-- [ ] S-R0-047 web push trial: needs VAPID keys on the app and a browser permission
-- [ ] Web bundle is 231.84 kB gzip, over the 200 kB R1 limit
-- [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
-- [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
-- [ ] Review the key ADRs (platform, data/DB, ORM, auth, stack-fit gate ADR-0000)
+- [ ] S-R0-043 Worker CPU trial: needs your sign-in on the app; its temporary routes go to the live app
+- [ ] S-R0-044 mobile sign-in trial: needs Xcode, Android Studio, two OAuth clients (needed before S-R2-043)
+- [ ] S-R0-047 web push trial: needs VAPID keys on the app and a browser permission (needed before S-R2-038)
+- [ ] Set `SENTRY_DSN` on the Worker, then send the two test errors (S-R0-040; the API trigger `health?boom=1` only fires in `preview`, so it needs a follow-up)
+
+### Landing page
+- [ ] Opening animation: [PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14) is open. Decide on its colours, 6 s length and new wording, then update [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md)
+- [x] Publish the landing page: `DEPLOY_SITE` is `true`, live at <https://slj-site.amargajananmohite200.workers.dev>; headers and 404 checked on 2026-12-01 (S-R2-056 AC2)
+- [ ] Send signed-out visitors on the app's `/` to the landing page (new story; today `/` still shows sign-in)
+- [ ] Follow-ups: when Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
+
+### Security and housekeeping
 - [ ] Roll the Cloudflare API token that was pasted in chat; keep the new one only as the GitHub secret `CLOUDFLARE_API_TOKEN`
-- [ ] GitHub: protect `main` (require the `verify` check) and put your username in `.github/CODEOWNERS` (S-R0-031 follow-up)
+- [ ] GitHub: protect `main` (require the `verify` check) (S-R0-031 follow-up; `CODEOWNERS` has no owner by decision)
+- [ ] Delete the old `slj-preview` Worker and D1 database, its Google callback URL, and the `preview` GitHub environment and `PRODUCTION_URL` variable (ADR-0028)
+- [ ] Review the key ADRs (platform, data/DB, ORM, auth, stack-fit gate ADR-0000)
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 
-## Blocked / needs owner (from the board, re-check before acting)
-- Push the local branch to GitHub (earlier session had no GitHub access, HTTP 403)
-- Decide execution mode (`PLAN_ONLY` vs `PLAN_THEN_BOOTSTRAP`) and which MVP doc is the plan of record
-- Delete or relocate `docs/TechnicalArchitecture.docx` (describes a different product)
+### Planning
+- [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
+- [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
 ## Changelog (newest first)
+- 2026-12-01 — Docs brought up to date; founder deferred the open R0 stories (S-R0-043, 044, 045, 047) and moved on to R1
+- 2026-12-01 — PR #16 merged: preview links on every pull request (ADR-0030)
+- 2026-12-01 — PR #15 merged: all six landing page scenes with scroll motion
 - 2026-12-01 — Landing page published (`DEPLOY_SITE` set to `true`); live security headers and 404 page checked
 - 2026-12-01 — Landing page shows all six scenes, with CSS scroll motion, a header that stays on screen and checks from 320 px; journey and real cost labelled "Coming soon"; a second pass added more scroll motion
 - 2026-12-01 — Landing page built in `apps/site` as its own Worker (ADR-0029), "Tide Day" design: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`; animation space reserved; deploy job off until `DEPLOY_SITE` is `true`; README and reference docs updated; `frontend-design` skill added
