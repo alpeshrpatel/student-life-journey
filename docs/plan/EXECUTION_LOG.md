@@ -21,10 +21,11 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
 - [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
 - [x] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
-- [ ] S-R0-040 — Set `SENTRY_DSN` with `wrangler secret put` for preview and production, then trigger the two test errors (story steps 3 and 4) — unblocks: S-R0-045
-- [ ] S-R0-043 — Sign in on preview, then ask the executor to run the CPU measurement — unblocks: S-R1-058 decision
+- [ ] ADR-0028 — Delete the `slj-preview` Worker and D1 database in Cloudflare, remove its callback URL from the Google client, and delete the GitHub `preview` environment and the `PRODUCTION_URL` variable — unblocks: nothing (cleanup)
+- [ ] S-R0-040 — Set `SENTRY_DSN` with `wrangler secret put --env production`, then trigger the two test errors (story steps 3 and 4) — unblocks: S-R0-045
+- [ ] S-R0-043 — Sign in on the app (production; ADR-0028), then ask the executor to run the CPU measurement — unblocks: S-R1-058 decision
 - [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
-- [ ] S-R0-047 — Set the preview VAPID variables and be available to allow notifications — unblocks: S-R2-038
+- [ ] S-R0-047 — Set the VAPID variables on the app (production; ADR-0028) and be available to allow notifications — unblocks: S-R2-038
 - [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
 
 ## Plan issues found
@@ -909,3 +910,12 @@ Observability configuration, at the founder's request (no story): commit `70bc9a
 - **Needed to unblock:** the founder available to set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on preview and to allow notifications in Chrome.
 
 - **S-R0-034:** now DONE. AC2 PASS — CI run 46619067746 on PR #11: end-to-end step 2 passed in 12 s (Chromium install 37 s).
+
+## Single deployed environment — no story — branch `claude/project-thread-3ormtq` — PR: pending
+
+At the founder's request (no story): one Worker and one app instead of preview and production. Recorded in ADR-0028.
+- `apps/api/wrangler.jsonc`: `env.preview` removed; `production` (Worker `slj-production`, D1 `slj-prod`) is the only deployed environment. `TEST_SUPPORT_TOKEN` stays in the top-level (local) `vars` only.
+- `.github/workflows/deploy.yml`: always deploys `production`; the `environment` input and the `PRODUCTION_URL` variable are gone (the smoke check reads the URL `wrangler deploy` prints); a manual run is refused for branches other than `main`.
+- Docs: README, runbook, ADR-0003, ADR-0009, `03`, `04`, `06`, `08`, `09`, `10`, board and progress log. History above is left as written.
+- Not changed: `apps/api/src` (the `preview` value stays valid in `EnvironmentSchema`); `health?boom=1` still fires only in `preview`, so S-R0-040 step 3 needs a follow-up decision.
+- **Follow-ups for the founder:** delete the `slj-preview` Worker and D1 database, its Google callback URL, the GitHub `preview` environment and the `PRODUCTION_URL` variable.

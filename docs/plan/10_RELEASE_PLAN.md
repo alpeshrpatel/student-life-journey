@@ -31,8 +31,8 @@ Velocity assumption (A-02): about 25 founder hours a week; AI executors implemen
 | User-visible outcome | Sign in with Google → two-step onboarding → dashboard showing the countdown and one computed priority |
 | Entry criteria | This plan accepted; founder has a Cloudflare account, a Google Cloud project and repository admin rights (S-R0-011, S-R0-036 can run in parallel with early stories) |
 | Stories by epic | **Repo Foundation:** S-R0-001, 002, 003, 004, 031, 032, 033, 041, 046 · **Platform Runtime:** 005, 006, 007, 008, 010, 021, 037, 038 · **Observability:** 009, 040 · **Identity:** 012, 013, 014, 015, 022, 023 · **Design System:** 016, 017, 018, 019, 028 · **Internationalisation:** 020 · **Onboarding:** 024, 025, 029 · **Plan and Tasks:** 026, 027, 030 · **Quality:** 034, 043 · **Privacy and Trust:** 035 · **Mobile Shell:** 044 · **Notifications:** 047 · **Operations:** 042 · **Human Chores:** 011, 036, 039, 045 |
-| Exit criteria (all measurable) | 1. On the production URL a new Google account completes sign-in → onboarding → dashboard and sees a priority computed from its own answers (evidence in S-R0-045). 2. CI is green on `main`, including the Playwright smoke journey. 3. The deploy workflow has deployed `main` automatically at least twice; one code rollback has been rehearsed on preview. 4. A deliberate test error appears in Sentry from both the API and the web app. 5. Spikes S-R0-043, S-R0-044 and S-R0-047 have written reports with a pass, or a recorded fallback decision on the board. 6. `GET /api/v1/dashboard` p95 ≤ 300 ms over 20 production samples. 7. `/api/test/session` returns 404 in production. |
-| Environments | `dev`, `test`, `preview`, `production` |
+| Exit criteria (all measurable) | 1. On the production URL a new Google account completes sign-in → onboarding → dashboard and sees a priority computed from its own answers (evidence in S-R0-045). 2. CI is green on `main`, including the Playwright smoke journey. 3. The deploy workflow has deployed `main` automatically at least twice; one code rollback has been rehearsed. 4. A deliberate test error appears in Sentry from both the API and the web app. 5. Spikes S-R0-043, S-R0-044 and S-R0-047 have written reports with a pass, or a recorded fallback decision on the board. 6. `GET /api/v1/dashboard` p95 ≤ 300 ms over 20 production samples. 7. `/api/test/session` returns 404 in production. |
+| Environments | `dev`, `test`, `production` (one deployed environment; ADR-0028) |
 | Rollout | Direct deploy from `main`. URL is unlisted; `signupsOpen` true |
 | Rollback | Section 6 (code only; there is no user data worth restoring yet) |
 | Comms | None external. Board updated |
@@ -187,7 +187,7 @@ flowchart LR
 
 | What broke | Procedure | Time | Data effect |
 |---|---|---|---|
-| A bad web or API deploy | `pnpm --filter @slj/api exec wrangler rollback --env production` (exact syntax to confirm, V-10), or revert the commit on `main` and let the pipeline redeploy. Then `curl -fsS $PRODUCTION_URL/api/v1/health` | 2–10 minutes | None: code rollback does not touch D1. Migrations are backward compatible for one release, so the previous code still runs |
+| A bad web or API deploy | `pnpm --filter @slj/api exec wrangler rollback --env production` (exact syntax to confirm, V-10), or revert the commit on `main` and let the pipeline redeploy. Then `curl -fsS <app URL>/api/v1/health` | 2–10 minutes | None: code rollback does not touch D1. Migrations are backward compatible for one release, so the previous code still runs |
 | A bad feature | Set its flag to false in `FLAGS` for `production` and deploy configuration | 2 minutes | None |
 | A bad migration or data corruption | Close sign-ups (`signupsOpen` false); `wrangler d1 time-travel restore slj-prod --timestamp=<before>`; redeploy the matching code; verify with the queries in `06_DATA_AND_AUTH.md` §9 | 30–120 minutes | Writes after the timestamp are lost; announce it |
 | A bad service worker (R2+) | Ship a new build; the service worker uses `skipWaiting` + client reload on update. Emergency: deploy a no-op service worker that unregisters itself | 10 minutes + client refresh | None |
@@ -213,7 +213,7 @@ The first rehearsal of the code rollback is part of S-R0-042; the first database
 | T-5 | Referral links tested end to end | S-R3-012, 013 |
 | T-3 | Database export taken and decrypt-tested; Time Travel bookmark noted | S-R2-025 |
 | T-3 | Launch posts drafted for each named community, following each community's rules | S-R3-016 |
-| T-1 | Feature freeze; only fixes merge; rollback rehearsed on preview | S-R3-016 |
+| T-1 | Feature freeze; only fixes merge; rollback rehearsed (on `staging` if ADR-0028 has added one by then) | S-R3-016 |
 | T-0 | Release Android at 20% and iOS phased; publish posts across the day (not all at once); founder available for replies | S-R3-016 |
 | T+0 | Watch: health, error rate, onboarding completion, AI fallback rate, D1 writes, requests | `09` §8 |
 | T+1 | Answer every comment and email; fix the top onboarding drop-off if one is obvious | — |

@@ -46,11 +46,11 @@ Decisions: ADR-0018, ADR-0020, ADR-0021, ADR-0022.
 | Web end-to-end | Playwright (Chromium; WebKit added in R2) | `apps/web/e2e/*.spec.ts` | 10 |
 | Accessibility | `@axe-core/playwright`; `eslint-plugin-jsx-a11y` | `apps/web/e2e/a11y.spec.ts` | 3, 10 |
 | Bundle size | `size-limit` | `apps/web/package.json` | 9 |
-| Performance | Lighthouse CI against the preview URL (R3) | `.github/workflows/ci.yml` | R3 |
+| Performance | Lighthouse CI against a local build, or `staging` if one exists by then (R3) | `.github/workflows/ci.yml` | R3 |
 | Mobile smoke | Maestro on an Android emulator (R3) | `apps/mobile/.maestro` | nightly, R3 |
 | Security | `pnpm audit --prod --audit-level=high`; gitleaks | CI | 11 |
 
-**Mobile end-to-end approach.** The shells contain the same web app that Playwright already covers, so mobile automation covers only what is different: launch, the native sign-in bridge (through a debug-only test-session deep link against the preview API), offline open, and a push tap. Android runs in Maestro on CI (Linux runners support emulators; macOS minutes are ten times dearer). iOS uses a 15-minute manual checklist per release candidate (`docs/runbooks/mobile-release-checklist.md`, created by S-R2-055).
+**Mobile end-to-end approach.** The shells contain the same web app that Playwright already covers, so mobile automation covers only what is different: launch, the native sign-in bridge (through a debug-only test-session deep link against a local or `staging` API; never production), offline open, and a push tap. Android runs in Maestro on CI (Linux runners support emulators; macOS minutes are ten times dearer). iOS uses a 15-minute manual checklist per release candidate (`docs/runbooks/mobile-release-checklist.md`, created by S-R2-055).
 
 ## 3. What is mocked and what never is
 
@@ -197,8 +197,8 @@ A release may go to its users when every line is true and recorded in the releas
 3. The release's exit criteria in `10_RELEASE_PLAN.md` are met, with evidence (test names, screenshots, query output).
 4. No open Sentry issue of level `error` or above first seen in the last 48 hours.
 5. The safety golden set passes 100%; if prompts or models changed, the live eval run was reviewed.
-6. Migrations in the release were applied to preview first and are backward compatible with the previous release.
-7. A rollback was rehearsed at least once on preview for this release (code rollback; from R2 also a database restore drill within the last 90 days).
+6. Migrations in the release were applied to a local copy (or `staging`) first and are backward compatible with the previous release.
+7. A rollback was rehearsed at least once for this release (on `staging` once ADR-0028 adds it) (code rollback; from R2 also a database restore drill within the last 90 days).
 8. Flags for new, risky features default to off in production and have an owner.
 9. Privacy: new data fields are in the inventory (`06_DATA_AND_AUTH.md` §15.1), new events in the taxonomy, new subprocessors in the notice.
 10. Accessibility: zero serious or critical automated violations; manual checks done for new screens.

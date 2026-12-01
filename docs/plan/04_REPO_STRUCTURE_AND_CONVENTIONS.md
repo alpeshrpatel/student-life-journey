@@ -480,8 +480,8 @@ Hooks are a convenience; CI is the gate.
 | 1 | Install and build | `pnpm install --frozen-lockfile && pnpm build` |
 | 2 | Migrate production database | `pnpm --filter @slj/api exec wrangler d1 migrations apply slj-prod --remote --env production` |
 | 3 | Deploy | `pnpm --filter @slj/api exec wrangler deploy --env production` |
-| 4 | Smoke check | `curl -fsS "$PRODUCTION_URL/api/v1/health"` (fails the job on a non-200 answer) |
+| 4 | Smoke check | `curl -fsS "<URL printed by wrangler deploy>/api/v1/health"` (fails the job on a non-200 answer) |
 
-A manually triggered job in the same workflow (`workflow_dispatch` with input `environment: preview`) runs the same steps against `slj-preview`. Rollback is in `docs/runbooks/deploy-and-rollback.md` (S-R0-042) and `10_RELEASE_PLAN.md` §6.
+A manual run of the same workflow (`workflow_dispatch`, `main` only) redeploys production. There is no preview environment (ADR-0028). Rollback is in `docs/runbooks/deploy-and-rollback.md` (S-R0-042) and `10_RELEASE_PLAN.md` §6.
 
 Migration rule that makes automatic deploys safe: a migration must be compatible with the code that is live before it and the code that is live after it (add columns and tables first; remove them one release later).

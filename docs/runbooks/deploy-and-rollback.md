@@ -1,17 +1,18 @@
 # Deploy and rollback
 
-For shipping to production and undoing a bad release. Commands run from the repository root. Transcripts are from a rehearsal on **preview** on 2026-12-01 with Wrangler 4.165.0; IDs are redacted.
+For shipping the app and undoing a bad release. Commands run from the repository root. Transcripts are from a rehearsal on 2026-12-01 with Wrangler 4.165.0, made on the former `slj-preview` Worker (since removed, see ADR-0028); IDs are redacted.
+
+There is **one deployed app**:
 
 | Environment | Worker | Database | URL |
 |---|---|---|---|
-| preview | `slj-preview` | `slj-preview` | `https://slj-preview.<subdomain>.workers.dev` |
 | production | `slj-production` | `slj-prod` | `https://slj-production.<subdomain>.workers.dev` |
 
-The exact URLs are `APP_BASE_URL` in `apps/api/wrangler.jsonc`. Commands on your machine need `wrangler login` once.
+The exact URL is `APP_BASE_URL` in `apps/api/wrangler.jsonc`. Commands on your machine need `wrangler login` once. Try unmerged branches locally (`pnpm dev`, `pnpm e2e`); a second hosted environment can be added when real traffic justifies it ([ADR-0028](../plan/adr/ADR-0028-single-deployed-environment.md)).
 
 ## 1. Normal deploy
 
-Merging to `main` runs CI. When CI passes, the **Deploy** workflow builds, applies database migrations, deploys production, checks `/api/v1/health`, and rolls the code back if that check fails.
+Merging to `main` runs CI. When CI passes, the **Deploy** workflow builds, applies database migrations, deploys the app, checks `/api/v1/health`, and rolls the code back if that check fails.
 
 ```bash
 gh run list --workflow deploy.yml --limit 3
@@ -19,10 +20,10 @@ gh run watch <run-id> --exit-status
 curl -fsS "<url>/api/v1/health"        # "version" is the first 7 characters of the deployed commit
 ```
 
-Deploy preview by hand, from any pushed branch:
+Redeploy `main` by hand (the workflow refuses other branches):
 
 ```bash
-gh workflow run deploy.yml --ref <branch> -f environment=preview
+gh workflow run deploy.yml --ref main
 ```
 
 If a step fails on a Cloudflare server error (seen once: `Internal authentication error: internal server error [code: 10500]`), rerun the failed job: `gh run rerun <run-id> --failed`. It passed on the next attempt.
@@ -34,7 +35,7 @@ Migrations run before the new code. A migration must work with both the previous
 Look at what is live and what came before it:
 
 ```bash
-pnpm --filter @slj/api exec wrangler deployments list --env preview
+pnpm --filter @slj/api exec wrangler deployments list --env production
 ```
 
 ```text
@@ -46,10 +47,10 @@ Version(s):  (100%) <version-id>
 Roll back to the previous version:
 
 ```bash
-pnpm --filter @slj/api exec wrangler rollback --env preview --message "<reason>" --yes
+pnpm --filter @slj/api exec wrangler rollback --env production --message "<reason>" --yes
 ```
 
-To go further back, add the version ID: `wrangler rollback <version-id> --env preview …`. Setting a secret also creates a new version, so check the list if a secret changed since the last deploy.
+To go further back, add the version ID: `wrangler rollback <version-id> --env production …`. Setting a secret also creates a new version, so check the list if a secret changed since the last deploy.
 
 Rehearsal output (shortened):
 
@@ -73,14 +74,14 @@ Limits:
 
 ## 3. Feature kill switch
 
-Flags are the `FLAGS` variable of each environment in `apps/api/wrangler.jsonc`, a JSON object. Missing keys keep their defaults; an unknown key stops the Worker with a configuration error.
+Flags are the `FLAGS` variable of the `production` environment in `apps/api/wrangler.jsonc`, a JSON object. Missing keys keep their defaults; an unknown key stops the Worker with a configuration error.
 
 | Flag | Default |
 |---|---|
 | `aiEnabled`, `conciergeEnabled`, `listingPasteEnabled`, `placesLiveEnabled`, `signupsOpen` | `true` |
 | `readinessEnabled`, `pushEnabled` | `false` |
 
-Example: `"FLAGS": "{\"signupsOpen\":false}"`. Production: merge the change. Preview: push the branch and run the manual deploy. Check with `curl -fsS <url>/api/v1/config`.
+Example: `"FLAGS": "{\"signupsOpen\":false}"`. Merge the change; the pipeline deploys it. Check with `curl -fsS <url>/api/v1/config`.
 
 In R0, `signupsOpen` only shows the closed message on the sign-in screen. The server does not refuse new sign-ups, and the other flags have no feature behind them yet.
 
@@ -91,7 +92,7 @@ Use after a bad migration or accidental data loss. A restore **overwrites the wh
 **Before any risky change, note a bookmark.** It is the reliable restore point:
 
 ```bash
-pnpm --filter @slj/api exec wrangler d1 time-travel info slj-preview --env preview
+pnpm --filter @slj/api exec wrangler d1 time-travel info slj-prod --env production
 ```
 
 ```text
@@ -101,12 +102,10 @@ pnpm --filter @slj/api exec wrangler d1 time-travel info slj-preview --env previ
 Restore to it:
 
 ```bash
-pnpm --filter @slj/api exec wrangler d1 time-travel restore slj-preview --env preview --bookmark=<bookmark>
+pnpm --filter @slj/api exec wrangler d1 time-travel restore slj-prod --env production --bookmark=<bookmark>
 ```
 
-For production use `slj-prod --env production`.
-
-Rehearsal (marker row in `verification`):
+Rehearsal on the former `slj-preview` database (marker row in `verification`):
 
 ```text
 after insert:  "results":[{"id":"runbook-marker"}]
@@ -132,26 +131,26 @@ Without a noted bookmark, use `--timestamp=<RFC3339>` instead. **Do not assume i
 So, when restoring by time:
 
 1. Note the current bookmark first.
-2. See which bookmark a time resolves to: `wrangler d1 time-travel info <db> --env <env> --timestamp=<RFC3339>`.
+2. See which bookmark a time resolves to: `wrangler d1 time-travel info slj-prod --env production --timestamp=<RFC3339>`.
 3. Restore, then query for the data you expect.
 4. If it is missing, restore to the undo bookmark and try a different time.
 
 Rows to check after any restore:
 
 ```bash
-pnpm --filter @slj/api exec wrangler d1 execute slj-preview --remote --env preview \
+pnpm --filter @slj/api exec wrangler d1 execute slj-prod --remote --env production \
   --command "select name from d1_migrations; select count(*) from user; select count(*) from relocation_profile;"
 ```
 
-If the restore removed a migration the live code needs, run `wrangler d1 migrations apply <db> --remote --env <env>`.
+If the restore removed a migration the live code needs, run `wrangler d1 migrations apply slj-prod --remote --env production`.
 
 ## 5. Secrets
 
 | Where | Name |
 |---|---|
-| Each Worker | `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SENTRY_DSN` (optional) |
+| The Worker (`--env production`) | `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SENTRY_DSN` (optional) |
 | GitHub secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| GitHub variables | `PRODUCTION_URL`, `VITE_SENTRY_DSN` |
+| GitHub variables | `VITE_SENTRY_DSN` |
 
 ```bash
 pnpm --filter @slj/api exec wrangler secret list --env production          # names only
@@ -160,16 +159,16 @@ pnpm --filter @slj/api exec wrangler secret put <NAME> --env production    # set
 
 A new Worker secret applies at once, without a deploy.
 
-- **`BETTER_AUTH_SECRET`:** at least 32 characters (`openssl rand -base64 48`), different per environment. Rotating it signs everyone out.
-- **Google client secret:** create the new one in Google, set it on both Workers, then delete the old one.
-- **Cloudflare token:** create a new token (Workers Scripts: Edit, D1: Edit, Account Settings: Read), update the GitHub secret, run a preview deploy, then delete the old token.
+- **`BETTER_AUTH_SECRET`:** at least 32 characters (`openssl rand -base64 48`). Rotating it signs everyone out.
+- **Google client secret:** create the new one in Google, set it on the Worker, then delete the old one.
+- **Cloudflare token:** create a new token (Workers Scripts: Edit, D1: Edit, Account Settings: Read), update the GitHub secret, run a manual deploy of `main`, then delete the old token.
 
 Never set `TEST_SUPPORT_TOKEN` on a Worker.
 
 ## 6. After any rollback
 
 - [ ] `curl -fsS <url>/api/v1/health` shows `"status":"ok"` and the expected `version`
-- [ ] Sentry shows no new errors for the environment
+- [ ] Sentry shows no new errors for `production`
 - [ ] A manual Google sign-in reaches the dashboard
 - [ ] The incident is noted in `docs/runbooks/incidents.md` (create it with the first one)
 

@@ -44,14 +44,14 @@ All limits and prices marked "verified" were read from the vendor pages on 2026-
 | Mobile build / distribution | Not at this rung | — | Starts in R2 |
 | Desktop distribution | PWA from R2 | Free | — |
 
-**What we deliberately do not do at rung 0:** no custom domain before R2, no staging environment beyond the shared preview, no queue product, no paid LLM by default, no read replicas, no uptime SLA.
+**What we deliberately do not do at rung 0:** no custom domain before R2, one deployed environment only (`production`; ADR-0028), no queue product, no paid LLM by default, no read replicas, no uptime SLA.
 
 **Runbook rung 0 → rung 1** (downtime: none; time: 15 minutes; rollback: downgrade at the end of the billing period)
 
 1. Cloudflare dashboard → Workers & Pages → Plans → subscribe to Workers Paid ($5/month).
-2. In `apps/api/wrangler.jsonc` add `"limits": { "cpu_ms": 50 }` to both deployed environments (keeps runaway requests cheap) and deploy.
+2. In `apps/api/wrangler.jsonc` add `"limits": { "cpu_ms": 50 }` to the `production` environment (keeps runaway requests cheap) and deploy.
 3. If not done yet: create an OpenAI key with a monthly limit (S-R1-094), `wrangler secret put OPENAI_API_KEY --env production`, set the paid chains from ADR-0008 in `vars`, deploy.
-4. Verify: `curl -fsS $PRODUCTION_URL/api/v1/health`; send one concierge message; check `ai_call.provider_id` starts with `openai:`.
+4. Verify: `curl -fsS <app URL>/api/v1/health` (the URL is `APP_BASE_URL` in `wrangler.jsonc`); send one concierge message; check `ai_call.provider_id` starts with `openai:`.
 5. Update `docs/BOARD.md` (current rung) and the cost line in the weekly review.
 
 ## 3. Rung 1 — Paid basics
@@ -70,7 +70,7 @@ Entry cost $5; ceiling about $60 before AI at 10,000 MAU. **Gotchas:** the $5 co
 
 **Runbook rung 1 → rung 2** (downtime: none; time: 1–2 days of work spread over a week)
 
-1. Create a separate `staging` environment (own Worker and D1) in `wrangler.jsonc`; point the manual deploy job at it; keep `preview` for pull requests.
+1. Create a separate `staging` environment (own Worker and D1) in `wrangler.jsonc`; point the manual deploy job at it (see ADR-0028, "When to add a second environment").
 2. Move outbox delivery to Cloudflare Queues if its trigger fired (ADR-0017): producer in `EventBus`, consumer Worker handler; keep the cron drain as a safety net for one release.
 3. Turn on the AI response cache (S-R3-020) and review tier assignments with the eval harness (S-R3-023).
 4. Upgrade Sentry to Team ($29/month) and Resend to Pro ($20/month); move Geoapify to a paid plan if `geo_credits` passes 2,000 on most days (price `UNVERIFIED`).
@@ -89,7 +89,7 @@ Rollback for each step is its own revert; none changes data shape.
 | Object storage | R2 for exports and backups |
 | LLM | Paid chains with caching; candidate cheaper STRONG model promoted through evals |
 | Tooling | Sentry Team, Resend Pro, PostHog (sampling or paid), Geoapify paid |
-| Environments | `preview`, `staging`, `production` |
+| Environments | `staging`, `production` |
 
 Entry about $150/month (mostly AI at ~4,000 MAU); ceiling about $2,000/month at 50,000 MAU before AI optimisation. **Gotchas:** D1 is single-writer and capped at 10 GB per database; PostHog's free million events is exceeded at roughly 8,000–10,000 MAU with our taxonomy.
 

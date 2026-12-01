@@ -2,7 +2,7 @@
 
 **TL;DR**
 1. The data is relational and small; we keep a relational model.
-2. SQLite is the engine in every environment at rungs 0–2: Cloudflare D1 in preview and production, a local D1 SQLite file in dev, an isolated D1 per test file in CI.
+2. SQLite is the engine in every environment at rungs 0–2: Cloudflare D1 in production (the only deployed environment since ADR-0028), a local D1 SQLite file in dev, an isolated D1 per test file in CI.
 3. Postgres is adopted only when a numeric trigger fires; the runbook is in `06_DATA_AND_AUTH.md` §9.
 4. The schema uses a portable subset (text enums, JSON text, integer money, integer timestamps) so the move is mechanical.
 5. The on-device store is IndexedDB, not SQLite (ADR-0014). Reversal cost M.
@@ -58,7 +58,6 @@ Scores 1–5; maximum weighted total 75.
 | Unit tests (`packages/*`) | none (pure functions) | — |
 | API integration tests | Isolated D1 per test file inside `workerd` | `@cloudflare/vitest-plugin`; migrations applied in `apps/api/test/setup.ts` |
 | CI | Same as integration tests | GitHub Actions |
-| Preview | D1 database `slj-preview` | `wrangler d1 migrations apply slj-preview --remote --env preview` |
 | Production (rungs 0–2) | D1 database `slj-prod` | `wrangler d1 migrations apply slj-prod --remote --env production` |
 | Production (rung 3+) | Postgres through Cloudflare Hyperdrive | Only after a trigger below; runbook in `06_DATA_AND_AUTH.md` §9 |
 | On device | IndexedDB (query cache + outbox) | ADR-0014 |
