@@ -10,7 +10,27 @@ import { SessionProvider } from "./session.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
-vi.mock("../lib/api.js", () => ({ api: { me } }));
+const DASHBOARD = {
+  greetingName: "Alex Rivera",
+  origin: "Chicago",
+  destination: "Phoenix",
+  arrivalDate: "2026-11-16",
+  arrivalTime: null,
+  daysUntilArrival: 12,
+  housingStatus: "SEARCHING",
+  housingBudgetMinor: 125000,
+  currency: "USD",
+  topPriorities: [],
+};
+const HOME = "12 days until you land in Phoenix";
+
+vi.mock("../lib/api.js", () => ({
+  api: {
+    me,
+    config: () => new Promise(() => undefined),
+    dashboard: () => Promise.resolve(DASHBOARD),
+  },
+}));
 vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
 
 const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
@@ -38,14 +58,14 @@ describe("route guards", () => {
   it("AC1: signed out, /dashboard shows /signin", async () => {
     me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
     const router = renderAt("/dashboard");
-    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(await heading("Know what to do next.")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/signin");
   });
 
   it("a non-auth failure of /me also lands on /signin", async () => {
     me.mockRejectedValue(new ApiClientError(0, "NETWORK", "offline"));
     const router = renderAt("/plan");
-    expect(await heading("Sign in")).toBeInTheDocument();
+    expect(await heading("Know what to do next.")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/signin");
   });
 
@@ -59,7 +79,7 @@ describe("route guards", () => {
   it("AC3: signed in and onboarded, /signin shows /dashboard", async () => {
     me.mockResolvedValue({ user, onboarded: true });
     const router = renderAt("/signin");
-    expect(await heading("Home")).toBeInTheDocument();
+    expect(await heading(HOME)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
   });
 
@@ -73,7 +93,7 @@ describe("route guards", () => {
   it("/ redirects to /dashboard", async () => {
     me.mockResolvedValue({ user, onboarded: true });
     const router = renderAt("/");
-    expect(await heading("Home")).toBeInTheDocument();
+    expect(await heading(HOME)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
   });
 

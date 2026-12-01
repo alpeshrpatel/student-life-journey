@@ -30,6 +30,12 @@
   --color-rule: color-mix(in srgb, #1d2b2a 30%, transparent);     /* design --color-divider */
   --color-control: color-mix(in srgb, #1d2b2a 58%, transparent);  /* design --color-border */
 
+  /* Google's sign-in button colours: fixed by Google's branding rules, the same in both themes. */
+  --color-google-surface: #ffffff;
+  --color-google-hover: #f2f2f2;
+  --color-google-edge: #747775;
+  --color-google-ink: #1f1f1f;
+
   --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
 
   --text-eyebrow: 0.6875rem;   /* 11px, uppercase, 600, tracking 0.1em */

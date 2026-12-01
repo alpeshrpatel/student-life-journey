@@ -14,7 +14,25 @@ const { me, completeOnboarding } = vi.hoisted(() => ({
   completeOnboarding: vi.fn<(body: OnboardingRequestInput) => Promise<RelocationResponse>>(),
 }));
 
-vi.mock("../../lib/api.js", () => ({ api: { me, completeOnboarding } }));
+vi.mock("../../lib/api.js", () => ({
+  api: {
+    me,
+    completeOnboarding,
+    dashboard: () =>
+      Promise.resolve({
+        greetingName: "Alex Rivera",
+        origin: "Chicago",
+        destination: "Phoenix",
+        arrivalDate: "2026-11-16",
+        arrivalTime: "15:40",
+        daysUntilArrival: 12,
+        housingStatus: "SEARCHING",
+        housingBudgetMinor: 125000,
+        currency: "USD",
+        topPriorities: [],
+      }),
+  },
+}));
 vi.mock("../../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
 
 const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
@@ -79,7 +97,9 @@ describe("OnboardingScreen", () => {
       return Promise.resolve(RELOCATION);
     });
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
-    expect(await screen.findByRole("heading", { name: "Home" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "12 days until you land in Phoenix" }),
+    ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
     expect(completeOnboarding).toHaveBeenCalledTimes(1);
     expect(completeOnboarding).toHaveBeenCalledWith({
