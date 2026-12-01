@@ -18,7 +18,7 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [x] S-R0-011 — Create Google OAuth web client — read docs/plan/stories/R0/S-R0-011-create-google-oauth-web-client.md — unblocks: S-R0-013
 - [x] S-R0-036 — Create Cloudflare account and databases — read docs/plan/stories/R0/S-R0-036-create-cloudflare-account-and-databases.md — unblocks: S-R0-037
 - [x] S-R0-039 — Create Sentry project — read docs/plan/stories/R0/S-R0-039-create-sentry-project.md — unblocks: S-R0-040
-- [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
+- [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check (`.github/CODEOWNERS` has no owner by founder decision, 2026-12-01) — unblocks: nothing (safety gate for merges)
 - [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
 - [x] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
 - [ ] ADR-0028 — Delete the `slj-preview` Worker and D1 database in Cloudflare, remove its callback URL from the Google client, and delete the GitHub `preview` environment and the `PRODUCTION_URL` variable — unblocks: nothing (cleanup)
@@ -27,6 +27,8 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
 - [ ] S-R0-047 — Set the VAPID variables on the app (production; ADR-0028) and be available to allow notifications — unblocks: S-R2-038
 - [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
+
+Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R1 starts first. Their tracker status is unchanged, so stories that depend on them stay ineligible.
 
 ## Plan issues found
 
