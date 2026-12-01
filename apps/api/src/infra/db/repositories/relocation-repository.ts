@@ -5,11 +5,12 @@ import type {
   RelocationRepository,
 } from "../../../modules/relocation/ports.js";
 import type { Db } from "../client.js";
+import { asDbUnitOfWork, type UnitOfWork } from "../unit-of-work.js";
 import { relocationProfile } from "../schema/index.js";
 
 type Row = typeof relocationProfile.$inferSelect;
 
-function toDomain(row: Row): RelocationProfile {
+export function toRelocationProfile(row: Row): RelocationProfile {
   return {
     userId: row.userId,
     origin: row.origin,
@@ -43,7 +44,7 @@ export class DrizzleRelocationRepository implements RelocationRepository {
       .where(eq(relocationProfile.userId, userId))
       .limit(1);
     const row = rows[0];
-    return row === undefined ? null : toDomain(row);
+    return row === undefined ? null : toRelocationProfile(row);
   }
 
   async upsert(
@@ -69,6 +70,22 @@ export class DrizzleRelocationRepository implements RelocationRepository {
     if (row === undefined) {
       throw new Error("Upsert of relocation profile returned no row");
     }
-    return toDomain(row);
+    return toRelocationProfile(row);
+  }
+
+  stageUpsert(uow: UnitOfWork, profile: RelocationProfile): void {
+    const { userId, createdAt, updatedAt, onboardingCompletedAt, ...rest } = profile;
+    const values = {
+      ...rest,
+      onboardingCompletedAt:
+        onboardingCompletedAt === null ? null : new Date(onboardingCompletedAt),
+      updatedAt: new Date(updatedAt),
+    };
+    asDbUnitOfWork(uow).add(
+      this.db
+        .insert(relocationProfile)
+        .values({ userId, ...values, createdAt: new Date(createdAt) })
+        .onConflictDoUpdate({ target: relocationProfile.userId, set: values }),
+    );
   }
 }

@@ -6,7 +6,7 @@ import { asDbUnitOfWork, type UnitOfWork } from "../unit-of-work.js";
 
 type Row = typeof plan.$inferSelect;
 
-function toDomain(row: Row): PlanRecord {
+export function toPlanRecord(row: Row): PlanRecord {
   return { ...row, createdAt: row.createdAt.getTime() };
 }
 
@@ -21,7 +21,7 @@ export class DrizzlePlanRepository implements PlanRepository {
       .orderBy(desc(plan.version))
       .limit(1);
     const row = rows[0];
-    return row === undefined ? null : toDomain(row);
+    return row === undefined ? null : toPlanRecord(row);
   }
 
   insert(uow: UnitOfWork, record: PlanRecord): void {

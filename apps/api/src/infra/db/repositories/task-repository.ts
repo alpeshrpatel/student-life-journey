@@ -10,7 +10,7 @@ type Row = typeof task.$inferSelect;
 /** D1 allows 100 bound parameters per statement; a task row binds 17. */
 export const TASK_INSERT_CHUNK = 5;
 
-function toDomain(row: Row): Task {
+export function toTask(row: Row): Task {
   return {
     id: row.id,
     userId: row.userId,
@@ -54,7 +54,7 @@ export class DrizzleTaskRepository implements TaskRepository {
       .from(task)
       .where(where)
       .orderBy(asc(task.sortOrder), asc(task.createdAt));
-    return rows.map(toDomain);
+    return rows.map(toTask);
   }
 
   async findById(userId: string, taskId: string): Promise<Task | null> {
@@ -64,7 +64,7 @@ export class DrizzleTaskRepository implements TaskRepository {
       .where(and(eq(task.userId, userId), eq(task.id, taskId)))
       .limit(1);
     const row = rows[0];
-    return row === undefined ? null : toDomain(row);
+    return row === undefined ? null : toTask(row);
   }
 
   insertMany(uow: UnitOfWork, tasks: NewTask[]): void {

@@ -1,15 +1,11 @@
 import type { MiddlewareHandler } from "hono";
+import { sha256Hex } from "../../shared/hash.js";
 import { IdempotencyConflictError, ValidationError } from "../../shared/errors.js";
 import type { AppBindings } from "../bindings.js";
 
 const KEY_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 /** Larger responses are not stored (the request still succeeds). */
 export const MAX_STORED_BODY = 64 * 1024;
-
-async function sha256Hex(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
 
 /**
  * Replays the stored 2xx response for a repeated `Idempotency-Key` (03 §12). Use per route,
