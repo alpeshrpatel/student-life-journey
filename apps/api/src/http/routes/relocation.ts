@@ -4,6 +4,7 @@ import {
   OnboardingRequestSchema,
   type RelocationResponse,
   RelocationResponseSchema,
+  UpdateRelocationRequestSchema,
 } from "@slj/contracts";
 import type { RelocationProfile } from "../../modules/relocation/ports.js";
 import { OnboardingRequiredError } from "../../shared/errors.js";
@@ -73,6 +74,29 @@ const relocationRoute = createRoute({
   },
 });
 
+const updateRoute = createRoute({
+  method: "patch",
+  path: "/api/v1/relocation",
+  middleware: [requireSession] as const,
+  request: {
+    body: {
+      content: { "application/json": { schema: UpdateRelocationRequestSchema } },
+      required: true,
+    },
+  },
+  responses: {
+    200: {
+      content: { "application/json": { schema: RelocationResponseSchema } },
+      description: "The updated relocation profile",
+    },
+    ...errors,
+    409: {
+      content: { "application/json": { schema: ErrorEnvelopeSchema } },
+      description: "ONBOARDING_REQUIRED",
+    },
+  },
+});
+
 export function registerRelocationRoutes(app: OpenAPIHono<AppBindings>): void {
   app.openapi(onboardingRoute, async (c) => {
     const profile = await c.var.container.onboarding.complete(c.var.userId, c.req.valid("json"));
@@ -84,6 +108,11 @@ export function registerRelocationRoutes(app: OpenAPIHono<AppBindings>): void {
     if (profile === null) {
       throw new OnboardingRequiredError();
     }
+    return c.json(toResponse(profile), 200);
+  });
+
+  app.openapi(updateRoute, async (c) => {
+    const profile = await c.var.container.relocation.update(c.var.userId, c.req.valid("json"));
     return c.json(toResponse(profile), 200);
   });
 }

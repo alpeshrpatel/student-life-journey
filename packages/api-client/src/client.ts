@@ -14,6 +14,7 @@ import {
   type OnboardingRequestInput,
   type RelocationResponse,
   RelocationResponseSchema,
+  type UpdateRelocationRequest,
   type CreateTaskRequestInput,
   type PlanResponse,
   PlanResponseSchema,
@@ -52,6 +53,7 @@ export interface ApiClient {
   me(): Promise<MeResponse>;
   completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
   getRelocation(): Promise<RelocationResponse>;
+  updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
   /** `explain: false` asks for the numbers only (query `?explain=0`). */
   evaluateHousing(
@@ -146,6 +148,8 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     completeOnboarding: (body) =>
       request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
     getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
+    updateRelocation: (body) =>
+      request("PATCH", "/api/v1/relocation", RelocationResponseSchema, { body }),
     dashboard: () => request("GET", "/api/v1/dashboard", DashboardResponseSchema),
     evaluateHousing: (body, opts = {}) =>
       request(

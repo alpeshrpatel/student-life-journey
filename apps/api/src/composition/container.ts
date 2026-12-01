@@ -30,6 +30,7 @@ import { UserContextService } from "../modules/planning/user-context-service.js"
 import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
+import { RelocationService } from "../modules/relocation/relocation-service.js";
 import { systemClock } from "../shared/clock.js";
 import { uuidGenerator } from "../shared/ids.js";
 
@@ -52,6 +53,7 @@ export interface Container {
   userContext: UserContextService;
   tasks: TaskService;
   onboarding: OnboardingService;
+  relocation: RelocationService;
   dashboard: DashboardService;
   housing: HousingService;
   /** Better Auth for this request; built on first access. */
@@ -120,6 +122,14 @@ export function buildContainer(
       ids: uuidGenerator,
     }),
     onboarding: new OnboardingService({
+      repo: relocationRepo,
+      snapshots,
+      plans,
+      events,
+      uow,
+      clock,
+    }),
+    relocation: new RelocationService({
       repo: relocationRepo,
       snapshots,
       plans,

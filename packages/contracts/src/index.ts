@@ -8,11 +8,16 @@ export { HealthResponseSchema } from "./health.js";
 export type { HealthResponse } from "./health.js";
 export { MeResponseSchema } from "./me.js";
 export type { MeResponse } from "./me.js";
-export { OnboardingRequestSchema, RelocationResponseSchema } from "./relocation.js";
+export {
+  OnboardingRequestSchema,
+  RelocationResponseSchema,
+  UpdateRelocationRequestSchema,
+} from "./relocation.js";
 export type {
   OnboardingRequest,
   OnboardingRequestInput,
   RelocationResponse,
+  UpdateRelocationRequest,
 } from "./relocation.js";
 export { DashboardPrioritySchema, DashboardResponseSchema } from "./dashboard.js";
 export type { DashboardPriority, DashboardResponse } from "./dashboard.js";
