@@ -65,3 +65,16 @@ export {
 export type { HousingEvaluation, RiskKey } from "./housing/risk-checklist.js";
 export { JourneyPhaseSchema, currentDayIndex, journeyPhaseFor } from "./journey/phase.js";
 export type { JourneyPhase, JourneyPhaseState } from "./journey/phase.js";
+export {
+  ArrivalDependencySpec,
+  BASE_POINTS,
+  DEFAULT_SPECS,
+  DeadlineSpec,
+  FinancialImpactSpec,
+  HousingBlockerSpec,
+  PhaseRelevanceSpec,
+  SafetySpec,
+} from "./tasks/priority/specifications.js";
+export type { PrioritySpec, RankContext, RankableTask } from "./tasks/priority/specifications.js";
+export { rankTasks, scoreTask } from "./tasks/priority/rank.js";
+export type { ScoredTask } from "./tasks/priority/rank.js";
