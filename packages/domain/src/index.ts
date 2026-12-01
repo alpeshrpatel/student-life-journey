@@ -1,6 +1,6 @@
 export type { IdGenerator } from "./ids.js";
 export type { Clock } from "./time/clock.js";
-export { daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
+export { addDays, daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
 export {
   HousingStatusSchema,
   IsoDateSchema,
@@ -82,3 +82,9 @@ export { domainMessage } from "./i18n/index.js";
 export type { DomainLocale, DomainMessages } from "./i18n/index.js";
 export { DAY_THEMES, TASK_TEMPLATES } from "./planning/templates.js";
 export type { TaskTemplate, TemplateCondition } from "./planning/template-types.js";
+export {
+  buildBaselinePlan,
+  planContextKey,
+  templateApplies,
+} from "./planning/build-baseline-plan.js";
+export type { BaselinePlanInput } from "./planning/build-baseline-plan.js";

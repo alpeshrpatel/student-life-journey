@@ -44,3 +44,8 @@ export function daysUntilArrival(
 ): number {
   return daysBetween(todayInTimeZone(nowMs, timeZone), arrivalDate);
 }
+
+/** Calendar arithmetic with `Date.UTC`; no time zones involved. */
+export function addDays(date: IsoDate, days: number): IsoDate {
+  return new Date(toUtcMs(date) + days * MS_PER_DAY).toISOString().slice(0, 10);
+}
