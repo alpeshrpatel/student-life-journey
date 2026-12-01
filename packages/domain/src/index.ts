@@ -10,8 +10,27 @@ export {
 export type { HousingStatus, IsoDate, TransportPref } from "./relocation/types.js";
 export { computeFirstPriority } from "./priority/first-priority.js";
 export type { FirstPriorityInput, PriorityItem } from "./priority/first-priority.js";
-export { PrioritySchema, TaskCategorySchema } from "./tasks/types.js";
-export type { Priority, TaskCategory } from "./tasks/types.js";
+export {
+  PRIORITY_ORDER,
+  PlanPhaseSchema,
+  PrioritySchema,
+  TaskCategorySchema,
+  TaskSourceSchema,
+  TaskStatusSchema,
+  isValidDayIndex,
+} from "./tasks/types.js";
+export type {
+  NewTask,
+  PlanDraft,
+  PlanPhase,
+  PlanTaskDraft,
+  Priority,
+  Task,
+  TaskCategory,
+  TaskSource,
+  TaskStatus,
+  TaskSummary,
+} from "./tasks/types.js";
 export {
   addMoney,
   minorUnitDigits,
