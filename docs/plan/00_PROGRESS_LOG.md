@@ -709,7 +709,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
 | S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
 | S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | — |
-| S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | TODO | — | — |
+| S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | — |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
 | S-R1-078 | Build housing compare view | 2 | S | S-R1-024, S-R1-076 | TODO | — | — |
 | S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | TODO | — | — |
