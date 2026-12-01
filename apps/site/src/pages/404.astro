@@ -1,0 +1,26 @@
+---
+import { landing } from "../content/landing.js";
+import Base from "../layouts/base.astro";
+
+const { notFound, meta } = landing;
+---
+
+<Base title={notFound.title} description={meta.description} canonicalPath="/404" noindex>
+  <div class="wrap missing">
+    <h1>{notFound.title}</h1>
+    <a class="button" href="/">
+      {notFound.home}
+    </a>
+  </div>
+</Base>
+
+<style>
+  .missing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    min-height: 60vh;
+    padding-block: 64px;
+  }
+</style>

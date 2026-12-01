@@ -1,0 +1,54 @@
+---
+import { landing } from "../content/landing.js";
+import Scene from "./scene.astro";
+
+const { boundaries } = landing;
+---
+
+<Scene id="boundaries">
+  <div class="boundaries">
+    <h2 id="boundaries-title">{boundaries.title}</h2>
+    <div class="boundaries__lists">
+      {boundaries.lists.map((list) => (
+        <div class="boundaries__list">
+          <h3>{list.title}</h3>
+          <p class="muted">{list.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</Scene>
+
+<style>
+  .boundaries {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .boundaries__lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .boundaries__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 2px solid var(--color-ink);
+    font-size: var(--text-lead);
+  }
+
+  @media (max-width: 719px) {
+    .boundaries {
+      gap: 24px;
+    }
+
+    .boundaries__lists {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+</style>

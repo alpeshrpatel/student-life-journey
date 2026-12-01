@@ -1,0 +1,71 @@
+---
+import { landing } from "../content/landing.js";
+import { appLink } from "../lib/links.js";
+import Scene from "./scene.astro";
+---
+
+<Scene id="start" route="end" tone="surface">
+  <div class="start">
+    <h2 id="start-title">{landing.start.title}</h2>
+    <div class="start__action" data-destination>
+      <a class="button" href={appLink("/signin")}>
+        {landing.cta}
+      </a>
+    </div>
+  </div>
+</Scene>
+
+<style>
+  .start {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding-block: 16px;
+  }
+
+  .start h2 {
+    font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  }
+
+  .start__action {
+    --marker: 22px;
+    /* Centre of the rail, measured from the left edge of the button. */
+    --to-rail: calc(var(--rail-gap) + var(--rail) / 2);
+    position: relative;
+    align-self: stretch;
+  }
+
+  /* The route arrives: line from above, ending at the destination marker. */
+  .start__action::before {
+    content: "";
+    position: absolute;
+    bottom: 50%;
+    left: calc(-1 * var(--to-rail) - var(--line) / 2);
+    width: var(--line);
+    height: 100vh;
+    background: var(--color-accent);
+  }
+
+  .start__action::after {
+    content: "";
+    position: absolute;
+    top: calc(50% - var(--marker) / 2);
+    left: calc(-1 * var(--to-rail) - var(--marker) / 2);
+    width: var(--marker);
+    height: var(--marker);
+    border: 3px solid var(--color-urgent-edge);
+    background: var(--color-urgent);
+  }
+
+  @media (max-width: 719px) {
+    .start {
+      gap: 28px;
+      padding-block: 8px;
+    }
+
+    .start__action {
+      --marker: 18px;
+    }
+  }
+</style>

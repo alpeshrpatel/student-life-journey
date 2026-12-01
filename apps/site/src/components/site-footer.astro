@@ -1,0 +1,53 @@
+---
+import { landing, sections } from "../content/landing.js";
+import { appLink } from "../lib/links.js";
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner muted">
+    <p>{landing.footer.disclaimer}</p>
+    {sections.legalLinks && (
+      <ul class="footer__links">
+        <li>
+          <a class="text-link" href={appLink("/legal/privacy")}>
+            {landing.footer.privacy}
+          </a>
+        </li>
+        <li>
+          <a class="text-link" href={appLink("/legal/terms")}>
+            {landing.footer.terms}
+          </a>
+        </li>
+      </ul>
+    )}
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 2px solid var(--color-rule);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 120px;
+    padding-block: 32px;
+    padding-left: calc(var(--gutter) + var(--rail) + var(--rail-gap));
+    font-size: var(--text-control);
+  }
+
+  .footer__links {
+    display: flex;
+    gap: 24px;
+  }
+
+  @media (max-width: 719px) {
+    .footer__inner {
+      padding-left: var(--gutter);
+    }
+  }
+</style>

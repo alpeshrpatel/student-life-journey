@@ -1,0 +1,67 @@
+---
+import { landing } from "../content/landing.js";
+import Scene from "./scene.astro";
+
+const { steps } = landing;
+---
+
+<Scene id="steps" tone="surface">
+  <div class="steps">
+    <h2 id="steps-title">{steps.title}</h2>
+    <ol class="steps__list">
+      {steps.items.map((step, index) => (
+        <li>
+          <span class="steps__number" aria-hidden="true">
+            {index + 1}
+          </span>
+          <h3>{step.title}</h3>
+          <p class="muted">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Scene>
+
+<style>
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .steps__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .steps__list li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .steps__number {
+    color: var(--color-accent);
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  @media (max-width: 719px) {
+    .steps {
+      gap: 28px;
+    }
+
+    .steps__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .steps__number {
+      font-size: var(--text-title);
+    }
+  }
+</style>

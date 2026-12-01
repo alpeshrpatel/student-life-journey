@@ -1,0 +1,101 @@
+// Checks the built site (S-R2-056 AC1, AC5, AC6 and the size budgets). Run after `astro build`.
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { lightTokens } from "../src/lib/tokens.ts";
+
+const dist = fileURLToPath(new URL("../dist", import.meta.url));
+const files = readdirSync(dist, { recursive: true })
+  .map(String)
+  .filter((name) => statSync(join(dist, name)).isFile());
+const read = (name) => readFileSync(join(dist, name), "utf8");
+const index = read("index.html");
+
+const APP_HOST = new URL(
+  process.env.PUBLIC_APP_URL || "https://slj-production.amargajananmohite200.workers.dev",
+).host;
+const SITE_HOST = new URL(
+  process.env.PUBLIC_SITE_URL || "https://slj-site.amargajananmohite200.workers.dev",
+).host;
+
+/** Local files the page asks the browser to load, by extension. */
+function referenced(extension) {
+  const pattern = new RegExp(`(?:href|src)="/([^"]+\\.${extension})"`, "g");
+  return [...index.matchAll(pattern)].map((match) => match[1]);
+}
+
+test("the build produces the pages and headers", () => {
+  for (const name of ["index.html", "404.html", "_headers", "robots.txt", "og-default.png"]) {
+    assert.ok(existsSync(join(dist, name)), `${name} is missing`);
+  }
+});
+
+test("the home page has one h1 and a canonical link", () => {
+  assert.equal(index.match(/<h1[\s>]/g)?.length, 1);
+  assert.match(index, /<link rel="canonical" href="https:\/\/[^"]+\/"/);
+});
+
+test("HTML, CSS and JavaScript for the home page stay within 60 KB", () => {
+  const assets = ["index.html", ...referenced("css"), ...referenced("js")];
+  const total = assets.reduce((sum, name) => sum + statSync(join(dist, name)).size, 0);
+  assert.ok(total <= 60 * 1024, `${total} bytes`);
+});
+
+test("the Latin font file stays within 100 KB", () => {
+  const latin = files.filter((name) => /archivo-latin-wdth-normal.*\.woff2$/.test(name));
+  assert.equal(latin.length, 1);
+  assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
+});
+
+test("no page ships or loads a script", () => {
+  assert.deepEqual(
+    files.filter((name) => /\.m?js$/.test(name)),
+    [],
+  );
+  for (const name of files.filter((file) => file.endsWith(".html"))) {
+    assert.doesNotMatch(read(name), /<script[\s>]/i, name);
+  }
+});
+
+test("motion is CSS only, so reduced motion can switch it off", () => {
+  // SVG's own animation elements ignore the stylesheet's reduced-motion rule.
+  for (const name of files.filter((file) => /\.(html|svg)$/.test(file))) {
+    assert.doesNotMatch(
+      read(name),
+      /<(animate|animateTransform|animateMotion|set|video)[\s>]/i,
+      name,
+    );
+  }
+});
+
+test("links and assets point only at this site or the app", () => {
+  for (const name of files.filter((file) => /\.(html|css|svg)$/.test(file))) {
+    const text = read(name);
+    const urls = [
+      ...text.matchAll(/(?:href|src|content)="((?:https?:)?\/\/[^"]+)"/g),
+      ...text.matchAll(/url\(\s*["']?((?:https?:)?\/\/[^"')]+)/g),
+      ...text.matchAll(/@import\s+["']((?:https?:)?\/\/[^"']+)/g),
+    ].map((match) => match[1]);
+    for (const url of urls) {
+      const { host } = new URL(url, "https://relative.invalid");
+      assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} refers to ${host}`);
+    }
+  }
+});
+
+test("the site does not contain a React runtime", () => {
+  for (const name of files.filter((file) => /\.(html|css|js)$/.test(file))) {
+    assert.doesNotMatch(read(name), /react/i, name);
+  }
+});
+
+test("the design tokens reach the page as plain custom properties", () => {
+  const source = readFileSync(new URL("../../web/src/styles/tokens.css", import.meta.url), "utf8");
+  const css = lightTokens(source);
+  assert.match(css, /^:root \{/);
+  assert.match(css, /--color-ground: #f2f5f4;/);
+  assert.doesNotMatch(css, /initial|@theme|data-theme/);
+  assert.match(index, /--color-accent: #226a66;/);
+});

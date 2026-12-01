@@ -1,0 +1,86 @@
+---
+import { landing } from "../content/landing.js";
+import { appLink } from "../lib/links.js";
+---
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+      </span>
+      <span>{landing.header.name}</span>
+    </a>
+    <a class="button-outline" href={appLink("/signin")}>
+      {landing.header.openApp}
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: 2px solid var(--color-rule);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .brand__mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  @media (max-width: 719px) {
+    .header__inner {
+      min-height: 64px;
+    }
+
+    .brand {
+      gap: 8px;
+      font-size: var(--text-control);
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+    }
+
+    .header__inner > .button-outline {
+      flex-shrink: 0;
+      font-size: var(--text-small);
+    }
+  }
+</style>
