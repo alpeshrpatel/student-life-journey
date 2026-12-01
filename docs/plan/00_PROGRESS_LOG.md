@@ -624,13 +624,13 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R0-038 | Add deploy workflow | 3 | M | S-R0-031, S-R0-037 | DONE* | 8f975f7959 | https://github.com/alpeshrpatel/student-life-journey/pull/10 |
 | S-R0-039 | Create Sentry project | HUMAN | XS | — | DONE | — | human |
 | S-R0-040 | Add Sentry to API and web | 2 | S | S-R0-038, S-R0-039 | DONE* | 4fe523f679 | — |
-| S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE* | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
+| S-R0-041 | Write README and runbook index | 1 | S | S-R0-038 | DONE | f4b83aabc7 | https://github.com/alpeshrpatel/student-life-journey/pull/4 |
 | S-R0-042 | Write deploy and rollback runbook | 2 | S | S-R0-038 | DONE | 663f691f0a | — |
-| S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | TODO | — | — |
-| S-R0-044 | Prove Capacitor Google sign-in | 3 | M | S-R0-013, S-R0-038 | TODO | — | — |
-| S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | TODO | — | — |
+| S-R0-043 | Measure Worker CPU for streaming | 3 | M | S-R0-038 | BLOCKED | — | — |
+| S-R0-044 | Prove Capacitor Google sign-in | 3 | M | S-R0-013, S-R0-038 | BLOCKED | — | — |
+| S-R0-045 | Verify production walking skeleton | HUMAN | S | S-R0-034, S-R0-035, S-R0-040, S-R0-042 | WAITING HUMAN | — | — |
 | S-R0-046 | Mark legacy specs as superseded | 1 | XS | S-R0-041 | DONE | b08192c3f8 | https://github.com/alpeshrpatel/student-life-journey/pull/3 |
-| S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | TODO | — | — |
+| S-R0-047 | Prove Web Push from Worker | 3 | S | S-R0-038 | BLOCKED | — | — |
 | S-R1-001 | Add Money value object | 1 | S | S-R0-004 | TODO | — | — |
 | S-R1-002 | Port housing cost calculators | 1 | S | S-R1-001 | TODO | — | — |
 | S-R1-003 | Add affordability verdict rules | 2 | S | S-R1-002 | TODO | — | — |

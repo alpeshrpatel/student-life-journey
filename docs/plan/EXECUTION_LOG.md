@@ -21,6 +21,11 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-031 (step 3) — In GitHub: protect `main`, require the `verify` check; replace `FOUNDER_GITHUB_HANDLE` in `.github/CODEOWNERS` with your GitHub username — unblocks: nothing (safety gate for merges)
 - [x] S-R0-023 (step 3) — Sign in with your Google account at http://localhost:5173/signin and confirm you land on onboarding or the dashboard — unblocks: nothing (confirms the story)
 - [x] S-R0-037 / S-R0-038 — Set `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` with `wrangler secret put` for preview and production, and add both `workers.dev` callback URLs in Google — unblocks: a healthy deployment
+- [ ] S-R0-040 — Set `SENTRY_DSN` with `wrangler secret put` for preview and production, then trigger the two test errors (story steps 3 and 4) — unblocks: S-R0-045
+- [ ] S-R0-043 — Sign in on preview, then ask the executor to run the CPU measurement — unblocks: S-R1-058 decision
+- [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
+- [ ] S-R0-047 — Set the preview VAPID variables and be available to allow notifications — unblocks: S-R2-038
+- [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
 
 ## Plan issues found
 
@@ -879,3 +884,27 @@ Observability configuration, at the founder's request (no story): commit `70bc9a
 ### S-R0-038 / S-R0-037 — live checks after the merge of PR #10
 - **S-R0-037:** now DONE. Preview and production: health 200, `/` 200, `POST /api/test/session` 404, `/api/v1/me` 401, Google redirect URL on the right host. AC4 (missing secret gives 500) was seen before the secrets were set.
 - **S-R0-038:** stays DONE*. AC1 PASS — production run 46614976013 (third attempt) succeeded and health shows `89707fb`. The first attempt failed for missing Worker secrets, the second on a Cloudflare 10500 error. AC2 PASS — manual preview run 46616603418. AC4 PASS — run 46616975378 on branch `spike/s-r0-038-smoke-fail`: smoke failed, rollback succeeded, job red, preview healthy. AC3 NOT RUNNABLE — no red CI run on `main` has happened.
+
+- **S-R0-041:** now DONE. Its follow-up is closed by `66840da956` (README "Status", "Environments and deploy", sign-in and commands).
+
+### S-R0-043 — Measure Worker CPU for streaming
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** the measurement needs an authenticated session on preview, which only a Google sign-in creates; preview has no Google account yet.
+- **Needed to unblock:** sign in on preview in Chrome and allow the executor to send the measurement requests from that signed-in tab (about 300 requests), then deploy the temporary routes.
+
+### S-R0-044 — Prove Capacitor Google sign-in
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** needs temporary Android and iOS OAuth clients (founder, Google console), Xcode (only the command line tools are installed) and Android Studio (not installed).
+- **Needed to unblock:** install both tools and create the two OAuth clients (story step 1).
+
+### S-R0-047 — Prove Web Push from Worker
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / S · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** needs a VAPID key pair set on preview (founder; the executor does not enter keys) and notification permission granted in a real browser.
+- **Needed to unblock:** the founder available to set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on preview and to allow notifications in Chrome.
+
