@@ -1,18 +1,30 @@
 import type { BatchItem } from "drizzle-orm/batch";
+import type { UnitOfWork } from "../../shared/unit-of-work.js";
 import type { Db } from "./client.js";
 
+export { changesOf } from "../../shared/unit-of-work.js";
+export type { UnitOfWork } from "../../shared/unit-of-work.js";
+
 /** Collects statements and runs them as one atomic D1 batch (ADR-0004, 06 §6). */
-export interface UnitOfWork {
+export interface DbUnitOfWork extends UnitOfWork {
   add(statement: BatchItem<"sqlite">): void;
-  readonly size: number;
-  /** Runs every added statement in one atomic D1 batch; returns per-statement results. No statements → resolves [] without a database call. A second commit() throws. */
+  /** No statements → resolves [] without a database call. */
   commit(): Promise<unknown[]>;
 }
 
-export function createUnitOfWork(db: Db): UnitOfWork {
+const created = new WeakMap<UnitOfWork, DbUnitOfWork>();
+
+/** Repositories receive the port type; this recovers the D1 batch behind it. */
+export function asDbUnitOfWork(uow: UnitOfWork): DbUnitOfWork {
+  const dbUow = created.get(uow);
+  if (dbUow === undefined) throw new TypeError("UnitOfWork was not created by createUnitOfWork");
+  return dbUow;
+}
+
+export function createUnitOfWork(db: Db): DbUnitOfWork {
   const statements: BatchItem<"sqlite">[] = [];
   let committed = false;
-  return {
+  const uow: DbUnitOfWork = {
     add(statement) {
       if (committed) throw new Error("UnitOfWork already committed");
       statements.push(statement);
@@ -28,10 +40,6 @@ export function createUnitOfWork(db: Db): UnitOfWork {
       return (await db.batch([first, ...rest])) as unknown[];
     },
   };
-}
-
-/** Rows changed by statement i of a committed batch (D1 result meta.changes). */
-export function changesOf(results: unknown[], index: number): number {
-  const result = results[index] as { meta?: { changes?: number } } | undefined;
-  return result?.meta?.changes ?? 0;
+  created.set(uow, uow);
+  return uow;
 }

@@ -645,7 +645,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-009 | Implement baseline plan builder | 2 | M | S-R1-006, S-R1-008 | DONE | b1727f4bd4 | — |
 | S-R1-010 | Add late-arrival plan rules | 1 | S | S-R1-009 | DONE | b67b960199 | — |
 | S-R1-011 | Implement plan reconciliation | 3 | M | S-R1-009 | DONE | 58899252b7 | — |
-| S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | TODO | — | — |
+| S-R1-012 | Add task and plan tables | 2 | M | S-R1-005, S-R1-013 | IN PROGRESS | — | — |
 | S-R1-013 | Add atomic batch unit of work | 2 | S | S-R0-010 | DONE | fd358ca509 | — |
 | S-R1-014 | Add outbox table and event bus | 2 | M | S-R1-013 | TODO | — | — |
 | S-R1-015 | Add cron outbox dispatcher | 2 | S | S-R1-014 | TODO | — | — |

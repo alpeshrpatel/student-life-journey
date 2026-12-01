@@ -1,4 +1,6 @@
 import { expect } from "vitest";
+import type { NewTask } from "@slj/domain";
+import type { PlanRecord } from "../../src/modules/planning/ports.js";
 import type { RelocationProfileInput } from "../../src/modules/relocation/ports.js";
 
 const migrationFiles = import.meta.glob<string>("../../migrations/*.sql", {
@@ -70,6 +72,46 @@ export function aRelocationProfile(
     homeLat: null,
     homeLng: null,
     onboardingCompletedAt: null,
+    ...overrides,
+  };
+}
+
+/** A valid OPEN baseline task for `userId`; override any field. */
+export function aTask(userId: string, overrides: Partial<NewTask> = {}): NewTask {
+  const id = crypto.randomUUID();
+  const now = Date.now();
+  return {
+    id,
+    userId,
+    title: "Get a local SIM",
+    reason: "You need a number for everything else",
+    priority: "HIGH",
+    phase: "FIRST_24_HOURS",
+    dayIndex: null,
+    category: "CONNECTIVITY",
+    status: "OPEN",
+    source: "BASELINE",
+    templateKey: `test.${id}`,
+    estimateMinutes: 30,
+    dueDate: "2026-12-01",
+    sortOrder: 1,
+    createdAt: now,
+    updatedAt: now,
+    ...overrides,
+  };
+}
+
+/** A baseline plan record (version 1) for `userId`; override any field. */
+export function aPlan(userId: string, overrides: Partial<PlanRecord> = {}): PlanRecord {
+  return {
+    id: crypto.randomUUID(),
+    userId,
+    version: 1,
+    summary: "Your first week in Phoenix",
+    generatedBy: "baseline",
+    trigger: "onboarding",
+    contextHash: "hash",
+    createdAt: Date.now(),
     ...overrides,
   };
 }

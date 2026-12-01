@@ -5,11 +5,14 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
-import { createUnitOfWork, type UnitOfWork } from "../infra/db/unit-of-work.js";
+import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { createUnitOfWork, type DbUnitOfWork } from "../infra/db/unit-of-work.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
+import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
 import { systemClock } from "../shared/clock.js";
@@ -19,10 +22,12 @@ export interface Container {
   env: AppEnv;
   db: Db;
   /** A fresh unit of work (one atomic D1 batch) for this request. */
-  uow: () => UnitOfWork;
+  uow: () => DbUnitOfWork;
   clock: Clock;
   ids: IdGenerator;
   relocationRepo: RelocationRepository;
+  taskRepo: TaskRepository;
+  planRepo: PlanRepository;
   onboarding: OnboardingService;
   dashboard: DashboardService;
   housing: HousingService;
@@ -57,6 +62,8 @@ export function buildContainer(
     clock,
     ids: uuidGenerator,
     relocationRepo,
+    taskRepo: new DrizzleTaskRepository(db),
+    planRepo: new DrizzlePlanRepository(db),
     onboarding: new OnboardingService(relocationRepo, clock),
     dashboard: new DashboardService(relocationRepo, clock),
     housing: new HousingService(relocationRepo),
