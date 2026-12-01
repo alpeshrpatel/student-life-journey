@@ -27,6 +27,8 @@ When you finish one: tick the box, and for a HUMAN-tier story run `python3 docs/
 - [ ] S-R0-044 — Install Xcode and Android Studio and create the temporary OAuth clients — unblocks: S-R2-043
 - [ ] S-R0-047 — Set the VAPID variables on the app (production; ADR-0028) and be available to allow notifications — unblocks: S-R2-038
 - [ ] S-R0-045 — Verify the production walking skeleton — read docs/plan/stories/R0/S-R0-045-verify-production-walking-skeleton.md — unblocks: the R0 gate
+- [ ] S-R1-026 — Create Geoapify API key — read docs/plan/stories/R1/S-R1-026-create-geoapify-api-key.md — unblocks: S-R1-027
+- [ ] S-R1-083 — Create PostHog project — read docs/plan/stories/R1/S-R1-083-create-posthog-project.md — unblocks: S-R1-084
 
 Deferred (founder, 2026-12-01): S-R0-043, 044, 045 and 047 will be done later; R1 starts first. Their tracker status is unchanged, so stories that depend on them stay ineligible.
 
@@ -1092,3 +1094,5 @@ Founder asked to work on release 2 (read as R1) with user-visible features first
 - **Acceptance criteria:** AC1 PASS (with the wording below) · AC2 PASS · AC3 PASS · AC4 PARTLY — the component shows totals beside the explanation skeleton and swaps in the text (tested), but the screen does not yet make the second request with the explanation, because S-R1-060 (explanations) is not built; today the explanation block stays hidden · AC5 PASS · AC6 PASS · AC7 PASS (axe per verdict; contrast not computed under jsdom)
 - **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
 - **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
+
+## Batch 08 — R1 — branch `exec/batch-08-r1` — base `main` — PR: pending
