@@ -11,6 +11,7 @@ import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-reposit
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { DrizzleUserContextReader } from "../infra/db/repositories/user-context-reader.js";
 import { createUnitOfWork, type DbUnitOfWork } from "../infra/db/unit-of-work.js";
 import { createEventBus, type EventBus } from "../modules/events/event-bus.js";
 import { registerHandlers } from "../modules/events/handlers/index.js";
@@ -24,6 +25,7 @@ import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
 import { PlanService } from "../modules/planning/plan-service.js";
 import { TaskService } from "../modules/planning/task-service.js";
+import { UserContextService } from "../modules/planning/user-context-service.js";
 import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
@@ -45,6 +47,7 @@ export interface Container {
   dispatcher: OutboxDispatcher<Container>;
   idempotency: IdempotencyRepository;
   plans: PlanService;
+  userContext: UserContextService;
   tasks: TaskService;
   onboarding: OnboardingService;
   dashboard: DashboardService;
@@ -81,6 +84,7 @@ export function buildContainer(
   const events = createEventBus(outboxRepo, clock, uuidGenerator);
   const uow = () => createUnitOfWork(db);
   const snapshots = new DrizzleOnboardingSnapshotReader(db);
+  const userContext = new UserContextService(new DrizzleUserContextReader(db), clock);
   const plans = new PlanService({
     tasks: taskRepo,
     plans: planRepo,
@@ -103,6 +107,7 @@ export function buildContainer(
     dispatcher,
     idempotency: new DrizzleIdempotencyRepository(db),
     plans,
+    userContext,
     tasks: new TaskService({
       tasks: taskRepo,
       relocation: relocationRepo,
@@ -119,7 +124,7 @@ export function buildContainer(
       uow,
       clock,
     }),
-    dashboard: new DashboardService(relocationRepo, clock),
+    dashboard: new DashboardService(userContext),
     housing: new HousingService(relocationRepo),
     get auth(): Auth {
       auth ??= createAuth(env, db);

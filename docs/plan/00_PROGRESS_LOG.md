@@ -653,7 +653,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-017 | Generate baseline plan at onboarding | 2 | M | S-R1-010, S-R1-011, S-R1-012, S-R1-014 | DONE | b7952ab72e | — |
 | S-R1-018 | Add tasks API | 2 | M | S-R1-012, S-R1-016 | DONE | b9662fe61f | — |
 | S-R1-019 | Add plan API | 2 | S | S-R1-017, S-R1-018 | DONE | 30cb33b879 | — |
-| S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | TODO | — | — |
+| S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | IN PROGRESS | — | — |
 | S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | TODO | — | — |
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | TODO | — | — |
 | S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |

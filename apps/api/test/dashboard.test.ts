@@ -18,7 +18,8 @@ const EXAMPLE_PROFILE = {
   transportPrefs: ["PUBLIC_TRANSIT", "RIDESHARE"],
 };
 
-const EXAMPLE_RESPONSE = {
+/** The R0 header fields are unchanged; priorities now come from the ranked plan (S-R1-020). */
+const EXAMPLE_HEADER = {
   greetingName: "Alex",
   origin: "Chicago",
   destination: "Phoenix",
@@ -28,18 +29,9 @@ const EXAMPLE_RESPONSE = {
   housingStatus: "SEARCHING",
   housingBudgetMinor: 125000,
   currency: "USD",
-  topPriorities: [
-    {
-      id: null,
-      key: "housing.find",
-      title: "Find housing",
-      reason:
-        "You arrive in Phoenix in 12 days without secured housing — this blocks everything else.",
-      priority: "CRITICAL",
-      category: "HOUSING",
-      estimateMinutes: null,
-    },
-  ],
+  journeyPhase: "PRE_ARRIVAL",
+  lateArrival: false,
+  doneTaskCount: 0,
 };
 
 /** 2026-11-04 09:00 UTC: 12 days before the example arrival. */
@@ -66,7 +58,11 @@ describe("GET /api/v1/dashboard", () => {
     const res = await req(appAt(TWELVE_DAYS_BEFORE), "/api/v1/dashboard", authed(cookie));
     expect(res.status).toBe(200);
     const body = DashboardResponseSchema.parse(await res.json());
-    expect(body).toEqual(EXAMPLE_RESPONSE);
+    expect(body).toMatchObject(EXAMPLE_HEADER);
+    expect(body.topPriorities[0]).toMatchObject({
+      key: "before.housing.find",
+      category: "HOUSING",
+    });
   });
 
   it("AC2: SECURED housing 5 days out gives airport transport", async () => {
@@ -80,7 +76,9 @@ describe("GET /api/v1/dashboard", () => {
     const body = DashboardResponseSchema.parse(await res.json());
     expect(body.daysUntilArrival).toBe(5);
     expect(body.housingBudgetMinor).toBeNull();
-    expect(body.topPriorities.map((p) => p.key)).toEqual(["arrival.airport_transport"]);
+    expect(body.topPriorities.length).toBeGreaterThan(0);
+    expect(body.topPriorities.map((p) => p.key)).not.toContain("before.housing.find");
+    expect(body.nextAction?.screen).not.toBe("housing");
   });
 
   it("arrival today is 0 days", async () => {
@@ -93,7 +91,7 @@ describe("GET /api/v1/dashboard", () => {
     );
     const body = DashboardResponseSchema.parse(await res.json());
     expect(body.daysUntilArrival).toBe(0);
-    expect(body.topPriorities[0]?.reason).toContain("today");
+    expect(body.journeyPhase).toBe("ARRIVAL_DAY");
   });
 
   it("a blank name gives a null greetingName", async () => {

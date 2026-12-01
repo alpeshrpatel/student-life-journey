@@ -38,6 +38,11 @@ const DATA: DashboardResponse = {
       estimateMinutes: null,
     },
   ],
+  journeyPhase: "PRE_ARRIVAL",
+  lateArrival: false,
+  openTaskCount: 1,
+  doneTaskCount: 0,
+  nextAction: null,
 };
 
 function renderDashboard() {
