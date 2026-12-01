@@ -7,6 +7,7 @@ import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
+import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
@@ -21,6 +22,7 @@ export interface Container {
   relocationRepo: RelocationRepository;
   onboarding: OnboardingService;
   dashboard: DashboardService;
+  housing: HousingService;
   /** Better Auth for this request; built on first access. */
   readonly auth: Auth;
   readonly sessions: SessionResolver;
@@ -53,6 +55,7 @@ export function buildContainer(
     relocationRepo,
     onboarding: new OnboardingService(relocationRepo, clock),
     dashboard: new DashboardService(relocationRepo, clock),
+    housing: new HousingService(relocationRepo),
     get auth(): Auth {
       auth ??= createAuth(env, db);
       return auth;
