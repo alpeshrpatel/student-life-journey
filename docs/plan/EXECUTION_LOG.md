@@ -1141,3 +1141,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1–AC4 PASS — `planning/templates.test.ts`
 - **Deviations:** none
 - **Follow-ups for the founder:** read every task title and reason once (`packages/domain/src/i18n/en.ts`); the story asks for a human read.
+
+### S-R1-009 — Implement baseline plan builder
+- **Result:** DONE
+- **When:** 2026-12-01T13:34Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b1727f4bd4` — `feat(domain): implement baseline plan builder (S-R1-009)`
+- **Size of change:**  6 files changed, 186 insertions(+), 1 deletion(-)
+- **What changed:** `buildBaselinePlan` (templates filtered by housing and transport, localized text, due dates from the arrival date, phase/day/order sort keys, summary), `templateApplies`, `planContextKey`, and `addDays`.
+- **Verification:** domain tests 113 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `build-baseline-plan.test.ts`; `addDays` cases in `dates.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
