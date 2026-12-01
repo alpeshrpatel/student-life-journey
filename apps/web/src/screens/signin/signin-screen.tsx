@@ -73,9 +73,12 @@ export function SignInScreen(): JSX.Element {
             {t("signin.error")}
           </p>
         )}
+        {/* Google's standard light button: white, thin border, four-colour "G", centred label. */}
         <Button
+          variant="secondary"
           size="lg"
-          block
+          className="w-full rounded-lg border-google-edge bg-google-surface font-semibold text-google-ink shadow-sm enabled:hover:bg-google-hover"
+          iconStart={<img src="/google-g.svg" alt="" width={20} height={20} className="block" />}
           loading={pending}
           loadingLabel={t("signin.opening")}
           disabled={!online}

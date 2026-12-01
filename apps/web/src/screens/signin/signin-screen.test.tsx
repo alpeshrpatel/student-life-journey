@@ -57,6 +57,11 @@ describe("SignInScreen", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("shows the Google mark without changing the button's name", () => {
+    renderScreen();
+    expect(googleButton().querySelector("img")).toHaveAttribute("src", "/google-g.svg");
+  });
+
   it("AC1: starts Google sign-in once with callback /", async () => {
     renderScreen();
     await userEvent.dblClick(googleButton());
