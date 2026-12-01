@@ -12,6 +12,11 @@ name: Preview
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    # No preview for docs-only pull requests (keep in sync with ci.yml).
+    paths-ignore:
+      - "docs/**"
+      - ".claude/**"
+      - "**/*.md"
 
 permissions:
   contents: read

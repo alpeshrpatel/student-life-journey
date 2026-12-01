@@ -1,9 +1,19 @@
 name: CI
 
+# Docs-only changes (markdown, docs/, .claude/, the progress logs) do not need a build:
+# - a push to main with only those paths does not run CI, so it does not deploy either;
+# - a pull request always gets the `verify` check (so it can be required later), but the `changes`
+#   job below skips the build, tests and e2e when every changed file is a docs path, and the
+#   secret scan still runs.
+# Keep the list below in sync with .github/workflows/preview.yml and the `changes` job.
 on:
   pull_request:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - ".claude/**"
+      - "**/*.md"
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -14,7 +24,47 @@ permissions:
   pull-requests: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Does the change touch anything but docs?
+        id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ -z "$BASE" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=$(git diff --name-only "$BASE...$HEAD")
+          echo "$files"
+          if echo "$files" | grep -vE '^(docs/|\.claude/)|\.md$' | grep -q .; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+            echo "Docs-only change: build and tests are skipped."
+          fi
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   verify:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +107,3 @@ jobs:
           retention-days: 7
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level=high
-      - name: Secret scan
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
