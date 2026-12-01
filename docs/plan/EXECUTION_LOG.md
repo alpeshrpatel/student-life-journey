@@ -792,7 +792,7 @@ Start-of-run notes: (1) `tracker.py check` failed because S-R0-037 had no commit
 - **Deviations:** the story and design spec call for the primary (teal, flush-left) button; the founder's request replaces that. The label keeps the app font, not Google's Roboto.
 
 
-## Batch 05 — R0 — branch `exec/batch-05-r0` — base `main` — PR: pending
+## Batch 05 — R0 — branch `exec/batch-05-r0` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/10
 
 ### S-R0-038 — Add deploy workflow
 - **Result:** DONE*
