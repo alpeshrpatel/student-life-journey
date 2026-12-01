@@ -1130,3 +1130,14 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS for days 1–30 (see deviation)
 - **Deviations:** the AC4 loop runs over days 1–30, not 0–30: on arrival day the S-R1-006 table lowers BEFORE_ARRIVAL relevance from 18 to 12, so the score drops by 5 versus one day earlier. Logged under "Plan issues found". An extra test checks arrival day still beats 20 days out.
 - **Follow-ups for the founder:** none
+
+### S-R1-008 — Author baseline task templates
+- **Result:** DONE
+- **When:** 2026-12-01T13:33Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0056a5f63e` — `feat(domain): author baseline task templates (S-R1-008)`
+- **Size of change:**  6 files changed, 752 insertions(+)
+- **What changed:** 43 task templates (8 before arrival, 12 first 24 hours, 18 first week across the seven day themes, 5 ongoing) with English titles and reasons in a domain message catalogue (`domainMessage`, English fallback, `{name}` placeholders).
+- **Verification:** domain tests 102 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `planning/templates.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** read every task title and reason once (`packages/domain/src/i18n/en.ts`); the story asks for a human read.
