@@ -25,7 +25,14 @@ function referenced(extension) {
 }
 
 test("the build produces the pages and headers", () => {
-  for (const name of ["index.html", "404.html", "_headers", "robots.txt", "og-default.png"]) {
+  for (const name of [
+    "index.html",
+    "resources/index.html",
+    "404.html",
+    "_headers",
+    "robots.txt",
+    "og-default.png",
+  ]) {
     assert.ok(existsSync(join(dist, name)), `${name} is missing`);
   }
 });
@@ -68,17 +75,31 @@ test("motion is CSS only, so reduced motion can switch it off", () => {
   }
 });
 
-test("links and assets point only at this site or the app", () => {
+test("what a page loads comes only from this site or the app", () => {
   for (const name of files.filter((file) => /\.(html|css|svg)$/.test(file))) {
     const text = read(name);
     const urls = [
-      ...text.matchAll(/(?:href|src|content)="((?:https?:)?\/\/[^"]+)"/g),
+      ...text.matchAll(/(?:src|content)="((?:https?:)?\/\/[^"]+)"/g),
+      ...text.matchAll(/<link\b[^>]*href="((?:https?:)?\/\/[^"]+)"/g),
       ...text.matchAll(/url\(\s*["']?((?:https?:)?\/\/[^"')]+)/g),
       ...text.matchAll(/@import\s+["']((?:https?:)?\/\/[^"']+)/g),
     ].map((match) => match[1]);
     for (const url of urls) {
       const { host } = new URL(url, "https://relative.invalid");
       assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} refers to ${host}`);
+    }
+  }
+});
+
+test("links to other sites appear only on the Resources page", () => {
+  for (const name of files.filter((file) => file.endsWith(".html"))) {
+    const urls = [...read(name).matchAll(/<a\b[^>]*href="((?:https?:)?\/\/[^"]+)"/g)].map(
+      (match) => match[1],
+    );
+    for (const url of urls) {
+      const { host } = new URL(url, "https://relative.invalid");
+      if (name === join("resources", "index.html")) continue;
+      assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} links to ${host}`);
     }
   }
 });

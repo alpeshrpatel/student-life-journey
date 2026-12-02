@@ -9,42 +9,54 @@ const SIZES = [
   { name: "desktop-1280", width: 1280, height: 800 },
 ] as const;
 
-for (const size of SIZES) {
-  test(`${size.name}: no sideways scroll, large targets, no serious accessibility findings`, async ({
-    page,
-  }, testInfo) => {
-    await page.setViewportSize(size);
-    const problems: string[] = [];
-    const hosts = new Set<string>();
-    page.on("console", (message) => {
-      if (message.type() === "error") problems.push(message.text());
+const PAGES = [
+  { path: "/", name: "home" },
+  { path: "/resources", name: "resources" },
+] as const;
+
+for (const { path, name: pageName } of PAGES) {
+  for (const size of SIZES) {
+    test(`${pageName} at ${size.name}: no sideways scroll, large targets, no serious accessibility findings`, async ({
+      page,
+    }, testInfo) => {
+      await page.setViewportSize(size);
+      const problems: string[] = [];
+      const hosts = new Set<string>();
+      page.on("console", (message) => {
+        if (message.type() === "error") problems.push(message.text());
+      });
+      page.on("request", (request) => hosts.add(new URL(request.url()).host));
+
+      // Checked standing still, so every section is in its finished state. Motion is tested below.
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+
+      for (const link of await page.locator("a:not(.skip-link):visible").all()) {
+        const box = await link.boundingBox();
+        expect(box?.height, await link.innerText()).toBeGreaterThanOrEqual(44);
+      }
+
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual(
+        [],
+      );
+
+      // The Content-Security-Policy blocks nothing the page needs, and nothing leaves this host.
+      expect(problems).toEqual([]);
+      expect([...hosts]).toEqual(["localhost:8788"]);
+
+      await page.screenshot({
+        path: testInfo.outputPath(`${pageName}-${size.name}.png`),
+        fullPage: true,
+      });
     });
-    page.on("request", (request) => hosts.add(new URL(request.url()).host));
-
-    // Checked standing still, so every section is in its finished state. Motion is tested below.
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await page.evaluate(() => document.fonts.ready);
-
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-
-    for (const link of await page.locator("a:not(.skip-link)").all()) {
-      const box = await link.boundingBox();
-      expect(box?.height, await link.innerText()).toBeGreaterThanOrEqual(44);
-    }
-
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
-
-    // The Content-Security-Policy blocks nothing the page needs, and nothing leaves this host.
-    expect(problems).toEqual([]);
-    expect([...hosts]).toEqual(["localhost:8788"]);
-
-    await page.screenshot({ path: testInfo.outputPath(`${size.name}.png`), fullPage: true });
-  });
+  }
 }
 
 for (const slot of [

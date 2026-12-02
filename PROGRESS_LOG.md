@@ -31,6 +31,7 @@
 - [x] Merge [PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20) (batch 08). The deploy of `4c6849f` succeeded on 2026-12-01, which applies migrations 0002 to 0004 to `slj-prod`; open the live app once to confirm the dashboard and Tasks screen work with your account
 - [ ] Read the task titles and reasons in `packages/domain/src/i18n/en.ts` (S-R1-008 asks for a human read)
 - [ ] Delete the merged branches `exec/batch-08-r1` and `fix/gitleaks-template-keys` on GitHub
+- [ ] Resources follow-up (needs a story): user ratings and comments per site. They need the API, a D1 table, sign-in to post and moderation, so they would live in the app and show on the public page as read-only. Also: search (the site ships no JavaScript by design) and a city-aware list; check that each link still loads
 - [ ] Decide whether housing tasks due after arrival should outrank pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task)
 - [ ] S-R1-015 (outbox cron drain) is still TODO; today the outbox drains after each response only
 - [ ] Decide where Housing lives in the mobile bottom tabs (today only reachable from the desktop sidebar or by URL)
@@ -66,6 +67,7 @@
 
 ## Changelog (newest first)
 - 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys (gitleaks 8.24 read them as API keys). PR #21 (the same S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in. PR #20 merged; the deploy succeeded
+- 2026-12-01 — Public Resources page on the landing site (branch `feat/resources-hub`, no story): `/resources` lists 55 sites in 10 groups (renting, walkthroughs and safety, maps, things to do, communities, flights, getting around, money and phone, furnishing, jobs) with jump links; no sign-in; header and footer links; the app is unchanged. Site tests now allow outbound links on that page only
 - 2026-12-01 — R1 batch 08 (PR #20): task and plan tables, transactional outbox, idempotency keys, onboarding writes the baseline plan, `/api/v1/tasks` and `/api/v1/plan`, ranked dashboard, the Tasks screen and the real Dashboard; PR #19 merged
 - 2026-12-01 — Cloudflare `workers.dev` subdomain changed to `landed`: `APP_BASE_URL`, the landing page's app link and site URL, tests and docs now use `*.landed.workers.dev` (old addresses no longer resolve); the founder adds the new Google OAuth redirect URI
 - 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states (toast, banner, state blocks, query keys) and the `/housing` screen
