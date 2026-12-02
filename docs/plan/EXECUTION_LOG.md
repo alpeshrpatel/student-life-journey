@@ -1282,7 +1282,7 @@ Plan, tasks and dashboard: the "core promise" slice (S-R1-005 to 020, 067, 072, 
 - **Tests:** `tasks-screen.test.tsx` — 8 tests (AC1–AC6, 429 message, empty states per filter). Web 268 pass; gates clean.
 - **Deviations:** (1) `isRateLimited` lives in `use-create-task.ts` because screens may not import `@slj/api-client` (depcruise `screens-use-hooks`). (2) Group headings add a screen-reader-only ", " before the count so they read "Before arrival, 2". (3) The add-form title rule is a local zod schema mirroring `CreateTaskRequestSchema`'s title with copy keys for the messages.
 
-## Batch 09 — R1 — branch `exec/batch-09-r1` — base `main` — PR: pending
+## Batch 09 — R1 — branch `exec/batch-09-r1` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/27
 
 ### S-R1-015 — Add cron outbox dispatcher
 - **Result:** DONE*
