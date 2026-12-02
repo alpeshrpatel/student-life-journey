@@ -18,7 +18,7 @@
 2. Update "Next / TODO" and the Changelog whenever the board changes; keep `docs/BOARD.md` consistent.
 
 ## Status
-- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
+- Stories on disk: 246 of 263 (R0 47, R1 95, R2 72, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
 - R0: 43 of 47 finished (40 `DONE`, 3 `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 `WAITING HUMAN` (S-R0-045). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met
 - R1: 29 of 95 finished. Batch 07 ([PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19), merged): the Housing & cost check screen (S-R1-001 to 004, 025, 065, 066, 068, 069, 075, 076 `DONE*`). Batch 08 ([PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20), merged): the plan and tasks engine, the ranked Dashboard and the Tasks screen (S-R1-005 to 014, 016 to 020, 067, 072, 073). 18 stories cannot start until S-R0-043 is `DONE`
 - R2: 2 of 62 finished: landing page S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`), both `DONE*`, built early at the founder's request
@@ -31,7 +31,7 @@
 - [x] Merge [PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20) (batch 08). The deploy of `4c6849f` succeeded on 2026-12-01, which applies migrations 0002 to 0004 to `slj-prod`; open the live app once to confirm the dashboard and Tasks screen work with your account
 - [ ] Read the task titles and reasons in `packages/domain/src/i18n/en.ts` (S-R1-008 asks for a human read)
 - [ ] Delete the merged branches `exec/batch-08-r1` and `fix/gitleaks-template-keys` on GitHub
-- [ ] Resources follow-up (needs a story): user ratings and comments per site. They need the API, a D1 table, sign-in to post and moderation, so they would live in the app and show on the public page as read-only. Also: search (the site ships no JavaScript by design) and a city-aware list; check that each link still loads
+- [ ] Resources page, next steps: stories S-R2-063 to S-R2-072 make it look finished and interactive (first-party scripts rule, logo sourcing decision S-R2-064 `HUMAN`, logo tiles, redesign, search and filter, saved shortlist, needs picker, motion, weekly link check, quality gate). Order: 063 and 064 first (064 needs your decision), then 065, 066, then 067 to 070 in any order, 071 any time, 072 last. Still without a story: user ratings and comments (API, D1 table, sign-in to post, moderation)
 - [ ] Decide whether housing tasks due after arrival should outrank pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task)
 - [ ] S-R1-015 (outbox cron drain) is still TODO; today the outbox drains after each response only
 - [ ] Decide where Housing lives in the mobile bottom tabs (today only reachable from the desktop sidebar or by URL)
@@ -66,6 +66,7 @@
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
 ## Changelog (newest first)
+- 2026-12-01 — Ten stories written for the Resources page (S-R2-063 to S-R2-072): logos, redesign, search, shortlist, picker, motion, link check, quality gate; ADR-0031 and ADR-0032 are named in them and not yet written
 - 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys (gitleaks 8.24 read them as API keys). PR #21 (the same S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in. PR #20 merged; the deploy succeeded
 - 2026-12-01 — Public Resources page on the landing site (branch `feat/resources-hub`, no story): `/resources` lists 55 sites in 10 groups (renting, walkthroughs and safety, maps, things to do, communities, flights, getting around, money and phone, furnishing, jobs) with jump links; no sign-in; header and footer links; the app is unchanged. Site tests now allow outbound links on that page only
 - 2026-12-01 — R1 batch 08 (PR #20): task and plan tables, transactional outbox, idempotency keys, onboarding writes the baseline plan, `/api/v1/tasks` and `/api/v1/plan`, ranked dashboard, the Tasks screen and the real Dashboard; PR #19 merged
