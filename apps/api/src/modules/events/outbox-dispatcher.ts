@@ -44,7 +44,7 @@ export function createOutboxDispatcher<C>(
   const handlers = new Map<EventType, EventHandler<never, C>[]>();
 
   async function process(record: OutboxRecord): Promise<boolean> {
-    const attempts = await repo.claim(record.id);
+    const attempts = await repo.claim(record.id, clock.now());
     if (attempts === null) return false;
     if (!isEventType(record.type)) {
       await repo.markFailed(record.id, "unknown type", clock.now());

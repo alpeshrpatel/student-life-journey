@@ -1,4 +1,4 @@
-import { and, asc, eq, lte, sql } from "drizzle-orm";
+import { and, asc, eq, lt, lte, sql } from "drizzle-orm";
 import type {
   NewOutboxRecord,
   OutboxRecord,
@@ -48,10 +48,14 @@ export class DrizzleOutboxRepository implements OutboxRepository {
     return rows.map(toRecord);
   }
 
-  async claim(id: string): Promise<number | null> {
+  async claim(id: string, now: number): Promise<number | null> {
     const rows = await this.db
       .update(outboxEvent)
-      .set({ status: "PROCESSING", attempts: sql`${outboxEvent.attempts} + 1` })
+      .set({
+        status: "PROCESSING",
+        processedAt: new Date(now),
+        attempts: sql`${outboxEvent.attempts} + 1`,
+      })
       .where(and(eq(outboxEvent.id, id), eq(outboxEvent.status, "PENDING")))
       .returning({ attempts: outboxEvent.attempts });
     return rows[0]?.attempts ?? null;
@@ -67,7 +71,12 @@ export class DrizzleOutboxRepository implements OutboxRepository {
   async retryAt(id: string, availableAt: number, error: string): Promise<void> {
     await this.db
       .update(outboxEvent)
-      .set({ status: "PENDING", availableAt: new Date(availableAt), lastError: error })
+      .set({
+        status: "PENDING",
+        availableAt: new Date(availableAt),
+        lastError: error,
+        processedAt: null,
+      })
       .where(eq(outboxEvent.id, id));
   }
 
@@ -76,5 +85,28 @@ export class DrizzleOutboxRepository implements OutboxRepository {
       .update(outboxEvent)
       .set({ status: "FAILED", lastError: error, processedAt: new Date(now) })
       .where(eq(outboxEvent.id, id));
+  }
+
+  async releaseStuck(before: number): Promise<number> {
+    // Rows claimed before `processed_at` was recorded fall back to `available_at`.
+    const rows = await this.db
+      .update(outboxEvent)
+      .set({ status: "PENDING", processedAt: null })
+      .where(
+        and(
+          eq(outboxEvent.status, "PROCESSING"),
+          lt(sql`coalesce(${outboxEvent.processedAt}, ${outboxEvent.availableAt})`, before),
+        ),
+      )
+      .returning({ id: outboxEvent.id });
+    return rows.length;
+  }
+
+  async deleteDoneBefore(before: number): Promise<number> {
+    const rows = await this.db
+      .delete(outboxEvent)
+      .where(and(eq(outboxEvent.status, "DONE"), lt(outboxEvent.processedAt, new Date(before))))
+      .returning({ id: outboxEvent.id });
+    return rows.length;
   }
 }

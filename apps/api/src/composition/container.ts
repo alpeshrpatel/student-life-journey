@@ -19,6 +19,7 @@ import {
   createOutboxDispatcher,
   type OutboxDispatcher,
 } from "../modules/events/outbox-dispatcher.js";
+import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { SessionResolver } from "../modules/identity/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
@@ -29,6 +30,7 @@ import { UserContextService } from "../modules/planning/user-context-service.js"
 import type { PlanRepository, TaskRepository } from "../modules/planning/ports.js";
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
+import { RelocationService } from "../modules/relocation/relocation-service.js";
 import { systemClock } from "../shared/clock.js";
 import { uuidGenerator } from "../shared/ids.js";
 
@@ -44,12 +46,14 @@ export interface Container {
   planRepo: PlanRepository;
   /** Publishes domain events into the caller's unit of work (transactional outbox). */
   events: EventBus;
+  outbox: OutboxRepository;
   dispatcher: OutboxDispatcher<Container>;
   idempotency: IdempotencyRepository;
   plans: PlanService;
   userContext: UserContextService;
   tasks: TaskService;
   onboarding: OnboardingService;
+  relocation: RelocationService;
   dashboard: DashboardService;
   housing: HousingService;
   /** Better Auth for this request; built on first access. */
@@ -104,6 +108,7 @@ export function buildContainer(
     taskRepo,
     planRepo,
     events,
+    outbox: outboxRepo,
     dispatcher,
     idempotency: new DrizzleIdempotencyRepository(db),
     plans,
@@ -117,6 +122,14 @@ export function buildContainer(
       ids: uuidGenerator,
     }),
     onboarding: new OnboardingService({
+      repo: relocationRepo,
+      snapshots,
+      plans,
+      events,
+      uow,
+      clock,
+    }),
+    relocation: new RelocationService({
       repo: relocationRepo,
       snapshots,
       plans,
