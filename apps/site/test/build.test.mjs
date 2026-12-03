@@ -49,10 +49,10 @@ test("the home page has one h1 and a canonical link", () => {
   assert.match(index, /<link rel="canonical" href="https:\/\/[^"]+\/"/);
 });
 
-test("HTML, CSS and JavaScript for the home page stay within 60 KB", () => {
+test("HTML, CSS and JavaScript for the home page stay within 80 KB (raised from 60 by the founder, 2026-12-03)", () => {
   const assets = ["index.html", ...referenced("css"), ...referenced("js")];
   const total = assets.reduce((sum, name) => sum + statSync(join(dist, name)).size, 0);
-  assert.ok(total <= 60 * 1024, `${total} bytes`);
+  assert.ok(total <= 80 * 1024, `${total} bytes`);
 });
 
 test("the Latin font file stays within 100 KB", () => {
