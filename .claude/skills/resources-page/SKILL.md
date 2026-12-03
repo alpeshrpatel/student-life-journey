@@ -1,0 +1,32 @@
+---
+name: resources-page
+description: Add or change sites, city hubs, icons or photos on the public Resources page (apps/site), or review it before merge. Use for any work on /resources.
+---
+
+# Resources page
+
+For visual changes, load the `frontend-design` skill too. The page uses the app's tokens only.
+
+## Where things live
+| Change | File |
+| --- | --- |
+| A site, a group, a need, page copy | `apps/site/src/content/resources.ts` |
+| A city hub | `apps/site/src/content/cities.ts` |
+| Icons | `apps/site/public/logos/` (table: `LICENSES.md`, rules: ADR-0032) |
+| City photos and credits | `apps/site/public/cities/`, `src/content/photo-credits.json` |
+| Behaviour | `apps/site/src/scripts/` (rules: ADR-0031) |
+
+## Adding a site
+1. Add one line to `sites` with a factual description. Never "best", "top" or "popular".
+2. Government topics (visa, tax) link to the official page.
+3. `cd apps/site && node scripts/fetch-assets.mjs icons`, then look at the diff. A site that refuses keeps a lettermark.
+4. Do not list single Facebook or WhatsApp groups: nobody can check who runs them. Link a search or an official page.
+
+## Adding a city
+Add it to `cities.ts`, run `node scripts/fetch-assets.mjs photos`, and **look at the photo** before committing (no memorials, no black and white, no dull weather). The script rewrites every photo, so check them all. Open each subreddit by hand: Reddit refuses automated checks.
+
+## Review before merge
+- `pnpm --filter @slj/site typecheck && pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`
+- `pnpm --filter @slj/site check-links`
+- Look at 390 px and 1280 px. Tab through: search, chips, a city tile, a save button.
+- Reduced motion: nothing moves, nothing is faded. Scripts off: every city and site is there.

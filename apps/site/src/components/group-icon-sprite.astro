@@ -1,0 +1,23 @@
+---
+import icons from "../content/group-icons.json";
+
+const entries = Object.entries(icons) as [string, [string, Record<string, string>][]][];
+---
+
+<svg
+  class="visually-hidden"
+  aria-hidden="true"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {entries.map(([group, nodes]) => (
+    <symbol id={`i-${group}`} viewBox="0 0 24 24">
+      {nodes.map(([Tag, attrs]) => (
+        <Tag {...attrs} />
+      ))}
+    </symbol>
+  ))}
+</svg>

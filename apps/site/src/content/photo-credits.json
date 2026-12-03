@@ -1,0 +1,50 @@
+{
+  "phoenix": {
+    "title": "Downtown Phoenix Skyline Lights.jpg",
+    "author": "Alan Stark",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Skyline_Lights.jpg"
+  },
+  "new-york": {
+    "title": "View of Empire State Building from Rockefeller Center New York City dllu.jpg",
+    "author": "Dllu",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu.jpg"
+  },
+  "boston": {
+    "title": "Charles River Esplanade Boston May 2018 panorama.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Charles_River_Esplanade_Boston_May_2018_panorama.jpg"
+  },
+  "bay-area": {
+    "title": "Golden Gate Bridge, North view.jpg",
+    "author": "Radomianin",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_North_view.jpg"
+  },
+  "los-angeles": {
+    "title": "Skyline of Los Angeles, Downtown Los Angeles, California 13.jpg",
+    "author": "Levi Clancy",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Los_Angeles,_Downtown_Los_Angeles,_California_13.jpg"
+  },
+  "chicago": {
+    "title": "Morning view of the downtown skyline from near Morgan Point along Lakefront Trail, Chicago, 2025.jpg",
+    "author": "DimiTalen",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morning_view_of_the_downtown_skyline_from_near_Morgan_Point_along_Lakefront_Trail,_Chicago,_2025.jpg"
+  },
+  "dallas": {
+    "title": "View of Dallas from Reunion Tower August 2015 13.jpg",
+    "author": "Michael Barera",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Dallas_from_Reunion_Tower_August_2015_13.jpg"
+  },
+  "seattle": {
+    "title": "Seattle from Space Needle June 2018 003.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seattle_from_Space_Needle_June_2018_003.jpg"
+  }
+}
