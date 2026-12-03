@@ -34,13 +34,13 @@ Single source of truth: `apps/web/src/app/navigation.ts`.
 | Home | `/dashboard` | `House` | yes | yes | — |
 | Plan | `/plan` | `CalendarRange` | yes | yes | — |
 | Tasks | `/tasks` | `ListChecks` | yes | yes | Open task count (desktop) |
-| Housing | `/housing` | `Building2` | no | yes | — |
+| Housing | `/housing` | `Building2` | yes | yes | — |
 | Places | `/places` | `Map` | yes | yes | — |
 | Concierge | `/concierge` | `MessageCircleHeart` | yes (label "Chat") | yes | — |
 
 | Platform | Chrome |
 |---|---|
-| Mobile (< 1024 px), web, PWA and shells | Top bar: brand mark + name (links Home), "N DAYS" tag, settings icon button. Bottom tabs: five items, label under icon, 3 px accent bar above the active tab, safe-area padding. Housing is reached from the Home banner, the Next card, housing tasks and the concierge. |
+| Mobile (< 1024 px), web, PWA and shells | Top bar: brand mark + name (links Home), "N DAYS" tag, settings icon button. Bottom tabs: six items (Home, Plan, Tasks, Housing, Places, Chat), label under icon, 3 px accent bar above the active tab, safe-area padding; each target is at least 44 px and stays legible at 320 px. Housing is also reached from the Home banner, the Next card, housing tasks and the concierge. |
 | Desktop (≥ 1024 px), web and PWA | Left sidebar 244 px: brand block, six items with a 3 px left bar and surface tint when active, arrival block (large day count, date, route), user block linking to Settings. Content area max width 1120 px, two-column workspaces. |
 | Shells | Same as mobile; the top bar respects the status-bar inset; the Android back button follows history and exits from Home (S-R2-049). |
 

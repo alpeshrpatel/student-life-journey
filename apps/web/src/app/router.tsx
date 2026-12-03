@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
+import { createBrowserRouter, type RouteObject } from "react-router";
 import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
 import { HousingScreen } from "../screens/housing/housing-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
@@ -7,7 +7,7 @@ import { TasksScreen } from "../screens/tasks/tasks-screen.js";
 import { RouteError } from "./app-error.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
-import { RedirectIfSignedIn, RequireAuth, RequireOnboarded } from "./route-guards.js";
+import { RedirectIfSignedIn, RequireAuth, RequireOnboarded, RootRedirect } from "./route-guards.js";
 
 export const routes: RouteObject[] = [
   {
@@ -44,7 +44,7 @@ export const routes: RouteObject[] = [
           },
         ],
       },
-      { path: "/", element: <Navigate to="/dashboard" replace /> },
+      { path: "/", element: <RootRedirect /> },
       { path: "*", element: <PlaceholderScreen titleKey="notFound" /> },
     ],
   },

@@ -28,6 +28,32 @@ describe("rankTasks", () => {
     expect(ranked[0]?.breakdown).toContainEqual({ name: "HousingBlockerSpec", points: 25 });
   });
 
+  it("before arrival, pre-arrival housing tasks outrank post-arrival ones", () => {
+    const ranked = rankTasks(
+      [
+        t("Set up utilities", { category: "HOUSING", phase: "FIRST_7_DAYS" }),
+        t("Shortlist listings", { category: "HOUSING", phase: "BEFORE_ARRIVAL" }),
+      ],
+      { ...ctx, daysUntilArrival: 12 },
+    );
+    expect(ranked[0]?.task.name).toBe("Shortlist listings");
+  });
+
+  it("on arrival day and after, post-arrival housing tasks outrank pre-arrival ones", () => {
+    for (const daysUntilArrival of [0, -2]) {
+      const ranked = rankTasks(
+        [
+          t("Shortlist listings", { category: "HOUSING", phase: "BEFORE_ARRIVAL" }),
+          t("Set up utilities", { category: "HOUSING", phase: "FIRST_7_DAYS" }),
+        ],
+        { ...ctx, daysUntilArrival },
+      );
+      expect(ranked[0]?.task.name).toBe("Set up utilities");
+      expect(ranked[0]?.breakdown).toContainEqual({ name: "HousingBlockerSpec", points: 25 });
+      expect(ranked[1]?.breakdown).toContainEqual({ name: "HousingBlockerSpec", points: 0 });
+    }
+  });
+
   it("ties broken by priority then sortOrder", () => {
     const sameScore = { phase: "ONGOING" as const, category: "FOOD" as const };
     const ranked = rankTasks(

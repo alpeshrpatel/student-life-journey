@@ -150,7 +150,7 @@ If the restore removed a migration the live code needs, run `wrangler d1 migrati
 |---|---|
 | The Worker (`--env production`) | `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SENTRY_DSN` (optional) |
 | GitHub secrets | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` |
-| GitHub variables | `VITE_SENTRY_DSN` |
+| GitHub variables | `VITE_SENTRY_DSN`; optional `VITE_SITE_URL` (the landing page the app sends signed-out visitors to; default `https://slj-site.landed.workers.dev`, set it only when the landing page moves) |
 
 ```bash
 pnpm --filter @slj/api exec wrangler secret list --env production          # names only

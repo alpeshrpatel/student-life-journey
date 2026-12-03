@@ -69,6 +69,7 @@ jobs:
         if: steps.creds.outputs.ok == 'true'
         env:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
           PUBLIC_APP_URL: ${{ vars.PUBLIC_APP_URL }}
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
         run: GITHUB_SHA="$SHA" pnpm build

@@ -79,12 +79,9 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 ### Decisions needed
 | Decision | Options | Recommendation |
 | --- | --- | --- |
-| Housing tasks due after arrival vs pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task) | Keep / let pre-arrival tasks outrank | Review the Dashboard ordering with real data first |
-| Where Housing lives in the mobile bottom tabs (today only the desktop sidebar or the URL reach it) | Add a tab / put it under More | Decide before R1 screens ship |
 | Streamed or non-streamed concierge replies (S-R1-058; R1 entry criteria want this recorded) | Streamed on Workers Free / Workers Paid ($5 a month) / non-streamed | Run [S-R0-043](docs/human-tasks/S-R0-043.md) first; it measures whether streaming fits the free plan |
 | Paid LLM model (S-R1-094) | Yes with a monthly cap / no | Default no: stay on Workers AI plus heuristic |
 | Opening animation ([PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14)) | Accept its colours, 6 s length and wording / keep `ANIMATION.md` | Check the wording against the claims rules (`11_GO_TO_MARKET.md` §3 and §13) before merging |
-| Send signed-out visitors on the app's `/` to the landing page | Yes (needs a new story) / no | Yes; today `/` shows sign-in |
 
 ---
 
@@ -108,7 +105,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Resources follow-up (needs a story): user ratings and comments per site (API, a D1 table, sign-in to post, moderation; read-only on the public page); search; a city-aware list; check that each link still loads
 - [ ] After the next deploy confirm both cron triggers under Workers → slj-production → Settings → Triggers (S-R1-015)
 - [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
-- [ ] Web bundle is about 246 kB gzip (measured 2026-12-01), over the 200 kB R1 limit
+- [ ] Web bundle is about 246 kB gzip (measured 2026-12-03, 246.01 kB after the Housing tab and redirect work), over the 200 kB R1 limit
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 - [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
 
@@ -159,6 +156,9 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 | Code owner for `.github/CODEOWNERS` | None assigned (2026-12-01) |
 | Finish R0 before R1? | No: S-R0-043, 044, 045 and 047 are deferred and R1 starts now (founder, 2026-12-01) |
 | Where status lives | Here (this file), generated from the tracker; `docs/BOARD.md` merged into it (2026-12-02) |
+| Housing tasks after arrival vs pre-arrival tasks while housing is SEARCHING | Phase-aware: before arrival the +25 housing blocker goes to pre-arrival housing tasks, on and after arrival day to post-arrival ones (founder, 2026-12-03; built, PR pending) |
+| Where Housing lives in the mobile bottom tabs | A sixth tab (Home, Plan, Tasks, Housing, Places, Chat); fits at 320 px, so Places stays (founder, 2026-12-03; built, PR pending) |
+| Signed-out visitors on the app's `/` | Go to the landing page; sign-out ends there too; `/signin` unchanged (founder, 2026-12-03; built, PR pending) |
 
 ### Repo snapshot (verified 2026-12-01)
 | Area | State |
@@ -172,6 +172,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
 - 2026-12-03 — Resources groups are drifting rows (wheel scrolls a hovered row); Pause buttons removed; home city photos loop slowly; 15 animation skills added to `.claude/skills/` (no-story, PR 30)
 - 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)
 - 2026-12-03 — Resources page rebuilt (batch 10): city hubs with photos, 69 sites in 12 groups with icons, search, saved list, needs picker, motion, weekly link check

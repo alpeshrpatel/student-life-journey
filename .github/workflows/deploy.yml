@@ -52,6 +52,7 @@ jobs:
       - name: Build
         env:
           VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
         run: GITHUB_SHA="$(git rev-parse HEAD)" pnpm build
       - name: Migrate the database
         env:

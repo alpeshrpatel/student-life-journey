@@ -1,6 +1,7 @@
-import type { JSX } from "react";
+import { type JSX, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, Outlet } from "react-router";
+import { goToLandingPage } from "../lib/site-url.js";
 import { useSession } from "./session.js";
 
 /** Full-page skeleton while the session loads: neither sign-in nor the screen. */
@@ -39,4 +40,21 @@ export function RedirectIfSignedIn(): JSX.Element {
     return <Navigate to={session.onboarded ? "/dashboard" : "/onboarding"} replace />;
   }
   return <Outlet />;
+}
+
+/**
+ * The app's `/`: signed-in visitors continue to the dashboard (or onboarding), signed-out
+ * visitors go to the landing page. `/signin` stays reachable and is where the landing page's
+ * "open the app" links point, so there is no loop.
+ */
+export function RootRedirect(): JSX.Element {
+  const session = useSession();
+  const signedOut = session.status === "signedOut";
+  useEffect(() => {
+    if (signedOut) goToLandingPage();
+  }, [signedOut]);
+  if (session.status === "signedIn") {
+    return <Navigate to={session.onboarded ? "/dashboard" : "/onboarding"} replace />;
+  }
+  return <SessionSkeleton />;
 }
