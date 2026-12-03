@@ -176,8 +176,8 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R3-029 | Rehearse rung 1 upgrade | human task · waiting on S-R3-028 | [S-R3-029.md](../human-tasks/S-R3-029.md) |
 | S-R3-039 | Review launch metrics and decide | human task · waiting on S-R3-016 | [S-R3-039.md](../human-tasks/S-R3-039.md) |
 | S-R3-040 | Hold beta kill-or-continue review | human task · waiting on S-R2-062 | [S-R3-040.md](../human-tasks/S-R3-040.md) |
-| chore-delete-old-preview-resources | Delete the old slj-preview Worker, database and GitHub preview environment | human task · ready | [chore-delete-old-preview-resources.md](../human-tasks/chore-delete-old-preview-resources.md) |
-| chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | human task · ready | [chore-google-oauth-redirect-uris.md](../human-tasks/chore-google-oauth-redirect-uris.md) |
+| chore-delete-old-preview-resources | Remove the leftover GitHub preview environment and PRODUCTION_URL variable | human task · ready | [chore-delete-old-preview-resources.md](../human-tasks/chore-delete-old-preview-resources.md) |
+| chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | human task · done | [chore-google-oauth-redirect-uris.md](../human-tasks/chore-google-oauth-redirect-uris.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | human task · ready | [chore-protect-main-branch.md](../human-tasks/chore-protect-main-branch.md) |
-| chore-roll-cloudflare-token | Roll the Cloudflare API token that was pasted in chat | human task · ready | [chore-roll-cloudflare-token.md](../human-tasks/chore-roll-cloudflare-token.md) |
+| chore-roll-cloudflare-token | Put the rolled Cloudflare token into GitHub and prove a deploy | human task · ready | [chore-roll-cloudflare-token.md](../human-tasks/chore-roll-cloudflare-token.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | human task · ready | [chore-set-sentry-dsn.md](../human-tasks/chore-set-sentry-dsn.md) |

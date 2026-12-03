@@ -13,8 +13,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
-| chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [chore-google-oauth-redirect-uris.md](chore-google-oauth-redirect-uris.md) |
-| chore-roll-cloudflare-token | Roll the Cloudflare API token that was pasted in chat | 10 minutes | security (a leaked token can deploy and read your data) | [chore-roll-cloudflare-token.md](chore-roll-cloudflare-token.md) |
+| chore-roll-cloudflare-token | Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [chore-roll-cloudflare-token.md](chore-roll-cloudflare-token.md) |
 | S-R1-026 | Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [S-R1-026.md](S-R1-026.md) |
 | S-R1-083 | Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [S-R1-083.md](S-R1-083.md) |
 | S-R2-028 | Buy domain and move DNS | 1 to 2 hours | 40 stories | [S-R2-028.md](S-R2-028.md) |
@@ -24,7 +23,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | S-R0-045 | Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [S-R0-045.md](S-R0-045.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [chore-protect-main-branch.md](chore-protect-main-branch.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [chore-set-sentry-dsn.md](chore-set-sentry-dsn.md) |
-| chore-delete-old-preview-resources | Delete the old slj-preview Worker, database and GitHub preview environment | 15 minutes | nothing (clean-up; stops confusion and stray cost) | [chore-delete-old-preview-resources.md](chore-delete-old-preview-resources.md) |
+| chore-delete-old-preview-resources | Remove the leftover GitHub preview environment and PRODUCTION_URL variable | 5 minutes | nothing (clean-up; stops confusion and stray cost) | [chore-delete-old-preview-resources.md](chore-delete-old-preview-resources.md) |
 
 ## Open, waiting on earlier stories
 
@@ -63,3 +62,4 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 99 stories | [S-R0-011.md](S-R0-011.md) |
 | S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 101 stories | [S-R0-036.md](S-R0-036.md) |
 | S-R0-039 | Create Sentry project | under 30 min | 1 stories | [S-R0-039.md](S-R0-039.md) |
+| chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [chore-google-oauth-redirect-uris.md](chore-google-oauth-redirect-uris.md) |

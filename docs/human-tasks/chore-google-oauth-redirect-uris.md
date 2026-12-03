@@ -2,13 +2,15 @@
 id: chore-google-oauth-redirect-uris
 title: Fix the Google OAuth redirect URIs for the new workers.dev address
 kind: chore
-status: open
+status: done
 priority: now
 lead: 10 minutes
 unblocks: Google sign-in on the live app, and S-R0-045
 ---
 
 # Fix the Google OAuth redirect URIs
+
+> **Done (reported by the founder, 2026-12-03):** the redirect URI was updated in Google. Not yet confirmed by a sign-in on the live app; that happens in [S-R0-045](S-R0-045.md) step 2.
 
 **Why:** on 2026-12-01 the Cloudflare `workers.dev` subdomain changed to `landed`. The live app is now `https://slj-production.landed.workers.dev`. The old addresses no longer resolve, so Google sign-in on the live app fails until the OAuth client knows the new address.
 
