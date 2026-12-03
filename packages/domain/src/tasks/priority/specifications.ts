@@ -57,9 +57,17 @@ export const FinancialImpactSpec = spec("FinancialImpactSpec", (task) =>
   task.category === "MONEY" || task.category === "HOUSING" ? 6 : 0,
 );
 
-export const HousingBlockerSpec = spec("HousingBlockerSpec", (task, ctx) =>
-  ctx.housingStatus === "SEARCHING" && task.category === "HOUSING" ? 25 : 0,
-);
+/**
+ * Phase-aware: while housing is SEARCHING, the +25 goes to the housing tasks
+ * that matter in the traveller's current phase. Before arrival (days > 0) that
+ * is BEFORE_ARRIVAL; on or after arrival (days <= 0) it is every post-arrival
+ * phase. Leftover pre-arrival housing tasks then rank through DeadlineSpec only.
+ */
+export const HousingBlockerSpec = spec("HousingBlockerSpec", (task, ctx) => {
+  if (ctx.housingStatus !== "SEARCHING" || task.category !== "HOUSING") return 0;
+  const preArrival = task.phase === "BEFORE_ARRIVAL";
+  return ctx.daysUntilArrival > 0 === preArrival ? 25 : 0;
+});
 
 export const PhaseRelevanceSpec = spec("PhaseRelevanceSpec", (task, ctx) =>
   journeyPhaseFor(ctx.daysUntilArrival).relevance(task.phase),

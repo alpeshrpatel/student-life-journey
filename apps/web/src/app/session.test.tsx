@@ -13,6 +13,8 @@ vi.mock("../lib/api.js", () => ({ api: { me } }));
 vi.mock("../lib/auth-client.js", () => ({
   authClient: { signOut: vi.fn(() => Promise.resolve()) },
 }));
+const { goToLandingPage } = vi.hoisted(() => ({ goToLandingPage: vi.fn() }));
+vi.mock("../lib/site-url.js", () => ({ goToLandingPage }));
 
 const meFor = (id: string): MeResponse => ({
   user: { id, email: `${id}@example.com`, name: id, image: null },
@@ -33,20 +35,16 @@ describe("session cache", () => {
     me.mockResolvedValue(meFor("u1"));
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     client.setQueryData(queryKeys.dashboard, { cached: true });
-    const router = createMemoryRouter(
-      [
-        { path: "/", element: <SignOutButton /> },
-        { path: "/signin", element: <p>signed out</p> },
-      ],
-      { initialEntries: ["/"] },
-    );
+    const router = createMemoryRouter([{ path: "/", element: <SignOutButton /> }], {
+      initialEntries: ["/"],
+    });
     render(
       <QueryClientProvider client={client}>
         <RouterProvider router={router} />
       </QueryClientProvider>,
     );
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
-    await screen.findByText("signed out");
+    await waitFor(() => expect(goToLandingPage).toHaveBeenCalledTimes(1));
     expect(client.getQueryCache().getAll()).toHaveLength(0);
   });
 

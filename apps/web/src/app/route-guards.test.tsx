@@ -1,7 +1,7 @@
 import { ApiClientError } from "@slj/api-client";
 import type { MeResponse } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -38,6 +38,8 @@ vi.mock("../lib/api.js", () => ({
   },
 }));
 vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
+const { goToLandingPage } = vi.hoisted(() => ({ goToLandingPage: vi.fn() }));
+vi.mock("../lib/site-url.js", () => ({ goToLandingPage }));
 
 const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
 
@@ -61,6 +63,7 @@ const heading = (name: string) => screen.findByRole("heading", { name });
 describe("route guards", () => {
   beforeEach(() => {
     me.mockReset();
+    goToLandingPage.mockReset();
   });
 
   it("AC1: signed out, /dashboard shows /signin", async () => {
@@ -96,6 +99,29 @@ describe("route guards", () => {
     const router = renderAt("/signin");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
+  });
+
+  it("signed out, / goes to the landing page and never loops through /signin", async () => {
+    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
+    const router = renderAt("/");
+    await waitFor(() => expect(goToLandingPage).toHaveBeenCalledTimes(1));
+    expect(router.state.location.pathname).toBe("/");
+  });
+
+  it("signed out, /signin stays the sign-in page and does not leave the app", async () => {
+    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
+    const router = renderAt("/signin");
+    expect(await heading("Know what to do next.")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/signin");
+    expect(goToLandingPage).not.toHaveBeenCalled();
+  });
+
+  it("signed in but not onboarded, / goes to /onboarding", async () => {
+    me.mockResolvedValue({ user, onboarded: false });
+    const router = renderAt("/");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/onboarding");
+    expect(goToLandingPage).not.toHaveBeenCalled();
   });
 
   it("/ redirects to /dashboard", async () => {
