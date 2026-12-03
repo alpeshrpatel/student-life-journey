@@ -26,7 +26,9 @@ For visual changes, load the `frontend-design` skill too. The page uses the app'
 Add it to `cities.ts`, run `node scripts/fetch-assets.mjs photos`, and **look at the photo** before committing (no memorials, no black and white, no dull weather). The script rewrites every photo, so check them all. Open each subreddit by hand: Reddit refuses automated checks.
 
 ## Motion rules
-- Anything that moves on its own (tips ticker, city slideshow, home logo rows) has a Pause control, stops on hover or focus, and never moves under reduced motion.
+- Anything that moves on its own (tips ticker, city slideshow, site rows, home photos and logo rows) stops on hover or focus and never moves under reduced motion. No Pause buttons: the founder chose hover-to-stop on 2026-12-03, accepting that touch users cannot pause (WCAG 2.2.2).
+- Each group is one row of cards that drifts slowly; the mouse wheel scrolls a hovered row. When a group outgrows its row it gets its own page (future scope).
+- Follow the `accessible-animation`, `60fps-animation` and `micro-interaction` skills in `.claude/skills/` (see `THIRD_PARTY.md`).
 - Scroll effects are CSS `animation-timeline: view()` inside `@media (prefers-reduced-motion: no-preference)` and `@supports`; the un-animated page is the finished page.
 - Animate only opacity, translate, scale and rotate. The home page ships no script: use CSS (for example a checkbox for Pause).
 - Size limits: home 80 KB, Resources 130 KB of HTML, CSS and JS (founder, 2026-12-03). Do not raise them without the founder.
