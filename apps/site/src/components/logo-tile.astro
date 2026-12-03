@@ -1,0 +1,28 @@
+---
+/** A site's icon, or its first letter. Decoration: the name is always beside it (S-R2-065). */
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { logoSlug } from "../content/resources.js";
+
+interface Props {
+  name: string;
+}
+const slug = logoSlug(Astro.props.name);
+const hasLogo = existsSync(join(process.cwd(), "public/logos", `${slug}.webp`));
+const initial = Astro.props.name.replace(/^r\//, "").charAt(0).toUpperCase();
+---
+
+<span class="logo" aria-hidden="true">
+  {hasLogo ? (
+    <img
+      src={`/logos/${slug}.webp`}
+      alt=""
+      width="40"
+      height="40"
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    <span class="logo__letter">{initial}</span>
+  )}
+</span>
