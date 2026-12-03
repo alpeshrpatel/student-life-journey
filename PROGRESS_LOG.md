@@ -59,8 +59,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 <!-- BEGIN GENERATED:human -->
 | | Task | Time | What it unlocks | Guide |
 |---|---|---|---|---|
-| **now** | chore-google-oauth-redirect-uris — Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [guide](docs/human-tasks/chore-google-oauth-redirect-uris.md) |
-| **now** | chore-roll-cloudflare-token — Roll the Cloudflare API token that was pasted in chat | 10 minutes | security (a leaked token can deploy and read your data) | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
+| **now** | chore-roll-cloudflare-token — Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
 | soon | S-R1-026 — Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [guide](docs/human-tasks/S-R1-026.md) |
 | soon | S-R1-083 — Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [guide](docs/human-tasks/S-R1-083.md) |
 | soon | S-R2-028 — Buy domain and move DNS | 1 to 2 hours | holds back 40 stories downstream | [guide](docs/human-tasks/S-R2-028.md) |
@@ -69,7 +68,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | soon | S-R0-045 — Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [guide](docs/human-tasks/S-R0-045.md) |
 | soon | chore-protect-main-branch — Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [guide](docs/human-tasks/chore-protect-main-branch.md) |
 | soon | chore-set-sentry-dsn — Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [guide](docs/human-tasks/chore-set-sentry-dsn.md) |
-| later | chore-delete-old-preview-resources — Delete the old slj-preview Worker, database and GitHub preview environment | 15 minutes | nothing (clean-up; stops confusion and stray cost) | [guide](docs/human-tasks/chore-delete-old-preview-resources.md) |
+| later | chore-delete-old-preview-resources — Remove the leftover GitHub preview environment and PRODUCTION_URL variable | 5 minutes | nothing (clean-up; stops confusion and stray cost) | [guide](docs/human-tasks/chore-delete-old-preview-resources.md) |
 
 **Waiting on earlier stories (25):** [S-R1-094](docs/human-tasks/S-R1-094.md), [S-R1-095](docs/human-tasks/S-R1-095.md), [S-R2-008](docs/human-tasks/S-R2-008.md), [S-R2-024](docs/human-tasks/S-R2-024.md), [S-R2-026](docs/human-tasks/S-R2-026.md), [S-R2-030](docs/human-tasks/S-R2-030.md), [S-R2-042](docs/human-tasks/S-R2-042.md), [S-R2-050](docs/human-tasks/S-R2-050.md), [S-R2-054](docs/human-tasks/S-R2-054.md), [S-R2-055](docs/human-tasks/S-R2-055.md), [S-R2-061](docs/human-tasks/S-R2-061.md), [S-R2-062](docs/human-tasks/S-R2-062.md), …. All are listed in [`docs/human-tasks/README.md`](docs/human-tasks/README.md).
 <!-- END GENERATED:human -->
@@ -95,7 +94,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | [S-R0-047](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md) — Prove Web Push from Worker | past release | 1 directly, 24 downstream | [section 12](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md#12-execution-record) |
 <!-- END GENERATED:blockers -->
 
-**Past-release items deferred by your decision (2026-12-01):** R0's open checks are not forgotten, only later. They are the human tasks [S-R0-043](docs/human-tasks/S-R0-043.md), [S-R0-044](docs/human-tasks/S-R0-044.md), [S-R0-045](docs/human-tasks/S-R0-045.md), [S-R0-047](docs/human-tasks/S-R0-047.md), [Google redirect URIs](docs/human-tasks/chore-google-oauth-redirect-uris.md) and [Sentry DSN](docs/human-tasks/chore-set-sentry-dsn.md). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met, and R1 began ahead of its entry criteria.
+**Past-release items deferred by your decision (2026-12-01):** R0's open checks are not forgotten, only later. They are the human tasks [S-R0-043](docs/human-tasks/S-R0-043.md), [S-R0-044](docs/human-tasks/S-R0-044.md), [S-R0-045](docs/human-tasks/S-R0-045.md), [S-R0-047](docs/human-tasks/S-R0-047.md), [Sentry DSN](docs/human-tasks/chore-set-sentry-dsn.md). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met, and R1 began ahead of its entry criteria.
 
 ---
 
@@ -116,9 +115,10 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] When Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
 
 ### Security and housekeeping (human chores, each has a guide)
-- [ ] [Roll the Cloudflare API token](docs/human-tasks/chore-roll-cloudflare-token.md)
+- [ ] [Cloudflare token](docs/human-tasks/chore-roll-cloudflare-token.md): rolled 2026-12-03; still to do: update the GitHub secret and prove a deploy
 - [ ] [Protect `main`](docs/human-tasks/chore-protect-main-branch.md)
-- [ ] [Delete the old preview resources](docs/human-tasks/chore-delete-old-preview-resources.md)
+- [ ] [Old preview resources](docs/human-tasks/chore-delete-old-preview-resources.md): Worker and D1 database deleted; still to do: GitHub `preview` environment and `PRODUCTION_URL` variable
+- [x] [Google OAuth redirect URIs](docs/human-tasks/chore-google-oauth-redirect-uris.md) updated (2026-12-03)
 - [ ] Remove the old execution log: `docs/plan/EXECUTION_LOG.md` was slimmed to a generated ledger and its detail moved into each story's section 12. Once you have checked those records, delete the file (needs a `tracker.py` change, since it generates the ledger and keeps batch membership there, and updates to `EXECUTOR_PROMPT.md`, `CLAUDE.md` and this file)
 - [ ] Review the key ADRs (platform, data/DB, ORM, auth, stack-fit gate ADR-0000)
 
@@ -160,6 +160,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views
 - 2026-12-01 — Public Resources page on the landing site (PR #26, no story): `/resources` lists 55 sites in 10 groups with jump links, no sign-in; header and footer links; the app is unchanged
 - 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys. PR #21 (S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in
