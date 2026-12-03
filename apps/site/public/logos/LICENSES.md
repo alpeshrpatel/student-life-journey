@@ -48,3 +48,16 @@ We are not affiliated with these companies. See ADR-0032 for the rules and remov
 | yocket.webp               | Yocket               | https://yocket.com/apple-touch-icon.png                                                                                           | Owner's trademark; no licence granted | 2026-12-03 | The site owner (see ADR-0032) |
 | zillow.webp               | Zillow               | https://www.zillowstatic.com/bedrock/app/uploads/sites/10/2025/09/Zillow_Logo-Mark_VizID-360x360.png                              | Owner's trademark; no licence granted | 2026-12-03 | The site owner (see ADR-0032) |
 | zumper.webp               | Zumper               | https://d214hhm15p4t1d.cloudfront.net/web-zumper/8df96c559bf1cbc5f5b6a17284e5f9596bb0e228/img/logo/apple-touch-icon.png           | Owner's trademark; no licence granted | 2026-12-03 | The site owner (see ADR-0032) |
+
+## From Simple Icons
+
+Used where the site refused an automated request for its own icon.
+
+| File            | Site        | Fetched from                       | Licence or terms                     | Date       | Removal requests                                                                                                       |
+| --------------- | ----------- | ---------------------------------- | ------------------------------------ | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| yelp.svg        | Yelp        | Simple Icons 16.39.0 (yelp)        | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032); brand rules: https://www.yelp.com/brand                                                 |
+| tripadvisor.svg | Tripadvisor | Simple Icons 16.39.0 (tripadvisor) | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032); brand rules: https://tripadvisor.mediaroom.com/logo-guidelines                          |
+| expedia.svg     | Expedia     | Simple Icons 16.39.0 (expedia)     | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032); brand rules: https://brandfolder.com/portals/brand-expedia                              |
+| uber.svg        | Uber        | Simple Icons 16.39.0 (uber)        | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032); brand rules: https://assets.uber.com/d/k4nuxdZ8MC7E/user-guide#/user-guide/terms-of-use |
+| indeed.svg      | Indeed      | Simple Icons 16.39.0 (indeed)      | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032)                                                                                          |
+| glassdoor.svg   | Glassdoor   | Simple Icons 16.39.0 (glassdoor)   | Owner's trademark; icon data CC0-1.0 | 2026-12-03 | The site owner (see ADR-0032); brand rules: https://www.glassdoor.com/about/newsroom                                   |

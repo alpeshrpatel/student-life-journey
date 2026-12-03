@@ -15,9 +15,9 @@ test("every icon is small, used by a site and listed with its source", () => {
   for (const name of files) {
     const { size } = statSync(new URL(name, dir));
     total += size;
-    assert.match(name, /\.webp$/, name);
+    assert.match(name, /\.(webp|svg)$/, name);
     assert.ok(size <= 6 * 1024, `${name}: ${size} bytes`);
-    assert.ok(slugs.has(name.replace(/\.webp$/, "")), `${name} belongs to no site`);
+    assert.ok(slugs.has(name.replace(/\.(webp|svg)$/, "")), `${name} belongs to no site`);
     assert.match(table, new RegExp(`\\|\\s*${name}\\s*\\|`), `${name} has no row in LICENSES.md`);
   }
   assert.ok(total <= 150 * 1024, `${total} bytes in all`);
@@ -30,10 +30,15 @@ test("every site shows one tile: its icon or its first letter", () => {
 });
 
 test("images come from this site and never announce themselves", () => {
+  assert.equal(html.match(/loading="eager"/g)?.length, 1);
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
     assert.match(tag, /src="\/(logos|cities)\//);
     assert.match(tag, /alt(="")?[\s/>]/);
-    assert.match(tag, /loading="lazy"/);
+    // Only the first slideshow photo loads at once: it is the largest thing on the first screen.
+    assert.match(
+      tag,
+      /src="\/cities\/[^"]+" alt="" width="960" height="640" loading="eager"|loading="lazy"/,
+    );
     assert.match(tag, /width="\d+"/);
   }
 });

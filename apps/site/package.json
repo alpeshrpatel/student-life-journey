@@ -18,6 +18,7 @@
     "@playwright/test": "^1.65.1",
     "astro": "^7.4.13",
     "sharp": "^0.35.5",
+    "simple-icons": "16.39.0",
     "wrangler": "^4.162.0"
   }
 }

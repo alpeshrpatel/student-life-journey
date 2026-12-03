@@ -14,7 +14,9 @@
 | Related | S-R2-064, S-R2-065, `apps/site/public/logos/LICENSES.md` |
 
 ## Allowed sources
-The site's own touch icon or favicon. City photos are separate: Wikimedia Commons only, under CC0, public domain, CC BY or CC BY-SA, credited on the page.
+1. The site's own touch icon or favicon (`scripts/fetch-assets.mjs`).
+2. Where the site refuses that request: the brand's mark from Simple Icons (icon data CC0-1.0), in the brand's own colour (`scripts/brand-icons.mjs`, added 2026-12-03 for Yelp, Tripadvisor, Expedia, Uber, Indeed and Glassdoor). The mark is still the owner's trademark.
+3. Subreddits show Reddit's own icon. City photos are separate: Wikimedia Commons only, under CC0, public domain, CC BY or CC BY-SA, credited on the page.
 
 ## Display rules
 A small label beside the link, in the owner's colours, never larger than our own mark. The page says we are not affiliated with these companies and are not paid for the links. No placement depends on payment or partnership.

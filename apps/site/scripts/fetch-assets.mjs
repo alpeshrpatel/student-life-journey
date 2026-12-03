@@ -6,7 +6,7 @@
  * A site that refuses automated requests keeps a lettermark; do not work around a refusal.
  * Photos: Wikimedia Commons only, under CC0, public domain, CC BY or CC BY-SA, with credits.
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { cities } from "../src/content/cities.ts";
 import { logoSlug, sites } from "../src/content/resources.ts";
@@ -92,9 +92,14 @@ async function icons() {
   );
   rows.sort((a, b) => a.name.localeCompare(b.name));
   const today = new Date().toISOString().slice(0, 10);
+  // Keep the Simple Icons table that scripts/brand-icons.mjs writes.
+  const kept = existsSync(at("public/logos/LICENSES.md"))
+    ? readFileSync(at("public/logos/LICENSES.md"), "utf8").split("## From Simple Icons")[1]
+    : undefined;
   writeFileSync(
     at("public/logos/LICENSES.md"),
-    `# Site icons\n\nEach icon is the trademark of its owner and is shown only to identify the link beside it.\nWe are not affiliated with these companies. See ADR-0032 for the rules and removal requests.\n\n| File | Site | Fetched from | Licence or terms | Date | Removal requests |\n|---|---|---|---|---|---|\n${rows.map((r) => `| ${r.file} | ${r.name} | ${r.source} | Owner's trademark; no licence granted | ${today} | The site owner (see ADR-0032) |`).join("\n")}\n`,
+    `# Site icons\n\nEach icon is the trademark of its owner and is shown only to identify the link beside it.\nWe are not affiliated with these companies. See ADR-0032 for the rules and removal requests.\n\n| File | Site | Fetched from | Licence or terms | Date | Removal requests |\n|---|---|---|---|---|---|\n${rows.map((r) => `| ${r.file} | ${r.name} | ${r.source} | Owner's trademark; no licence granted | ${today} | The site owner (see ADR-0032) |`).join("\n")}\n` +
+      (kept ? `\n## From Simple Icons${kept}` : ""),
   );
   console.log(`${rows.length} of ${sites.length} icons`);
 }
