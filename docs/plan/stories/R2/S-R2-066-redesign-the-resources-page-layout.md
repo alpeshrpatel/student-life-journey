@@ -1,6 +1,6 @@
 # S-R2-066 — Redesign the Resources page layout
 
-**Status:** DONE* · pr pending* · commit `302125f96d`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE* · in review* · commit `302125f96d` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,7 +82,7 @@ Search, filters, saving, the picker and scroll motion (`S-R2-067` to `S-R2-070`)
 ## 12. Execution record
 
 - **Result:** DONE*
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `302125f96d` — `feat(site): redesign the Resources page layout (S-R2-066)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `302125f96d` — `feat(site): redesign the Resources page layout (S-R2-066)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - New page: photo header, eight city hubs (Reddit, Facebook group searches, map, Yelp, events, transit), sticky group headers and icon cards
@@ -127,3 +127,4 @@ Look at the preview on a phone and a desktop. Open each new subreddit once: Redd
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE* (commit 302125f96d)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

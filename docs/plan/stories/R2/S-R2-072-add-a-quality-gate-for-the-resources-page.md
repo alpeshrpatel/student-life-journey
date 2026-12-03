@@ -1,6 +1,6 @@
 # S-R2-072 — Add a quality gate for the Resources page
 
-**Status:** DONE · pr pending · commit `38678e1389`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `38678e1389` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,7 +83,7 @@ Lighthouse scoring in CI; real-user monitoring (no analytics on the site).
 ## 12. Execution record
 
 - **Result:** DONE
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `38678e1389` — `test(site): add Resources quality gate (S-R2-072)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `38678e1389` — `test(site): add Resources quality gate (S-R2-072)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - Size, accessibility, keyboard, storage and motion checks for the page
@@ -124,3 +124,4 @@ none
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE (commit 38678e1389)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

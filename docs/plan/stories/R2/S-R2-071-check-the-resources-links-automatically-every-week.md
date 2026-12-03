@@ -1,6 +1,6 @@
 # S-R2-071 — Check the Resources links automatically every week
 
-**Status:** DONE* · pr pending* · commit `e6502f8469`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE* · in review* · commit `e6502f8469` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,7 +75,7 @@ Showing "last checked" on the page; replacing a broken link (a person does that)
 ## 12. Execution record
 
 - **Result:** DONE*
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6502f8469` — `chore(site): check Resources links weekly (S-R2-071)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6502f8469` — `chore(site): check Resources links weekly (S-R2-071)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - A weekly workflow checks every link and keeps one GitHub issue
@@ -115,3 +115,4 @@ After merge, run the workflow once by hand (Actions, Resource links).
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE* (commit e6502f8469)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

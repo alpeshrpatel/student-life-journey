@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
 | R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
-| R2 | 58 | 2 | 0 | 9 | 0 | 0 | 47 | 14 of 14 |
+| R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
@@ -34,16 +34,16 @@
 
 ### In flight
 <!-- BEGIN GENERATED:inflight -->
-No pull request is waiting for review.
-
-**Committed, PR not opened yet:** S-R2-063 (branch `feat/resources-experience`), S-R2-065 (branch `feat/resources-experience`), S-R2-066 (branch `feat/resources-experience`), S-R2-067 (branch `feat/resources-experience`), S-R2-068 (branch `feat/resources-experience`), S-R2-069 (branch `feat/resources-experience`), S-R2-070 (branch `feat/resources-experience`), S-R2-071 (branch `feat/resources-experience`), S-R2-072 (branch `feat/resources-experience`)
+| PR | Stories | What it carries |
+|---|---|---|
+| [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
-| 10 | R2 | `feat/resources-experience` | pending | pr pending | 9 |
+| 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |

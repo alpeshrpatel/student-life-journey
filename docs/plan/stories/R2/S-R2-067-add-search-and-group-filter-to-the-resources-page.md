@@ -1,6 +1,6 @@
 # S-R2-067 — Add search and group filter to the Resources page
 
-**Status:** DONE · pr pending · commit `8d14e5377f`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `8d14e5377f` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,7 +82,7 @@ Saving sites (`S-R2-068`); ranking by rating (needs ratings, a separate story); 
 ## 12. Execution record
 
 - **Result:** DONE
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8d14e5377f` — `feat(site): add search and group filter to Resources (S-R2-067)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8d14e5377f` — `feat(site): add search and group filter to Resources (S-R2-067)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - Search and group chips; the view is kept in the address
@@ -124,3 +124,4 @@ none
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE (commit 8d14e5377f)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

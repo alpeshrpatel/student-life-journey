@@ -1,6 +1,6 @@
 # S-R2-068 — Let visitors save sites to a shortlist on their device
 
-**Status:** DONE · pr pending · commit `b019725c17`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `b019725c17` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -80,7 +80,7 @@ Sync across devices; sharing a shortlist by link; ratings and comments (needs th
 ## 12. Execution record
 
 - **Result:** DONE
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `b019725c17` — `feat(site): add a saved-sites shortlist to Resources (S-R2-068)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `b019725c17` — `feat(site): add a saved-sites shortlist to Resources (S-R2-068)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - Bookmark on each card; a list on this device with copy and clear
@@ -122,3 +122,4 @@ none
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE (commit b019725c17)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

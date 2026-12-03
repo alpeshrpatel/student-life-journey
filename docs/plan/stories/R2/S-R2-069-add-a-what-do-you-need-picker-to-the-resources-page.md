@@ -1,6 +1,6 @@
 # S-R2-069 — Add a "What do you need?" picker to the Resources page
 
-**Status:** DONE · pr pending · commit `734d93c5eb`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `734d93c5eb` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,7 +75,7 @@ Personalised suggestions from the user's plan (the app knows their route; the pu
 ## 12. Execution record
 
 - **Result:** DONE
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `734d93c5eb` — `feat(site): add a needs picker to Resources (S-R2-069)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `734d93c5eb` — `feat(site): add a needs picker to Resources (S-R2-069)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - "What do you need?" lands on the right group, clearing any filter
@@ -115,3 +115,4 @@ none
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE (commit 734d93c5eb)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

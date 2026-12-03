@@ -1,6 +1,6 @@
 # S-R2-063 — Allow first-party scripts on the Resources page only
 
-**Status:** DONE · pr pending · commit `8105343025`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `8105343025` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -78,7 +78,7 @@ The scripts themselves (`S-R2-067` to `S-R2-069`); the waitlist form (`S-R2-058`
 ## 12. Execution record
 
 - **Result:** DONE
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8105343025` — `chore(site): allow first-party scripts on listed pages (S-R2-063)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8105343025` — `chore(site): allow first-party scripts on listed pages (S-R2-063)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - Only pages listed in `apps/site/test/script-pages.json` may ship a script; today that is `/resources`
@@ -120,3 +120,4 @@ Accept ADR-0031 by merging.
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE (commit 8105343025)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

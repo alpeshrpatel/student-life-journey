@@ -1,6 +1,6 @@
 # S-R2-070 — Add motion and polish to the Resources page
 
-**Status:** DONE* · pr pending* · commit `84cab1e7a4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE* · in review* · commit `84cab1e7a4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,7 +79,7 @@ A new opening animation (that is `apps/site/ANIMATION.md`); motion in the app.
 ## 12. Execution record
 
 - **Result:** DONE*
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `84cab1e7a4` — `feat(site): add motion to the Resources page (S-R2-070)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `84cab1e7a4` — `feat(site): add motion to the Resources page (S-R2-070)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - City wall deals in on load, photos zoom, cards settle in on scroll, rules draw under group names, view transitions on filter and city changes
@@ -119,3 +119,4 @@ Check the motion in Safari.
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE* (commit 84cab1e7a4)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

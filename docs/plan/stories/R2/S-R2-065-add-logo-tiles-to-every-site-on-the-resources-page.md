@@ -1,6 +1,6 @@
 # S-R2-065 — Add logo tiles to every site on the Resources page
 
-**Status:** DONE* · pr pending* · commit `e6fc054d9a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE* · in review* · commit `e6fc054d9a` · PR https://github.com/alpeshrpatel/student-life-journey/pull/30   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -80,7 +80,7 @@ Dark theme (the site is light only); animated logos; logos in the app (`apps/web
 ## 12. Execution record
 
 - **Result:** DONE*
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6fc054d9a` — `feat(site): add logo tiles to the Resources page (S-R2-065)` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6fc054d9a` — `feat(site): add logo tiles to the Resources page (S-R2-065)` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - Every site has a tile: its own icon where it could be fetched (43), otherwise its first letter
@@ -123,3 +123,4 @@ Finish S-R2-064 (`docs/human-tasks/S-R2-064.md`).
 ### History
 - 2026-12-03 — status -> IN PROGRESS
 - 2026-12-03 — status -> DONE* (commit e6fc054d9a)
+- 2026-12-03 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/30

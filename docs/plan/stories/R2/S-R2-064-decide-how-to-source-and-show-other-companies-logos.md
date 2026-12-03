@@ -74,7 +74,7 @@ Writing the code (`S-R2-065`); ratings or partner programmes.
 ## 12. Execution record
 
 - **Result:** BLOCKED (waiting for the founder)
-- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `5a4ca43633` · pending
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `5a4ca43633` · https://github.com/alpeshrpatel/student-life-journey/pull/30
 
 ### What changed
 - ADR-0032 drafted with the founder's choice: each site's own icon, fetched once and committed
