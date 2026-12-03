@@ -2,6 +2,10 @@
 
 New ideas for Student Life Journey, before they become stories. This file is for thinking out loud: capture an idea in one line, talk it through, and turn it into a story only when it is clear and wanted.
 
+Many ideas start as a problem someone faced. Those problems live in [`CHALLENGES.md`](CHALLENGES.md); an idea that solves one names it (C-NN).
+
+**Flow:** challenge (`CHALLENGES.md`) → idea (this file) → story (`docs/plan/stories/`) → built by `/run-stories`.
+
 **How an idea moves**
 
 1. **Capture**: add a line to *Quick capture*. Rough is fine.
@@ -39,8 +43,8 @@ One line each. Rough is fine; it gets an ID when we talk it through.
 
 ## Index
 
-| ID | Idea | Why it matters | Priority | Status | Updated |
-| --- | --- | --- | --- | --- | --- |
+| ID | Idea | Solves | Why it matters | Priority | Status | Updated |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Priority: `now` · `soon` · `later`
 
@@ -55,6 +59,7 @@ Priority: `now` · `soon` · `later`
 - **Status:** new | discussing | shaped | story S-Rn-NNN | parked | dropped
 - **Priority:** now | soon | later
 - **Raised:** YYYY-MM-DD
+- **Solves:** C-NN (from `CHALLENGES.md`), or "none yet"
 
 **Problem.** Who has it, when, and what it costs them today.
 
