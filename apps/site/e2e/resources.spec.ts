@@ -174,6 +174,16 @@ test("reduced motion: nothing animates and nothing is faded", async ({ page }) =
 
 test("with motion on, loading shifts nothing and axe finds nothing serious", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
+  // The hard case, on any machine: a late web font over a much wider fallback.
+  await page.route("**/resources*.css", async (route) => {
+    const response = await route.fetch();
+    const wide = 'main :not(svg *){font-family:"Archivo Variable",Courier,monospace !important}';
+    await route.fulfill({ response, body: `${await response.text()}${wide}` });
+  });
+  await page.route("**/*.woff2", async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
   await page.goto("/resources");
   await page.waitForTimeout(1500);
   const shift = await page.evaluate(

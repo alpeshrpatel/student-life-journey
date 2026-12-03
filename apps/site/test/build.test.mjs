@@ -135,3 +135,17 @@ test("the design tokens reach the page as plain custom properties", () => {
   assert.doesNotMatch(css, /initial|@theme|data-theme/);
   assert.match(index, /--color-accent: #226a66;/);
 });
+
+test("the Latin font is preloaded and never swaps in late", () => {
+  const html = read("index.html");
+  assert.match(
+    html,
+    /<link rel="preload" href="\/_astro\/archivo-latin-wdth-normal[^"]*\.woff2" as="font"/,
+  );
+  const css = files
+    .filter((name) => name.endsWith(".css"))
+    .map(read)
+    .join("");
+  assert.match(css, /font-display:optional/);
+  assert.doesNotMatch(css, /font-display:swap/);
+});

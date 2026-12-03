@@ -104,11 +104,13 @@ A new opening animation (that is `apps/site/ANIMATION.md`); motion in the app.
 | AC1 | PASS | e2e reduced motion |
 | AC2 | PASS | `resources-budget.test.mjs` motion test |
 | AC3 | PASS | same test |
-| AC4 | PASS | e2e layout shift under 0.01 at 1280 px |
+| AC4 | PASS | e2e layout shift under 0.01 at 1280 px, with a late font and a wide fallback |
 | AC5 | PASS | existing build test |
 
 ### Deviations from the story
 (1) No jump-bar scroll-spy and no `@starting-style`. (2) Layout shift measured at 1280 px only.
+
+CI found a 0.033 shift on Linux from the web font swapping in. Fixed on 2026-12-03: the Latin font is preloaded and uses `font-display: optional` on the whole site, so a very slow first visit shows the system font.
 
 ### Follow-ups for the founder
 Check the motion in Safari.

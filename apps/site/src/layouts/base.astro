@@ -4,6 +4,7 @@ import SiteFooter from "../components/site-footer.astro";
 import SiteHeader from "../components/site-header.astro";
 import { landing } from "../content/landing.js";
 import { lightTokens } from "../lib/tokens.js";
+import latinFont from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
 import "../styles/site.css";
 import "../styles/motion.css";
 
@@ -28,6 +29,7 @@ const ogImage = new URL("/og-default.png", Astro.site).href;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={latinFont} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
