@@ -1,6 +1,6 @@
 # S-R2-056 — Scaffold marketing site
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `f8dbf7ae7a` · PR https://github.com/alpeshrpatel/student-life-journey/pull/13   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -93,3 +93,14 @@ pnpm typecheck && pnpm lint                                     # expected: exit
 
 ## 11. Out of scope
 Landing page content (`S-R2-057`); waitlist (`S-R2-058`); city guides (`S-R3-008` to `S-R3-010`); sitemap and social cards (`S-R3-011`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE* · **Commit:** `f8dbf7ae7a`
+- **Evidence:** AC1 PASS (`pnpm --filter @slj/site test`, 15 tests). AC4 not applicable: tokens are read from `apps/web`, which is unchanged. AC5 and AC6 PASS (`test/build.test.mjs`). Security headers and the 404 page PASS under local `wrangler dev` (`e2e/landing.spec.ts`); `wrangler deploy --dry-run` succeeds.
+- **Open:** AC2 needs the first deploy (and has no preview host); AC3 needs the domain.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

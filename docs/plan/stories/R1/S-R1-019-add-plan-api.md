@@ -1,6 +1,6 @@
 # S-R1-019 — Add plan API
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `30cb33b879` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -84,3 +84,18 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Daily regenerate limit (`S-R1-023`); AI enhancement (`S-R1-059`); plan history UI (parked).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:06Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `30cb33b879` — `feat(api): add plan API (S-R1-019)`
+- **Size of change:**  10 files changed, 374 insertions(+), 27 deletions(-)
+- **Notes:** `PlanResponseSchema` copied from the story. `PlanService.get` (one read batch; a profile with no plan gets a baseline plan with trigger onboarding once) and `.regenerate` (trigger manual, always a new version and enhancement request; responds from in-memory state, no re-read). `stageBaseline` now also returns `summary` and the applied task list. Routes `GET /api/v1/plan` and `POST /api/v1/plan/regenerate`; client `getPlan`, `regeneratePlan`.
+- **Tests:** `apps/api/test/plan.test.ts` — 6 tests (AC1–AC5, late-arrival flag, R0 user without a plan). API 24 files / 171 tests; gates clean.
+- **Deviation:** `PlanService` now takes a deps object (snapshot reader and unit-of-work factory added); `PLAN_LOCALE` moved from the onboarding service into `plan-service.ts`.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

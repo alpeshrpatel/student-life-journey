@@ -1,6 +1,6 @@
 # S-R1-011 — Implement plan reconciliation
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `58899252b7` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -98,3 +98,20 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Database writes (`S-R1-017`); AI extra tasks (`S-R1-059`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:36Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `58899252b7` — `feat(domain): implement plan reconciliation (S-R1-011)`
+- **Size of change:**  3 files changed, 205 insertions(+)
+- **What changed:** `reconcilePlan`: new template keys are inserted, OPEN baseline/AI tasks follow the new draft, OPEN baseline tasks that left the draft are dismissed; DONE, DISMISSED, USER and AI tasks are never dismissed or re-opened; duplicate draft keys throw.
+- **Verification:** domain tests 132 pass; typecheck, lint and depcruise pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `planning/reconcile.test.ts` (plus the housing-flip and arrival-date scenarios)
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

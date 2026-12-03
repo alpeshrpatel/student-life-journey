@@ -1,6 +1,6 @@
 # S-R0-004 — Create domain package with date math
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `3371d9acdb` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -91,3 +91,31 @@ Delete `packages/domain`; `git revert`.
 
 ## 11. Out of scope
 Money, tasks, journey phase, plans (R1); a concrete system clock (lives in the apps).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:02Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `3371d9acdb` — `feat(domain): create domain package with date math (S-R0-004)`
+- **Size of change:** 10 files changed, 211 insertions(+); main areas: `packages/domain/`, `pnpm-lock.yaml`
+- **What changed:**
+  - New package `@slj/domain` with the `Clock` and `IdGenerator` interfaces and the Zod schemas `IsoDateSchema`, `TimeOfDaySchema`, `HousingStatusSchema`, `TransportPrefSchema`.
+  - `todayInTimeZone`, `daysBetween` and `daysUntilArrival` as specified (unknown or null zone falls back to UTC).
+  - 18 unit tests in `src/time/dates.test.ts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/domain test` | 18 passed |
+  | `pnpm typecheck` | exit 0 |
+  | `pnpm lint` | exit 0 (domain purity rules active) |
+  | `pnpm format:check` | exit 0 |
+  | mutation: remove the `RangeError` catch | the invalid-zone test fails (restored afterwards) |
+  | secret scan on staged diff | `exit=1` (clean) |
+- **Acceptance criteria:** AC1 PASS — test "uses the destination zone" returns 12 for Phoenix · AC2 PASS — test "returns the previous day in America/Phoenix" · AC3 PASS — test "falls back to UTC for an invalid zone and does not throw" (fails when the catch is removed)
+- **Deviations:** `packages/domain/tsconfig.json` includes `vitest.config.ts` in addition to `src` (the story says `["src"]`); without it ESLint's type-aware parser fails on `vitest.config.ts` and `pnpm lint` exits 1.
+- **Follow-ups for the founder:** none. Planner: the same tsconfig `include` fix applies to every later package story that adds a `vitest.config.ts` (added under Plan issues).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

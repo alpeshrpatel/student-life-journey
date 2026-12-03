@@ -1,6 +1,6 @@
 # S-R0-041 — Write README and runbook index
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `f4b83aabc7` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -67,3 +67,28 @@ grep -n -i -E "todo|coming soon" README.md  # expected: no output
 
 ## 11. Out of scope
 The deploy runbook (`S-R0-042`); API documentation (`S-R1-087`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-11-30T19:39Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `f4b83aabc7` — `docs(repo): write README and runbook index (S-R0-041)`
+- **Size of change:** 2 files changed, 111 insertions(+); main areas: `README.md`, `docs/runbooks/README.md`
+- **What changed:**
+  - `README.md` with the nine sections in order; Quick start includes a copy-paste local sign-in through the dev-only test session endpoint, because Google sign-in waits for S-R0-011.
+  - `docs/runbooks/README.md` index with `deploy-and-rollback.md` and the four placeholders, each marked "added by …".
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | Fresh `git clone` → `pnpm install` → copy `.dev.vars` → `db:migrate:local` → `pnpm dev` → README console snippet → wizard (Playwright) | reached `/dashboard` |
+  | `pnpm build`, `pnpm --filter @slj/api db:generate` in the fresh clone | pass / "No schema changes" |
+  | `pnpm format:check` | pass |
+  | `grep -n -i -E "todo\|coming soon" README.md` | no output |
+- **Acceptance criteria:** AC1 PASS — fresh clone reaches the dashboard after signing in (dev session) · AC2 PASS — grep empty · AC3 PASS — no tokens, DSNs or database IDs (the only token shown is the public dev constant `local-test-token`)
+- **Deviations:** started before its dependency S-R0-038 (deploy workflow), which waits on the Cloudflare account. The "Environments and deploy" section states plainly that preview and production are not configured and that nothing deploys today. The first fresh-clone run failed: an empty `TEST_SUPPORT_TOKEN=` in the copied `.dev.vars` overrode the dev token; fixed in `0c3703b186` (`fix(api)… (S-R0-015)`).
+- **Follow-ups for the founder:** when S-R0-038 lands, update the "Environments and deploy" rows (that is why this is DONE*, not DONE). `docs/BOARD.md` is stale (2026-11-14) and the README links to it.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

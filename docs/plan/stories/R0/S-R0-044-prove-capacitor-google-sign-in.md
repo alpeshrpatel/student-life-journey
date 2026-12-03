@@ -1,6 +1,6 @@
 # S-R0-044 — Prove Capacitor Google sign-in
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** BLOCKED · blocked   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -73,3 +73,16 @@ Delete the spike branch, the throwaway project and the temporary OAuth clients.
 
 ## 11. Out of scope
 Sign in with Apple, secure storage, deep links, store builds (all R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** needs temporary Android and iOS OAuth clients (founder, Google console), Xcode (only the command line tools are installed) and Android Studio (not installed).
+- **Needed to unblock:** install both tools and create the two OAuth clients (story step 1).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

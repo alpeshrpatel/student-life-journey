@@ -1,6 +1,6 @@
 # S-R1-067 — Build checkbox and task row
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `e6ba533ba4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,18 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Data fetching and mutations (`S-R1-072`, `S-R1-073`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:14Z · **Tier / size:** Tier-1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e6ba533ba4` — `feat(web): build checkbox and task row (S-R1-067)`
+- **Size of change:**  8 files changed, 421 insertions(+), 3 deletions(-)
+- **Notes:** `Checkbox` (native input, 22 px box in a 44 px label hit area, Lucide Check, sr-only label option), `PriorityMarker` (decorative 8 px square per priority), `TaskRow` (checkbox named Complete/Reopen: title, marker + title, meta line with phase / priority word / ~n min / Due date, Due today or Overdue in text / added by you / Done, chevron `aria-expanded` + `aria-controls` reason panel, pending → 70% opacity + Saving… tag). New `tasks` i18n namespace.
+- **Tests:** `checkbox.test.tsx` (4) and `task-row.test.tsx` (8: AC1–AC6, Overdue / Due today, phase + added by you + Saving…). Web 249 pass; gates clean.
+- **Deviations:** (1) `TaskRow` takes an optional `today` (YYYY-MM-DD, default the device's local date, `localToday()`) so due text is testable. (2) Added `row.dueToday` ("Due today") to the key list; the spec names the copy but not its key. (3) The reason toggle shows a chevron with the "Why is this important?" label as screen-reader text, to keep the row one line on mobile.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

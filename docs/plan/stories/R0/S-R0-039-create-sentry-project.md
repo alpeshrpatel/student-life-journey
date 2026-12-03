@@ -1,6 +1,6 @@
 # S-R0-039 — Create Sentry project
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · guide: ../../../human-tasks/S-R0-039.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|

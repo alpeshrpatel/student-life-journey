@@ -1,6 +1,6 @@
 # S-R0-035 — Add security headers and CSRF checks
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `2e1053821b` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,31 @@ curl -sI localhost:8787/api/v1/health | grep -i content-security-policy   # expe
 
 ## 11. Out of scope
 HSTS (set with the custom domain in `S-R2-029`); rate limiting (`S-R1-023`); CORS for shells (`S-R2-044`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:37Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `2e1053821b` — `feat(api): add security headers and CSRF checks (S-R0-035)`
+- **Size of change:** 5 files changed, 188 insertions(+), 10 deletions(-); main areas: `apps/api/src/http/middleware/security.ts`, `apps/web/public/_headers`
+- **What changed:**
+  - `securityHeaders(env)` sets the exact CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` on every Worker response (errors included) and `Cache-Control: private, no-store` on `/api/*`; installed right after `requestId`.
+  - `originCheck(env)` blocks cookie-bearing, non-`Authorization` writes on `/api/v1/*` unless `Origin` equals `APP_BASE_URL` (missing and `null` blocked) with `ForbiddenError("Cross-site request blocked")`; `/api/auth/*` stays with Better Auth.
+  - `apps/web/public/_headers` gives static assets the same headers (confirmed honoured by `wrangler dev` 4.162).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 130, api 103 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+  | `curl -sI localhost:8787/api/v1/health` | CSP line and `Cache-Control: private, no-store` |
+  | `curl -sI` on `/onboarding` and a built JS asset (static, via `_headers`) | CSP and `nosniff` present |
+  | Smoke journey in Chromium on the built SPA served by `wrangler dev` (390 and 1280 px) | 0 CSP violations, 0 page errors |
+  | origin check replaced by `next()` | 3 security tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — exact values on health, 404, `/api/auth/*` and a 401 · AC2 PASS — evil Origin gives 403 `FORBIDDEN`, no profile row · AC3 PASS — `Origin: http://localhost:5173` gives 200 · AC4 PASS — no CSP violation in the browser run (`pnpm e2e` does not exist until S-R0-034; a Playwright script against `wrangler dev` stood in)
+- **Deviations:** (1) the API test helper `authed()` now also sends `Origin: APP_BASE_URL` (as a browser does), so earlier tests' writes pass the new check. (2) The headers middleware parses the env per request because the container is built later in the chain.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

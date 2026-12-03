@@ -1,6 +1,6 @@
 # S-R1-020 — Rank dashboard priorities
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `5e9eb907dd` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,18 @@ git grep -n "computeFirstPriority" -- apps packages ; echo "exit=$?"            
 
 ## 11. Out of scope
 The full dashboard screen (`S-R1-072`); readiness (`S-R2-010`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:12Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `5e9eb907dd` — `feat(api): rank dashboard priorities (S-R1-020)`
+- **Size of change:**  13 files changed, 312 insertions(+), 198 deletions(-)
+- **Notes:** `UserContextService.load` reads profile, open tasks and the DONE count in one batch (`DrizzleUserContextReader`) and ranks every open task in memory. `DashboardService` maps the first four ranked tasks to `topPriorities` (`id` = task id, `key` = templateKey or id) and adds `journeyPhase`, `lateArrival`, `openTaskCount`, `doneTaskCount`, `nextAction` (screen housing / places / tasks). `first-priority.ts` and its test deleted; export removed (AC4: no `computeFirstPriority` outside legacy/docs/progress log).
+- **Tests:** `apps/api/test/dashboard-ranked.test.ts` — 5 tests (AC1+AC5, four priorities, AC2, AC3, ARRIVAL_DAY in destination zone). `dashboard.test.ts` updated to the ranked world. Domain 124 (8 first-priority tests removed), contracts 7, api-client 15, web 237, api 176 pass; gates clean. `security.test.ts` AC1 failed once under the full parallel run and passed twice alone (looks like a load flake; watch in CI).
+- **Deviations:** (1) `DashboardPriority.reason` stays a non-null string, so a USER task's null reason maps to "". (2) The new contract fields are required, so the dashboard fixtures in `apps/web/src/screens/dashboard/dashboard-screen.test.tsx` and `packages/api-client/src/client.test.ts` gained the five fields (test data only; no web source touched). (3) `UserContextReader` lives in `user-context-service.ts` because putting it in `planning/ports.ts` creates a cycle with `relocation/ports.ts`.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

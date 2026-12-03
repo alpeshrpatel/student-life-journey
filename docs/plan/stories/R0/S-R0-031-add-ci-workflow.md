@@ -1,6 +1,6 @@
 # S-R0-031 — Add CI workflow
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `dbc97ceb18` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -69,3 +69,28 @@ Delete the workflow file; `git revert`.
 
 ## 11. Out of scope
 Deploy (`S-R0-038`); nightly jobs; macOS runners.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-11-20T22:01Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `dbc97ceb18` — `ci(repo): add CI workflow (S-R0-031)`
+- **Size of change:** 3 files changed, 72 insertions(+)
+- **What changed:**
+  - `.github/workflows/ci.yml`: job `verify` on `ubuntu-latest` (checkout with full history, pnpm from `packageManager`, Node from `.node-version`): install (frozen), format, lint, typecheck, test (with `TEST_SUPPORT_TOKEN=ci-test-token`), build, `pnpm audit --prod --audit-level=high`, gitleaks; one comment line per stage added later (S-R0-032, S-R1-062, S-R1-091, S-R0-034 and S-R1-090).
+  - `.github/pull_request_template.md` (Story, What changed, How verified, the five Definition-of-Done lines) and `.github/CODEOWNERS` with a placeholder handle.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `gh pr checks 2 (PR #2, after pushing the branch)` | `verify` pass in 1m5s |
+  | `pnpm audit --prod --audit-level=high (local)` | No known vulnerabilities found |
+  | `prettier --check .github` | pass |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — the `verify` job ran every step on PR #2 and passed (workflow also contains the audit and gitleaks steps) · AC2 NOT RUNNABLE LOCALLY — needs a throwaway branch with a failing commit that is then deleted, and branch deletion is not allowed for the executor (the same failure is shown locally by `pnpm lint` on `any`, see S-R0-003) · AC3 NOT RUNNABLE LOCALLY — same reason (a fake `sk-` fixture on a throwaway branch); `gitleaks` is not installed locally
+- **Deviations:** `CODEOWNERS` contains the placeholder `@FOUNDER_GITHUB_HANDLE` because the founder's GitHub handle is not known (story section 9). The repository owner is not necessarily the founder, so no handle was guessed.
+- **Follow-ups for the founder:** HUMAN: replace the placeholder in `.github/CODEOWNERS`; protect `main` and require the `verify` check (executor has no admin rights); optionally run AC2 and AC3 on a throwaway branch.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

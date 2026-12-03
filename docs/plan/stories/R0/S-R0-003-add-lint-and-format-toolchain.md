@@ -1,6 +1,6 @@
 # S-R0-003 — Add lint and format toolchain
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `ab87151cd2` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,3 +75,31 @@ pnpm exec eslint --print-config apps/web/src/screens/x.tsx | grep -c jsx-no-lite
 
 ## 11. Out of scope
 dependency-cruiser (`S-R0-032`); hooks (`S-R0-033`); the hex-colour rule (`S-R0-017`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:01Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `ab87151cd2` — `build(repo): add lint and format toolchain (S-R0-003)`
+- **Size of change:** 5 files changed, 2398 insertions(+), 12 deletions(-); main areas: `eslint.config.js`, `.prettierrc.json`, `.prettierignore`, `package.json`, `pnpm-lock.yaml`
+- **What changed:**
+  - Added ESLint 9.39.5 (flat config with the seven scoped blocks from the story), typescript-eslint 8.73.0, react / react-hooks / jsx-a11y plugins, Prettier 3.10.1 and `globals`.
+  - Added scripts `lint`, `format`, `format:check`; added `.prettierrc.json` and `.prettierignore`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm lint` | exit 0 |
+  | `pnpm format:check` | exit 0 |
+  | `pnpm typecheck` / `pnpm test` | exit 0 |
+  | `pnpm exec eslint --print-config apps/web/src/screens/x.tsx \| grep -c jsx-no-literals` | 1 |
+  | temp `packages/tmp/src/x.ts` with `any` + `console.log` | `no-explicit-any` and `no-console` errors reported (plus 2 unsafe-* errors); file removed |
+  | `eslint legacy/prototype/src/tools/calculator/housing-calculator.ts` | "File ignored because of a matching ignore pattern" |
+  | secret scan on staged diff | `exit=1` (clean) |
+- **Acceptance criteria:** AC1 PASS — lint and format:check exit 0 · AC2 PASS — both `any` and `console.log` reported as errors · AC3 PASS — legacy file ignored
+- **Deviations:** (1) `.prettierignore` also lists `docs/`, `.claude/`, `CLAUDE.md`, `PROGRESS_LOG.md`: otherwise `format:check` fails on 288 markdown files and the story forbids touching `docs/**`. (2) The temp file for the negative check needed a temporary `packages/tmp/tsconfig.json` because the type-aware parser requires the file to be in a tsconfig project (removed afterwards). (3) `@eslint/js` is not installed (not in the story's dependency list), so the ESLint core recommended set is not enabled; the typescript-eslint sets are. (4) React Hooks rules are taken from `reactHooks.configs.recommended.rules` (plugin v5 has no flat preset in this setup). (5) Installed `eslint@9.39.5` is flagged deprecated by npm (10.x exists) but is within the story's `^9` range.
+- **Follow-ups for the founder:** none. Planner: S-R0-003 should add `docs/` and the root markdown files to `.prettierignore` (added under Plan issues).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

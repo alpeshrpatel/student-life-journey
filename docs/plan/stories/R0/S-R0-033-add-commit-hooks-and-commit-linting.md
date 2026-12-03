@@ -1,6 +1,6 @@
 # S-R0-033 — Add commit hooks and commit linting
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `8ca1e1d674` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -66,3 +66,32 @@ Delete `.husky/`; remove the `prepare` script.
 
 ## 11. Out of scope
 Server-side enforcement (branch protection is in `S-R0-031`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T22:04Z · **Tier / size:** 1 / XS · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `8ca1e1d674` — `build(repo): add commit hooks and commit linting (S-R0-033)`
+- **Size of change:** 7 files changed, 554 insertions(+), 2 deletions(-)
+- **What changed:**
+  - Husky 9 hooks: `pre-commit` runs `pnpm lint-staged` (`eslint --fix` and `prettier --write` on staged TypeScript; Prettier on json/md/css/yml); `commit-msg` runs commitlint; root `prepare` script is `husky`.
+  - `commitlint.config.js`: conventional config with the type and scope lists from the story and a custom `story-id` rule (subject must end with `(S-Rn-NNN)` or `(no-story)`).
+  - `renovate.json` gets `commitMessageSuffix: "(no-story)"`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `echo "feat(api): x" | pnpm commitlint` | exit 1 (story-id) |
+  | `echo "feat(api): add thing (S-R0-033)" | pnpm commitlint` | exit 0 |
+  | `echo "chore(repo): update dependencies (no-story)" | pnpm commitlint` | exit 0 |
+  | `git commit --allow-empty -m "fix: stuff"` | rejected by the hook ("husky - commit-msg script failed"), no commit created |
+  | `staged unformatted `.ts` run through `pnpm lint-staged`` | file rewritten to `export const a = { b: 1, c: 2 };` |
+  | `pnpm lint / format:check` | exit 0 after a follow-up formatting commit |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — lint-staged formatted the staged file (run directly, then unstaged and removed) · AC2 PASS — `fix: stuff` rejected by the real commit-msg hook · AC3 PASS — the `(no-story)` message passes
+- **Deviations:** Follow-up commit `deca262` (`build(repo): format commitlint config (S-R0-033)`) because Prettier flagged `commitlint.config.js`; the lint-staged globs from the story do not cover `.js` files. From this commit on every commit in this repository runs the hooks, so commits must be made with Node 24 and pnpm on `PATH` (use `mise exec -- git commit` or an activated mise).
+- **Follow-ups for the founder:** Your own commits now run the hooks: make sure `pnpm` and Node 24 are on `PATH` for git (activate mise in your shell, or a `.husky/init.sh` can be added later). Commit subjects must end with `(S-Rn-NNN)` or `(no-story)`.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

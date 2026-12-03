@@ -1,6 +1,6 @@
 # S-R1-073 — Build tasks screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b5c89ea7dd` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -74,3 +74,18 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Deleting personal tasks from the UI (API exists; UI parked until asked for); offline queueing (`S-R2-004`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:26Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b5c89ea7dd` — `feat(web): build tasks screen (S-R1-073)`
+- **Size of change:**  8 files changed, 573 insertions(+), 2 deletions(-)
+- **Notes:** `/tasks` replaces the placeholder. `useTasks` fetches every task once; the screen filters in memory (To do = OPEN, Completed = DONE, DISMISSED hidden). Header h1 + "{open} open · {done} done" + Add task (aria-expanded, focus moves into the form and back to the button on close). `AddTaskForm`: sr-only label "New task", placeholder, 3–80 chars via zod, `useCreateTask` with a per-attempt Idempotency-Key, toast "Task added", inline failure and 429 limit copy. Groups per plan phase with h2 + count; phases after the journey's focus phase start collapsed behind "Show n tasks". Rows use `useSetTaskStatus`.
+- **Tests:** `tasks-screen.test.tsx` — 8 tests (AC1–AC6, 429 message, empty states per filter). Web 268 pass; gates clean.
+- **Deviations:** (1) `isRateLimited` lives in `use-create-task.ts` because screens may not import `@slj/api-client` (depcruise `screens-use-hooks`). (2) Group headings add a screen-reader-only ", " before the count so they read "Before arrival, 2". (3) The add-form title rule is a local zod schema mirroring `CreateTaskRequestSchema`'s title with copy keys for the messages.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

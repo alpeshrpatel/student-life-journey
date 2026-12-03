@@ -1,6 +1,6 @@
 # S-R0-045 — Verify production walking skeleton
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** WAITING HUMAN · guide: ../../../human-tasks/S-R0-045.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|

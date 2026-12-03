@@ -1,6 +1,6 @@
 # S-R0-040 — Add Sentry to API and web
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `4fe523f679` · PR https://github.com/alpeshrpatel/student-life-journey/pull/11   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,29 @@ pnpm test && pnpm typecheck && pnpm lint && pnpm e2e   # expected: pass
 
 ## 11. Out of scope
 Source-map upload (optional follow-up); performance tracing; session replay (refused, ADR-0020).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-12-01T09:26Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-06-r0`
+- **Code commit:** `4fe523f679` — `feat(repo): add Sentry to API and web (S-R0-040)`
+- **Size of change:** 17 files changed, 642 insertions(+), 61 deletions(-); main areas: `apps/api/src/infra/observability/`, `apps/web/src/`
+- **What changed:**
+  - The Worker reports unhandled errors and 5xx responses with a `requestId` tag; the web app reports render and uncaught errors and shows "Something went wrong on our side." with Reload.
+  - Every data-collection category is off, breadcrumbs and tracing are off, and events are scrubbed.
+  - `health?boom=1` throws in preview only; the deploy build receives `VITE_SENTRY_DSN`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 155, api 112 passed |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise`, `pnpm e2e` | pass |
+  | local Worker as preview with a DSN pointing at a local capture server | exactly 1 event for 404 + 401 + boom: environment `preview`, release set, `requestId` tag; no cookie, token, query code, user or IP |
+  | status check removed from the error handler | the AC3 test fails as intended |
+- **Acceptance criteria:** AC1 PASS locally against the capture server; NOT RUNNABLE LOCALLY in Sentry itself (the `SENTRY_DSN` Worker secret is not set) · AC2 PASS — scrubber tests in API and web · AC3 PASS — "AC3: reports nothing for 404 and 422" and the capture run · AC4 PASS — tests and e2e run without a DSN
+- **Deviations:** (1) SDK 11.20 has no `sendDefaultPii` and collects request data by default; `dataCollection` switches every category off. (2) The scrubber also drops the URL query and the `referer` header; `maxBreadcrumbs: 0`. (3) Files outside the list: `health.ts` (the boom trigger the design notes ask for), `app/app-error.tsx`, `router.tsx` (the router catches render errors before any root boundary), `common.json`, `vite-env.d.ts`, two web tests. (4) No compatibility flag was needed.
+- **Follow-ups for the founder:** set `SENTRY_DSN` for both Workers, then run the two test errors (steps 3 and 4); preview web errors are labelled `production` because both builds use Vite's production mode; the web bundle grew to 231.84 kB gzip, over the 200 kB limit in the R1 exit criteria.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

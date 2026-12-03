@@ -1,6 +1,6 @@
 # S-R0-034 — Add Playwright smoke journey
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `9043b5fa89` · PR https://github.com/alpeshrpatel/student-life-journey/pull/11   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,27 @@ Remove the CI step and the `e2e` folder; `git revert`.
 
 ## 11. Out of scope
 Accessibility checks (`S-R1-090`); the full journey (`S-R1-089`); WebKit and offline tests (R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-12-01T09:21Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Code commit:** `9043b5fa89` — `test(web): add Playwright smoke journey (S-R0-034)`
+- **Size of change:** 9 files changed, 120 insertions(+), 3 deletions(-); main areas: `apps/web/e2e/`, CI
+- **What changed:**
+  - `pnpm e2e` builds the web app, starts the Worker with a local database and runs two browser tests at 390 px.
+  - CI installs Chromium, runs the tests after the build and uploads the report on failure.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm e2e` | 2 passed |
+  | dashboard route made to throw | journey fails at the heading assertion; 2 pass after restoring |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise`, `pnpm test` | pass |
+- **Acceptance criteria:** AC1 PASS locally — no server started by hand (a clean checkout is shown by CI) · AC2 NOT RUNNABLE LOCALLY — needs the pull request run · AC3 PASS — see above
+- **Deviations:** (1) `dev:e2e` also sets `APP_BASE_URL:http://localhost:8787`; without it the origin check rejects the browser's writes. (2) `apps/web/tsconfig.json` includes `e2e` and `playwright.config.ts` so lint can type-check them. (3) CI runs Playwright through `pnpm --filter @slj/web exec`.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

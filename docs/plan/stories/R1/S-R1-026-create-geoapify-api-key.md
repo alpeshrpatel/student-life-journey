@@ -1,6 +1,6 @@
 # S-R1-026 — Create Geoapify API key
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** WAITING HUMAN · guide: ../../../human-tasks/S-R1-026.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|

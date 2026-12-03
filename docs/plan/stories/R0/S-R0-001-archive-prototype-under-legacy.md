@@ -1,6 +1,6 @@
 # S-R0-001 — Archive prototype under legacy
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `1eadc09ea9` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -93,3 +93,30 @@ touch .DS_Store && git status --short .DS_Store ; rm .DS_Store   # expected: no 
 
 ## 11. Out of scope
 Creating the workspace (`S-R0-002`); deleting `legacy/` (`S-R1-093`); editing the specification documents (`S-R0-046`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T20:56Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `1eadc09ea9` — `refactor(repo): archive prototype under legacy (S-R0-001)`
+- **Size of change:** 104 files changed, 24 insertions(+), 3169 deletions(-); main areas: `legacy/prototype/`, `.gitignore`, `package-lock.json` (deleted)
+- **What changed:**
+  - Moved `src/`, `prisma/` and the Next.js config files (`package.json`, `next-env.d.ts`, `next.config.mjs`, `postcss.config.mjs`, `tailwind.config.ts`, `tsconfig.json`) to `legacy/prototype/` with `git mv` (99 renames, all R100, contents unchanged).
+  - Deleted the tracked `.DS_Store`, `docs/.DS_Store` and `package-lock.json`.
+  - Added `.gitignore` (exact content from the story) and `legacy/README.md`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `git ls-files src prisma next.config.mjs package-lock.json .DS_Store` | no output |
+  | `test -f legacy/prototype/src/tools/calculator/housing-calculator.ts && echo ok` | ok |
+  | `touch .DS_Store && git status --short .DS_Store` (before deleting the files from the index it showed the deletion only) | file ignored (`git check-ignore` matches `.gitignore:13`) |
+  | secret scan on staged diff | `exit=1` (clean) |
+  | `pnpm typecheck/lint/test` | not run: no workspace exists yet (S-R0-002/003) |
+- **Acceptance criteria:** AC1 PASS — `git ls-files` for root `src`, `prisma`, `next.config.mjs`, `package-lock.json` prints nothing; root contains only `docs`, `legacy`, `.claude` and the two untracked founder files · AC2 PASS — `git diff --cached -M` reports `R100` for the calculator file at its new path · AC3 PASS — a freshly created `.DS_Store` is ignored (`git check-ignore -v` shows `.gitignore:13`)
+- **Deviations:** (1) Worked on the batch branch `exec/batch-01-r0` instead of the story's `refactor/S-R0-001-archive-prototype` (the executor prompt wins on process). (2) Batch base is `Architecture` (the branch checked out at start; `main` does not yet contain the plan). (3) `docs/TechnicalArchitecture.docx` was already absent from the index, so nothing to stage for it. (4) Start-of-run check found two untracked founder files (`CLAUDE.md`, `PROGRESS_LOG.md`); the run continued because the founder's ARGS ask for `PROGRESS_LOG.md` to be maintained; they were never staged in story commits.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

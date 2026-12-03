@@ -1,6 +1,6 @@
 # S-R2-057 — Build landing page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `acbfb0d9ca` · PR https://github.com/alpeshrpatel/student-life-journey/pull/13   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,25 @@ pnpm typecheck && pnpm lint                                     # expected: exit
 
 ## 11. Out of scope
 Waitlist form (`S-R2-058`); store badges (`S-R3-016`); city guides (`S-R3-009`); translations of the site (PL-21).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+**Entry 1 — first pass**
+
+- **Result:** DONE* · **Commit:** `acbfb0d9ca`
+- **Evidence:** AC1, AC2, AC5, AC6 PASS (`test/landing.test.mjs`, `test/build.test.mjs`); AC3 and AC4 PASS (8 browser tests: 360, 390, 768 and 1280 px, axe, stage size, headers). AC2 is checked on the content: the section is switched off.
+- **Open:** opening animation (separate work); journey and real cost stay off until those screens ship; not published (`DEPLOY_SITE` unset).
+- **Local check note:** `pnpm e2e` for the app failed on this machine because a developer server was already on port 8787 and was reused; no app source changed, CI is the check. One API test timed out once under full parallel load and passed on rerun.
+
+**Entry 2 — Landing page motion (follow-up, PR #15)**
+
+- At the founder's request: all six scenes shown; journey and real cost labelled "Coming soon"; scroll-linked CSS motion; header stays on screen; checks start at 320 px. PR #13 is merged.
+- Second pass: a traveller on the route, sections opening out and fanning in, headings uncovering.
+- **Live:** the page was published after PR #13 (`DEPLOY_SITE` `true`). Headers and the 404 page checked on the live address, which meets S-R2-056 AC2 apart from the preview-only header; AC3 still needs the domain.
+- **Found and fixed:** the destination marker did not finish on tall screens; the pale track covered the arriving route in the last scene. Both now have browser tests.
+- **Not verified:** Safari and Firefox.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

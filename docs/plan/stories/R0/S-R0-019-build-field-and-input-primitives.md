@@ -1,6 +1,6 @@
 # S-R0-019 — Build Field and Input primitives
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `abc7775bd3` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -86,3 +86,28 @@ pnpm --filter @slj/web test && pnpm lint && pnpm typecheck   # expected: pass
 
 ## 11. Out of scope
 Select, textarea, segmented control, chips (R1).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:53Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `abc7775bd3` — `feat(web): build Field and Input primitives (S-R0-019)`
+- **Size of change:** 4 files changed, 212 insertions(+)
+- **What changed:**
+  - `ui/field.tsx`: `Field` (label, hint, error with `role="alert"` and an icon, required marker as a visually hidden word) and `fieldDescribedBy`.
+  - `ui/input.tsx`: 44 px `Input` with surface fill, control border, accent focus border, `invalid` state, non-interactive `prefix` (logical `ps-8` padding, `aria-hidden`) and hidden number spinners.
+  - Tests for both (13 new).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 84 passed |
+  | `pnpm typecheck / lint / format:check / build` | exit 0 (jsx-a11y satisfied, no disables) |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — `getByLabelText("Moving to")` finds the input · AC2 PASS — alert contains the text and `aria-describedby` contains its id · AC3 PASS — no `aria-describedby` and no alert without hint or error · AC4 PASS — `$` rendered, input value is `1200`
+- **Deviations:** The `required` word is a module constant (`REQUIRED_WORD`) so `react/jsx-no-literals` passes without a disable; it moves to i18n in S-R0-020. Number-spinner hiding uses Tailwind arbitrary variants in the component because `styles/**` must not be touched. `fieldDescribedBy` options accept `undefined` explicitly (needed with `exactOptionalPropertyTypes`).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

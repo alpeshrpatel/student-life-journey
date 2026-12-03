@@ -1,6 +1,6 @@
 # S-R0-023 — Build sign-in screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `55742ee05a` · PR https://github.com/alpeshrpatel/student-life-journey/pull/9   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -67,3 +67,39 @@ pnpm --filter @slj/web test && pnpm lint && pnpm typecheck   # expected: pass
 
 ## 11. Out of scope
 Apple and magic-link buttons (R2); legal pages (`S-R1-082`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+**Entry 1 — first pass**
+
+- **Result:** DONE*
+- **When:** 2026-12-01T08:50Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-04-r0`
+- **Code commit:** `55742ee05a` — `feat(web): build sign-in screen (S-R0-023)`
+- **Size of change:** 6 files changed, 229 insertions(+), 6 deletions(-); main areas: `apps/web/src/screens/signin/`
+- **What changed:**
+  - `/signin` shows the real screen: brand, promise, "Continue with Google", legal line.
+  - Opening, error (rejected call, resolved error, `?error=`), offline and sign-ups-closed states.
+  - New `auth` locale namespace.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 139, api 103 passed |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise` | pass |
+  | rejection handling removed, then offline `disabled` removed | AC3 test, then AC4 test, fail as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: starts Google sign-in once with callback /" · AC2 PASS — "AC2: while pending…" · AC3 PASS — "AC3: a rejected call…" · AC4 PASS — "AC4: offline…" · Step 3 (real Google sign-in) NOT RUNNABLE LOCALLY by the agent — needs the founder's Google account
+- **Deviations:** (1) `signIn.social` also passes `errorCallbackURL: "/signin"`: Better Auth otherwise sends a failed callback to `/api/auth/error`, so the `?error=` banner could never show. (2) A call that resolves with `error` (the client's default instead of rejecting) shows the same banner. (3) `app/route-guards.test.tsx` (not in the file list) expected the placeholder heading "Sign in"; it now expects the screen's title. (4) The online/offline subscription is repeated from the onboarding screen because no shared hook is in the file list.
+- **Follow-ups for the founder:** sign in once with Google at http://localhost:5173/signin. Pressing Back on Google's page may restore the button as "Opening Google…" from the browser cache; reload fixes it (not covered by the story).
+
+**Entry 2 — follow-up: standard Google button**
+
+- **Result:** DONE (closes the `DONE*` above)
+- **Code commit:** `f42e23f074` — `feat(web): use the standard Google sign-in button (S-R0-023)`
+- **What changed:** at the founder's request during the run, the button follows Google's light style: white, thin grey border, four-colour "G" (`apps/web/public/google-g.svg`), centred label; four `google-*` colour tokens.
+- **Verification:** lint, typecheck, format, depcruise, build pass; web 151 tests passed; checked in Chrome.
+- **Step 3 evidence:** after the founder signed in, the app showed onboarding, and the local database held one `google` account with a live session.
+- **Deviations:** the story and design spec call for the primary (teal, flush-left) button; the founder's request replaces that. The label keeps the app font, not Google's Roboto.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

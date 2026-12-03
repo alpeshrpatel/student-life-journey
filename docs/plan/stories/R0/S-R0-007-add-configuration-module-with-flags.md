@@ -1,6 +1,6 @@
 # S-R0-007 — Add configuration module with flags
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `262da8479b` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -100,3 +100,29 @@ pnpm --filter @slj/api test && pnpm typecheck && pnpm lint   # expected: pass
 
 ## 11. Out of scope
 Percentage rollouts (`S-R3-017`); using the flags in features; secrets for later releases (each story adds its own to `env.ts`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:39Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `262da8479b` — `feat(api): add configuration module with flags (S-R0-007)`
+- **Size of change:** 8 files changed, 325 insertions(+)
+- **What changed:**
+  - `apps/api/src/config/flags.ts`: `FLAG_DEFAULTS`, `parseFlags` (strict keys, defaults for missing).
+  - `apps/api/src/config/env.ts`: `parseEnv` with the preview/production rules (secret length, Google credentials required, no `TEST_SUPPORT_TOKEN`) and the dev fallback secret.
+  - `GET /api/v1/config` route and `ConfigResponseSchema` in `@slj/contracts`; `apps/api/.dev.vars.example` listing every secret from ADR-0024.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, api 14 passed |
+  | `pnpm typecheck / lint / format:check` | exit 0 |
+  | `mise run dev + curl localhost:8787/api/v1/config` | seven flags with defaults, minClientVersion 0.0.0, legal 2026-11-beta |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — config route test + curl · AC2 PASS — `parseFlags` override test · AC3 PASS — production short secret and `TEST_SUPPORT_TOKEN` tests (error names the variable) · AC4 PASS — unknown flag key throws
+- **Deviations:** `.dev.vars.example` lists every secret-kind name from ADR-0024 (not the plain vars), grouped with the story that first needs it. The route passes `{ ...c.env }` to `parseEnv` so the generated `Env` interface fits `Record<string, unknown>`.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

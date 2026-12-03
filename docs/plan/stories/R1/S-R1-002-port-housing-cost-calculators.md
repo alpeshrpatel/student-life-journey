@@ -1,6 +1,6 @@
 # S-R1-002 — Port housing cost calculators
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `8d59844b11` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -88,3 +88,21 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Verdict and flags (`S-R1-003`); risk checklist (`S-R1-004`); any UI.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:10Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `8d59844b11` — `refactor(domain): port housing cost calculators (S-R1-002)`
+- **Size of change:**  5 files changed, 160 insertions(+)
+- **What changed:**
+  - `packages/domain/src/housing/`: `HousingInputsSchema` (integer minor units), `monthlyCost` and `moveInCost` ported from the legacy calculator to integer maths.
+- **Verification:** `pnpm --filter @slj/domain test` pass (6 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "sums monthly fields in order" · AC2 PASS — "sums move-in with first month rent" · AC3 PASS — "schema rejects fractions and negatives"
+- **Deviations:** none. The legacy "deposit assumed at one month of rent" default is not ported (not in the story).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

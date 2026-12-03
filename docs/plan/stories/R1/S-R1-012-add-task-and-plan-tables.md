@@ -1,6 +1,6 @@
 # S-R1-012 — Add task and plan tables
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `6ea512ede2` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -94,3 +94,19 @@ Before deploy: `git revert` and delete the local D1 state (`rm -rf apps/api/.wra
 
 ## 11. Out of scope
 Services and routes (`S-R1-017` to `S-R1-019`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:45Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `6ea512ede2` — `feat(api): add task and plan tables (S-R1-012)`
+- **Size of change:**  14 files changed, 1394 insertions(+), 15 deletions(-)
+- **Notes:** Schema copied from 06 §2; migration `0002_task_and_plan.sql` generated, with CHECK constraints added by hand for trigger, priority, phase, category, status, source and `day_index BETWEEN 1 AND 7`. `TaskRepository` (inserts chunked 5 rows per statement, ownership in every WHERE, `deleteUserTask` limited to source USER) and `PlanRepository` (`pruneOld` via a max-version subquery) wired into the container; `aTask`/`aPlan` builders added.
+- **Tests:** `apps/api/test/task-repository.test.ts` — 11 tests: AC1 (60 tasks, 12 statements, 1 DB call), AC2, AC3, AC4, AC5, null templateKeys allowed, listByUser filter/order, update and dismissMany, day_index CHECK, PlanRepository latest and pruneOld. API suite 19 files pass; typecheck, lint, depcruise, format clean.
+- **Deviation:** the story's port sketch (and 06 §6) has `modules/planning/ports.ts` import `UnitOfWork` from `infra/db`, which the `modules-are-pure` depcruise rule forbids. The Drizzle-free port (`size`, `commit`, plus `changesOf`) now lives in `apps/api/src/shared/unit-of-work.ts`; `infra/db/unit-of-work.ts` re-exports it and adds `DbUnitOfWork` (with `add`) and `asDbUnitOfWork`, which repositories use to reach the batch.
+- **Plan issue:** 06 §6 sketch places the UnitOfWork port in infra; suggest moving it to `shared/` in the doc.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

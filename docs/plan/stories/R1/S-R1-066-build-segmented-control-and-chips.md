@@ -1,6 +1,6 @@
 # S-R1-066 — Build segmented control and chips
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `ecb820bb74` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,22 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Using the controls in screens.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:17Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ecb820bb74` — `feat(web): build segmented control and chips (S-R1-066)`
+- **Size of change:**  4 files changed, 322 insertions(+)
+- **What changed:**
+  - `ui/segmented-control.tsx`: radio variant (radiogroup, roving tab stop, arrow keys) and tabs variant (tablist, Home/End, `aria-controls`); equal columns, 44 px, selected bar in accent.
+  - `ui/chip.tsx`: `Chip` (checkbox or radio role, 44 px, 2 px corners) and `ChipGroup`.
+- **Verification:** `vitest run src/ui` 41 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS · AC5 PASS (source scans in both test files)
+- **Deviations:** callbacks are declared as properties (`onChange: (value: T) => void`, `onToggle: () => void`) instead of method signatures, because the `@typescript-eslint/unbound-method` lint rule rejects method signatures; the call shape is the same.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

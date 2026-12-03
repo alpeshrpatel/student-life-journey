@@ -1,6 +1,6 @@
 # S-R1-003 — Add affordability verdict rules
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `ba385ae467` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,21 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Risk checklist and warning text (`S-R1-004`); explanation text (`S-R1-053`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:11Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `ba385ae467` — `feat(domain): add affordability verdict rules (S-R1-003)`
+- **Size of change:**  4 files changed, 199 insertions(+)
+- **What changed:**
+  - `assessAffordability`: verdict COMPATIBLE / TIGHT (≤110%) / OVER / UNKNOWN from the housing budget only, `budgetUsedPct`, `overByMinor` and the five cost flags in table order.
+- **Verification:** `pnpm --filter @slj/domain test` pass (10 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "COMPATIBLE at exactly the budget" · AC2 PASS — "TIGHT at exactly 110%…" · AC3 PASS — "UNKNOWN without a housing budget" · AC4 PASS — "never falls back to the monthly budget"
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

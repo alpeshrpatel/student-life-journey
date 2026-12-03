@@ -1,6 +1,6 @@
 # S-R0-017 — Add Tide design tokens
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `131b4eac71` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -68,3 +68,31 @@ grep -c -- "--color-red-500" apps/web/dist/assets/*.css                  # expec
 
 ## 11. Out of scope
 Components (`S-R0-018`, `S-R0-019`); the theme switcher (`S-R2-013`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:51Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `131b4eac71` — `feat(web): add Tide design tokens (S-R0-017)`
+- **Size of change:** 9 files changed, 210 insertions(+), 2 deletions(-)
+- **What changed:**
+  - `apps/web/src/styles/tokens.css` and `app.css` copied exactly from `07_UX_DESIGN_SYSTEM.md` §5 (Tide semantic colours, type scale, radii, shadows, dark overrides); Tailwind defaults for colour, radius and shadow are removed.
+  - `main.tsx` imports `@fontsource-variable/archivo` (self-hosted) and `app.css`; the placeholder screen uses `bg-ground text-ink`, `text-screen font-extrabold` and a 2 px `border-rule`.
+  - ESLint rule that rejects hex colour literals in `apps/web/src/**/*.{ts,tsx}` (string literals and template parts); test files are exempt.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, web 47, api 48 passed |
+  | `pnpm typecheck / lint / format:check / build` | exit 0 |
+  | `built CSS search` | `--color-ground`, `--color-accent`, `data-theme="dark"` present; `--color-red-500` count 0; `fonts.googleapis` count 0 |
+  | `temporary `.tsx` with `"#ff0000"` and a template `#abc`` | lint exit 1, two `Use a design token utility instead of a hex colour` errors (file removed) |
+  | `Chrome on `pnpm --filter @slj/web dev`` | html background `rgb(242, 245, 244)`, font family starts with "Archivo Variable", font loaded, h1 30px / 800 |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — built CSS check above · AC2 PASS — computed style read in a real browser · AC3 PASS — hex literal fails `pnpm lint`
+- **Deviations:** (1) `tokens.css` and `app.css` are listed in `.prettierignore` so they stay byte-for-byte as pasted. (2) `tokens.test.ts` runs in the node environment (`// @vitest-environment node`) and reads the file with `fs`, because under jsdom `import.meta.url` is not a `file:` URL and `?raw` imports return an empty string. (3) The hex rule block is placed before the test-file block, which turns it off for tests (the token test legitimately contains hex strings).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log
