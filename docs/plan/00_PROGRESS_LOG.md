@@ -18,7 +18,7 @@
 | Item | State |
 |---|---|
 | Checkpoint written | 2026-11-15 |
-| Story files on disk | R0 47/47 · R1 95/95 · R2 62/62 · R3 32/40 · R4 0/9 (236 of 253) |
+| Story files on disk | R0 47/47 · R1 95/95 · R2 72/72 · R3 32/40 · R4 0/9 (246 of 263) |
 | Last story written | `stories/R3/S-R3-032-translate-app-to-simplified-chinese.md` |
 | **Next story to write** | **S-R3-033** (then manifest order: R3 → R4) |
 | After the stories | `12_BACKLOG_INDEX.md` → Section 9 checklist → `99_FINAL_REPORT.md` → `docs/BOARD.md` → final chat message |
@@ -286,7 +286,7 @@ Availability is not a hold. Social handles were not checked.
 
 ## 4. Planned story manifest
 
-Counts: R0 47 · R1 95 · R2 62 · R3 40 · R4 9 · total 253. Sizes: XS under 30 min, S up to 2 h, M up to half a day. `12_BACKLOG_INDEX.md` supersedes this section once generated.
+Counts: R0 47 · R1 95 · R2 72 · R3 40 · R4 9 · total 263. Sizes: XS under 30 min, S up to 2 h, M up to half a day. `12_BACKLOG_INDEX.md` supersedes this section once generated.
 
 ### R0 — Walking skeleton
 
@@ -506,6 +506,16 @@ Counts: R0 47 · R1 95 · R2 62 · R3 40 · R4 9 · total 253. Sizes: XS under 3
 | S-R2-060 | Add account linking in settings | Identity | feature | S | 2 | 032, 047 |
 | S-R2-061 | Set up beta programme | Human Chores | chore | S | HUMAN | 057, 059 |
 | S-R2-062 | Run release readiness review | Human Chores | chore | S | HUMAN | 008, 014, 020, 027, 054, 055, 061 |
+| S-R2-063 | Allow first-party scripts on the Resources page only | Growth | infra | S | 2 | 056 |
+| S-R2-064 | Decide how to source and show other companies' logos | Growth | chore | S | HUMAN | 056 |
+| S-R2-065 | Add logo tiles to every site on the Resources page | Growth | feature | M | 2 | 064 |
+| S-R2-066 | Redesign the Resources page layout | Growth | feature | M | 2 | 057, 065 |
+| S-R2-067 | Add search and group filter to the Resources page | Growth | feature | M | 2 | 063, 066 |
+| S-R2-068 | Let visitors save sites to a shortlist on their device | Growth | feature | M | 2 | 063, 066 |
+| S-R2-069 | Add a "What do you need?" picker to the Resources page | Growth | feature | S | 2 | 063, 066 |
+| S-R2-070 | Add motion and polish to the Resources page | Growth | feature | S | 2 | 066, 067, 068 |
+| S-R2-071 | Check the Resources links automatically every week | Growth | infra | S | 2 | 056 |
+| S-R2-072 | Add a quality gate for the Resources page | Growth | chore | S | 2 | 065, 066, 067, 068, 069, 070 |
 
 ### R3 — Launch and learn
 
@@ -791,6 +801,16 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-060 | Add account linking in settings | 2 | S | S-R2-032, S-R2-047 | TODO | — | — |
 | S-R2-061 | Set up beta programme | HUMAN | S | S-R2-057, S-R2-058, S-R2-059 | TODO | — | — |
 | S-R2-062 | Run release readiness review | HUMAN | S | S-R2-008, S-R2-014, S-R2-020, S-R2-027, S-R2-039, S-R2-054, S-R2-055, S-R2-060, S-R2-061 | TODO | — | — |
+| S-R2-063 | Allow first-party scripts on the Resources page only | 2 | S | S-R2-056 | TODO | — | — |
+| S-R2-064 | Decide how to source and show other companies' logos | HUMAN | S | S-R2-056 | TODO | — | — |
+| S-R2-065 | Add logo tiles to every site on the Resources page | 2 | M | S-R2-064 | TODO | — | — |
+| S-R2-066 | Redesign the Resources page layout | 2 | M | S-R2-057, S-R2-065 | TODO | — | — |
+| S-R2-067 | Add search and group filter to the Resources page | 2 | M | S-R2-063, S-R2-066 | TODO | — | — |
+| S-R2-068 | Let visitors save sites to a shortlist on their device | 2 | M | S-R2-063, S-R2-066 | TODO | — | — |
+| S-R2-069 | Add a "What do you need?" picker to the Resources page | 2 | S | S-R2-063, S-R2-066 | TODO | — | — |
+| S-R2-070 | Add motion and polish to the Resources page | 2 | S | S-R2-066, S-R2-067, S-R2-068 | TODO | — | — |
+| S-R2-071 | Check the Resources links automatically every week | 2 | S | S-R2-056 | TODO | — | — |
+| S-R2-072 | Add a quality gate for the Resources page | 2 | S | S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070 | TODO | — | — |
 | S-R3-001 | Write store listing copy | 2 | S | S-R2-062 | TODO | — | — |
 | S-R3-002 | Produce store screenshots | 2 | S | S-R3-001 | TODO | — | — |
 | S-R3-003 | Complete store privacy declarations | HUMAN | S | S-R2-024 | TODO | — | — |

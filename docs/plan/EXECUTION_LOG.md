@@ -162,6 +162,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R2-055 | Ship iOS TestFlight build | human task · waiting on S-R2-040, S-R2-047, S-R2-049 | [S-R2-055.md](../human-tasks/S-R2-055.md) |
 | S-R2-061 | Set up beta programme | human task · waiting on S-R2-058, S-R2-059 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
 | S-R2-062 | Run release readiness review | human task · waiting on S-R2-008, S-R2-014, S-R2-020 | [S-R2-062.md](../human-tasks/S-R2-062.md) |
+| S-R2-064 | Decide how to source and show other companies' logos | human task · ready | [S-R2-064.md](../human-tasks/S-R2-064.md) |
 | S-R3-003 | Complete store privacy declarations | human task · waiting on S-R2-024 | [S-R3-003.md](../human-tasks/S-R3-003.md) |
 | S-R3-005 | Run Play closed test | human task · waiting on S-R2-054 | [S-R3-005.md](../human-tasks/S-R3-005.md) |
 | S-R3-006 | Submit iOS app for review | human task · waiting on S-R2-055, S-R3-001, S-R3-002 | [S-R3-006.md](../human-tasks/S-R3-006.md) |

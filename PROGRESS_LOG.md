@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
 | R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
-| R2 | 49 | 2 | 0 | 0 | 0 | 0 | 47 | 13 of 13 |
+| R2 | 58 | 2 | 0 | 0 | 0 | 0 | 56 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
@@ -66,6 +66,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | soon | S-R2-028 — Buy domain and move DNS | 1 to 2 hours | holds back 40 stories downstream | [guide](docs/human-tasks/S-R2-028.md) |
 | soon | S-R2-040 — Enrol in Apple Developer Program | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-040.md) |
 | soon | S-R2-041 — Register Google Play developer account | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-041.md) |
+| soon | S-R2-064 — Decide how to source and show other companies' logos | 1 to 2 hours | holds back 7 stories downstream | [guide](docs/human-tasks/S-R2-064.md) |
 | soon | S-R0-045 — Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [guide](docs/human-tasks/S-R0-045.md) |
 | soon | chore-protect-main-branch — Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [guide](docs/human-tasks/chore-protect-main-branch.md) |
 | soon | chore-set-sentry-dsn — Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [guide](docs/human-tasks/chore-set-sentry-dsn.md) |
@@ -115,6 +116,12 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
 - [ ] When Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
 
+### Resources page (founder: build now, with the current release; decided 2026-12-03)
+- Stories S-R2-063 to S-R2-072 keep their R2 IDs and are built early, as the landing page was
+- Founder decisions: logos are each site's own icon, fetched once and committed (permission risk accepted; S-R2-064); first regions are Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas and Seattle
+- [ ] Give a contact address for brands that want their icon removed (S-R2-064 AC2)
+- [ ] Not covered by any story yet: ratings and comments
+
 ### Security and housekeeping (human chores, each has a guide)
 - [ ] [Roll the Cloudflare API token](docs/human-tasks/chore-roll-cloudflare-token.md)
 - [ ] [Protect `main`](docs/human-tasks/chore-protect-main-branch.md)
@@ -160,6 +167,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Resources page stories (S-R2-063 to S-R2-072) pulled into current work; founder chose fetched site icons and eight US student cities
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views
 - 2026-12-01 — Public Resources page on the landing site (PR #26, no story): `/resources` lists 55 sites in 10 groups with jump links, no sign-in; header and footer links; the app is unchanged
 - 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys. PR #21 (S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in
