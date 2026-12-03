@@ -1,6 +1,6 @@
 # S-R2-071 — Check the Resources links automatically every week
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · pr pending* · commit `e6502f8469`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -71,3 +71,47 @@ Delete the workflow file.
 
 ## 11. Out of scope
 Showing "last checked" on the page; replacing a broken link (a person does that).
+
+## 12. Execution record
+
+- **Result:** DONE*
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6502f8469` — `chore(site): check Resources links weekly (S-R2-071)` · pending
+
+### What changed
+- A weekly workflow checks every link and keeps one GitHub issue
+
+### Where to look
+- `.github/workflows/resource-links.yml`, `apps/site/scripts/check-links.mjs`
+
+### Decisions and why
+- 406 counts as unknown too: Uber answers automated requests with it.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `link-status.test.mjs` |
+| AC2 | PASS | local run on 2026-12-03: 77 links; 12 unknown (403, 429), Uber 406, none missing |
+| AC3 | NOT RUNNABLE LOCALLY | needs the workflow on GitHub |
+| AC4 | PASS | `link-status.test.mjs`; the script exits 0 for unknown only |
+| AC5 | PASS | `link-status.test.mjs` workflow check |
+
+### Deviations from the story
+406 added to the unknown list. City transit links are checked as well.
+
+### Follow-ups for the founder
+After merge, run the workflow once by hand (Actions, Resource links).
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE* (commit e6502f8469)

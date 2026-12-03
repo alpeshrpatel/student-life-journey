@@ -1,6 +1,6 @@
 # S-R2-070 — Add motion and polish to the Resources page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · pr pending* · commit `84cab1e7a4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,3 +75,47 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 A new opening animation (that is `apps/site/ANIMATION.md`); motion in the app.
+
+## 12. Execution record
+
+- **Result:** DONE*
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `84cab1e7a4` — `feat(site): add motion to the Resources page (S-R2-070)` · pending
+
+### What changed
+- City wall deals in on load, photos zoom, cards settle in on scroll, rules draw under group names, view transitions on filter and city changes
+
+### Where to look
+- `apps/site/src/styles/resources-motion.css`
+
+### Decisions and why
+- CSS only apart from the view transition call.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | e2e reduced motion |
+| AC2 | PASS | `resources-budget.test.mjs` motion test |
+| AC3 | PASS | same test |
+| AC4 | PASS | e2e layout shift under 0.01 at 1280 px |
+| AC5 | PASS | existing build test |
+
+### Deviations from the story
+(1) No jump-bar scroll-spy and no `@starting-style`. (2) Layout shift measured at 1280 px only.
+
+### Follow-ups for the founder
+Check the motion in Safari.
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE* (commit 84cab1e7a4)

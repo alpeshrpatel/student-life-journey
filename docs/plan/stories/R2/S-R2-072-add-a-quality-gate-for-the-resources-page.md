@@ -1,6 +1,6 @@
 # S-R2-072 — Add a quality gate for the Resources page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `38678e1389`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,3 +79,48 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Lighthouse scoring in CI; real-user monitoring (no analytics on the site).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `38678e1389` — `test(site): add Resources quality gate (S-R2-072)` · pending
+
+### What changed
+- Size, accessibility, keyboard, storage and motion checks for the page
+
+### Where to look
+- `apps/site/test/resources-budget.test.mjs`, `apps/site/e2e/resources.spec.ts`
+
+### Decisions and why
+- The page budget is 120 KB, raised from 90 KB by the founder on 2026-12-03 (about 19 KB compressed). City photos are capped at 160 KB each.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | budget test |
+| AC2 | PASS | e2e size loop |
+| AC3 | PASS | e2e axe, and again with the page script blocked |
+| AC4 | PASS | e2e keyboard only |
+| AC5 | PASS | e2e size loop: own host only, no console errors |
+| AC6 | PASS | e2e reduced motion |
+
+### Deviations from the story
+Budget raised to 120 KB. axe cannot run with JavaScript off, so the page script is blocked instead. The keyboard run focuses the shortlist heading directly.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE (commit 38678e1389)

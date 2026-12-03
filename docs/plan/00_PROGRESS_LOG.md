@@ -801,16 +801,16 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-060 | Add account linking in settings | 2 | S | S-R2-032, S-R2-047 | TODO | — | — |
 | S-R2-061 | Set up beta programme | HUMAN | S | S-R2-057, S-R2-058, S-R2-059 | TODO | — | — |
 | S-R2-062 | Run release readiness review | HUMAN | S | S-R2-008, S-R2-014, S-R2-020, S-R2-027, S-R2-039, S-R2-054, S-R2-055, S-R2-060, S-R2-061 | TODO | — | — |
-| S-R2-063 | Allow first-party scripts on the Resources page only | 2 | S | S-R2-056 | TODO | — | — |
-| S-R2-064 | Decide how to source and show other companies' logos | HUMAN | S | S-R2-056 | TODO | — | — |
-| S-R2-065 | Add logo tiles to every site on the Resources page | 2 | M | S-R2-064 | TODO | — | — |
-| S-R2-066 | Redesign the Resources page layout | 2 | M | S-R2-057, S-R2-065 | TODO | — | — |
-| S-R2-067 | Add search and group filter to the Resources page | 2 | M | S-R2-063, S-R2-066 | TODO | — | — |
-| S-R2-068 | Let visitors save sites to a shortlist on their device | 2 | M | S-R2-063, S-R2-066 | TODO | — | — |
-| S-R2-069 | Add a "What do you need?" picker to the Resources page | 2 | S | S-R2-063, S-R2-066 | TODO | — | — |
-| S-R2-070 | Add motion and polish to the Resources page | 2 | S | S-R2-066, S-R2-067, S-R2-068 | TODO | — | — |
-| S-R2-071 | Check the Resources links automatically every week | 2 | S | S-R2-056 | TODO | — | — |
-| S-R2-072 | Add a quality gate for the Resources page | 2 | S | S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070 | TODO | — | — |
+| S-R2-063 | Allow first-party scripts on the Resources page only | 2 | S | S-R2-056 | DONE | 8105343025 | — |
+| S-R2-064 | Decide how to source and show other companies' logos | HUMAN | S | S-R2-056 | WAITING HUMAN | — | — |
+| S-R2-065 | Add logo tiles to every site on the Resources page | 2 | M | S-R2-064 | DONE* | e6fc054d9a | — |
+| S-R2-066 | Redesign the Resources page layout | 2 | M | S-R2-057, S-R2-065 | DONE* | 302125f96d | — |
+| S-R2-067 | Add search and group filter to the Resources page | 2 | M | S-R2-063, S-R2-066 | DONE | 8d14e5377f | — |
+| S-R2-068 | Let visitors save sites to a shortlist on their device | 2 | M | S-R2-063, S-R2-066 | DONE | b019725c17 | — |
+| S-R2-069 | Add a "What do you need?" picker to the Resources page | 2 | S | S-R2-063, S-R2-066 | DONE | 734d93c5eb | — |
+| S-R2-070 | Add motion and polish to the Resources page | 2 | S | S-R2-066, S-R2-067, S-R2-068 | DONE* | 84cab1e7a4 | — |
+| S-R2-071 | Check the Resources links automatically every week | 2 | S | S-R2-056 | DONE* | e6502f8469 | — |
+| S-R2-072 | Add a quality gate for the Resources page | 2 | S | S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070 | DONE | 38678e1389 | — |
 | S-R3-001 | Write store listing copy | 2 | S | S-R2-062 | TODO | — | — |
 | S-R3-002 | Produce store screenshots | 2 | S | S-R3-001 | TODO | — | — |
 | S-R3-003 | Complete store privacy declarations | HUMAN | S | S-R2-024 | TODO | — | — |

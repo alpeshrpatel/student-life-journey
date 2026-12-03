@@ -13,13 +13,13 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
+| S-R2-064 | Decide how to source and show other companies' logos | 10 minutes | closing S-R2-064 and S-R2-065 | [S-R2-064.md](S-R2-064.md) |
 | chore-roll-cloudflare-token | Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [chore-roll-cloudflare-token.md](chore-roll-cloudflare-token.md) |
 | S-R1-026 | Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [S-R1-026.md](S-R1-026.md) |
 | S-R1-083 | Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [S-R1-083.md](S-R1-083.md) |
 | S-R2-028 | Buy domain and move DNS | 1 to 2 hours | 40 stories | [S-R2-028.md](S-R2-028.md) |
 | S-R2-040 | Enrol in Apple Developer Program | 1 to 2 hours | 31 stories | [S-R2-040.md](S-R2-040.md) |
 | S-R2-041 | Register Google Play developer account | 1 to 2 hours | 31 stories | [S-R2-041.md](S-R2-041.md) |
-| S-R2-064 | Decide how to source and show other companies' logos | 1 to 2 hours | 7 stories | [S-R2-064.md](S-R2-064.md) |
 | S-R0-045 | Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [S-R0-045.md](S-R0-045.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [chore-protect-main-branch.md](chore-protect-main-branch.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [chore-set-sentry-dsn.md](chore-set-sentry-dsn.md) |

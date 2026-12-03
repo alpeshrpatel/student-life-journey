@@ -127,6 +127,20 @@
 | S-R1-015 | [Add cron outbox dispatcher](stories/R1/S-R1-015-add-cron-outbox-dispatcher.md) | done* | `c7c962dc97` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | 2026-12-01 |
 | S-R1-021 | [Add relocation settings endpoint](stories/R1/S-R1-021-add-relocation-settings-endpoint.md) | done | `adf18763b4` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | 2026-12-01 |
 
+## Batch 10 — R2 — branch `feat/resources-experience` — base `main` — PR: pending
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R2-063 | [Allow first-party scripts on the Resources page only](stories/R2/S-R2-063-allow-first-party-scripts-on-the-resources-page-only.md) | pr pending | `8105343025` | — | 2026-12-03 |
+| S-R2-065 | [Add logo tiles to every site on the Resources page](stories/R2/S-R2-065-add-logo-tiles-to-every-site-on-the-resources-page.md) | pr pending* | `e6fc054d9a` | — | 2026-12-03 |
+| S-R2-066 | [Redesign the Resources page layout](stories/R2/S-R2-066-redesign-the-resources-page-layout.md) | pr pending* | `302125f96d` | — | 2026-12-03 |
+| S-R2-067 | [Add search and group filter to the Resources page](stories/R2/S-R2-067-add-search-and-group-filter-to-the-resources-page.md) | pr pending | `8d14e5377f` | — | 2026-12-03 |
+| S-R2-068 | [Let visitors save sites to a shortlist on their device](stories/R2/S-R2-068-let-visitors-save-sites-to-a-shortlist-on-their-device.md) | pr pending | `b019725c17` | — | 2026-12-03 |
+| S-R2-069 | [Add a "What do you need?" picker to the Resources page](stories/R2/S-R2-069-add-a-what-do-you-need-picker-to-the-resources-page.md) | pr pending | `734d93c5eb` | — | 2026-12-03 |
+| S-R2-070 | [Add motion and polish to the Resources page](stories/R2/S-R2-070-add-motion-and-polish-to-the-resources-page.md) | pr pending* | `84cab1e7a4` | — | 2026-12-03 |
+| S-R2-071 | [Check the Resources links automatically every week](stories/R2/S-R2-071-check-the-resources-links-automatically-every-week.md) | pr pending* | `e6502f8469` | — | 2026-12-03 |
+| S-R2-072 | [Add a quality gate for the Resources page](stories/R2/S-R2-072-add-a-quality-gate-for-the-resources-page.md) | pr pending | `38678e1389` | — | 2026-12-03 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |

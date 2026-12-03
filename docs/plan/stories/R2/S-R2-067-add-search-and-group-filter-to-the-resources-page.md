@@ -1,6 +1,6 @@
 # S-R2-067 — Add search and group filter to the Resources page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `8d14e5377f`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -78,3 +78,49 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Saving sites (`S-R2-068`); ranking by rating (needs ratings, a separate story); fuzzy matching.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8d14e5377f` — `feat(site): add search and group filter to Resources (S-R2-067)` · pending
+
+### What changed
+- Search and group chips; the view is kept in the address
+
+### Where to look
+- `apps/site/src/scripts/resources-filter.ts`, `filter-core.ts`
+
+### Decisions and why
+- Search text is read from the cards instead of being repeated in the HTML, to save space.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | e2e search test ("5 sites") |
+| AC2 | PASS | e2e search and keyboard tests |
+| AC3 | PASS | e2e `?q=kayak` |
+| AC4 | PASS | e2e scripts off |
+| AC5 | PASS | e2e: no request but lazy pictures, no cookie or storage |
+| AC6 | PASS | e2e arrow keys and keyboard-only run |
+| AC7 | PASS | all four scripts together are about 5 KB |
+
+### Deviations from the story
+The script is bundled with the other page scripts. Lazy pictures may load while filtering; that is not a search request.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE (commit 8d14e5377f)

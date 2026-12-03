@@ -1,6 +1,6 @@
 # S-R2-068 — Let visitors save sites to a shortlist on their device
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `b019725c17`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -76,3 +76,49 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Sync across devices; sharing a shortlist by link; ratings and comments (needs the API, a database table, sign-in and moderation).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `b019725c17` — `feat(site): add a saved-sites shortlist to Resources (S-R2-068)` · pending
+
+### What changed
+- Bookmark on each card; a list on this device with copy and clear
+
+### Where to look
+- `apps/site/src/scripts/resources-shortlist.ts`, `shortlist-core.ts`
+
+### Decisions and why
+- Nothing is written to storage until something is saved.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | e2e saved sites |
+| AC2 | PASS | e2e saved sites (reload, remove) |
+| AC3 | PASS | e2e clipboard text |
+| AC4 | PASS | e2e blocked storage |
+| AC5 | PASS | e2e saved sites: no request |
+| AC6 | PASS | `shortlist-core.test.mjs` |
+| AC7 | PASS | e2e two tabs |
+
+### Deviations from the story
+The bookmark is drawn in CSS rather than as an icon element.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE (commit b019725c17)

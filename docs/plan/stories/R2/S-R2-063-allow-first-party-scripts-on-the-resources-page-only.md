@@ -1,6 +1,6 @@
 # S-R2-063 — Allow first-party scripts on the Resources page only
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `8105343025`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -74,3 +74,49 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 The scripts themselves (`S-R2-067` to `S-R2-069`); the waitlist form (`S-R2-058`); analytics of any kind.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `8105343025` — `chore(site): allow first-party scripts on listed pages (S-R2-063)` · pending
+
+### What changed
+- Only pages listed in `apps/site/test/script-pages.json` may ship a script; today that is `/resources`
+- A script must be a file on this site; inline and other-host scripts fail the build test
+
+### Where to look
+- `apps/site/test/build.test.mjs` — the rule and its own test
+- `docs/plan/adr/ADR-0031-first-party-scripts-on-the-site.md` (Proposed)
+
+### Decisions and why
+- The rule is tested on HTML strings rather than a temporary copy of `dist`: same checks, no file juggling.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | build test over every built page |
+| AC2 | PASS | "the script rule catches what it must" |
+| AC3 | PASS | same test: unlisted, other host, protocol-relative, inline |
+| AC4 | PASS | `_headers` unchanged; e2e security headers test |
+| AC5 | PASS | e2e "with scripts off" |
+
+### Deviations from the story
+AC2 and AC3 use HTML strings instead of a fixture copy of `dist`. No placeholder script was added.
+
+### Follow-ups for the founder
+Accept ADR-0031 by merging.
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE (commit 8105343025)

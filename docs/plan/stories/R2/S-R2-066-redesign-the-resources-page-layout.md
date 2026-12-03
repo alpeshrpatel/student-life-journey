@@ -1,6 +1,6 @@
 # S-R2-066 — Redesign the Resources page layout
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · pr pending* · commit `302125f96d`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -78,3 +78,52 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Search, filters, saving, the picker and scroll motion (`S-R2-067` to `S-R2-070`); dark theme.
+
+## 12. Execution record
+
+- **Result:** DONE*
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `302125f96d` — `feat(site): redesign the Resources page layout (S-R2-066)` · pending
+
+### What changed
+- New page: photo header, eight city hubs (Reddit, Facebook group searches, map, Yelp, events, transit), sticky group headers and icon cards
+- 69 sites in 12 groups; new groups Admissions and Visa and paperwork
+
+### Where to look
+- `apps/site/src/pages/resources.astro`, `src/components/`
+- `src/content/resources.ts`, `src/content/cities.ts`
+- `.claude/skills/resources-page/` — how to add sites and cities
+
+### Decisions and why
+- City photos from Wikimedia Commons under free licences, credited on the page. Facebook links open group search because single groups cannot be verified. The city hubs and new sites have no story of their own and are in this commit.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `resources.test.mjs` (12 groups and 69 sites, see deviations) |
+| AC2 | PASS | e2e size loop |
+| AC3 | PASS | page styles use tokens only; build test on tokens |
+| AC4 | PASS | `resources.test.mjs` count line |
+| AC5 | PASS | e2e axe at five sizes |
+| AC6 | PASS | `resources.test.mjs` ranking-claim test |
+| AC7 | NOT RUNNABLE LOCALLY | screenshots are in `test-results/`; the founder reviews the pull request preview |
+
+### Deviations from the story
+(1) More content than the story: city hubs, two groups, 14 sites; the count line also names city guides. (2) A dark photo header, beyond the described page shape. (3) The jump bar is a filter; plain links show without scripts.
+
+### Follow-ups for the founder
+Look at the preview on a phone and a desktop. Open each new subreddit once: Reddit refuses automated checks.
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE* (commit 302125f96d)

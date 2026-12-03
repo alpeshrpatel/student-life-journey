@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
 | R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
-| R2 | 58 | 2 | 0 | 0 | 0 | 0 | 56 | 14 of 14 |
+| R2 | 58 | 2 | 0 | 9 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
@@ -35,18 +35,20 @@
 ### In flight
 <!-- BEGIN GENERATED:inflight -->
 No pull request is waiting for review.
+
+**Committed, PR not opened yet:** S-R2-063 (branch `feat/resources-experience`), S-R2-065 (branch `feat/resources-experience`), S-R2-066 (branch `feat/resources-experience`), S-R2-067 (branch `feat/resources-experience`), S-R2-068 (branch `feat/resources-experience`), S-R2-069 (branch `feat/resources-experience`), S-R2-070 (branch `feat/resources-experience`), S-R2-071 (branch `feat/resources-experience`), S-R2-072 (branch `feat/resources-experience`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
+| 10 | R2 | `feat/resources-experience` | pending | pr pending | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
 | 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
 | 05 | R0 | `exec/batch-05-r0` | [#10](https://github.com/alpeshrpatel/student-life-journey/pull/10) | merged | 1 |
-| 04 | R0 | `exec/batch-04-r0` | [#9](https://github.com/alpeshrpatel/student-life-journey/pull/9) | merged | 2 |
 
 Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 <!-- END GENERATED:batches -->
@@ -59,13 +61,13 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 <!-- BEGIN GENERATED:human -->
 | | Task | Time | What it unlocks | Guide |
 |---|---|---|---|---|
+| **now** | S-R2-064 — Decide how to source and show other companies' logos | 10 minutes | closing S-R2-064 and S-R2-065 | [guide](docs/human-tasks/S-R2-064.md) |
 | **now** | chore-roll-cloudflare-token — Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
 | soon | S-R1-026 — Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [guide](docs/human-tasks/S-R1-026.md) |
 | soon | S-R1-083 — Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [guide](docs/human-tasks/S-R1-083.md) |
 | soon | S-R2-028 — Buy domain and move DNS | 1 to 2 hours | holds back 40 stories downstream | [guide](docs/human-tasks/S-R2-028.md) |
 | soon | S-R2-040 — Enrol in Apple Developer Program | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-040.md) |
 | soon | S-R2-041 — Register Google Play developer account | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-041.md) |
-| soon | S-R2-064 — Decide how to source and show other companies' logos | 1 to 2 hours | holds back 7 stories downstream | [guide](docs/human-tasks/S-R2-064.md) |
 | soon | S-R0-045 — Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [guide](docs/human-tasks/S-R0-045.md) |
 | soon | chore-protect-main-branch — Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [guide](docs/human-tasks/chore-protect-main-branch.md) |
 | soon | chore-set-sentry-dsn — Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [guide](docs/human-tasks/chore-set-sentry-dsn.md) |
@@ -118,7 +120,9 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 ### Resources page (founder: build now, with the current release; decided 2026-12-03)
 - Stories S-R2-063 to S-R2-072 keep their R2 IDs and are built early, as the landing page was
 - Founder decisions: logos are each site's own icon, fetched once and committed (permission risk accepted; S-R2-064); first city hubs are Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas and Seattle
+- Page size budget raised from 90 KB to 120 KB (founder, 2026-12-03)
 - [ ] Give a contact address for brands that want their icon removed (S-R2-064 AC2)
+- [ ] Open each subreddit on `/resources` once (Reddit refuses automated checks)
 - [ ] Not covered by any story yet: ratings and comments
 
 ### Security and housekeeping (human chores, each has a guide)
@@ -167,6 +171,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Resources page rebuilt (batch 10): city hubs with photos, 69 sites in 12 groups with icons, search, saved list, needs picker, motion, weekly link check
 - 2026-12-03 — Resources page stories (S-R2-063 to S-R2-072) pulled into current work; founder chose fetched site icons and eight US city hubs
 - 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views

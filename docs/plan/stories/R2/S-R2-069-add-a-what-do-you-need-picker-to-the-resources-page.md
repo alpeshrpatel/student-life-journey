@@ -1,6 +1,6 @@
 # S-R2-069 — Add a "What do you need?" picker to the Resources page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `734d93c5eb`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -71,3 +71,47 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Personalised suggestions from the user's plan (the app knows their route; the public page does not); rating order.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `734d93c5eb` — `feat(site): add a needs picker to Resources (S-R2-069)` · pending
+
+### What changed
+- "What do you need?" lands on the right group, clearing any filter
+
+### Where to look
+- `apps/site/src/components/need-picker.astro`, `src/scripts/resources-picker.ts`
+
+### Decisions and why
+- Twelve needs, one per group, because two groups were added.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `resources.test.mjs` needs |
+| AC2 | PASS | e2e need lands on its group |
+| AC3 | PASS | plain anchor links; e2e scripts off |
+| AC4 | PASS | ranking-claim test |
+| AC5 | PASS | `resources.test.mjs` needs |
+
+### Deviations from the story
+Twelve entries instead of ten.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE (commit 734d93c5eb)

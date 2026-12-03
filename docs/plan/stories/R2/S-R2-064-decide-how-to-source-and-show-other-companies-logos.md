@@ -1,6 +1,6 @@
 # S-R2-064 — Decide how to source and show other companies' logos
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** WAITING HUMAN · guide: ../../../human-tasks/S-R2-064.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,41 @@ Edit or supersede the ADR.
 
 ## 11. Out of scope
 Writing the code (`S-R2-065`); ratings or partner programmes.
+
+## 12. Execution record
+
+- **Result:** BLOCKED (waiting for the founder)
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `5a4ca43633` · pending
+
+### What changed
+- ADR-0032 drafted with the founder's choice: each site's own icon, fetched once and committed
+
+### Where to look
+- `docs/plan/adr/ADR-0032-third-party-logos.md`, `docs/human-tasks/S-R2-064.md`
+
+### Decisions and why
+- The founder chose fetched site icons on 2026-12-03, knowing permission is unclear for many brands
+
+### Verification
+| Command | Result |
+|---|---|
+| `test -f docs/plan/adr/ADR-0032-third-party-logos.md` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | ADR sections |
+| AC2 | NOT RUNNABLE LOCALLY | the founder has not given a contact address |
+| AC3 | PASS | ADR display rules |
+
+### Deviations from the story
+The executor drafted the ADR; the story expects the founder to write it.
+
+### Follow-ups for the founder
+Give the removal contact, accept the ADR, mark the story `DONE`.
+
+### Re-check and rollback
+Revert the ADR.
+
+### History
+- 2026-12-03 — status -> WAITING HUMAN

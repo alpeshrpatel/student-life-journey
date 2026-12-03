@@ -1,6 +1,6 @@
 # S-R2-065 — Add logo tiles to every site on the Resources page
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · pr pending* · commit `e6fc054d9a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -76,3 +76,50 @@ pnpm lint                                                           # expected: 
 
 ## 11. Out of scope
 Dark theme (the site is light only); animated logos; logos in the app (`apps/web`).
+
+## 12. Execution record
+
+- **Result:** DONE*
+- **When / branch / commit / PR:** 2026-12-03 · `feat/resources-experience` · `e6fc054d9a` — `feat(site): add logo tiles to the Resources page (S-R2-065)` · pending
+
+### What changed
+- Every site has a tile: its own icon where it could be fetched (43), otherwise its first letter
+
+### Where to look
+- `apps/site/public/logos/` and `LICENSES.md`
+- `apps/site/scripts/fetch-assets.mjs`
+- `apps/site/src/components/logo-tile.astro`
+
+### Decisions and why
+- Icons are the sites' own (founder, 2026-12-03). Sites that refused the request keep a letter; no refusal was worked around. WebP instead of SVG or PNG, because it is far smaller.
+- S-R2-063 and S-R2-065 to 072 were built together as one page, then committed story by story. Only the branch head was verified; single commits in between may not build.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` / `pnpm lint` / `pnpm format:check` | pass |
+| `pnpm test` | pass on the finished branch (api 188, web 268, domain 124, contracts 7, api-client 15; site 44 at the end) |
+| `pnpm --filter @slj/site e2e` | 36 passed |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `logos.test.mjs` |
+| AC2 | PASS | `logos.test.mjs` |
+| AC3 | PASS | `logos.test.mjs` images test; build test |
+| AC4 | PASS | tiles are `aria-hidden`; e2e axe |
+| AC5 | NOT RUNNABLE LOCALLY | ADR-0032 lists no exceptions yet |
+| AC6 | PASS | e2e size loop |
+
+### Deviations from the story
+(1) Built while S-R2-064 is still open, at the founder's request. (2) WebP files. (3) The slug helper is `logoSlug` in `resources.ts`.
+
+### Follow-ups for the founder
+Finish S-R2-064 (`docs/human-tasks/S-R2-064.md`).
+
+### Re-check and rollback
+`pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`. Undo by reverting the pull request.
+
+### History
+- 2026-12-03 — status -> IN PROGRESS
+- 2026-12-03 — status -> DONE* (commit e6fc054d9a)
