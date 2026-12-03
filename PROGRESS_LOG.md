@@ -162,6 +162,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Competitor review of ReLoc (`docs/research/competitor-relocapp.md`): 14 gaps with fit to our plan; top six added to `docs/IDEAS.md` quick capture
 - 2026-12-03 — `docs/CHALLENGES.md` and `docs/IDEAS.md` added: real-life problems to understand and ideate on, and new ideas to talk through before they become stories (challenge → idea → story)
 - 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views

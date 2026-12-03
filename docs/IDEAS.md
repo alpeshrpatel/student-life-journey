@@ -37,7 +37,14 @@ Many ideas start as a problem someone faced. Those problems live in [`CHALLENGES
 
 One line each. Rough is fine; it gets an ID when we talk it through.
 
--
+From the ReLoc review ([`research/competitor-relocapp.md`](research/competitor-relocapp.md), 2026-12-03):
+
+- G1 Start without signing up: plan kept on the device, "Save your plan" signs in
+- G2 Concierge answers cite an official source and a "verified on" date
+- G3 "Before you leave home" task pack, starting with India (police clearance, apostille, NRE/NRO, forex, tax residency)
+- G4 After-landing official tasks (SSN/SIN, state ID, health enrolment) that open the nearest official office
+- G5 Deeper city guides (tenant rights, healthcare enrolment, ID numbers, transit cards) whose facts become tasks
+- G6 Official rent benchmark next to the housing verdict (needs a decision: guide rules say "never rent estimates")
 
 ---
 
