@@ -122,7 +122,7 @@ for (const size of [
       .poll(async () =>
         (await page.evaluate(animationProgress)).filter(
           // The opening animation (`l…` keyframes) and the site marks (`marquee`) loop on their own
-          // clock, each with a Pause control.
+          // clock; the opening animation has a Pause control, the marks stop under the pointer.
           (a) => a.progress < 0.999 && !/^(l\d+|marquee) /.test(a.name),
         ),
       )
@@ -221,25 +221,28 @@ test("security headers are sent and unknown paths show the 404 page", async ({ p
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can't find that page.");
 });
 
-test("the site marks run, the Pause switch stops them, and reduced motion keeps them still", async ({
+test("the city photos and site marks run slowly, stop under the pointer, and stand still with reduced motion", async ({
   page,
 }) => {
   await page.goto("/");
   await page.locator(".marquee").scrollIntoViewIfNeeded();
+  await page.mouse.move(1, 1);
   const states = () =>
     page.evaluate(() =>
-      [...document.querySelectorAll(".marquee__track")].flatMap((track) =>
-        track.getAnimations().map((a) => a.playState),
+      [...document.querySelectorAll(".explore__cities, .marquee__track")].flatMap((el) =>
+        el.getAnimations().map((a) => a.playState),
       ),
     );
-  await expect.poll(states).toEqual(["running", "running"]);
-  await page.getByLabel("Pause the moving logos").check();
-  await page.mouse.move(1, 1);
-  await expect.poll(states).toEqual(["paused", "paused"]);
+  await expect.poll(states).toEqual(["running", "running", "running"]);
+  await expect(page.locator(".explore").getByRole("checkbox")).toHaveCount(0);
+  await page.locator(".marquee").hover();
+  await expect.poll(states).toEqual(["running", "paused", "paused"]);
+  await page.locator(".explore__strip").hover();
+  await expect.poll(states).toEqual(["paused", "running", "running"]);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(states).toEqual([]);
-  await expect(page.getByLabel("Pause the moving logos")).toBeHidden();
-  // Standing still, every mark shows once.
+  // Standing still, every photo and mark shows once.
+  await expect(page.locator(".explore__cities li:visible")).toHaveCount(8);
   await expect(page.locator(".marquee__track li:visible")).toHaveCount(26);
 });

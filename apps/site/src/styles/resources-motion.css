@@ -38,12 +38,11 @@
     animation: drift 7s ease-out both;
   }
 
-  /* The tips run right to left; hover, focus or Pause stop them. */
+  /* The tips run right to left; hover or focus stops them. */
   .bulletin.is-running .bulletin__track {
     animation: ticker 70s linear infinite;
   }
 
-  .bulletin.is-paused .bulletin__track,
   .bulletin.is-running:hover .bulletin__track,
   .bulletin.is-running:focus-within .bulletin__track {
     animation-play-state: paused;
@@ -68,15 +67,36 @@
     animation: settle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
 
+  /* Hover lifts a card; its shadow is painted once and only fades (60fps-animation skill).
+     Pressing gives instant feedback (micro-interaction skill). */
   .card {
     transition:
-      translate var(--duration-fast, 120ms),
-      box-shadow var(--duration-fast, 120ms);
+      translate 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      scale 100ms ease-in;
+  }
+
+  .card::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+    pointer-events: none;
   }
 
   .card:hover {
     translate: 0 -3px;
-    box-shadow: var(--shadow-md);
+  }
+
+  .card:hover::after {
+    opacity: 1;
+  }
+
+  .card:active {
+    scale: 0.98;
   }
 
   .card__save[aria-pressed="true"]::before {
@@ -87,8 +107,9 @@
   .pill,
   .need__icon {
     transition:
-      translate var(--duration-fast, 120ms),
-      box-shadow var(--duration-fast, 120ms);
+      translate 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      scale 100ms ease-in,
+      box-shadow 160ms ease-out;
   }
 
   .pill:hover,
@@ -98,8 +119,11 @@
   }
 
   .pill:active,
-  .chip:active {
-    translate: 0 1px;
+  .chip:active,
+  .tile:active,
+  .slide__caption:active {
+    translate: 0;
+    scale: 0.96;
     box-shadow: none;
   }
 
@@ -118,8 +142,12 @@
   }
 
   /* Each group reveals itself as it scrolls in: icon spins up, title and count rise,
-     then the cards cascade in column by column. Linked to scrolling, so it is never ahead of you. */
+     then the cards slide in one after another. Linked to scrolling, so it is never ahead of you. */
   @supports (animation-timeline: view()) {
+    .group {
+      view-timeline-name: --group;
+    }
+
     .group__icon,
     .group__head h2,
     .group__head p,
@@ -157,17 +185,19 @@
       animation-range: entry 30% cover 25%;
     }
 
+    /* The row scrolls sideways, so the cards follow their group's place on the page. */
     .cards > li {
       animation-name: arrive;
-      animation-range: entry 0% entry 70%;
+      animation-timeline: --group;
+      animation-range: entry 10% entry 70%;
     }
 
-    .cards > li:nth-child(3n + 2) {
-      animation-range: entry 15% entry 85%;
+    .cards > li:nth-child(2) {
+      animation-range: entry 20% entry 80%;
     }
 
-    .cards > li:nth-child(3n) {
-      animation-range: entry 30% entry 100%;
+    .cards > li:nth-child(n + 3) {
+      animation-range: entry 30% entry 90%;
     }
   }
 }

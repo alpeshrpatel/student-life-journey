@@ -1,7 +1,8 @@
 ---
 /**
  * A strip of tips that runs across the top of the page, like a news ticker. It moves only once the
- * page script starts it, never under reduced motion, and has a Pause button (WCAG 2.2.2).
+ * page script starts it, never under reduced motion, and stops while the pointer or focus is on it
+ * (no Pause button, by the founder's decision, 2026-12-03).
  * Without the script it is a row the visitor can scroll sideways.
  */
 import { resources, sites } from "../content/resources.js";
@@ -46,15 +47,5 @@ const items = bulletin.items.map((item) => {
         ))}
       </div>
     </div>
-    <button
-      class="bulletin__toggle"
-      type="button"
-      aria-pressed="false"
-      data-play={bulletin.play}
-      data-pause={bulletin.pause}
-      hidden
-    >
-      {bulletin.pause}
-    </button>
   </div>
 </div>

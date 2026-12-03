@@ -372,20 +372,23 @@
   padding-block: 40px;
 }
 
+/* Heading on top, then one row of cards that drifts slowly and scrolls sideways (resources-rows.ts). */
 .group {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px 32px;
+  gap: 18px;
   scroll-margin-top: 220px;
 }
 
 .group__head {
-  position: sticky;
-  top: 220px;
   display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.group__head .group__icon {
+  grid-row: span 3;
   align-self: start;
-  justify-items: start;
-  gap: 10px;
 }
 
 .group__head .tag {
@@ -405,16 +408,51 @@
 
 .group__head h2 {
   font-size: 1.75rem;
+  overflow-wrap: break-word;
+}
+
+/* Small phones: the icon sits above the name, so long words fit. */
+@media (max-width: 479px) {
+  .group__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .group__head .group__icon {
+    grid-row: auto;
+  }
 }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 12px;
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 6px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-control) transparent;
+  /* An edge fades only where there is more to see (resources-rows.ts sets the state). */
+  mask-image: linear-gradient(90deg, black calc(100% - 48px), transparent);
+}
+
+.cards[data-edge="middle"] {
+  mask-image: linear-gradient(90deg, transparent, black 48px, black calc(100% - 48px), transparent);
+}
+
+.cards[data-edge="end"] {
+  mask-image: linear-gradient(90deg, transparent, black 48px);
+}
+
+.cards[data-edge="none"] {
+  mask-image: none;
+}
+
+.cards > li {
+  flex: 0 0 clamp(240px, 24vw, 280px);
 }
 
 .card {
   position: relative;
+  isolation: isolate;
   display: flex;
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
@@ -571,17 +609,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hub,
-  .group {
+  .hub {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hub__photo {
     min-height: 220px;
-  }
-
-  .group__head {
-    position: static;
   }
 
   .toolbar {
@@ -676,20 +709,6 @@
   background: var(--color-google-surface);
 }
 
-.bulletin__toggle {
-  flex: none;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-lg);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: var(--text-small);
-  font-weight: 800;
-  cursor: pointer;
-}
-
 /* ---------- Hero: words on the left, the city slideshow on the right. ---------- */
 .res-hero__text {
   display: grid;
@@ -732,17 +751,10 @@
   bottom: 0;
   left: 0;
   display: grid;
-  padding: 56px 20px 68px;
+  padding: 56px 20px 40px;
   background: linear-gradient(transparent, color-mix(in srgb, var(--band) 88%, transparent));
   color: var(--color-ground);
   text-decoration: none;
-}
-
-.slide__caption small {
-  font-size: var(--text-small);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .slide__caption b {
@@ -755,17 +767,6 @@
   color: var(--color-urgent);
   font-weight: 700;
   text-decoration: underline;
-}
-
-.slides__controls {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  left: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
 }
 
 .slides__dots {
@@ -786,36 +787,6 @@
 .slides__dots i.is-current {
   width: 24px;
   background: var(--color-urgent);
-}
-
-.slides__button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid color-mix(in srgb, var(--color-ground) 60%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--band) 72%, transparent);
-  color: var(--color-ground);
-  font: inherit;
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.slides__pause {
-  width: 12px;
-  height: 14px;
-  border-inline: 4px solid currentColor;
-}
-
-.slides.is-paused .slides__pause {
-  width: 0;
-  height: 0;
-  border-block: 8px solid transparent;
-  border-inline: 13px 0 solid currentColor;
-  border-right: 0;
-  margin-left: 4px;
 }
 
 /* ---------- Brand marks on the city hub links. ---------- */

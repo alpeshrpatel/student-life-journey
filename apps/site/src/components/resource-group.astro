@@ -23,7 +23,7 @@ const { group, sites } = Astro.props;
       {sites.length} {sites.length === 1 ? resources.count.one : resources.count.other}
     </span>
   </header>
-  <ul class="cards">
+  <ul class="cards" data-row>
     {sites.map((site) => (
       <SiteCard site={site} />
     ))}

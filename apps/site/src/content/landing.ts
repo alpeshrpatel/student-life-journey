@@ -48,7 +48,6 @@ export const landing = {
     title: "Everything else, in one place",
     lead: "Homes, flights, groups, jobs and guides to eight US cities, gathered on one free page. No sign-in.",
     link: "Browse all resources",
-    pause: "Pause the moving logos",
     rows: [
       [
         "Zillow",

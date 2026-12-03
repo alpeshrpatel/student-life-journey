@@ -1,8 +1,8 @@
 ---
 /**
- * The Resources teaser on the home page: eight city photos that glide sideways as you scroll, and two
- * rows of site marks that run on their own. CSS only (the home page ships no script): the moving rows
- * have a Pause switch (WCAG 2.2.2), stop on hover, and stand still under reduced motion.
+ * The Resources teaser on the home page: a slow loop of eight city photos and two rows of site marks.
+ * CSS only (the home page ships no script). Everything stops while the pointer or focus is on it, and
+ * stands still under reduced motion. No Pause switch, by the founder's decision (2026-12-03).
  */
 import { cities } from "../content/cities.js";
 import { landing } from "../content/landing.js";
@@ -29,29 +29,29 @@ const rows = explore.rows.map((row) =>
       </a>
     </div>
 
-    <ul class="explore__cities">
-      {cities.map((city) => (
-        <li>
-          <a href={`/resources?city=${city.id}#cities-title`}>
-            <img
-              src={`/cities/${city.id}.webp`}
-              alt=""
-              width="960"
-              height="640"
-              loading="lazy"
-              decoding="async"
-            />
-            <span>{city.name}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="explore__strip">
+      <ul class="explore__cities">
+        {[0, 1].map((copy) =>
+          cities.map((city) => (
+            <li aria-hidden={copy ? "true" : undefined} inert={copy === 1}>
+              <a href={`/resources?city=${city.id}#cities-title`}>
+                <img
+                  src={`/cities/${city.id}.webp`}
+                  alt=""
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{city.name}</span>
+              </a>
+            </li>
+          )),
+        )}
+      </ul>
+    </div>
 
     <div class="marquee">
-      <label class="marquee__pause">
-        <input type="checkbox" />
-        {explore.pause}
-      </label>
       {rows.map((row, index) => (
         <div class:list={["marquee__row", { "marquee__row--back": index === 1 }]}>
           <ul class="marquee__track">
@@ -88,11 +88,16 @@ const rows = explore.rows.map((row) =>
     font-size: var(--text-lead);
   }
 
-  /* Standing still: a grid. With motion: one row that glides (styles/motion.css). */
+  /* Standing still: a grid. With motion: one row that loops slowly (styles/motion.css). */
   .explore__cities {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  /* The second copy is only there to make the moving row loop. */
+  .explore__cities li[aria-hidden] {
+    display: none;
   }
 
   .explore__cities a {
@@ -130,23 +135,6 @@ const rows = explore.rows.map((row) =>
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-
-  .marquee__pause {
-    display: none;
-    align-self: flex-end;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: var(--text-control);
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .marquee__pause input {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--color-accent);
   }
 
   .marquee__track {

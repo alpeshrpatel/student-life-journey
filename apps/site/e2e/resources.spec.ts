@@ -216,7 +216,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-test("the tips ticker runs and Pause stops it", async ({ page }) => {
+test("the tips ticker runs, and the pointer stops it", async ({ page }) => {
   await page.goto("/resources");
   const state = () =>
     page.evaluate(() =>
@@ -225,41 +225,59 @@ test("the tips ticker runs and Pause stops it", async ({ page }) => {
         .getAnimations()
         .map((a) => a.playState),
     );
+  await page.mouse.move(1, 400);
   await expect.poll(state).toEqual(["running"]);
-  await page.mouse.move(1, 1);
-  await page.getByRole("button", { name: "Pause tips" }).click();
-  await page.mouse.move(1, 1);
-  await expect(page.getByRole("button", { name: "Play tips" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await page.locator(".bulletin__window").hover();
   await expect.poll(state).toEqual(["paused"]);
+  await expect(page.getByRole("button", { name: /pause/i })).toHaveCount(0);
 });
 
-test("the city slideshow advances on its own, and Pause and Next work", async ({ page }) => {
+test("the city slideshow advances on its own and waits under the pointer", async ({ page }) => {
   await page.clock.install();
   await page.goto("/resources");
+  await page.mouse.move(1, 1);
   const current = page.locator("[data-slide].is-current .slide__caption b");
   await expect(current).toHaveText("Phoenix");
+  await expect(page.locator("[data-slides] button")).toHaveCount(0);
+  await expect(page.locator("[data-slides]")).not.toContainText("Landing in");
   await page.clock.fastForward(6500);
   await expect(current).toHaveText("New York");
 
-  await page.getByRole("button", { name: "Pause slideshow" }).click();
-  await page.mouse.move(1, 1);
+  await page.locator("[data-slides]").hover();
   await page.clock.fastForward(20000);
   await expect(current).toHaveText("New York");
-  await page.getByRole("button", { name: "Next city" }).click();
-  await expect(current).toHaveText("Boston");
 
   await page.locator("[data-slide].is-current .slide__caption").click();
-  await expect(page.getByRole("heading", { level: 3, name: "Boston" })).toBeFocused();
+  await expect(page.getByRole("heading", { level: 3, name: "New York" })).toBeFocused();
 });
 
-test("with reduced motion the ticker and slideshow stand still", async ({ page }) => {
+test("each group is one row that drifts, stops under the pointer, and takes the wheel", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/resources");
+  await page.mouse.move(1, 1);
+  const row = page.locator("#renting [data-row]");
+  await row.scrollIntoViewIfNeeded();
+  const left = () => row.evaluate((el) => el.scrollLeft);
+  await expect.poll(left).toBeGreaterThan(10);
+
+  await row.hover();
+  const held = await left();
+  await page.waitForTimeout(600);
+  expect(await left()).toBe(held);
+
+  const pageY = await page.evaluate(() => scrollY);
+  await page.mouse.wheel(0, 200);
+  await expect.poll(left).toBeGreaterThan(held + 100);
+  expect(await page.evaluate(() => scrollY)).toBe(pageY);
+});
+
+test("with reduced motion the ticker, slideshow and rows stand still", async ({ page }) => {
   await page.clock.install();
   await open(page);
-  await expect(page.getByRole("button", { name: "Pause tips" })).toBeHidden();
   await page.clock.fastForward(20000);
   await expect(page.locator("[data-slide]:visible")).toHaveCount(1);
   await expect(page.locator("[data-slide].is-current .slide__caption b")).toHaveText("Phoenix");
+  expect(await page.locator("#renting [data-row]").evaluate((el) => el.scrollLeft)).toBe(0);
 });

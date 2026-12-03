@@ -46,8 +46,6 @@ export const resources = {
   },
   bulletin: {
     label: "Quick tips",
-    pause: "Pause tips",
-    play: "Play tips",
     /** Each tip links to the named site, which must be in `sites`. */
     items: [
       { text: "Compare programmes and costs", site: "YMGrad" },
@@ -66,11 +64,6 @@ export const resources = {
   },
   slideshow: {
     label: "City guides",
-    pause: "Pause slideshow",
-    play: "Play slideshow",
-    previous: "Previous city",
-    next: "Next city",
-    landing: "Landing in",
     open: "Open the guide",
   },
   needsTitle: "What do you need?",
