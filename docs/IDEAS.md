@@ -1,0 +1,75 @@
+# Ideas
+
+New ideas for Student Life Journey, before they become stories. This file is for thinking out loud: capture an idea in one line, talk it through, and turn it into a story only when it is clear and wanted.
+
+**How an idea moves**
+
+1. **Capture**: add a line to *Quick capture*. Rough is fine.
+2. **Talk it through**: ask Claude "let's talk about IDEA-NN" (or about a quick-capture line). The idea gets an ID, a row in the index and a section under *Idea details*; each conversation adds dated notes there.
+3. **Shape**: once the problem, the shape and the open questions are settled, the status becomes `shaped`.
+4. **Story**: when you say "turn IDEA-NN into a story", the story is written in `docs/plan/stories/Rn/`, added to the tracker, and its ID is recorded here. From then on the story file is the source of truth and `/run-stories` can build it.
+
+**Statuses:** `new` · `discussing` · `shaped` · `story S-Rn-NNN` · `parked` (moved to the parking lot) · `dropped` (say why)
+
+**What does not go here**
+
+| If it is… | It goes in |
+| --- | --- |
+| An idea that should wait for a usage signal | [`docs/plan/14_PARKING_LOT.md`](plan/14_PARKING_LOT.md), with its trigger |
+| A decision you need to make now | `PROGRESS_LOG.md`, section 2 "Decisions needed" |
+| Something wrong in an existing story or plan document | [`docs/plan/PLAN_ISSUES.md`](plan/PLAN_ISSUES.md) |
+| A task only a person can do | [`docs/human-tasks/`](human-tasks/README.md) |
+
+**Rules for agents**
+
+- The executor never builds from this file. Only stories are built.
+- Keep the founder's words. Add notes under the idea's *Discussion* with the date; do not rewrite earlier notes.
+- Check an idea against the refused list in `14_PARKING_LOT.md` §3 and the product boundary in `02_PRODUCT_STRATEGY.md`, and say so if it conflicts.
+- Use the next free `IDEA-NN` number; never reuse one.
+
+---
+
+## Quick capture
+
+One line each. Rough is fine; it gets an ID when we talk it through.
+
+-
+
+---
+
+## Index
+
+| ID | Idea | Why it matters | Priority | Status | Updated |
+| --- | --- | --- | --- | --- | --- |
+
+Priority: `now` · `soon` · `later`
+
+---
+
+## Idea details
+
+<!-- Copy this template for each idea that is being discussed.
+
+### IDEA-NN — Short name
+
+- **Status:** new | discussing | shaped | story S-Rn-NNN | parked | dropped
+- **Priority:** now | soon | later
+- **Raised:** YYYY-MM-DD
+
+**Problem.** Who has it, when, and what it costs them today.
+
+**Why it matters.** Why this is necessary, and why now.
+
+**Rough shape.** What we might build. Smallest useful version first.
+
+**Fits the plan?** Release it belongs to, related stories, ADRs or parking-lot items, and any conflict with the product boundary.
+
+**Open questions.**
+- …
+
+**Discussion.**
+- YYYY-MM-DD — …
+
+**Next step.** Keep discussing · shape it · write the story · park it · drop it.
+
+-->

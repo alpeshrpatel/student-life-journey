@@ -12,5 +12,6 @@ Student Life Journey: a relocation companion for students (pnpm monorepo on Clou
 ## Notes
 
 - Product changes are stories in `docs/plan/stories/`; commit subjects end with `(S-Rn-NNN)` or `(no-story)`.
+- New ideas start in `docs/IDEAS.md`: talk them through there (dated notes, keep the founder's words) and write a story only when the founder asks. Its "Rules for agents" apply.
 - Executor workflow: `docs/plan/EXECUTOR_PROMPT.md`, `.claude/commands/run-stories.md`; story tracker: `python3 docs/plan/tools/tracker.py`.
 - The executor changes the tracker, the ledger and `PROGRESS_LOG.md`'s generated blocks only through `tracker.py`, writes each story's section 12 (Execution record, kept current) and human-task guides, and never edits a story's sections 1 to 11.
