@@ -1,5 +1,7 @@
 ---
 import GroupIconSprite from "../components/group-icon-sprite.astro";
+import Bulletin from "../components/bulletin.astro";
+import CitySlideshow from "../components/city-slideshow.astro";
 import CityHubs from "../components/city-hubs.astro";
 import NeedPicker from "../components/need-picker.astro";
 import ResourceGroup from "../components/resource-group.astro";
@@ -30,13 +32,17 @@ const credit = credits as Record<
 >
   <div class="res">
     <GroupIconSprite />
+    <Bulletin />
     <header class="res-hero">
       <div class="wrap res-hero__inner">
-        <h1>{resources.title}</h1>
-        <p class="res-hero__lead">{resources.lead}</p>
-        <p class="res-hero__count">
-          {sites.length} sites in {groups.length} groups, and {cities.length} city guides
-        </p>
+        <div class="res-hero__text">
+          <h1>{resources.title}</h1>
+          <p class="res-hero__lead">{resources.lead}</p>
+          <p class="res-hero__count">
+            {sites.length} sites in {groups.length} groups, and {cities.length} city guides
+          </p>
+        </div>
+        <CitySlideshow />
       </div>
     </header>
 
@@ -160,7 +166,9 @@ const credit = credits as Record<
 </Base>
 
 <script>
+  import "../scripts/resources-bulletin.js";
   import "../scripts/resources-cities.js";
+  import "../scripts/resources-slideshow.js";
   import "../scripts/resources-filter.js";
   import "../scripts/resources-picker.js";
   import "../scripts/resources-shortlist.js";

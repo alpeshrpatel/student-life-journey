@@ -1,0 +1,68 @@
+---
+/**
+ * City photos that change on their own every few seconds, with Pause, Previous and Next.
+ * Without the script, or under reduced motion, it stays on the first city.
+ */
+import { cities } from "../content/cities.js";
+import { resources } from "../content/resources.js";
+
+const { slideshow } = resources;
+---
+
+<div
+  class="slides"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={slideshow.label}
+  data-slides
+>
+  <ul class="slides__list" aria-live="off" data-slide-list>
+    {cities.map((city, index) => (
+      <li
+        class="slide"
+        aria-roledescription="slide"
+        aria-label={`${index + 1} / ${cities.length}`}
+        data-slide
+        hidden={index > 0}
+      >
+        <img
+          src={`/cities/${city.id}.webp`}
+          alt=""
+          width="960"
+          height="640"
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+        <a class="slide__caption" href={`#city-${city.id}`} data-city-link={city.id}>
+          <small>{slideshow.landing}</small>
+          <b>{city.name}</b>
+          <span>{slideshow.open}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="slides__controls" data-slide-controls hidden>
+    <button class="slides__button" type="button" aria-label={slideshow.previous} data-prev>
+      <span aria-hidden="true">‹</span>
+    </button>
+    <button
+      class="slides__button"
+      type="button"
+      aria-pressed="false"
+      data-toggle
+      data-play={slideshow.play}
+      data-pause={slideshow.pause}
+      aria-label={slideshow.pause}
+    >
+      <span class="slides__pause" aria-hidden="true"></span>
+    </button>
+    <button class="slides__button" type="button" aria-label={slideshow.next} data-next>
+      <span aria-hidden="true">›</span>
+    </button>
+    <span class="slides__dots" aria-hidden="true">
+      {cities.map(() => (
+        <i></i>
+      ))}
+    </span>
+  </div>
+</div>

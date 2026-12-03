@@ -1,13 +1,58 @@
-/* Motion for the Resources page (S-R2-070). CSS only. The un-animated page is the finished page. */
+/* Motion for the Resources page (S-R2-070). The un-animated page is the finished page.
+   Everything that moves on its own (tips, slideshow) can be paused and never moves under reduced
+   motion. Large-area and zoom effects are Tier 1 in the accessible-animation skill: motion only. */
 @media (prefers-reduced-motion: no-preference) {
   html:has(.res) {
     scroll-behavior: smooth;
   }
 
-  /* One orchestrated arrival: the city wall deals in. */
+  /* On load: the headline, lead and count rise in turn; the slideshow comes forward. */
+  .res-hero__text > * {
+    animation: rise-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .res-hero__text > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .res-hero__text > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+
+  .slides {
+    animation: come-forward 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 150ms backwards;
+  }
+
+  /* Photos cross-fade (with reduced motion only the shown photo is on the page). */
+  .slides.is-live .slide {
+    opacity: 0;
+    transition: opacity 900ms var(--ease-standard, ease);
+  }
+
+  .slides.is-live .slide.is-current {
+    opacity: 1;
+  }
+
+  /* The current photo drifts slowly, Ken Burns style. */
+  .slides.is-live .slide.is-current img {
+    animation: drift 7s ease-out both;
+  }
+
+  /* The tips run right to left; hover, focus or Pause stop them. */
+  .bulletin.is-running .bulletin__track {
+    animation: ticker 70s linear infinite;
+  }
+
+  .bulletin.is-paused .bulletin__track,
+  .bulletin.is-running:hover .bulletin__track,
+  .bulletin.is-running:focus-within .bulletin__track {
+    animation-play-state: paused;
+  }
+
+  /* The city wall deals in. */
   .tiles li {
     animation: deal 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-    animation-delay: calc(var(--i) * 70ms);
+    animation-delay: calc(300ms + var(--i) * 70ms);
   }
 
   .tile img {
@@ -58,30 +103,99 @@
     box-shadow: none;
   }
 
-  .logo {
+  .logo,
+  .pill img {
     transition: scale var(--duration-fast, 120ms);
   }
 
-  .card:hover .logo {
-    scale: 1.04;
+  .card:hover .logo,
+  .pill:hover img {
+    scale: 1.08;
   }
 
   .group.is-found .group__icon {
     animation: pop 600ms 2;
   }
 
+  /* Each group reveals itself as it scrolls in: icon spins up, title and count rise,
+     then the cards cascade in column by column. Linked to scrolling, so it is never ahead of you. */
   @supports (animation-timeline: view()) {
+    .group__icon,
+    .group__head h2,
+    .group__head p,
+    .group__head .tag,
+    .group__head h2::after,
     .cards > li {
-      animation: arrive linear both;
+      animation-duration: 1ms;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
       animation-timeline: view();
-      animation-range: entry 0% entry 60%;
+    }
+
+    .group__icon {
+      animation-name: spin-up;
+      animation-range: entry 0% entry 80%;
+    }
+
+    .group__head h2 {
+      animation-name: rise-in;
+      animation-range: entry 0% entry 70%;
+    }
+
+    .group__head p {
+      animation-name: rise-in;
+      animation-range: entry 20% entry 90%;
+    }
+
+    .group__head .tag {
+      animation-name: pop-in;
+      animation-range: entry 40% entry 100%;
     }
 
     .group__head h2::after {
-      animation: draw linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
+      animation-name: draw;
+      animation-range: entry 30% cover 25%;
     }
+
+    .cards > li {
+      animation-name: arrive;
+      animation-range: entry 0% entry 70%;
+    }
+
+    .cards > li:nth-child(3n + 2) {
+      animation-range: entry 15% entry 85%;
+    }
+
+    .cards > li:nth-child(3n) {
+      animation-range: entry 30% entry 100%;
+    }
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes come-forward {
+  from {
+    opacity: 0;
+    scale: 0.92;
+    rotate: 2deg;
+  }
+}
+
+@keyframes drift {
+  from {
+    scale: 1.12;
+  }
+}
+
+@keyframes ticker {
+  to {
+    translate: -50% 0;
   }
 }
 
@@ -105,9 +219,25 @@
   }
 }
 
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes spin-up {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -90deg;
+  }
+}
+
 @keyframes arrive {
   from {
     opacity: 0;
+    translate: 0 48px;
     scale: 0.94;
   }
 }

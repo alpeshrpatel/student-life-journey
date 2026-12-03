@@ -595,3 +595,237 @@
     position: static;
   }
 }
+
+/* ---------- Quick tips: a ticker across the top (moves only when the script starts it). ---------- */
+.bulletin {
+  border-bottom: 1px solid var(--color-urgent-edge);
+  background: var(--color-urgent);
+  color: var(--color-ink);
+}
+
+.bulletin__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.bulletin__label {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--band);
+  color: var(--color-ground);
+  font-size: var(--text-small);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bulletin__window {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+.bulletin.is-running .bulletin__window {
+  overflow: hidden;
+}
+
+.bulletin__track {
+  display: flex;
+  width: max-content;
+}
+
+.bulletin__list {
+  display: flex;
+  gap: 36px;
+  padding-inline: 12px 24px;
+}
+
+/* The copy that makes the loop seamless exists only while it moves. */
+.bulletin__list + .bulletin__list {
+  display: none;
+}
+
+.bulletin.is-running .bulletin__list + .bulletin__list {
+  display: flex;
+}
+
+.bulletin__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--text-control);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bulletin__list a:hover span,
+.bulletin__list a:focus-visible span {
+  text-decoration: underline;
+}
+
+.bulletin__list img {
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-google-surface);
+}
+
+.bulletin__toggle {
+  flex: none;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- Hero: words on the left, the city slideshow on the right. ---------- */
+.res-hero__text {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+}
+
+@media (min-width: 900px) {
+  .res-hero__inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+}
+
+.slides {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg);
+  background: var(--color-accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.slides__list,
+.slide {
+  position: absolute;
+  inset: 0;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slide__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  padding: 56px 20px 68px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--band) 88%, transparent));
+  color: var(--color-ground);
+  text-decoration: none;
+}
+
+.slide__caption small {
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slide__caption b {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.slide__caption span {
+  color: var(--color-urgent);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.slides__controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.slides__dots {
+  display: flex;
+  order: -1;
+  gap: 6px;
+  margin-right: auto;
+}
+
+.slides__dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-ground) 55%, transparent);
+  transition: width var(--duration-base, 200ms);
+}
+
+.slides__dots i.is-current {
+  width: 24px;
+  background: var(--color-urgent);
+}
+
+.slides__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid color-mix(in srgb, var(--color-ground) 60%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--band) 72%, transparent);
+  color: var(--color-ground);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.slides__pause {
+  width: 12px;
+  height: 14px;
+  border-inline: 4px solid currentColor;
+}
+
+.slides.is-paused .slides__pause {
+  width: 0;
+  height: 0;
+  border-block: 8px solid transparent;
+  border-inline: 13px 0 solid currentColor;
+  border-right: 0;
+  margin-left: 4px;
+}
+
+/* ---------- Brand marks on the city hub links. ---------- */
+.pill {
+  gap: 8px;
+}
+
+.pill img {
+  flex: none;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--color-google-surface);
+}

@@ -2,9 +2,17 @@
 import { cities } from "../content/cities.js";
 import credits from "../content/photo-credits.json";
 import { resources } from "../content/resources.js";
+import { logoSrc } from "../lib/logos.js";
 
 const labels = resources.cityLabels;
 const q = encodeURIComponent;
+/** Each brand's mark beside its links. */
+const mark = {
+  reddit: logoSrc("Reddit"),
+  facebook: logoSrc("Facebook groups"),
+  map: logoSrc("Google Maps"),
+  yelp: logoSrc("Yelp"),
+};
 const credit = credits as Record<
   string,
   { title: string; author: string; licence: string; source: string }
@@ -67,6 +75,9 @@ const credit = credits as Record<
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  {mark.reddit && (
+                    <img src={mark.reddit} alt="" width="20" height="20" loading="lazy" />
+                  )}
                   r/{name}
                 </a>
               </li>
@@ -84,6 +95,9 @@ const credit = credits as Record<
                   target="_blank"
                   rel="noopener noreferrer"
                 >
+                  {mark.facebook && (
+                    <img src={mark.facebook} alt="" width="20" height="20" loading="lazy" />
+                  )}
                   {term}
                 </a>
               </li>
@@ -100,6 +114,7 @@ const credit = credits as Record<
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                {mark.map && <img src={mark.map} alt="" width="20" height="20" loading="lazy" />}
                 {labels.map}
               </a>
             </li>
@@ -110,6 +125,7 @@ const credit = credits as Record<
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                {mark.yelp && <img src={mark.yelp} alt="" width="20" height="20" loading="lazy" />}
                 {labels.yelp}
               </a>
             </li>

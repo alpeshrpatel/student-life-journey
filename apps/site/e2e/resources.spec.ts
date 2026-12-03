@@ -56,7 +56,7 @@ test("choosing a city shows its hub", async ({ page }) => {
 
 test("a need lands on its group, even while filtered", async ({ page }) => {
   await open(page, "/resources?q=kayak");
-  await page.getByRole("link", { name: /Find work/ }).click();
+  await page.locator("a[data-need]", { hasText: "Find work" }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Jobs" })).toBeFocused();
 });
 
@@ -215,3 +215,51 @@ for (const width of [390, 1280]) {
     await page.screenshot({ path: info.outputPath(`group-${width}.png`) });
   });
 }
+
+test("the tips ticker runs and Pause stops it", async ({ page }) => {
+  await page.goto("/resources");
+  const state = () =>
+    page.evaluate(() =>
+      document
+        .querySelector(".bulletin__track")!
+        .getAnimations()
+        .map((a) => a.playState),
+    );
+  await expect.poll(state).toEqual(["running"]);
+  await page.mouse.move(1, 1);
+  await page.getByRole("button", { name: "Pause tips" }).click();
+  await page.mouse.move(1, 1);
+  await expect(page.getByRole("button", { name: "Play tips" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect.poll(state).toEqual(["paused"]);
+});
+
+test("the city slideshow advances on its own, and Pause and Next work", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/resources");
+  const current = page.locator("[data-slide].is-current .slide__caption b");
+  await expect(current).toHaveText("Phoenix");
+  await page.clock.fastForward(6500);
+  await expect(current).toHaveText("New York");
+
+  await page.getByRole("button", { name: "Pause slideshow" }).click();
+  await page.mouse.move(1, 1);
+  await page.clock.fastForward(20000);
+  await expect(current).toHaveText("New York");
+  await page.getByRole("button", { name: "Next city" }).click();
+  await expect(current).toHaveText("Boston");
+
+  await page.locator("[data-slide].is-current .slide__caption").click();
+  await expect(page.getByRole("heading", { level: 3, name: "Boston" })).toBeFocused();
+});
+
+test("with reduced motion the ticker and slideshow stand still", async ({ page }) => {
+  await page.clock.install();
+  await open(page);
+  await expect(page.getByRole("button", { name: "Pause tips" })).toBeHidden();
+  await page.clock.fastForward(20000);
+  await expect(page.locator("[data-slide]:visible")).toHaveCount(1);
+  await expect(page.locator("[data-slide].is-current .slide__caption b")).toHaveText("Phoenix");
+});

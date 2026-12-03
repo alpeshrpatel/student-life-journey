@@ -3,6 +3,8 @@ import { all, one, setParam, swap } from "./dom.js";
 
 const hubs = all("[data-hub]");
 const tiles = all<HTMLAnchorElement>("[data-city]");
+/** Tiles, and other links that open a city (the slideshow captions). */
+const openers = [...tiles, ...all<HTMLAnchorElement>("[data-city-link]")];
 
 function show(id: string): void {
   hubs.forEach((hub) => (hub.hidden = hub.dataset.hub !== id));
@@ -15,10 +17,10 @@ function show(id: string): void {
 const asked = new URL(location.href).searchParams.get("city");
 show(tiles.find((t) => t.dataset.city === asked)?.dataset.city ?? tiles[0]!.dataset.city!);
 
-tiles.forEach((tile) =>
-  tile.addEventListener("click", (event) => {
+openers.forEach((link) =>
+  link.addEventListener("click", (event) => {
     event.preventDefault();
-    const id = tile.dataset.city!;
+    const id = link.dataset.city ?? link.dataset.cityLink!;
     swap(() => show(id));
     setParam("city", id);
     requestAnimationFrame(() => {
