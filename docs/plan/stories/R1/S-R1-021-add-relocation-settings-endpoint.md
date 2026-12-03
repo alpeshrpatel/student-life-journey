@@ -1,6 +1,6 @@
 # S-R1-021 — Add relocation settings endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `adf18763b4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/27   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,29 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Settings UI (`S-R1-081`); geocoding the destination (`S-R1-031`); display preferences (`S-R1-022`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T23:58Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-09-r1`
+- **Code commit:** `adf18763b4` — `feat(api): add relocation settings endpoint (S-R1-021)`
+- **Size of change:** 8 files changed, about 330 insertions; main areas: `apps/api/src/modules/relocation/`, `apps/api/test/relocation-update.test.ts`, `packages/contracts/`
+- **What changed:**
+  - `PATCH /api/v1/relocation` with `UpdateRelocationRequestSchema` (partial, at least one field) and `RelocationService.update`: merges, re-applies the SECURED/SEARCHING rules, writes nothing when no value differs
+  - Plan is rebuilt only when destination, arrival date or time, housing status or transport prefs change (trigger `arrival_date_changed`, `housing_status_changed` or `profile_changed`); always one `RelocationChanged` event with coarse values; a new destination clears the geo fields
+  - `updateRelocation` added to `@slj/api-client`; `relocation` added to the container
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm typecheck` / `pnpm lint` / `pnpm depcruise` | pass |
+  | `pnpm --filter @slj/api test` | pass (188) |
+  | `pnpm --filter @slj/api-client test` | pass (15) |
+- **Acceptance criteria:** AC1 PASS — date +3 days test (due dates +3, DONE task unchanged, plan v2 `arrival_date_changed`, countdown +3) · AC2 PASS — SECURED test · AC3 PASS — budget-only test · AC4 PASS — identical-values test · AC5 PASS — two-user test · AC6 PASS — `expectDbCalls(res, 3)` · 422 and 409 cases covered
+- **Deviations:** none. The `updateRelocation` client method has no unit test of its own (the story did not ask for one).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log
+- 2026-12-02 — PR merged; story is done

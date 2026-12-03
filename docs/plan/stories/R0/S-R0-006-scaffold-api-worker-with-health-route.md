@@ -1,6 +1,6 @@
 # S-R0-006 — Scaffold API Worker with health route
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b6461e98c6` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -105,3 +105,32 @@ Delete `apps/api`; `git revert`.
 
 ## 11. Out of scope
 Environment validation (`S-R0-007`), error envelope (`S-R0-008`), database (`S-R0-010`), static assets (`S-R0-016`), deployment (`S-R0-037`, `S-R0-038`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:05Z · **Tier / size:** 2 / M · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `b6461e98c6` — `feat(api): scaffold API Worker with health route (S-R0-006)`
+- **Size of change:** 12 files changed, 17694 insertions(+), 10 deletions(-); main areas: `apps/api/`, `pnpm-workspace.yaml`, `eslint.config.js`, `pnpm-lock.yaml`
+- **What changed:**
+  - New package `@slj/api`: Hono + `@hono/zod-openapi` app (`buildApp()`), `GET /api/v1/health` validated against `HealthResponseSchema`, `wrangler.jsonc` as specified, generated `worker-configuration.d.ts`.
+  - Tests run inside `workerd` through `@cloudflare/vitest-plugin` (`cloudflareTest`, `exports` from `cloudflare:workers`).
+  - Allowed install scripts for `esbuild` and `workerd` in `pnpm-workspace.yaml` (`allowBuilds`); added `**/.wrangler/**` to the ESLint ignores.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api test` | 2 passed (in workerd) |
+  | `pnpm typecheck` | exit 0 (3 packages) |
+  | `pnpm lint` / `pnpm format:check` | exit 0 |
+  | `pnpm test` | domain 18, contracts 7, api 2 passed |
+  | `pnpm --filter @slj/api build` (`wrangler deploy --dry-run`, nothing deployed) | exit 0 |
+  | `pnpm --filter @slj/api dev` + `curl localhost:8787/api/v1/health` | `{"status":"ok","version":"0.1.0","time":"..."}`; `/api/v1/nope` returns 404 |
+  | secret scan on staged diff | `exit=1` (clean) |
+- **Acceptance criteria:** AC1 PASS — test "returns ok and matches the contract" and the curl above · AC2 PASS — the test imports `exports` from `cloudflare:workers` and runs in workerd · AC3 PASS — test "unknown route is 404" and curl
+- **Deviations:** (1) pnpm 12 blocks dependency build scripts, so `allowBuilds: {esbuild: true, workerd: true}` was added to the root `pnpm-workspace.yaml` (required for Wrangler's binaries; no other package allowed). (2) `**/.wrangler/**` added to the ESLint ignores in the root `eslint.config.js` (Wrangler writes generated files there; otherwise `pnpm lint` fails). (3) `AppBindings` is an `interface` instead of the story's `type` alias (the `consistent-type-definitions` rule from S-R0-003 rejects the alias; shape is identical). (4) `tsconfig.json` uses `"types": []` and includes `worker-configuration.d.ts`, `test` and `vitest.config.ts`. (5) Prettier formatted `wrangler.jsonc` (adds a trailing comma; Wrangler accepts it).
+- **Follow-ups for the founder:** none. Planner: later stories that add dependencies with install scripts will need the same `allowBuilds` entries (added under Plan issues).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

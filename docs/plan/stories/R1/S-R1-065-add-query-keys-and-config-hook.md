@@ -1,6 +1,6 @@
 # S-R1-065 — Add query keys and config hook
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `da432c716f` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -98,3 +98,23 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Individual feature hooks (each screen story adds its own); cache persistence (`S-R2-003`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:16Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `da432c716f` — `feat(web): add query keys and config hook (S-R1-065)`
+- **Size of change:**  9 files changed, 368 insertions(+), 18 deletions(-)
+- **What changed:**
+  - `lib/query-keys.ts`: every query key plus the `invalidates` map and `invalidate()` helper; `use-dashboard` and the session use it.
+  - `lib/queries/use-config.ts`: flags, legal versions and minimum client version, with safe defaults (all flags off except `signupsOpen`) while loading or on error.
+  - Query client defaults (`staleTime` 30 s, `gcTime` 5 min, no retry on 4xx, one retry otherwise); the session clears cached data when the signed-in user changes; sign-out already cleared the cache.
+- **Verification:** `pnpm --filter @slj/web test` 164 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — `query-keys.test.ts` · AC2 PASS — `use-config.test.tsx` · AC3 PASS — `session.test.tsx` · AC4 PASS — `providers.test.tsx`
+- **Deviations:** `FlagKey` is declared in the web app (`FLAG_KEYS`, mirroring `apps/api/src/config/flags.ts`) because the web app cannot import the API package. `api.config()` already existed, so the client was not changed. The optional ESLint rule against literal query keys was not added (review instead).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

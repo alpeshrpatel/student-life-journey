@@ -1,6 +1,6 @@
 # S-R1-069 — Build state blocks
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `64af2d22b4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,3 +83,22 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Offline detection (`S-R2-005`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:21Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `64af2d22b4` — `feat(web): build state blocks (S-R1-069)`
+- **Size of change:**  6 files changed, 219 insertions(+), 30 deletions(-)
+- **What changed:**
+  - `ui/state-block.tsx` (empty / error / offline between rules; error is `role="alert"`), `ui/skeleton.tsx` (line and block placeholders, pulse off under reduced motion), `ui/query-boundary.tsx` (pending → skeleton + hidden "Loading…"; error without data → retry block; empty; stale data wins over a failed refetch).
+  - The dashboard now uses `QueryBoundary` and `Skeleton`; its R0 tests pass unchanged.
+- **Verification:** `pnpm --filter @slj/web test` 192 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `state-block.test.tsx` (plus axe for each kind)
+- **Deviations:** `QueryBoundary` takes an optional `loadingLabel` (the dashboard keeps "Loading your plan…"); `StateBlock` takes an optional `busy` for the retry button, as the story allows.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

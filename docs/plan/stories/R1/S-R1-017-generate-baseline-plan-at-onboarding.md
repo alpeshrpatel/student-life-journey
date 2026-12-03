@@ -1,6 +1,6 @@
 # S-R1-017 — Generate baseline plan at onboarding
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b7952ab72e` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -87,3 +87,18 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Plan read and regenerate routes (`S-R1-019`); enhancement (`S-R1-059`); age attestation (`S-R1-032`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:57Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b7952ab72e` — `feat(api): generate baseline plan at onboarding (S-R1-017)`
+- **Size of change:**  12 files changed, 414 insertions(+), 50 deletions(-)
+- **Notes:** `PlanService.stageBaseline` builds the baseline draft, reconciles it against existing tasks, stages inserts/updates/dismissals, plan row (contextHash = SHA-256 of `planContextKey`), prune to 10 versions and `PlanEnhancementRequested`. `OnboardingService.complete` now does one read batch (profile, tasks, latest plan), stages the profile upsert + plan (+ `OnboardingCompleted` for a first onboarding) and commits once. Repeating the same body writes no new plan version or event.
+- **Tests:** `apps/api/test/onboarding-plan.test.ts` — 5 tests (AC1+AC5 ≤ 4 DB calls, AC2, AC3, AC4, DONE stays DONE). Existing onboarding/dashboard/me tests pass; API suite 22 files / 156 tests; gates clean.
+- **Deviations:** (1) `StageBaselineArgs` gains optional `latestContextHash` so the service can skip the plan row when the context is unchanged (the spec requires the skip but the exact args lack the hash). (2) The single read batch is `DrizzleOnboardingSnapshotReader` behind a new `OnboardingSnapshotReader` port in `modules/relocation/ports.ts`; repositories export their row mappers (`toTask`, `toPlanRecord`, `toRelocationProfile`) for it. (3) `OnboardingService` takes a deps object. (4) AC4 simulates the failing insert with a temporary SQLite trigger, because a seeded duplicate key is visible to the read and reconciliation skips it. (5) SHA-256 helper moved to `shared/hash.ts` and reused by the idempotency middleware.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

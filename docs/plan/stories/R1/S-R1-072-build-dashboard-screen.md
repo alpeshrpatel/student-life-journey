@@ -1,6 +1,6 @@
 # S-R1-072 — Build dashboard screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b81b2ecb8d` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,19 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Readiness (`S-R2-010`, `S-R2-011`); notifications bell (`S-R2-034`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:20Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b81b2ecb8d` — `feat(web): build dashboard screen (S-R1-072)`
+- **Size of change:**  14 files changed, 629 insertions(+), 87 deletions(-)
+- **Notes:** Hero line by `journeyPhase` (day k = 1 − daysUntilArrival), urgent housing banner with "Fix this" → /housing while SEARCHING, `NextActionCard` (accent block, Open Housing / Places / Tasks), `PriorityList` of up to four `TaskRow`s with one reason open at a time, `useSetTaskStatus` (optimistic update of tasks / dashboard / plan caches, rollback + "That didn't save. Try again.", "Done" toast with Undo, invalidate taskChanged). First visit after onboarding toasts "Your plan is ready." once and opens the first reason.
+- **Tests:** `use-set-task-status.test.tsx` (3) and `dashboard-screen.test.tsx` (19: R0 cases updated plus R1 AC1, AC2, AC3, AC5 both ways, AC6, first-time toast, R0 user without tasks). Web 260 pass; gates clean.
+- **Deviations:** (1) `use-complete-onboarding.ts` now navigates with `state: { justOnboarded: true }` (needed for the first-time toast; not in the file list). (2) The /plan screen is still a placeholder, so an R0 profile with no tasks gets a "Build my plan" action that calls `GET /api/v1/plan` (which creates the plan) instead of the "Open your plan" link. (3) Because the dashboard now uses toasts, `app-shell`, `route-guards` and `onboarding-screen` tests wrap their render in `ToastProvider`, and two dashboard fixtures gained the five R1 fields. (4) The Next link is styled inline (ground fill, accent text) because `buttonStyles` is not exported and `ui/*` is off limits.
+- **Plan issue:** the R0 hero test expected "Day 3" for daysUntilArrival −3; 07 §2.3 and this story define day k = 1 − daysUntilArrival, so −3 is now "Day 4" (test updated).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R0-030 — Build dashboard hero with priority
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `634c1fcab5` · PR https://github.com/alpeshrpatel/student-life-journey/pull/9   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,29 @@ pnpm --filter @slj/web test && pnpm lint && pnpm typecheck && pnpm build   # exp
 
 ## 11. Out of scope
 Task completion, reason toggle, Next card, housing banner (`S-R1-072`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T08:54Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-04-r0`
+- **Code commit:** `634c1fcab5` — `feat(web): build dashboard hero with priority (S-R0-030)`
+- **Size of change:** 10 files changed, 452 insertions(+), 9 deletions(-); main areas: `apps/web/src/screens/dashboard/`, `apps/web/src/app/app-shell.tsx`
+- **What changed:**
+  - `/dashboard` shows the greeting, countdown heading, date and route, and the top priority with its word and reason.
+  - Loading, empty, error (with retry) and onboarding-required states.
+  - The mobile top bar shows the days tag; the desktop sidebar shows the arrival block.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 150, api 103 passed |
+  | `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm depcruise`, `pnpm build` | pass |
+  | retry handler removed | AC3 test fails as intended |
+  | Chrome against `pnpm dev`: `?error=` banner, test session, two-step onboarding, dashboard (desktop width) | dashboard showed the entered data; session signed out afterwards |
+- **Acceptance criteria:** AC1 PASS — "AC1: shows the countdown heading and the top priority" · AC2 PASS — "AC2: shows skeletons…" · AC3 PASS — "AC3: shows the error copy and refetches…" · AC4 PASS — "AC4: %i days until arrival reads %s" · AC5 PASS — "AC5: shows the empty copy…"
+- **Deviations:** (1) `isOnboardingRequired` lives in `use-dashboard.ts` because the `screens-use-hooks` rule forbids a screen importing the API client. (2) The days tag and the sidebar day count are hidden once the arrival day has passed, to avoid "-3 days". (3) `route-guards.test.tsx` and `onboarding-screen.test.tsx` (not in the file list) expected the placeholder heading "Home"; they now mock the dashboard and expect the countdown. (4) Two locale keys the story does not name: `loading`, `hero.route`.
+- **Follow-ups for the founder:** the onboarding mutation does not refresh the cached dashboard, so saving onboarding again within 30 s can show old data. The web bundle is 198.65 kB gzip, close to the 200 kB limit in the R1 exit criteria.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R0-047 — Prove Web Push from Worker
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** BLOCKED · blocked   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -69,3 +69,18 @@ Delete the branch; remove the preview variables.
 
 ## 11. Out of scope
 Native push and FCM (`S-R2-051`, `S-R2-052`); subscription storage; iOS Home Screen push testing (`S-R2-038`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / S · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** needs a VAPID key pair set on preview (founder; the executor does not enter keys) and notification permission granted in a real browser.
+- **Needed to unblock:** the founder available to set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` on preview and to allow notifications in Chrome.
+
+- **S-R0-034:** now DONE. AC2 PASS — CI run 46619067746 on PR #11: end-to-end step 2 passed in 12 s (Chromium install 37 s).
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R0-036 — Create Cloudflare account and databases
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · guide: ../../../human-tasks/S-R0-036.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|

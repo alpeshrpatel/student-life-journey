@@ -1,6 +1,6 @@
 # S-R0-025 — Add onboarding endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `27b122f914` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -92,3 +92,28 @@ pnpm --filter @slj/api test && pnpm --filter @slj/api-client test && pnpm typech
 
 ## 11. Out of scope
 Baseline plan creation (`S-R1-017`); geocoding (`S-R1-027`); age attestation (`S-R1-032`); `PATCH /relocation` (`S-R1-021`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:22Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `27b122f914` — `feat(api): add onboarding endpoint (S-R0-025)`
+- **Size of change:** 15 files changed, 424 insertions(+), 22 deletions(-); main areas: `packages/contracts/src/relocation.ts`, `apps/api/src/modules/relocation/`, `apps/api/src/http/routes/relocation.ts`
+- **What changed:**
+  - Contracts `OnboardingRequestSchema` (with the SEARCHING ⇒ housing budget rule) and `RelocationResponseSchema`; `MeResponse` gains `onboarded`.
+  - `OnboardingService.complete` (idempotent upsert, `onboardingCompletedAt = now`, housing budget `null` when SECURED, duplicate transport prefs removed, geo `null`) and `isOnboarded`.
+  - `PUT /api/v1/onboarding`, `GET /api/v1/relocation` (`ONBOARDING_REQUIRED` without a profile, `currency: "USD"`); `/me` fills `onboarded`.
+  - API client: `completeOnboarding`, `getRelocation`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 14, web 115, api 86 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — "AC1: saves the example body and /me turns onboarded" · AC2 PASS — SECURED stores `housing_budget_minor` NULL · AC3 PASS — 422 with `details.issues[0].path = housingBudgetMinor` · AC4 PASS — PUT without session 401; user B gets 409 then only their own profile · AC5 PASS — PUT, GET and /me each `expectDbCalls(res, 3)`
+- **Deviations:** (1) `apps/web/src/app/session.tsx` reads `me.onboarded` directly now that the contract has it, and its test drops the "missing field" case (typecheck required it). (2) `apps/api/test/me.test.ts` AC4 raised from 2 to 3 calls (see Plan issues). (3) `apps/api/vitest.config.ts` `testTimeout: 20_000`: the first request per test isolate loads Better Auth and intermittently exceeded the 5 s default (seen on the health and config tests); no assertion changed.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

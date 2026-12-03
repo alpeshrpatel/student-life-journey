@@ -1,6 +1,6 @@
 # S-R0-021 — Create typed API client package
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `c6259e7747` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -91,3 +91,49 @@ Delete `packages/api-client`; `git revert`.
 
 ## 11. Out of scope
 Server-sent events reader (`S-R1-080`); retries and offline queue (R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+**Entry 1 — first pass**
+
+- **Result:** BLOCKED (partial: `health()` and `config()` delivered; `me()` waits for S-R0-014)
+- **When:** 2026-11-20T21:56Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `c72763466e` — `feat(client): create typed API client package (S-R0-021)`
+- **Size of change:** 11 files changed, 345 insertions(+)
+- **What changed:**
+  - New package `@slj/api-client`: `createApiClient` with the generic `request()` (credentials, `Accept`, `X-Client-Version`, auth headers, `Idempotency-Key`, JSON body, abort signal), `ApiClientError` (`NETWORK`, `INVALID_RESPONSE` and every `ErrorCode`), and the typed methods `health()` and `config()`.
+  - `apps/web/src/lib/api.ts` creates the shared `api` client; `VITE_API_BASE_URL` typed in `vite-env.d.ts`; `@slj/api-client` added to `@slj/web`.
+  - 12 tests with a fake `fetch`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, api-client 12, web 107, api 48 passed |
+  | `pnpm typecheck / lint / format:check / build` | exit 0 |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — `health()` returns the parsed body and sends `X-Client-Version` · AC2 PASS — 404 envelope gives `NOT_FOUND` with `requestId` · AC3 PASS — thrown `TypeError` gives `NETWORK`, status 0 · AC4 PASS — mismatching 200 body gives `INVALID_RESPONSE`
+- **Deviations:** `me()` is not implemented because `packages/contracts/src/me.ts` does not exist yet (created by S-R0-014, which waits on S-R0-013 and the human story S-R0-011). Story section 9 says to deliver `health()` only and mark the story BLOCKED for the missing methods; `config()` was also delivered because `config.ts` exists since S-R0-007. No schema was redefined locally.
+- **Follow-ups for the founder:** none for the founder; the executor must add `me()` to `packages/api-client/src/client.ts` once S-R0-014 is done, then run `python3 docs/plan/tools/tracker.py set S-R0-021 DONE --commit <hash>`.
+- **Why blocked:** `MeResponse` contract (`packages/contracts/src/me.ts`) is missing.
+- **Needed to unblock:** finish S-R0-011 (human), then S-R0-013 and S-R0-014; then add `me(): Promise<MeResponse>` using `MeResponseSchema` on `GET /api/v1/me` and a test, and mark S-R0-021 DONE. S-R0-022 depends on this story.
+
+**Entry 2 — Create typed API client package (completion)**
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:16Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `c6259e7747` — `feat(client): add me() to the API client (S-R0-021)` (first part: `c72763466e` in batch 01)
+- **Size of change:** 2 files changed, 17 insertions(+); main areas: `packages/api-client/src/client.ts`
+- **What changed:**
+  - `me(): Promise<MeResponse>` on `GET /api/v1/me`, parsed with `MeResponseSchema` (contract delivered by S-R0-014). This closes the batch-01 BLOCKED note.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api-client test` | 13 passed |
+  | `pnpm typecheck`, `pnpm lint` | pass |
+- **Acceptance criteria:** AC1–AC4 PASS — unchanged tests from batch 01 · new test "me() calls GET /api/v1/me and parses the me contract"
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

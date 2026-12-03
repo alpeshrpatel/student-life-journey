@@ -1,6 +1,6 @@
 # S-R0-011 — Create Google OAuth web client
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · guide: ../../../human-tasks/S-R0-011.md   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|

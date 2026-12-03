@@ -1,6 +1,6 @@
 # S-R1-008 — Author baseline task templates
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `0056a5f63e` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -94,3 +94,20 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Selecting templates for a mover (`S-R1-009`); late-arrival changes (`S-R1-010`); translations (`S-R3-033`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:33Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0056a5f63e` — `feat(domain): author baseline task templates (S-R1-008)`
+- **Size of change:**  6 files changed, 752 insertions(+)
+- **What changed:** 43 task templates (8 before arrival, 12 first 24 hours, 18 first week across the seven day themes, 5 ongoing) with English titles and reasons in a domain message catalogue (`domainMessage`, English fallback, `{name}` placeholders).
+- **Verification:** domain tests 102 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC4 PASS — `planning/templates.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** read every task title and reason once (`packages/domain/src/i18n/en.ts`); the story asks for a human read.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R0-013 — Mount Better Auth with Google
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `277c867cd5` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -97,3 +97,28 @@ pnpm --filter @slj/api test && pnpm typecheck && pnpm lint   # expected: pass
 
 ## 11. Out of scope
 Session guard and `/me` (`S-R0-014`); test session endpoint (`S-R0-015`); CSRF and headers (`S-R0-035`); Apple, magic link, bearer (R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:10Z · **Tier / size:** 3 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `277c867cd5` — `feat(api): mount Better Auth with Google (S-R0-013)`
+- **Size of change:** 5 files changed, 157 insertions(+); main areas: `apps/api/src/infra/auth/`, `apps/api/src/http/routes/auth.ts`
+- **What changed:**
+  - `createAuth(env, db)` builds Better Auth 1.7.26 with the Drizzle adapter, optional Google provider, 30-day sessions and email/password only in `dev`/`test`.
+  - The container exposes `auth`, built lazily on first access; `/api/auth/*` is handed to `auth.handler` before the 404 handler.
+  - 6 tests in `apps/api/test/auth.test.ts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/api test` | 62 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | AC3/AC4 with the protection removed (`emailAndPassword: { enabled: true }`, `disableOriginCheck: true`) | the AC3 and both AC4 tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: Google sign-in returns an accounts.google.com URL…" (fake client ID, no network) · AC2 PASS — get-session without cookie is 200 `null` · AC3 PASS — production `createAuth` rejects sign-up/email, no user row · AC4 PASS — cookie-bearing request with a foreign `Origin` is 403; a foreign `callbackURL` is 403
+- **Deviations:** added `advanced.disableOriginCheck: false`. Better Auth switches origin checks off when it detects a test runner (`isTest()` in `create-context.mjs`), so AC4 could not be tested otherwise; `false` is already the production default, so production behaviour is unchanged and tests now run with the same protection. Better Auth validates `Origin` only on cookie-bearing requests (the CSRF case), so the AC4 test sends a cookie.
+- **Follow-ups for the founder:** step 4 (manual check with your real Google client) waits for S-R0-011.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

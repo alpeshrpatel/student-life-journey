@@ -1,6 +1,6 @@
 # S-R0-014 — Add session guard and me endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `a67bc17016` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -85,3 +85,28 @@ curl -s -o /dev/null -w '%{http_code}\n' localhost:8787/api/v1/me   # expected: 
 
 ## 11. Out of scope
 `onboarded` flag on `/me` (added by `S-R0-025`); profile fields (`S-R1-022`); Bearer tokens (R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:12Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `a67bc17016` — `feat(api): add session guard and me endpoint (S-R0-014)`
+- **Size of change:** 10 files changed, 174 insertions(+), 1 deletion(-); main areas: `apps/api/src/modules/identity/`, `apps/api/src/http/`, `packages/contracts/src/me.ts`
+- **What changed:**
+  - `SessionResolver` port with the `BetterAuthSessionResolver` adapter (`auth.api.getSession({ headers })`); the container exposes `sessions`.
+  - `requireSession` middleware sets `c.var.userId` and `c.var.sessionUser` or throws `UnauthenticatedError`.
+  - `GET /api/v1/me` and `MeResponseSchema` in `@slj/contracts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 12, web 107, api 68 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise` | pass |
+  | guard replaced by a pass-through | 4 of 6 me tests fail, as intended |
+- **Acceptance criteria:** AC1 PASS — "AC1: a valid session cookie returns the signed-in user" · AC2 PASS — no cookie and malformed cookie give 401 `UNAUTHENTICATED` · AC3 PASS — deleted session row gives 401 (also: deleted user gives 401) · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

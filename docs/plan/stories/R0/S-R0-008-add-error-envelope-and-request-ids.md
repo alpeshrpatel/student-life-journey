@@ -1,6 +1,6 @@
 # S-R0-008 — Add error envelope and request IDs
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `d5791fe532` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -92,3 +92,29 @@ curl -si localhost:8787/api/v1/nope | grep -i -E 'x-request-id|NOT_FOUND'  # exp
 
 ## 11. Out of scope
 Logging (`S-R0-009`); Sentry capture (`S-R0-040`); session errors (`S-R0-014`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:41Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `d5791fe532` — `feat(api): add error envelope and request IDs (S-R0-008)`
+- **Size of change:** 6 files changed, 266 insertions(+), 2 deletions(-)
+- **What changed:**
+  - `AppError` and eight subclasses in `apps/api/src/shared/errors.ts`, mapped to `ERROR_STATUS`.
+  - `requestId` middleware (`cf-ray` or UUID, echoed as `x-request-id`), `toErrorResponse`, `onError` and `notFound` returning the contract envelope; unexpected errors become a generic 500 `INTERNAL`.
+  - `validationHook` as `defaultHook` so Zod failures and malformed JSON return 422 `VALIDATION_FAILED` with `details.issues` as `{ path, message }`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, api 22 passed |
+  | `pnpm typecheck / lint / format:check` | exit 0 |
+  | `curl -si localhost:8787/api/v1/nope (wrangler dev)` | `x-request-id` header and NOT_FOUND envelope with the same requestId |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — NotFoundError test (404, `Task not found`, requestId equals header) · AC2 PASS — generic 500, body lacks `secret detail` · AC3 PASS — unknown path parses with `ErrorEnvelopeSchema` · AC4 PASS — invalid body gives 422 with `issues[0].path = arrivalDate`
+- **Deviations:** Hono hands only `Error` instances to `onError`, so the `requestId` middleware also catches thrown non-Error values and answers with the same generic 500 (the story lists this edge case). The malformed-JSON `HTTPException` (400) from the validator is mapped to `VALIDATION_FAILED` 422.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

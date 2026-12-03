@@ -1,6 +1,6 @@
 # S-R1-076 — Build housing result panel
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `6a908ed9c3` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,22 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Saving and comparing (`S-R1-078`); paste dialog (`S-R1-077`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-12-01T13:25Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `6a908ed9c3` — `feat(web): build housing result panel (S-R1-076)`
+- **Size of change:**  4 files changed, 425 insertions(+), 12 deletions(-)
+- **What changed:**
+  - `HousingResult`: verdict in words (banner), monthly and move-in breakdowns with totals and "assumed" tags, cost-flag sentences, the server's risk warning as `role="alert"`, the explanation block (skeleton while loading, tips, AI meta line) and the fixed disclaimer; a hidden status line announces the result; on narrow screens the result heading is scrolled to and focused.
+  - `/housing` shows the panel after "Run the numbers" (replacing the minimal total line from S-R1-075).
+- **Verification:** `pnpm --filter @slj/web test` 237 pass (14 new); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS (with the wording below) · AC2 PASS · AC3 PASS · AC4 PARTLY — the component shows totals beside the explanation skeleton and swaps in the text (tested), but the screen does not yet make the second request with the explanation, because S-R1-060 (explanations) is not built; today the explanation block stays hidden · AC5 PASS · AC6 PASS · AC7 PASS (axe per verdict; contrast not computed under jsdom)
+- **Deviations:** built before S-R1-060 at the founder's request for a working screen; the two-phase request is the open part (`DONE*`). AC1 expects "$90.00 over your $1,250.00", but `formatMoney` (which the story requires) drops decimals on whole amounts, so the screen reads "$90 over your $1,250 housing budget". The verdict banner uses `role="note"` so the separate status line is the one announcement.
+- **Follow-ups for the founder:** when S-R1-060 lands, add the second request (without `?explain=0`) in `housing-screen.tsx` and pass `explanationLoading`.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

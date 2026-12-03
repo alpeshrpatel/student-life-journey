@@ -1,6 +1,6 @@
 # S-R0-005 — Create contracts package with error codes
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `f13f9afde0` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -94,3 +94,29 @@ Delete `packages/contracts`; `git revert`.
 
 ## 11. Out of scope
 Any resource contract beyond health (added by the story that creates each route).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:03Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `f13f9afde0` — `feat(contracts): create contracts package with error codes (S-R0-005)`
+- **Size of change:** 9 files changed, 158 insertions(+); main areas: `packages/contracts/`, `pnpm-lock.yaml`
+- **What changed:**
+  - New package `@slj/contracts` (depends on `@slj/domain` via `workspace:*` and `zod`).
+  - `ErrorCodeSchema`, `ERROR_STATUS`, `ErrorEnvelopeSchema`, `MoneySchema`, `IsoInstantSchema`, `HealthResponseSchema` exactly as specified, re-exported from `src/index.ts`.
+  - 7 unit tests in `src/contracts.test.ts`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/contracts test` | 7 passed |
+  | `pnpm typecheck` / `pnpm lint` / `pnpm format:check` / `pnpm test` | exit 0 (domain 18 + contracts 7 tests) |
+  | mutation: money `.int()` removed and error `code` loosened to `z.string()` | both AC3 tests fail (restored afterwards) |
+  | secret scan on staged diff | `exit=1` (clean) |
+- **Acceptance criteria:** AC1 PASS — two tests parse the health and envelope examples · AC2 PASS — test iterates `ErrorCodeSchema.options` and checks `ERROR_STATUS` · AC3 PASS — tests reject code `NOPE` and `amountMinor: 1.5`, and fail when the protection is removed
+- **Deviations:** `packages/contracts/tsconfig.json` includes `vitest.config.ts` besides `src` (same reason as S-R0-004). `z.string().datetime()` exists in Zod 4 (marked deprecated in favour of `z.iso.datetime()`), used as the story says.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R0-009 — Add structured request logging
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `1519f77ad4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -77,3 +77,29 @@ pnpm --filter @slj/api test && pnpm lint   # expected: pass; no-console passes b
 
 ## 11. Out of scope
 `dbCalls` and `userRef` fields (added by S-R0-010 and S-R1-084); log shipping.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:42Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `1519f77ad4` — `feat(api): add structured request logging (S-R0-009)`
+- **Size of change:** 4 files changed, 193 insertions(+), 1 deletion(-)
+- **What changed:**
+  - `apps/api/src/shared/logger.ts`: `createLogger` with level threshold and the forbidden-field deny-list (adds `redacted: true`), `consoleLogger`, `createConsoleLogger`; the only file that uses `console`.
+  - `apps/api/src/http/middleware/request-logger.ts`: one JSON line per request with `route` as the matched pattern, `status`, `durationMs`; level `error` for 5xx, `warn` for 429, else `info`; query strings never logged.
+  - `buildApp(logger?)` installs the logger after `requestId`.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, api 29 passed |
+  | `pnpm typecheck / lint / format:check` | exit 0 (no-console only allowed in logger.ts) |
+  | `wrangler dev + GET /api/v1/health?token=abc` | one JSON line per request, route `/api/v1/health`, no query string |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — test and dev log show one `event: request` line with status 200 and numeric `durationMs` · AC2 PASS — `email` dropped, `redacted: true` · AC3 PASS — 500 logged at level `error`
+- **Deviations:** `buildApp` takes an optional `logger` argument (default `consoleLogger`) so tests can capture lines; `requestLogger` is also exported as the default-wired middleware per the story. `durationMs` is 0 in the Workers runtime for fast requests (its clock only advances on I/O).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

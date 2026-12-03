@@ -1,6 +1,6 @@
 # S-R1-025 — Add housing evaluate endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `8c297be466` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -86,3 +86,22 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Explanation text and listing extraction (`S-R1-060`); the form (`S-R1-075`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:13Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `8c297be466` — `feat(api): add housing evaluate endpoint (S-R1-025)`
+- **Size of change:**  8 files changed, 316 insertions(+)
+- **What changed:**
+  - `POST /api/v1/housing/evaluate` (session required): loads the relocation profile, runs `evaluateHousing` from `@slj/domain`, returns `{ evaluation, explanation: null }`; writes nothing.
+  - Contracts `packages/contracts/src/housing.ts`: `HousingEvaluationSchema` (copied from S-R1-024) plus the evaluate request/response and explanation schemas. Client method `evaluateHousing`.
+- **Verification:** `vitest run test/housing-evaluate.test.ts` 9 pass; `pnpm typecheck`, lint, contracts and api-client tests pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS (path `inputs.rent`) · AC4 PASS (row count over every table unchanged) · AC5 PASS (`x-db-calls` ≤ 2)
+- **Deviations:** built before S-R1-024 (story header lists 024 as a dependency; the tracker does not). This story therefore creates `packages/contracts/src/housing.ts`, `modules/housing/housing-service.ts` and `routes/housing.ts`, with `HousingEvaluationSchema` copied exactly from S-R1-024; S-R1-024 will extend these files. AC4 counts rows in every table instead of only `housing_option`, which does not exist yet. Currency is fixed to `USD` like the other routes until S-R1-022.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

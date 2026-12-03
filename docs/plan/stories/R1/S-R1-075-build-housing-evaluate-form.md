@@ -1,6 +1,6 @@
 # S-R1-075 — Build housing evaluate form
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `393218dbc8` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,23 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Result panel (`S-R1-076`); paste flow (`S-R1-077`); saved options and compare (`S-R1-078`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:23Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `393218dbc8` — `feat(web): build housing evaluate form (S-R1-075)`
+- **Size of change:**  11 files changed, 709 insertions(+), 6 deletions(-)
+- **What changed:**
+  - `/housing` now shows "Housing & cost check": listing name, six monthly fields, six move-in fields (blank deposit = one month of rent, reported as assumed), the five safety checkboxes and "Run the numbers". The server computes everything.
+  - `lib/money-input.ts`: `parseMoneyInput` ("1,100", "1100.50", "1.100,50" for `de`, JPY without decimals), `minorToInputText`, `currencyDigits`.
+  - `useEvaluateHousing` posts with `?explain=0`; a failed request shows an urgent banner with "Try again" and keeps the typed values.
+- **Verification:** `pnpm --filter @slj/web test` 223 pass (money-input table 24, form 7); typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC6 PASS — `housing-form.test.tsx` (AC6 with axe; colour contrast not computed under jsdom)
+- **Deviations:** the schema is a factory `housingFormSchema(currency, locale)` (parsing depends on both) instead of a constant `HousingFormSchema`. The API client method gained an optional `{ explain }` argument for the `?explain=0` query the story names (the API ignores it until S-R1-060). Currency and budget come from `useDashboard()` (the `me` response has no profile). Risk keys are listed in the web app because it does not import `@slj/domain`. Built before S-R1-068 was listed as done in the tracker header order; S-R1-068 is done in this batch.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

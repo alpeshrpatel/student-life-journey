@@ -1,6 +1,6 @@
 # S-R0-043 — Measure Worker CPU for streaming
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** BLOCKED · blocked   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -72,3 +72,16 @@ Delete the spike branch; redeploy preview from `main`.
 
 ## 11. Out of scope
 Real LLM calls; push cryptography (`S-R0-047`); load testing (`S-R3-028`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** BLOCKED
+- **When:** 2026-12-01T09:40Z · **Tier / size:** 3 / M · **Branch:** `exec/batch-06-r0`
+- **Stash:** none (no code written)
+- **Why blocked:** the measurement needs an authenticated session on preview, which only a Google sign-in creates; preview has no Google account yet.
+- **Needed to unblock:** sign in on preview in Chrome and allow the executor to send the measurement requests from that signed-in tab (about 300 requests), then deploy the temporary routes.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

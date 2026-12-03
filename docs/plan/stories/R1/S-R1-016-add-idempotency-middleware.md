@@ -1,6 +1,6 @@
 # S-R1-016 — Add idempotency middleware
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b8088b0f5a` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -73,3 +73,18 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 Client-side key generation (`S-R2-004`); storing the response in the same batch as the write (optimisation, not needed at this scale).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:53Z · **Tier / size:** Tier-2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b8088b0f5a` — `feat(api): add idempotency middleware (S-R1-016)`
+- **Size of change:**  12 files changed, 1179 insertions(+), 3 deletions(-)
+- **Notes:** `idempotency_key` copied from 06 §2 into `schema/outbox.ts` (migration `0004_idempotency_key.sql`). `idempotent()` hashes method, path and raw body with SHA-256, replays a stored 2xx with `Idempotent-Replay: true`, throws `IdempotencyConflictError` (409) on a hash mismatch, stores only 2xx bodies up to 64 KB with ON CONFLICT DO NOTHING. No route opts in yet.
+- **Tests:** `apps/api/test/idempotency.test.ts` — 6 tests (AC1–AC5 with a throwaway counting route, per-user scope, malformed keys → 422). Replay uses 2 DB calls. API suite 21 files / 151 tests pass; gates clean.
+- **Deviation:** the repository port is in `modules/idempotency/ports.ts` (not in the file list) so the container can type it. `src/cron/scheduled.ts` does not exist yet, so the 24-hour cleanup step is left to S-R1-015; the repository exposes `deleteOlderThan(before)` for it.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

@@ -1,6 +1,6 @@
 # S-R1-013 — Add atomic batch unit of work
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `fd358ca509` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -85,3 +85,20 @@ pnpm lint                     # expected: exit 0
 
 ## 11. Out of scope
 Converting `DrizzleRelocationRepository.upsert` (single statement; leave it); outbox (`S-R1-014`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:38Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `fd358ca509` — `feat(api): add atomic batch unit of work (S-R1-013)`
+- **Size of change:**  4 files changed, 132 insertions(+), 1 deletion(-)
+- **What changed:** `infra/db/unit-of-work.ts` (`createUnitOfWork`, `changesOf`): statements collected and committed as one D1 batch; empty commit makes no call; a second commit throws. Container `uow()` factory. The existing lint ban on `.transaction(` now carries the ADR-0004 message.
+- **Verification:** `vitest run test/unit-of-work.test.ts` 6 pass; typecheck and lint pass; a probe file calling `db.transaction()` failed lint with the ADR-0004 message and was deleted.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS (probe file, see above) · AC5 PASS
+- **Deviations:** the tests use a Drizzle table definition for the probe table instead of `db.run(sql…)`, because Drizzle 0.45 cannot batch a raw `run` with bound parameters (it has no prepared statement); repositories use query builders, which batch correctly.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

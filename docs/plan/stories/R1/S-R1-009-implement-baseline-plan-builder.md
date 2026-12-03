@@ -1,6 +1,6 @@
 # S-R1-009 — Implement baseline plan builder
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b1727f4bd4` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -93,3 +93,20 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Late-arrival adjustments (`S-R1-010`); writing tasks to the database (`S-R1-017`); AI enhancement (`S-R1-052`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:34Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b1727f4bd4` — `feat(domain): implement baseline plan builder (S-R1-009)`
+- **Size of change:**  6 files changed, 186 insertions(+), 1 deletion(-)
+- **What changed:** `buildBaselinePlan` (templates filtered by housing and transport, localized text, due dates from the arrival date, phase/day/order sort keys, summary), `templateApplies`, `planContextKey`, and `addDays`.
+- **Verification:** domain tests 113 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC5 PASS — `build-baseline-plan.test.ts`; `addDays` cases in `dates.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

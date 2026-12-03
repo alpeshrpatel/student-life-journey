@@ -4,7 +4,7 @@ A relocation companion for students moving to a new city: it turns your route, d
 
 ## Status
 
-Release **R0 (walking skeleton)** is built and deployed: Google sign-in, onboarding and the dashboard, with CI, automatic deploys and error tracking code. Some R0 checks and trials are deferred, and work moves to **R1 (core promise)**. The public **landing page** (`apps/site`) is live at <https://slj-site.landed.workers.dev>; its opening animation is still to come. What is open is listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). The board is in [`docs/BOARD.md`](docs/BOARD.md); story-by-story execution is recorded in [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+Release **R0 (walking skeleton)** is built and deployed: Google sign-in, onboarding and the dashboard, with CI, automatic deploys and error tracking code. Some R0 checks and trials are deferred, and work moves to **R1 (core promise)**. The public **landing page** (`apps/site`) is live at <https://slj-site.landed.workers.dev>; its opening animation is still to come. What is open is listed in [`PROGRESS_LOG.md`](PROGRESS_LOG.md). Each story keeps its own record (section 12 of the story file); [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md) is the ledger, and the steps only a person can do are in [`docs/human-tasks/`](docs/human-tasks/README.md).
 
 ## Quick start
 

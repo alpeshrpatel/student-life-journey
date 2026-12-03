@@ -1,6 +1,6 @@
 # S-R1-007 — Implement priority specifications
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `e8bd3f8df3` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -99,3 +99,20 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Using the ranking in the dashboard (`S-R1-020`); user-tunable weights (parked).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:32Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e8bd3f8df3` — `feat(domain): implement priority specifications (S-R1-007)`
+- **Size of change:**  5 files changed, 295 insertions(+)
+- **What changed:** six priority specifications (safety, arrival dependency, deadline, financial impact, housing blocker, phase relevance), `BASE_POINTS`, `scoreTask` with a per-spec breakdown and `rankTasks` (score, then priority, then sort order).
+- **Verification:** domain tests 96 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS · AC2 PASS · AC3 PASS · AC4 PASS for days 1–30 (see deviation)
+- **Deviations:** the AC4 loop runs over days 1–30, not 0–30: on arrival day the S-R1-006 table lowers BEFORE_ARRIVAL relevance from 18 to 12, so the score drops by 5 versus one day earlier. Logged under "Plan issues found". An extra test checks arrival day still beats 20 days out.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

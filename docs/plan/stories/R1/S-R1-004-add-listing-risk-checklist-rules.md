@@ -1,6 +1,6 @@
 # S-R1-004 — Add listing risk checklist rules
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `6c6acff7ee` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -77,3 +77,21 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Detecting risk signals from pasted text (`S-R1-054`); translations (`S-R3-031`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:12Z · **Tier / size:** 1 / XS · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `6c6acff7ee` — `feat(domain): add listing risk checklist rules (S-R1-004)`
+- **Size of change:**  4 files changed, 132 insertions(+)
+- **What changed:**
+  - `risk-checklist.ts`: five `RISK_KEYS`, the mandated `RISK_WARNING`, `riskWarning` and `evaluateHousing` (affordability + ordered, de-duplicated risk keys, currency, rough).
+- **Verification:** `pnpm --filter @slj/domain test` pass (5 new tests); typecheck and lint pass.
+- **Acceptance criteria:** AC1 PASS — "returns the mandated warning" · AC2 PASS — "de-duplicates and orders" · AC3 PASS — "null when empty" and "module source has no reassurance words"
+- **Deviations:** added `packages/domain/src/raw.d.ts` (a `*?raw` module declaration) so the `?raw` import the story asks for typechecks.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

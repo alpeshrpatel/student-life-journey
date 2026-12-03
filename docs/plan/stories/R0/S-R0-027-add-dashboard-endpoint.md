@@ -1,6 +1,6 @@
 # S-R0-027 — Add dashboard endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `6f40aab319` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -88,3 +88,28 @@ pnpm --filter @slj/api test && pnpm typecheck && pnpm lint   # expected: pass
 
 ## 11. Out of scope
 Ranked tasks, next action, journey phase (`S-R1-020`); readiness (`S-R2-010`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:26Z · **Tier / size:** 2 / S · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `6f40aab319` — `feat(api): add dashboard endpoint (S-R0-027)`
+- **Size of change:** 11 files changed, 287 insertions(+), 9 deletions(-); main areas: `packages/contracts/src/dashboard.ts`, `apps/api/src/modules/planning/`, `apps/api/src/http/routes/dashboard.ts`
+- **What changed:**
+  - `DashboardPrioritySchema` / `DashboardResponseSchema`; `DashboardService.get(user)` (409 without a completed profile, `daysUntilArrival` in the destination zone or UTC, first word of the name, one `computeFirstPriority` item with `id`/`estimateMinutes` `null`).
+  - `GET /api/v1/dashboard` behind `requireSession`; client method `dashboard()`.
+  - `buildApp(logger, { clock })` / `buildContainer(env, ctx, { clock })` let tests fix the clock (only `app.ts` and `container.ts` changed for it).
+  - Better Auth reads session and user in one joined query (`advanced.database.joins: true`).
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 26, contracts 7, api-client 15, web 115, api 93 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check` | pass |
+- **Acceptance criteria:** AC1 PASS — body equals the story example at 2026-11-04 09:00Z · AC2 PASS — SECURED 5 days out gives `arrival.airport_transport` · AC3 PASS — 409 `ONBOARDING_REQUIRED` without profile, 401 without session · AC4 PASS — `expectDbCalls(res, 2)`
+- **Deviations:** (1) `buildApp` keeps its existing `logger` first parameter; the clock override is the second parameter rather than `buildApp({ clock })`, so existing callers are unchanged. (2) `apps/api/src/infra/auth/auth.ts` gains `advanced.database.joins: true`: without it the session lookup alone costs 2 calls and AC4 (≤ 2) cannot pass. This also restores S-R0-014's `/me` budget of 2 (test set back to 2). Same session semantics: the session row is still read on every request, so revocation is immediate.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

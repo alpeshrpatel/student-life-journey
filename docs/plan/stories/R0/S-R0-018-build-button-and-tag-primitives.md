@@ -1,6 +1,6 @@
 # S-R0-018 — Build Button and Tag primitives
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `93ce326ec1` · PR https://github.com/alpeshrpatel/student-life-journey/pull/2   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -87,3 +87,28 @@ pnpm --filter @slj/web test && pnpm lint && pnpm typecheck   # expected: pass
 
 ## 11. Out of scope
 Other primitives (`S-R0-019`, `S-R1-066` to `S-R1-070`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-20T21:52Z · **Tier / size:** 1 / S · **Branch:** `exec/batch-01-r0`
+- **Code commit:** `93ce326ec1` — `feat(web): build Button and Tag primitives (S-R0-018)`
+- **Size of change:** 8 files changed, 358 insertions(+), 1 deletion(-)
+- **What changed:**
+  - `lib/cn.ts` (`clsx` + `tailwind-merge`), extended so Tide `text-*` font-size tokens are not mistaken for colours.
+  - `ui/button.tsx`: variants primary/secondary/ghost/icon, sizes md (44 px) and lg (48 px), `block`, `loading` + `loadingLabel` (keeps width, spinner), icon slots (`aria-hidden`), `type="button"` default; `variant="icon"` requires `aria-label` at type level.
+  - `ui/tag.tsx`: tones accent, urgent, neutral, outline with token classes. Tests for both.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm test` | domain 18, contracts 7, web 71, api 48 passed |
+  | `pnpm typecheck / lint / format:check / build` | exit 0 |
+  | `secret scan on staged diff` | clean |
+- **Acceptance criteria:** AC1 PASS — `block` test (type=button, `w-full justify-start text-start`) · AC2 PASS — loading test (disabled, `aria-disabled`, name equals `loadingLabel`) · AC3 PASS — disabled click test, `onClick` not called · AC4 PASS — tone class tests and a source scan that finds no hex colour
+- **Deviations:** `cn` uses `extendTailwindMerge` (not plain `twMerge`) because plain `twMerge` dropped `text-eyebrow` and `text-control` when combined with a text colour; covered by `lib/cn.test.ts`. While loading, the label is hidden with `invisible` and `aria-hidden` so the accessible name is `loadingLabel`. `Loader2` is called `LoaderCircle` in the installed `lucide-react`.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

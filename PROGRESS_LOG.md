@@ -1,110 +1,180 @@
 # Progress Log — Student Life Journey
 
-> **Single entry point** for developers and agents. Read this first; it points to the detailed
-> planning log and board rather than duplicating them. It doubles as the TODO list.
+> **The single source of truth.** Read this first, as a person or as an agent. It replaces the old `docs/BOARD.md`. Anything between `GENERATED` markers is written by `python3 docs/plan/tools/tracker.py render` from the tracker, the ledger and the human-task guides: never edit it by hand. Everything else is yours to edit.
 
-**Last updated:** 2026-12-01 · **Phase:** moving to R1. R0 is built and deployed; its open checks are deferred (see "R0 deferred"). Live: `slj-production` (ADR-0028) and the landing page (ADR-0029)
+**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-03
 
-## Where the detail lives
-| What | File |
+## How the pieces fit
+| Question | Where |
 | --- | --- |
-| Board (blocked, decisions, in progress, next) | [`docs/BOARD.md`](docs/BOARD.md) |
-| Planning progress log, resume checkpoint, story tracker | [`docs/plan/00_PROGRESS_LOG.md`](docs/plan/00_PROGRESS_LOG.md) (Section 0 = resume point, Section 5 = tracker) |
-| What the executor agent did, human actions queue | [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md) |
-| Executor instructions / run command | [`docs/plan/EXECUTOR_PROMPT.md`](docs/plan/EXECUTOR_PROMPT.md), `.claude/commands/run-stories.md` |
+| What is done, in review, blocked, next? | This file (generated blocks) |
+| What did the executor do in each batch? | [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md), a ledger (story, status, commit, PR) |
+| What exactly happened in a story, and why? | The story file, **section 12 "Execution record"** (`docs/plan/stories/**`) |
+| What must I do myself, step by step? | [`docs/human-tasks/`](docs/human-tasks/README.md), one guide per task |
+| How do I run the executor? | [`docs/plan/EXECUTOR_PROMPT.md`](docs/plan/EXECUTOR_PROMPT.md), command `/run-stories` |
+| Story statuses (source for all of this) | Tracker in [`docs/plan/00_PROGRESS_LOG.md`](docs/plan/00_PROGRESS_LOG.md) §5, edited only through `tracker.py` |
+| Problems in the plan itself | [`docs/plan/PLAN_ISSUES.md`](docs/plan/PLAN_ISSUES.md) |
 
-## How to update this file
-1. Keep this a short summary. Put per-story detail in `EXECUTION_LOG.md` and status in the tracker (`python3 docs/plan/tools/tracker.py`).
-2. Update "Next / TODO" and the Changelog whenever the board changes; keep `docs/BOARD.md` consistent.
+---
 
-## Status
-- Stories on disk: 236 of 253 (R0 47, R1 95, R2 62, R3 32 of 40, R4 0 of 9); 31 ADRs (ADR-0000 to ADR-0030)
-- R0: 43 of 47 finished (40 `DONE`, 3 `DONE*`); 3 `BLOCKED` (S-R0-043, 044, 047) and 1 `WAITING HUMAN` (S-R0-045). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met
-- R1: 29 of 95 finished. Batch 07 ([PR #19](https://github.com/alpeshrpatel/student-life-journey/pull/19), merged): the Housing & cost check screen (S-R1-001 to 004, 025, 065, 066, 068, 069, 075, 076 `DONE*`). Batch 08 ([PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20), merged): the plan and tasks engine, the ranked Dashboard and the Tasks screen (S-R1-005 to 014, 016 to 020, 067, 072, 073). 18 stories cannot start until S-R0-043 is `DONE`
-- R2: 2 of 62 finished: landing page S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`), both `DONE*`, built early at the founder's request
-- Production health answered 200 on 2026-12-01 (version `90d5198`)
-- Per-story detail: `EXECUTION_LOG.md`; counts: `python3 docs/plan/tools/tracker.py summary`
+## 1. Active release at a glance
+<!-- BEGIN GENERATED:status -->
+| Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
+|---|---|---|---|---|---|---|---|---|
+| R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
+| R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
+| R2 | 49 | 2 | 0 | 0 | 0 | 0 | 47 | 13 of 13 |
+| R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
+| R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-## Next / TODO
+**R1: 31 of 95 finished** `███████░░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
 
-### R1 (current)
-- [x] Merge [PR #20](https://github.com/alpeshrpatel/student-life-journey/pull/20) (batch 08). The deploy of `4c6849f` succeeded on 2026-12-01, which applies migrations 0002 to 0004 to `slj-prod`; open the live app once to confirm the dashboard and Tasks screen work with your account
+**Next story for the executor:** S-R1-022 — Add profile preferences endpoint (tier 2, size S).
+<!-- END GENERATED:status -->
+
+### In flight
+<!-- BEGIN GENERATED:inflight -->
+No pull request is waiting for review.
+<!-- END GENERATED:inflight -->
+
+### Recent batches
+<!-- BEGIN GENERATED:batches -->
+| Batch | Release | Branch | PR | State | Stories |
+|---|---|---|---|---|---|
+| 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
+| 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
+| 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
+| 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
+| 05 | R0 | `exec/batch-05-r0` | [#10](https://github.com/alpeshrpatel/student-life-journey/pull/10) | merged | 1 |
+| 04 | R0 | `exec/batch-04-r0` | [#9](https://github.com/alpeshrpatel/student-life-journey/pull/9) | merged | 2 |
+
+Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
+<!-- END GENERATED:batches -->
+
+---
+
+## 2. Needs you
+Open human tasks, most useful first. Each links to a step-by-step guide. When you finish one, follow the last section of its guide.
+
+<!-- BEGIN GENERATED:human -->
+| | Task | Time | What it unlocks | Guide |
+|---|---|---|---|---|
+| **now** | chore-roll-cloudflare-token — Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
+| soon | S-R1-026 — Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [guide](docs/human-tasks/S-R1-026.md) |
+| soon | S-R1-083 — Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [guide](docs/human-tasks/S-R1-083.md) |
+| soon | S-R2-028 — Buy domain and move DNS | 1 to 2 hours | holds back 40 stories downstream | [guide](docs/human-tasks/S-R2-028.md) |
+| soon | S-R2-040 — Enrol in Apple Developer Program | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-040.md) |
+| soon | S-R2-041 — Register Google Play developer account | 1 to 2 hours | holds back 31 stories downstream | [guide](docs/human-tasks/S-R2-041.md) |
+| soon | S-R0-045 — Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [guide](docs/human-tasks/S-R0-045.md) |
+| soon | chore-protect-main-branch — Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [guide](docs/human-tasks/chore-protect-main-branch.md) |
+| soon | chore-set-sentry-dsn — Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [guide](docs/human-tasks/chore-set-sentry-dsn.md) |
+| later | chore-delete-old-preview-resources — Remove the leftover GitHub preview environment and PRODUCTION_URL variable | 5 minutes | nothing (clean-up; stops confusion and stray cost) | [guide](docs/human-tasks/chore-delete-old-preview-resources.md) |
+
+**Waiting on earlier stories (25):** [S-R1-094](docs/human-tasks/S-R1-094.md), [S-R1-095](docs/human-tasks/S-R1-095.md), [S-R2-008](docs/human-tasks/S-R2-008.md), [S-R2-024](docs/human-tasks/S-R2-024.md), [S-R2-026](docs/human-tasks/S-R2-026.md), [S-R2-030](docs/human-tasks/S-R2-030.md), [S-R2-042](docs/human-tasks/S-R2-042.md), [S-R2-050](docs/human-tasks/S-R2-050.md), [S-R2-054](docs/human-tasks/S-R2-054.md), [S-R2-055](docs/human-tasks/S-R2-055.md), [S-R2-061](docs/human-tasks/S-R2-061.md), [S-R2-062](docs/human-tasks/S-R2-062.md), …. All are listed in [`docs/human-tasks/README.md`](docs/human-tasks/README.md).
+<!-- END GENERATED:human -->
+
+### Decisions needed
+| Decision | Options | Recommendation |
+| --- | --- | --- |
+| Housing tasks due after arrival vs pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task) | Keep / let pre-arrival tasks outrank | Review the Dashboard ordering with real data first |
+| Where Housing lives in the mobile bottom tabs (today only the desktop sidebar or the URL reach it) | Add a tab / put it under More | Decide before R1 screens ship |
+| Streamed or non-streamed concierge replies (S-R1-058; R1 entry criteria want this recorded) | Streamed on Workers Free / Workers Paid ($5 a month) / non-streamed | Run [S-R0-043](docs/human-tasks/S-R0-043.md) first; it measures whether streaming fits the free plan |
+| Paid LLM model (S-R1-094) | Yes with a monthly cap / no | Default no: stay on Workers AI plus heuristic |
+| Opening animation ([PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14)) | Accept its colours, 6 s length and wording / keep `ANIMATION.md` | Check the wording against the claims rules (`11_GO_TO_MARKET.md` §3 and §13) before merging |
+| Send signed-out visitors on the app's `/` to the landing page | Yes (needs a new story) / no | Yes; today `/` shows sign-in |
+
+---
+
+## 3. Blockers
+<!-- BEGIN GENERATED:blockers -->
+| Story | Release | Holds back | Why (see the story's record) |
+|---|---|---|---|
+| [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 83 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
+| [S-R0-044](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md) — Prove Capacitor Google sign-in | past release | 1 directly, 35 downstream | [section 12](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md#12-execution-record) |
+| [S-R0-047](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md) — Prove Web Push from Worker | past release | 1 directly, 24 downstream | [section 12](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md#12-execution-record) |
+<!-- END GENERATED:blockers -->
+
+**Past-release items deferred by your decision (2026-12-01):** R0's open checks are not forgotten, only later. They are the human tasks [S-R0-043](docs/human-tasks/S-R0-043.md), [S-R0-044](docs/human-tasks/S-R0-044.md), [S-R0-045](docs/human-tasks/S-R0-045.md), [S-R0-047](docs/human-tasks/S-R0-047.md), [Sentry DSN](docs/human-tasks/chore-set-sentry-dsn.md). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met, and R1 began ahead of its entry criteria.
+
+---
+
+## 4. Notes for the active release (R1)
+- [ ] Open the live app once to confirm the Dashboard and Tasks screen work with your account (batch 08; its deploy of `4c6849f` succeeded and applied migrations 0002 to 0004)
 - [ ] Read the task titles and reasons in `packages/domain/src/i18n/en.ts` (S-R1-008 asks for a human read)
 - [ ] Delete the merged branches `exec/batch-08-r1` and `fix/gitleaks-template-keys` on GitHub
-- [ ] Resources follow-up (needs a story): user ratings and comments per site. They need the API, a D1 table, sign-in to post and moderation, so they would live in the app and show on the public page as read-only. Also: search (the site ships no JavaScript by design) and a city-aware list; check that each link still loads
-- [ ] Decide whether housing tasks due after arrival should outrank pre-arrival tasks while housing is SEARCHING (`HousingBlockerSpec` adds +25 to every HOUSING task)
-- [ ] S-R1-015 (outbox cron drain) is still TODO; today the outbox drains after each response only
-- [ ] Decide where Housing lives in the mobile bottom tabs (today only reachable from the desktop sidebar or by URL)
+- [ ] Resources follow-up (needs a story): user ratings and comments per site (API, a D1 table, sign-in to post, moderation; read-only on the public page); search; a city-aware list; check that each link still loads
+- [ ] After the next deploy confirm both cron triggers under Workers → slj-production → Settings → Triggers (S-R1-015)
 - [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
-- [ ] Before S-R1-058: finish S-R0-043. The R1 entry criteria also ask for a recorded choice between streamed and non-streamed replies. It holds back S-R1-058 to 061, 074, 076 to 078, 080, 085 to 091, 094 and 095
-- [ ] Human chores that can start now: S-R1-026 (Geoapify API key) and S-R1-083 (PostHog project)
-- [ ] Web bundle is about 246 kB gzip (measured 2026-12-01 on batch 08), over the 200 kB R1 limit
-
-### R0 deferred (founder will do these later; decided 2026-12-01)
-- [ ] Google OAuth client: add redirect URI `https://slj-production.landed.workers.dev/api/auth/callback/google` and origin `https://slj-production.landed.workers.dev` (subdomain changed 2026-12-01); remove the old `amargajananmohite200` entries
-- [ ] Sign in on the app with Google; then S-R0-045 (R0 release check)
-- [ ] S-R0-043 Worker CPU trial: needs your sign-in on the app; its temporary routes go to the live app
-- [ ] S-R0-044 mobile sign-in trial: needs Xcode, Android Studio, two OAuth clients (needed before S-R2-043)
-- [ ] S-R0-047 web push trial: needs VAPID keys on the app and a browser permission (needed before S-R2-038)
-- [ ] Set `SENTRY_DSN` on the Worker, then send the two test errors (S-R0-040; the API trigger `health?boom=1` only fires in `preview`, so it needs a follow-up)
+- [ ] Web bundle is about 246 kB gzip (measured 2026-12-01), over the 200 kB R1 limit
+- [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
+- [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
 
 ### Landing page
-- [ ] Opening animation: [PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14) is open. Decide on its colours, 6 s length and new wording, then update [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md)
-- [x] Publish the landing page: `DEPLOY_SITE` is `true`, live at <https://slj-site.landed.workers.dev>; headers and 404 checked on 2026-12-01 (S-R2-056 AC2)
-- [ ] Send signed-out visitors on the app's `/` to the landing page (new story; today `/` still shows sign-in)
-- [ ] Follow-ups: when Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
+- [ ] Opening animation: see Decisions needed
+- [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
+- [ ] When Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
 
-### Security and housekeeping
-- [ ] Roll the Cloudflare API token that was pasted in chat; keep the new one only as the GitHub secret `CLOUDFLARE_API_TOKEN`
-- [ ] GitHub: protect `main` (require the `verify` check) (S-R0-031 follow-up; `CODEOWNERS` has no owner by decision)
-- [ ] Delete the old `slj-preview` Worker and D1 database, its Google callback URL, and the `preview` GitHub environment and `PRODUCTION_URL` variable (ADR-0028)
+### Security and housekeeping (human chores, each has a guide)
+- [ ] [Cloudflare token](docs/human-tasks/chore-roll-cloudflare-token.md): rolled 2026-12-03; still to do: update the GitHub secret and prove a deploy
+- [ ] [Protect `main`](docs/human-tasks/chore-protect-main-branch.md)
+- [ ] [Old preview resources](docs/human-tasks/chore-delete-old-preview-resources.md): Worker and D1 database deleted; still to do: GitHub `preview` environment and `PRODUCTION_URL` variable
+- [x] [Google OAuth redirect URIs](docs/human-tasks/chore-google-oauth-redirect-uris.md) updated (2026-12-03)
+- [ ] Remove the old execution log: `docs/plan/EXECUTION_LOG.md` was slimmed to a generated ledger and its detail moved into each story's section 12. Once you have checked those records, delete the file (needs a `tracker.py` change, since it generates the ledger and keeps batch membership there, and updates to `EXECUTOR_PROMPT.md`, `CLAUDE.md` and this file)
 - [ ] Review the key ADRs (platform, data/DB, ORM, auth, stack-fit gate ADR-0000)
-- [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 
 ### Planning
 - [ ] Write remaining stories S-R3-033..040 and S-R4-001..009, then `tracker.py sync`
 - [ ] Generate `12_BACKLOG_INDEX.md`, run the review checklist, write `99_FINAL_REPORT.md`
 
-## Changelog (newest first)
-- 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys (gitleaks 8.24 read them as API keys). PR #21 (the same S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in. PR #20 merged; the deploy succeeded
-- 2026-12-01 — Public Resources page on the landing site (branch `feat/resources-hub`, no story): `/resources` lists 55 sites in 10 groups (renting, walkthroughs and safety, maps, things to do, communities, flights, getting around, money and phone, furnishing, jobs) with jump links; no sign-in; header and footer links; the app is unchanged. Site tests now allow outbound links on that page only
-- 2026-12-01 — R1 batch 08 (PR #20): task and plan tables, transactional outbox, idempotency keys, onboarding writes the baseline plan, `/api/v1/tasks` and `/api/v1/plan`, ranked dashboard, the Tasks screen and the real Dashboard; PR #19 merged
-- 2026-12-01 — Cloudflare `workers.dev` subdomain changed to `landed`: `APP_BASE_URL`, the landing page's app link and site URL, tests and docs now use `*.landed.workers.dev` (old addresses no longer resolve); the founder adds the new Google OAuth redirect URI
-- 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states (toast, banner, state blocks, query keys) and the `/housing` screen
-- 2026-12-01 — Docs brought up to date; founder deferred the open R0 stories (S-R0-043, 044, 045, 047) and moved on to R1
+---
+
+## 5. Releases
+| Release | Theme |
+| --- | --- |
+| R0 | Walking skeleton: auth and one end-to-end slice, deployed, CI. Built and live; open checks deferred |
+| R1 | Core promise: AI plan, tasks, housing math, places, concierge |
+| R2 | Installable and trustworthy: PWA/mobile/desktop shells, offline, privacy. Landing page built early (S-R2-056, 057) |
+| R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal (32 of 40 stories written) |
+| R4+ | Deferred agents (connectivity, transport, food, safety, health…). Parked; 9 stories not yet written |
+
+Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (ADR-0000 to ADR-0030).
+
+### Resolved decisions
+| Decision | Outcome |
+| --- | --- |
+| Which MVP doc is the plan of record | Focused MVP for product intent; long MVP is the vision doc. Both carry banners (S-R0-046) |
+| Preview and production, or one app | One app (`slj-production`) until real traffic justifies a second environment (ADR-0028, 2026-12-01) |
+| Code owner for `.github/CODEOWNERS` | None assigned (2026-12-01) |
+| Finish R0 before R1? | No: S-R0-043, 044, 045 and 047 are deferred and R1 starts now (founder, 2026-12-01) |
+| Where status lives | Here (this file), generated from the tracker; `docs/BOARD.md` merged into it (2026-12-02) |
+
+### Repo snapshot (verified 2026-12-01)
+| Area | State |
+| --- | --- |
+| Layout | pnpm workspace: `apps/api`, `apps/web`, `apps/site`, `packages/*`; old Next.js prototype in `legacy/prototype/` |
+| Stack | Hono on Cloudflare Workers, D1 + Drizzle, Better Auth with Google, Vite + React web app, Astro landing page, TypeScript, Zod |
+| Tooling | ESLint, Prettier, dependency-cruiser, Husky + commitlint (subjects end with `(S-Rn-NNN)` or `(no-story)`), Node 24 via mise |
+| CI and deploy | `ci.yml` (job `verify`), `deploy.yml` after CI passes on `main`, `preview.yml` on pull requests |
+| Live | App `https://slj-production.landed.workers.dev` (ADR-0028), landing page `https://slj-site.landed.workers.dev` (ADR-0029) |
+
+---
+
+## 6. Changelog (newest first)
+- 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
+- 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views
+- 2026-12-01 — Public Resources page on the landing site (PR #26, no story): `/resources` lists 55 sites in 10 groups with jump links, no sign-in; header and footer links; the app is unchanged
+- 2026-12-01 — PR #23 merged: `.gitleaks.toml` allows the baseline plan template keys. PR #21 (S-R1-005 to 010 built separately) merged before #20; #20 kept its implementation when `main` was merged in
+- 2026-12-01 — R1 batch 09 (PR #27): cron outbox dispatcher (S-R1-015) and relocation settings endpoint (S-R1-021)
+- 2026-12-01 — R1 batch 08 (PR #20): task and plan tables, transactional outbox, idempotency keys, onboarding writes the baseline plan, `/api/v1/tasks` and `/api/v1/plan`, ranked dashboard, the Tasks screen and the real Dashboard
+- 2026-12-01 — Cloudflare `workers.dev` subdomain changed to `landed`: `APP_BASE_URL`, the landing page's app link and site URL, tests and docs now use `*.landed.workers.dev`
+- 2026-12-01 — R1 batch 07 (PR #19): money value object, housing cost and verdict rules, `POST /api/v1/housing/evaluate`, shared web states and the `/housing` screen
+- 2026-12-01 — Founder deferred the open R0 stories (S-R0-043, 044, 045, 047) and moved on to R1
 - 2026-12-01 — PR #16 merged: preview links on every pull request (ADR-0030)
-- 2026-12-01 — PR #15 merged: all six landing page scenes with scroll motion
-- 2026-12-01 — Landing page published (`DEPLOY_SITE` set to `true`); live security headers and 404 page checked
-- 2026-12-01 — Landing page shows all six scenes, with CSS scroll motion, a header that stays on screen and checks from 320 px; journey and real cost labelled "Coming soon"; a second pass added more scroll motion
-- 2026-12-01 — Landing page built in `apps/site` as its own Worker (ADR-0029), "Tide Day" design: S-R2-056 (`f8dbf7ae7a`) and S-R2-057 (`acbfb0d9ca`) `DONE*`; animation space reserved; deploy job off until `DEPLOY_SITE` is `true`; README and reference docs updated; `frontend-design` skill added
-- 2026-12-01 — One deployed environment (ADR-0028): `preview` removed from `wrangler.jsonc`, the deploy workflow, docs and runbook; `main` deploys to `slj-production`; manual deploys are `main` only; `PRODUCTION_URL` no longer used
-- 2026-12-01 — Batch 06: Workers Logs enabled; Playwright smoke test (S-R0-034), Sentry (S-R0-040), deploy and rollback runbook (S-R0-042); preview and production live; S-R0-037, 041 now `DONE`; S-R0-043, 044, 047 `BLOCKED`, 045 waiting on owner
-- 2026-12-01 — Batch 05: S-R0-038 deploy workflow `DONE*` (`8f975f7959`, not yet run on GitHub); preview deployed by hand with both database migrations; API unhealthy until the Worker secrets are set
-- 2026-12-01 — Batch 04: S-R0-023 sign-in screen `DONE` (`55742ee05a`; standard Google button `f42e23f074`; real Google sign-in confirmed) and S-R0-030 dashboard hero `DONE` (`634c1fcab5`); S-R0-037 tracker row completed (`630f7aa277`, PR #8)
-- 2026-12-01 — Human chores S-R0-011, S-R0-036, S-R0-039 done (Google OAuth client, Cloudflare + two D1 databases, Sentry projects); S-R0-037 `DONE*` (preview and production environments configured and dry-run verified; live deploy checks wait for S-R0-038); PRs #2 and #4 (via #7) merged to `main`; CODEOWNERS intentionally has no owner
-- 2026-11-30 — S-R0-046 done: superseded banners on both legacy specs (`b08192c3f8`); `docs/BOARD.md` refreshed to R0 reality
-- 2026-11-20 — S-R0-033 done: commit hooks (husky, lint-staged) and commitlint with story-ID rule (`8ca1e1d674`)
-- 2026-11-20 — S-R0-032 done: dependency boundary checks (`pnpm depcruise`) in CI (`d37cd66db5`)
-- 2026-11-20 — S-R0-031 done: CI workflow (`verify` job), PR template, CODEOWNERS placeholder (`dbc97ceb18`)
-- 2026-11-20 — S-R0-026 done: `computeFirstPriority` rule table in the domain package (`2158cf0b72`)
-- 2026-11-20 — S-R0-024 done: `relocation_profile` table, migration and repository (`318bc24327`)
-- 2026-11-20 — S-R0-021 partly done, BLOCKED for `me()`: `@slj/api-client` with `health()` and `config()`; `me()` still to add after S-R0-014 (`c72763466e`)
-- 2026-11-20 — S-R0-020 done: i18n scaffolding (English), locale-aware formatters (`e68c439b6d`)
-- 2026-11-20 — S-R0-019 done: Field and Input primitives with accessible labels, hints and errors (`abc7775bd3`)
-- 2026-11-20 — S-R0-018 done: Button and Tag primitives with `cn` helper (`93ce326ec1`)
-- 2026-11-20 — S-R0-017 done: Tide design tokens, self-hosted Archivo font, hex-colour lint rule (`131b4eac71`)
-- 2026-11-20 — S-R0-016 done: `@slj/web` Vite/React/Router scaffold served by the Worker as an SPA (`6444d9ff1f`)
-- 2026-11-20 — S-R0-012 done: Better Auth schema migration (`0000_auth.sql`), FK cascade and unique constraints tested (`3bcd997dab`)
-- 2026-11-20 — S-R0-010 done: D1 binding, Drizzle client, counting wrapper, composition root, `x-db-calls` header, migration test setup (`7bf7320a06`)
-- 2026-11-20 — S-R0-009 done: structured request logging with field deny-list (`1519f77ad4`)
-- 2026-11-20 — S-R0-008 done: error envelope, typed `AppError` classes, request IDs, Zod validation hook (`d5791fe532`)
-- 2026-11-20 — S-R0-007 done: configuration module (`parseEnv`, `parseFlags`), `GET /api/v1/config`, `.dev.vars.example` (`262da8479b`)
-- 2026-11-20 — PR #2 opened for batch 01 (S-R0-001..006)
-- 2026-11-20 — S-R0-006 done: `@slj/api` Hono Worker with `GET /api/v1/health`, tests run in workerd (`b6461e98c6`); pnpm `allowBuilds` for esbuild/workerd
-- 2026-11-20 — S-R0-005 done: `@slj/contracts` package (error codes, error envelope, money, health), 7 tests (`f13f9afde0`)
-- 2026-11-20 — S-R0-004 done: `@slj/domain` package with date math and Zod date/time schemas, 18 tests (`3371d9acdb`)
-- 2026-11-20 — S-R0-003 done: ESLint 9 flat config + Prettier, `pnpm lint` / `format:check` pass (`ab87151cd2`); `docs/` excluded from Prettier
-- 2026-11-20 — S-R0-002 done: pnpm workspace root, Node 24 / pnpm 12.18 toolchain pins, `tsconfig.base.json` (`bd5e8e5974`); needed `engineStrict: true` in `pnpm-workspace.yaml` (pnpm 12). Local default Node is 22, so use `mise`
-- 2026-11-20 — S-R0-001 done: prototype moved to `legacy/prototype/`, `.gitignore` and `legacy/README.md` added (`1eadc09ea9`); human stories S-R0-011, S-R0-036, S-R0-039 queued
-- 2026-11-15 — Executor prompt, execution log, tracker tool and `run-stories` command added (`9654eab`)
-- 2026-11-14/15 — Architecture finalized, stories created, scaling ladder defined (`5fc9bee`)
+- 2026-12-01 — PR #15 merged: all six landing page scenes with scroll motion; landing page published (`DEPLOY_SITE` `true`)
+- 2026-12-01 — Landing page built in `apps/site` as its own Worker (ADR-0029): S-R2-056 and S-R2-057 `DONE*`
+- 2026-12-01 — One deployed environment (ADR-0028): `preview` removed; `main` deploys to `slj-production`
+- 2026-12-01 — R0 batches 04 to 06: sign-in and dashboard screens, deploy workflow, Sentry, Playwright smoke test, runbook; app deployed
+- 2026-11-30 — R0 batch 02: auth, API client `me()`, onboarding and dashboard endpoints, app shell, security headers
+- 2026-11-20 — R0 batch 01 (PR #2): workspace, toolchain, domain and contracts packages, API Worker, config, error envelope, logging, D1/Drizzle, Better Auth schema, web scaffold, design tokens, primitives, i18n, CI, dependency boundaries, commit hooks
+- 2026-11-20 — Planning package merged to `main` (PR #1: ADRs, docs 01–15, 236 stories, executor prompt, tracker)
+- 2026-11-14/15 — Architecture finalized, stories created, scaling ladder defined; executor hand-over built

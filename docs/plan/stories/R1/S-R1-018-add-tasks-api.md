@@ -1,6 +1,6 @@
 # S-R1-018 — Add tasks API
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b9662fe61f` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -98,3 +98,18 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Daily creation limit (`S-R1-023`); the tasks screen (`S-R1-073`); editing due dates or priority of existing tasks (parked).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T14:02Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `b9662fe61f` — `feat(api): add tasks API (S-R1-018)`
+- **Size of change:**  9 files changed, 568 insertions(+), 2 deletions(-)
+- **Notes:** Contracts `TaskSchema`, `TaskListResponseSchema`, `TaskListQuerySchema`, `CreateTaskRequestSchema`, `UpdateTaskRequestSchema` copied from the story. `TaskService` (list, create, update, remove) with ownership in every WHERE, 404 on zero rows, `TaskStatusChanged` published in the same unit of work only when the status actually changes (repeat DONE returns the same state). Routes GET/POST/PATCH/DELETE `/api/v1/tasks`; POST is behind `idempotent()`. Client gains `listTasks`, `createTask` (optional idempotencyKey), `updateTask`, `deleteTask`.
+- **Tests:** `apps/api/test/tasks.test.ts` — 9 tests (AC1–AC6, rename/delete own task, validation, phase from journey, ONBOARDING_REQUIRED). Whole workspace: domain 132, contracts 7, api-client 15, web 237, api 165 pass; gates clean.
+- **Note on AC6:** every route is ≤ 3 DB calls without an `Idempotency-Key`. A POST with a key adds the key lookup and the save (5 calls on a first request, 2 on a replay); the test asserts AC6 on a plain POST.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

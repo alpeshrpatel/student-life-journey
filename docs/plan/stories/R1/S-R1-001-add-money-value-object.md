@@ -1,6 +1,6 @@
 # S-R1-001 — Add Money value object
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `d494d38629` · PR https://github.com/alpeshrpatel/student-life-journey/pull/19   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,21 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Currency conversion and exchange rates (parked, PL list); display formatting.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:10Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk`
+- **Code commit:** `d494d38629` — `feat(domain): add Money value object (S-R1-001)`
+- **Size of change:**  3 files changed, 181 insertions(+)
+- **What changed:**
+  - `packages/domain/src/money/money.ts`: integer minor-unit Money with `money`, `addMoney`, `sumMinor`, `scaleMinor`, `percentOf`, `minorUnitDigits`, `toMinor`, `toMajor`; exported from the package index.
+- **Verification:** `pnpm --filter @slj/domain test` pass (7 new tests); `pnpm typecheck`, `eslint packages/domain` pass.
+- **Acceptance criteria:** AC1 PASS — "converts major to minor…" · AC2 PASS — "percentOf rounds and guards zero" · AC3 PASS — "rejects mixed currencies" · AC4 PASS — "rejects non-integers and bad currency codes"
+- **Deviations:** `scaleMinor` also throws on a zero denominator (not specified).
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

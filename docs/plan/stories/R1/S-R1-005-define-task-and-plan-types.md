@@ -1,6 +1,6 @@
 # S-R1-005 — Define task and plan types
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `0483b93a69` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,20 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Tables (`S-R1-012`); API contracts (`S-R1-018`); journey phase (`S-R1-006`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:30Z · **Tier / size:** 1 / S · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `0483b93a69` — `feat(domain): define task and plan types (S-R1-005)`
+- **Size of change:**  3 files changed, 133 insertions(+), 2 deletions(-)
+- **What changed:** plan phase, task status and source schemas; `Task`, `NewTask`, `PlanTaskDraft`, `PlanDraft`, `TaskSummary`; `isValidDayIndex`; `PRIORITY_ORDER`.
+- **Verification:** domain tests 58 pass; typecheck and lint pass.
+- **Acceptance criteria:** AC1–AC3 PASS — `tasks/types.test.ts`
+- **Deviations:** none
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log

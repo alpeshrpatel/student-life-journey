@@ -1,6 +1,6 @@
 # S-R0-037 — Configure preview and production environments
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `630f7aa277` · PR https://github.com/alpeshrpatel/student-life-journey/pull/8   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -85,3 +85,12 @@ curl -fsS https://slj-preview.<subdomain>.workers.dev/api/v1/health      # expec
 
 ## 11. Out of scope
 Production deploy (done by the pipeline in `S-R0-038`); custom domain (`S-R2-029`).
+
+## 12. Execution record
+
+- **Result:** DONE* (commit `630f7aa277`, PR #8)
+- **What changed:** the preview and production Worker environments were configured and dry-run verified. Live deploy checks waited for S-R0-038. Since ADR-0028 only the production environment remains.
+- **Detail:** this story was finished outside the executor loop, so no log entry was written at the time. See the commit and ADR-0028.
+
+### History
+- 2026-12-02 — record created during the log migration (no earlier entry existed)

@@ -1,6 +1,6 @@
 # S-R0-028 — Build app shell with navigation
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `19ee1f7372` · PR https://github.com/alpeshrpatel/student-life-journey/pull/4   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,27 @@ pnpm --filter @slj/web test && pnpm lint && pnpm typecheck   # expected: pass
 
 ## 11. Out of scope
 Notification bell (R2); task count badge (`S-R1-072`); theme switcher (R2).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:28Z · **Tier / size:** 2 / M · **Branch:** `claude/project-thread-j864y6`
+- **Code commit:** `19ee1f7372` — `feat(web): build app shell with navigation (S-R0-028)`
+- **Size of change:** 6 files changed, 377 insertions(+), 10 deletions(-); main areas: `apps/web/src/app/app-shell.tsx`, `apps/web/src/app/navigation.ts`
+- **What changed:**
+  - `NAV_ITEMS` exactly as the story; `AppShell` with a skip link (first focusable), mobile top bar + five fixed bottom tabs (56 px, 3 px bar above the active tab, safe-area padding), 244 px desktop sidebar (3 px start bar + `bg-surface` when active, user block to `/settings`), `<main id="main" tabIndex={-1}>` that takes focus on route change.
+  - Named slots `topBarEnd` and `sidebarFooter` for S-R0-030.
+  - The seven onboarded routes render inside the shell; `shell.*` strings added.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm --filter @slj/web test` | 121 passed |
+  | `pnpm typecheck`, `pnpm lint`, `pnpm depcruise`, `pnpm format:check`, `pnpm --filter @slj/web build` | pass |
+- **Acceptance criteria:** AC1 PASS — tab names Home/Plan/Tasks/Places/Chat and sidebar Home…Concierge in `NAV_ITEMS` order · AC2 PASS — Plan has `aria-current="page"` in both navs on /plan · AC3 PASS — first Tab focuses "Skip to content", Enter focuses `main` · AC4 PASS — no Housing link in the tabs
+- **Deviations:** (1) `placeholder-screen.tsx` gains `inShell` so placeholders inside the shell do not render a second `<main>`. (2) `shell.daysTag` is stored as i18next plurals (`shell.daysTag_one` / `_other`), used through `t("shell.daysTag", { count })`. (3) Unknown paths keep the standalone not-found page (shared with signed-out visitors) rather than rendering inside the shell; every guarded route renders the shell. (4) Focus moves to `main` on route change, as the story says; `07_UX_DESIGN_SYSTEM.md` §1 says the `<h1>` (planner to reconcile).
+- **Follow-ups for the founder:** manual resize check across 1024 px (step 3) — see the batch screenshots in the PR.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

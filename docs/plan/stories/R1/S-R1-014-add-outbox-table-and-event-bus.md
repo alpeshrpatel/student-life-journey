@@ -1,6 +1,6 @@
 # S-R1-014 — Add outbox table and event bus
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `e75b654aac` · PR https://github.com/alpeshrpatel/student-life-journey/pull/20   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,18 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 Cron dispatch (`S-R1-015`); concrete handlers (`S-R1-059`, `S-R1-084`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-12-01T13:50Z · **Tier / size:** Tier-2 / M · **Branch:** `claude/project-thread-alhquk-plan`
+- **Code commit:** `e75b654aac` — `feat(api): add outbox table and event bus (S-R1-014)`
+- **Size of change:**  15 files changed, 1375 insertions(+), 4 deletions(-)
+- **Notes:** `outbox_event` copied from 06 §2 (migration `0003_outbox_event.sql`, CHECK on status by hand). `EventBus.publish` adds the insert to the caller's unit of work; `OutboxDispatcher.drain(max)` lists due rows (1 call), claims each with a guarded UPDATE … RETURNING, runs handlers, then DONE / retry with 1-5-15-60 min backoff / FAILED after 5 attempts (error capped at 500 chars). Unknown types fail with "unknown type"; no handlers → DONE. `app.ts` schedules `drain(5)` via `waitUntil` only when the request published an event. `registerHandlers` registers nothing yet.
+- **Tests:** `apps/api/test/outbox.test.ts` — 7 tests (AC1–AC5, no-handler DONE, unknown type FAILED). API suite 20 files / 145 tests pass; typecheck, lint, depcruise, format clean.
+- **Deviation:** the spec's handler context is `{ eventId, container: Container }`, but `modules/` may not import `composition/` (modules-are-pure). `EventHandler`, `OutboxDispatcher` and `createOutboxDispatcher` take the container type as a parameter `C`; the container wires `OutboxDispatcher<Container>`, so handlers still get the typed container. The repository port lives in `modules/events/ports.ts` (not in the file list) for the same reason.
+
+### History
+- 2026-12-02 — record migrated from the old execution log

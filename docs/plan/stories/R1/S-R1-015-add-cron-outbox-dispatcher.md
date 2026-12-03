@@ -1,6 +1,6 @@
 # S-R1-015 — Add cron outbox dispatcher
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE* · done* · commit `c7c962dc97` · PR https://github.com/alpeshrpatel/student-life-journey/pull/27   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -73,3 +73,29 @@ pnpm --filter @slj/api exec wrangler deploy --dry-run --env preview   # expected
 
 ## 11. Out of scope
 Reminder scheduling (`S-R2-036`); backups (`S-R2-025`).
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE*
+- **When:** 2026-12-01T23:41Z · **Tier / size:** 2 / S · **Branch:** `exec/batch-09-r1`
+- **Code commit:** `c7c962dc97` — `feat(api): add cron outbox dispatcher (S-R1-015)`
+- **Size of change:** 9 files changed, 240 insertions(+), 12 deletions(-); main areas: `apps/api/src/cron/`, `apps/api/src/infra/db/repositories/outbox-repository.ts`, `apps/api/wrangler.jsonc`
+- **What changed:**
+  - `handleScheduled` exported from the Worker (inside the Sentry wrapper): the minute cron releases stuck `PROCESSING` rows (older than 10 min) and drains 10 events; the 03:00 cron runs `runDailyMaintenance` (deletes `DONE` outbox rows older than 7 days)
+  - `OutboxRepository` gained `releaseStuck` and `deleteDoneBefore`; `claim` now takes `now` and records it in `processed_at` so stuck rows can be told from fresh ones; `retryAt` clears it
+  - `triggers.crons` added at top level and in `env.production` (there is no `env.preview` since ADR-0028); `outbox` added to the container; Worker types regenerated
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `pnpm typecheck` / `pnpm lint` / `pnpm depcruise` | pass |
+  | `pnpm test` | pass (api 181, web 268, domain 124, contracts 7, api-client 15) |
+  | `wrangler deploy --dry-run --env production` | passes, but this Wrangler version does not print cron triggers |
+- **Acceptance criteria:** AC1 PASS — `scheduled.test.ts` "minute cron processes a pending event" · AC2 PASS — stuck-for-11-minutes test · AC3 PASS — daily cron deletes only the 8-day-old row · AC4 PASS — 2-minute-old `PROCESSING` row untouched · dry-run "lists both cron triggers" NOT RUNNABLE LOCALLY — output does not show triggers; the live cron firing needs a deploy
+- **Deviations:** (1) Log lines use `event: "cron"` instead of `msg: "cron"` because `LogFields` requires `event`. (2) `claim(id, now)` signature and `processed_at` set on claim, because the table has no other claim timestamp (no migration needed). (3) Tests use real-time-relative rows rather than a fixed clock, as `handleScheduled`'s signature takes no clock.
+- **Follow-ups for the founder:** after the next deploy, confirm both triggers under Workers → slj-production → Settings → Triggers
+
+### History
+- 2026-12-02 — record migrated from the old execution log
+- 2026-12-02 — PR merged; story is done

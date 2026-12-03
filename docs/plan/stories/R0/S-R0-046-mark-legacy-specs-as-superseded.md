@@ -1,6 +1,6 @@
 # S-R0-046 — Mark legacy specs as superseded
 
-**Status:** DONE   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · done · commit `b08192c3f8` · PR https://github.com/alpeshrpatel/student-life-journey/pull/3   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -74,3 +74,26 @@ grep -c "superseded" docs/student_life_relocation_agent_focused_mvp.md   # expec
 
 ## 11. Out of scope
 Rewriting or moving the documents.
+
+## 12. Execution record
+
+_Migrated from the old execution log on 2026-12-02. Entries written from now on follow the template in `docs/plan/EXECUTOR_PROMPT.md` (section G)._
+
+- **Result:** DONE
+- **When:** 2026-11-30T19:20Z · **Tier / size:** 1 / XS · **Branch:** `claude/project-thread-n0mmwj`
+- **Code commit:** `b08192c3f8` — `docs(repo): mark legacy specs as superseded (S-R0-046)`
+- **Size of change:** 2 files changed, 5 insertions(+), 0 deletions(-)
+- **What changed:**
+  - Inserted the exact banner from the story under the first heading of `docs/student_life_relocation_agent_focused_mvp.md` and `docs/student_life_relocation_agent_mvp.md`. Nothing else in either document changed.
+- **Verification:**
+  | Command | Result |
+  |---|---|
+  | `git show --stat b08192c3f8` | 2 files changed, 5 insertions(+), insertions only |
+  | `grep -c "superseded" docs/student_life_relocation_agent_focused_mvp.md` | 1 |
+  | `pnpm format:check` | not run (no install in this session); `docs/` is already in `.prettierignore` |
+- **Acceptance criteria:** AC1 PASS — the banner is the first block after the title in both files · AC2 PASS — no deletions, no changes outside the banners
+- **Deviations:** Done ahead of its dependency S-R0-041 (README), which waits on deploy (S-R0-038). The banners do not reference the README, so nothing is lost. In the long vision document a blank line was added after the banner so the `##` subtitle stays a separate block.
+- **Follow-ups for the founder:** none
+
+### History
+- 2026-12-02 — record migrated from the old execution log
