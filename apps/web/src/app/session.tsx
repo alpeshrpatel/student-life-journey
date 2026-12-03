@@ -9,10 +9,10 @@ import {
   useEffect,
   useRef,
 } from "react";
-import { useNavigate } from "react-router";
 import { api } from "../lib/api.js";
 import { authClient } from "../lib/auth-client.js";
 import { queryKeys } from "../lib/query-keys.js";
+import { goToLandingPage } from "../lib/site-url.js";
 
 export type SessionState =
   | { status: "loading" }
@@ -56,13 +56,12 @@ export function useSession(): SessionState {
   return useContext(SessionContext);
 }
 
-/** Signs out, forgets every cached query and goes to sign-in. */
+/** Signs out, forgets every cached query and goes to the landing page. */
 export function useSignOut(): () => Promise<void> {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   return useCallback(async () => {
     await authClient.signOut();
     queryClient.clear();
-    await navigate("/signin");
-  }, [queryClient, navigate]);
+    goToLandingPage();
+  }, [queryClient]);
 }

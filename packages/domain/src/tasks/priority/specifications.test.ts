@@ -67,6 +67,29 @@ describe("priority specifications", () => {
     expect(HousingBlockerSpec.points(task(), ctx({ housingStatus: "SEARCHING" }))).toBe(0);
   });
 
+  it("HousingBlockerSpec is phase-aware around the arrival date", () => {
+    const searching = (daysUntilArrival: number) =>
+      ctx({ housingStatus: "SEARCHING", daysUntilArrival });
+    const pre = task({ category: "HOUSING", phase: "BEFORE_ARRIVAL" });
+    const afterPhases = ["FIRST_24_HOURS", "FIRST_7_DAYS", "ONGOING"] as const;
+
+    // Before arrival: only pre-arrival housing tasks get the bonus.
+    expect(HousingBlockerSpec.points(pre, searching(5))).toBe(25);
+    for (const phase of afterPhases) {
+      expect(HousingBlockerSpec.points(task({ category: "HOUSING", phase }), searching(5))).toBe(0);
+    }
+
+    // Day 0 and after: post-arrival tasks get it, leftover pre-arrival tasks do not.
+    for (const days of [0, -3]) {
+      expect(HousingBlockerSpec.points(pre, searching(days))).toBe(0);
+      for (const phase of afterPhases) {
+        expect(
+          HousingBlockerSpec.points(task({ category: "HOUSING", phase }), searching(days)),
+        ).toBe(25);
+      }
+    }
+  });
+
   it("PhaseRelevanceSpec", () => {
     expect(PhaseRelevanceSpec.points(task(), ctx({ daysUntilArrival: 5 }))).toBe(18);
     expect(
