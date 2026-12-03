@@ -19,11 +19,17 @@ For visual changes, load the `frontend-design` skill too. The page uses the app'
 ## Adding a site
 1. Add one line to `sites` with a factual description. Never "best", "top" or "popular".
 2. Government topics (visa, tax) link to the official page.
-3. `cd apps/site && node scripts/fetch-assets.mjs icons`, then look at the diff. A site that refuses keeps a lettermark.
+3. `cd apps/site && node scripts/fetch-assets.mjs icons`, then look at the diff. If the site refuses, add it to `scripts/brand-icons.mjs` when Simple Icons has it; otherwise it keeps a lettermark.
 4. Do not list single Facebook or WhatsApp groups: nobody can check who runs them. Link a search or an official page.
 
 ## Adding a city
 Add it to `cities.ts`, run `node scripts/fetch-assets.mjs photos`, and **look at the photo** before committing (no memorials, no black and white, no dull weather). The script rewrites every photo, so check them all. Open each subreddit by hand: Reddit refuses automated checks.
+
+## Motion rules
+- Anything that moves on its own (tips ticker, city slideshow, home logo rows) has a Pause control, stops on hover or focus, and never moves under reduced motion.
+- Scroll effects are CSS `animation-timeline: view()` inside `@media (prefers-reduced-motion: no-preference)` and `@supports`; the un-animated page is the finished page.
+- Animate only opacity, translate, scale and rotate. The home page ships no script: use CSS (for example a checkbox for Pause).
+- Size limits: home 80 KB, Resources 130 KB of HTML, CSS and JS (founder, 2026-12-03). Do not raise them without the founder.
 
 ## Review before merge
 - `pnpm --filter @slj/site typecheck && pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`

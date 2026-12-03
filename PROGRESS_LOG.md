@@ -120,7 +120,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 ### Resources page (founder: build now, with the current release; decided 2026-12-03)
 - Stories S-R2-063 to S-R2-072 keep their R2 IDs and are built early, as the landing page was
 - Founder decisions: logos are each site's own icon, fetched once and committed (permission risk accepted; S-R2-064); first city hubs are Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas and Seattle
-- Page size budget raised from 90 KB to 120 KB (founder, 2026-12-03)
+- Page size budgets (founder, 2026-12-03): Resources 90 → 120 → 130 KB; home 60 → 80 KB, for the animated sections
 - [ ] Give a contact address for brands that want their icon removed (S-R2-064 AC2)
 - [ ] Open each subreddit on `/resources` once (Reddit refuses automated checks)
 - [ ] Not covered by any story yet: ratings and comments
@@ -171,6 +171,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)
 - 2026-12-03 — Resources page rebuilt (batch 10): city hubs with photos, 69 sites in 12 groups with icons, search, saved list, needs picker, motion, weekly link check
 - 2026-12-03 — Resources page stories (S-R2-063 to S-R2-072) pulled into current work; founder chose fetched site icons and eight US city hubs
 - 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
