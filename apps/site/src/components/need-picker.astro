@@ -1,0 +1,24 @@
+---
+import { needs, resources } from "../content/resources.js";
+import GroupIcon from "./group-icon.astro";
+---
+
+<section class="needs wrap" aria-labelledby="needs-title">
+  <h2 id="needs-title">{resources.needsTitle}</h2>
+  <p class="muted needs__lead">{resources.needsLead}</p>
+  <ul>
+    {needs.map((need) => (
+      <li>
+        <a class="need" href={`#${need.group}`} data-need={need.group}>
+          <span class="need__icon">
+            <GroupIcon group={need.group} />
+          </span>
+          <span>
+            <span class="need__label">{need.label}</span>
+            <span class="need__starters">{need.starters.join(", ")}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
