@@ -1,0 +1,119 @@
+/* Motion for the Resources page (S-R2-070). CSS only. The un-animated page is the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.res) {
+    scroll-behavior: smooth;
+  }
+
+  /* One orchestrated arrival: the city wall deals in. */
+  .tiles li {
+    animation: deal 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  .tile img {
+    transition: scale 500ms;
+  }
+
+  .tile:hover img,
+  .tile:focus-visible img {
+    scale: 1.08;
+  }
+
+  .hub:not([hidden]) .hub__photo img {
+    animation: settle 900ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .card {
+    transition:
+      translate var(--duration-fast, 120ms),
+      box-shadow var(--duration-fast, 120ms);
+  }
+
+  .card:hover {
+    translate: 0 -3px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .card__save[aria-pressed="true"]::before {
+    animation: pop 300ms;
+  }
+
+  .chip,
+  .pill,
+  .need__icon {
+    transition:
+      translate var(--duration-fast, 120ms),
+      box-shadow var(--duration-fast, 120ms);
+  }
+
+  .pill:hover,
+  .chip:hover {
+    translate: 0 -2px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pill:active,
+  .chip:active {
+    translate: 0 1px;
+    box-shadow: none;
+  }
+
+  .logo {
+    transition: scale var(--duration-fast, 120ms);
+  }
+
+  .card:hover .logo {
+    scale: 1.04;
+  }
+
+  .group.is-found .group__icon {
+    animation: pop 600ms 2;
+  }
+
+  @supports (animation-timeline: view()) {
+    .cards > li {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    .group__head h2::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    rotate: -4deg;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.14;
+  }
+}
+
+@keyframes pop {
+  50% {
+    scale: 1.35;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
