@@ -127,6 +127,20 @@
 | S-R1-015 | [Add cron outbox dispatcher](stories/R1/S-R1-015-add-cron-outbox-dispatcher.md) | done* | `c7c962dc97` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | 2026-12-01 |
 | S-R1-021 | [Add relocation settings endpoint](stories/R1/S-R1-021-add-relocation-settings-endpoint.md) | done | `adf18763b4` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | 2026-12-01 |
 
+## Batch 10 — R2 — branch `feat/resources-experience` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/30
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R2-063 | [Allow first-party scripts on the Resources page only](stories/R2/S-R2-063-allow-first-party-scripts-on-the-resources-page-only.md) | in review | `8105343025` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-065 | [Add logo tiles to every site on the Resources page](stories/R2/S-R2-065-add-logo-tiles-to-every-site-on-the-resources-page.md) | in review* | `e6fc054d9a` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-066 | [Redesign the Resources page layout](stories/R2/S-R2-066-redesign-the-resources-page-layout.md) | in review* | `302125f96d` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-067 | [Add search and group filter to the Resources page](stories/R2/S-R2-067-add-search-and-group-filter-to-the-resources-page.md) | in review | `8d14e5377f` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-068 | [Let visitors save sites to a shortlist on their device](stories/R2/S-R2-068-let-visitors-save-sites-to-a-shortlist-on-their-device.md) | in review | `b019725c17` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-069 | [Add a "What do you need?" picker to the Resources page](stories/R2/S-R2-069-add-a-what-do-you-need-picker-to-the-resources-page.md) | in review | `734d93c5eb` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-070 | [Add motion and polish to the Resources page](stories/R2/S-R2-070-add-motion-and-polish-to-the-resources-page.md) | in review* | `84cab1e7a4` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-071 | [Check the Resources links automatically every week](stories/R2/S-R2-071-check-the-resources-links-automatically-every-week.md) | in review* | `e6502f8469` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+| S-R2-072 | [Add a quality gate for the Resources page](stories/R2/S-R2-072-add-a-quality-gate-for-the-resources-page.md) | in review | `38678e1389` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |
@@ -162,6 +176,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R2-055 | Ship iOS TestFlight build | human task · waiting on S-R2-040, S-R2-047, S-R2-049 | [S-R2-055.md](../human-tasks/S-R2-055.md) |
 | S-R2-061 | Set up beta programme | human task · waiting on S-R2-058, S-R2-059 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
 | S-R2-062 | Run release readiness review | human task · waiting on S-R2-008, S-R2-014, S-R2-020 | [S-R2-062.md](../human-tasks/S-R2-062.md) |
+| S-R2-064 | Decide how to source and show other companies' logos | human task · ready | [S-R2-064.md](../human-tasks/S-R2-064.md) |
 | S-R3-003 | Complete store privacy declarations | human task · waiting on S-R2-024 | [S-R3-003.md](../human-tasks/S-R3-003.md) |
 | S-R3-005 | Run Play closed test | human task · waiting on S-R2-054 | [S-R3-005.md](../human-tasks/S-R3-005.md) |
 | S-R3-006 | Submit iOS app for review | human task · waiting on S-R2-055, S-R3-001, S-R3-002 | [S-R3-006.md](../human-tasks/S-R3-006.md) |

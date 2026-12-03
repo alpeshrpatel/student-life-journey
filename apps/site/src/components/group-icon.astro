@@ -1,0 +1,10 @@
+---
+/** Draws a group's icon from the sprite, so each path is in the page once. */
+interface Props {
+  group: string;
+}
+---
+
+<svg width="22" height="22" aria-hidden="true">
+  <use href={`#i-${Astro.props.group}`}></use>
+</svg>

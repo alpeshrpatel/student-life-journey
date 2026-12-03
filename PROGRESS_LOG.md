@@ -23,7 +23,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
 | R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
-| R2 | 49 | 2 | 0 | 0 | 0 | 0 | 47 | 13 of 13 |
+| R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
@@ -34,19 +34,21 @@
 
 ### In flight
 <!-- BEGIN GENERATED:inflight -->
-No pull request is waiting for review.
+| PR | Stories | What it carries |
+|---|---|---|
+| [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
+| 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
 | 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
 | 05 | R0 | `exec/batch-05-r0` | [#10](https://github.com/alpeshrpatel/student-life-journey/pull/10) | merged | 1 |
-| 04 | R0 | `exec/batch-04-r0` | [#9](https://github.com/alpeshrpatel/student-life-journey/pull/9) | merged | 2 |
 
 Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 <!-- END GENERATED:batches -->
@@ -59,6 +61,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 <!-- BEGIN GENERATED:human -->
 | | Task | Time | What it unlocks | Guide |
 |---|---|---|---|---|
+| **now** | S-R2-064 — Decide how to source and show other companies' logos | 10 minutes | closing S-R2-064 and S-R2-065 | [guide](docs/human-tasks/S-R2-064.md) |
 | **now** | chore-roll-cloudflare-token — Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
 | soon | S-R1-026 — Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [guide](docs/human-tasks/S-R1-026.md) |
 | soon | S-R1-083 — Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [guide](docs/human-tasks/S-R1-083.md) |
@@ -111,6 +114,15 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
 - [ ] When Plan or Housing ships, set `features.plan` / `features.housing` in `apps/site/src/content/landing.ts` and check the wording; add Privacy and Terms links after S-R1-082; check motion in Safari
 
+### Resources page (founder: build now, with the current release; decided 2026-12-03)
+- Stories S-R2-063 to S-R2-072 keep their R2 IDs and are built early, as the landing page was
+- Founder decisions: logos are each site's own icon, fetched once and committed (permission risk accepted; S-R2-064); first city hubs are Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas and Seattle
+- No Pause buttons on moving parts of the site; hover or focus stops them, reduced motion stills them. Touch users cannot pause (WCAG 2.2.2), accepted (founder, 2026-12-03)
+- Page size budgets (founder, 2026-12-03): Resources 90 → 120 → 130 KB; home 60 → 80 KB, for the animated sections
+- [ ] Give a contact address for brands that want their icon removed (S-R2-064 AC2)
+- [ ] Open each subreddit on `/resources` once (Reddit refuses automated checks)
+- [ ] Not covered by any story yet: ratings and comments
+
 ### Security and housekeeping (human chores, each has a guide)
 - [ ] [Cloudflare token](docs/human-tasks/chore-roll-cloudflare-token.md): rolled 2026-12-03; still to do: update the GitHub secret and prove a deploy
 - [ ] [Protect `main`](docs/human-tasks/chore-protect-main-branch.md)
@@ -161,6 +173,10 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 
 ## 6. Changelog (newest first)
 - 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
+- 2026-12-03 — Resources groups are drifting rows (wheel scrolls a hovered row); Pause buttons removed; home city photos loop slowly; 15 animation skills added to `.claude/skills/` (no-story, PR 30)
+- 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)
+- 2026-12-03 — Resources page rebuilt (batch 10): city hubs with photos, 69 sites in 12 groups with icons, search, saved list, needs picker, motion, weekly link check
+- 2026-12-03 — Resources page stories (S-R2-063 to S-R2-072) pulled into current work; founder chose fetched site icons and eight US city hubs
 - 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views
 - 2026-12-01 — Public Resources page on the landing site (PR #26, no story): `/resources` lists 55 sites in 10 groups with jump links, no sign-in; header and footer links; the app is unchanged

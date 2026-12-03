@@ -11,6 +11,8 @@ export default defineConfig(
   {
     ignores: [
       "legacy/**",
+      // Third-party skills, kept as published.
+      ".claude/skills/**",
       "**/dist/**",
       "**/.wrangler/**",
       "**/.astro/**",

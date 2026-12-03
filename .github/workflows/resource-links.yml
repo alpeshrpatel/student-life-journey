@@ -1,0 +1,44 @@
+name: Resource links
+
+# Weekly check of the links on the public Resources page (S-R2-071). It never commits.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TITLE: "Resources: links to check"
+      REPORT: link-report.md
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the links
+        id: links
+        continue-on-error: true
+        run: node apps/site/scripts/check-links.mjs
+        env:
+          REPORT: ${{ github.workspace }}/link-report.md
+      - name: Open, update or close the issue
+        run: |
+          test -f "$REPORT" || { echo "The check did not finish"; exit 1; }
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number')
+          if [ -s "$REPORT" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$REPORT"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$REPORT"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "All links answered."
+          fi

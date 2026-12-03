@@ -1,5 +1,5 @@
 /* Plain CSS on the app's design tokens (injected by layouts/base.astro). No hex colours here. */
-@import "@fontsource-variable/archivo/wdth.css";
+@import "./fonts.css";
 
 :root {
   color-scheme: light;

@@ -35,12 +35,16 @@ const { steps } = landing;
     gap: 32px;
   }
 
+  /* Each answer is a card with a large number; the number fills in as it scrolls in (motion.css). */
   .steps__list li {
     display: flex;
     flex-direction: column;
     gap: 8px;
     position: relative;
-    padding-top: 20px;
+    padding: 28px 24px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--color-ground);
+    box-shadow: var(--shadow-sm);
   }
 
   /* The rule is a ::before so it can draw itself (styles/motion.css). */
@@ -50,16 +54,22 @@ const { steps } = landing;
     top: 0;
     right: 0;
     left: 0;
-    height: 2px;
-    background: var(--color-ink);
+    height: 4px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--color-accent);
   }
 
   .steps__number {
     align-self: flex-start;
-    color: var(--color-accent);
-    font-size: 2.5rem;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 100% 100%
+      no-repeat;
+    background-clip: text;
+    color: transparent;
+    font-size: 5.5rem;
     font-weight: 800;
-    line-height: 1.1;
+    font-stretch: 112%;
+    line-height: 1;
+    -webkit-text-stroke: 2px var(--color-accent);
   }
 
   @media (max-width: 719px) {
@@ -73,7 +83,7 @@ const { steps } = landing;
     }
 
     .steps__number {
-      font-size: var(--text-title);
+      font-size: 3.5rem;
     }
   }
 </style>

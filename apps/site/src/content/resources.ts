@@ -3,6 +3,8 @@
  * Links are plain `https` addresses. We do not own, rate or vouch for these sites yet.
  */
 export type ResourceGroupId =
+  | "admissions"
+  | "visa"
   | "renting"
   | "walkthroughs"
   | "maps"
@@ -28,8 +30,63 @@ export const resources = {
     description:
       "The sites other students use to find a home, check it out, meet people and book flights, in one place.",
   },
-  title: "Resources",
-  lead: "The sites other students use, in one place. Find a home, check it out, meet people, book the flight.",
+  title: "Everything for your move, in one place",
+  lead: "Admissions, visa pages, homes, flights, groups and city guides. Pick where you are landing, or search for what you need.",
+  cityTitle: "Where are you landing?",
+  cityNote:
+    "Facebook links open Facebook's group search and need you to sign in there. Check who runs a group before you share personal details or pay anyone.",
+  cityLabels: {
+    reddit: "Reddit",
+    facebook: "Facebook groups",
+    around: "Around town",
+    map: "Map",
+    yelp: "Yelp",
+    events: "Events",
+    photo: "Photo",
+  },
+  bulletin: {
+    label: "Quick tips",
+    /** Each tip links to the named site, which must be in `sites`. */
+    items: [
+      { text: "Compare programmes and costs", site: "YMGrad" },
+      { text: "Find your I-94 record after you land", site: "I-94 record" },
+      { text: "Read the official F-1 student pages", site: "Study in the States" },
+      { text: "Ask students who made the same move", site: "r/f1visa" },
+      { text: "Compare fares across airlines", site: "Google Flights" },
+      { text: "Rooms and roommates near campus", site: "Zillow" },
+      { text: "Learn how to spot a rental scam", site: "FTC rental scams" },
+      { text: "Plan trips on local transit", site: "Transit" },
+      { text: "Send money home", site: "Wise" },
+      { text: "Find work on campus", site: "Handshake" },
+      { text: "Find food near your new home", site: "Yelp" },
+      { text: "Meet people with the same interests", site: "Meetup" },
+    ],
+  },
+  slideshow: {
+    label: "City guides",
+    open: "Open the guide",
+  },
+  needsTitle: "What do you need?",
+  needsLead: "Where to start. These are well-known sites, in no particular order.",
+  filterLabel: "Filter by group",
+  searchLabel: "Search resources",
+  searchPlaceholder: "Search: flights, rooms, visa",
+  all: "All groups",
+  noResults: "No sites match “{query}”.",
+  clear: "Clear search",
+  shortlist: {
+    title: "Your shortlist",
+    empty: "Save sites with the bookmark button. They stay on this device.",
+    note: "Saved on this device only.",
+    copy: "Copy list",
+    copied: "Copied",
+    clear: "Clear all",
+    save: "Save",
+    saved: "Saved",
+    remove: "Remove",
+  },
+  creditsTitle: "Photo and icon credits",
+  iconNote: "Site icons are the trademarks of their owners and only identify the links.",
   jumpLabel: "Jump to a group",
   opensInNewTab: ", opens in a new tab",
   count: { one: "site", other: "sites" },
@@ -40,6 +97,16 @@ export const resources = {
   disclaimer:
     "These sites belong to other companies. We are not affiliated with them and do not get paid for the links.",
   groups: [
+    {
+      id: "admissions",
+      title: "Admissions",
+      blurb: "Compare programmes and read what applicants report.",
+    },
+    {
+      id: "visa",
+      title: "Visa and paperwork",
+      blurb: "Official government pages. Start here, not with a forum.",
+    },
     { id: "renting", title: "Renting", blurb: "Listings, sublets and roommates." },
     {
       id: "walkthroughs",
@@ -70,6 +137,90 @@ export const resources = {
 } as const;
 
 export const sites: readonly ResourceSite[] = [
+  {
+    name: "YMGrad",
+    url: "https://ymgrad.com",
+    group: "admissions",
+    about: "Admission data and tools shared by applicants.",
+  },
+  {
+    name: "Yocket",
+    url: "https://yocket.com",
+    group: "admissions",
+    about: "Study-abroad profiles, programmes and discussions.",
+  },
+  {
+    name: "GradCafe",
+    url: "https://www.thegradcafe.com",
+    group: "admissions",
+    about: "Admission results and forums posted by applicants.",
+  },
+  {
+    name: "Study in the States",
+    url: "https://studyinthestates.dhs.gov",
+    group: "visa",
+    about: "The US government guide for F and M students.",
+  },
+  {
+    name: "U.S. Visas",
+    url: "https://travel.state.gov/content/travel/en/us-visas.html",
+    group: "visa",
+    about: "State Department visa types and appointments.",
+  },
+  {
+    name: "USCIS",
+    url: "https://www.uscis.gov",
+    group: "visa",
+    about: "Immigration forms, work permits and case status.",
+  },
+  {
+    name: "I-94 record",
+    url: "https://i94.cbp.dhs.gov",
+    group: "visa",
+    about: "Look up your arrival record.",
+  },
+  {
+    name: "Social Security",
+    url: "https://www.ssa.gov",
+    group: "visa",
+    about: "How to apply for a Social Security number.",
+  },
+  {
+    name: "Amber",
+    url: "https://amberstudent.com",
+    group: "renting",
+    about: "Student rooms near universities.",
+  },
+  {
+    name: "University Living",
+    url: "https://www.universityliving.com",
+    group: "renting",
+    about: "Student accommodation in several countries.",
+  },
+  {
+    name: "SpareRoom",
+    url: "https://www.spareroom.com",
+    group: "renting",
+    about: "Rooms and flatmates.",
+  },
+  {
+    name: "r/f1visa",
+    url: "https://www.reddit.com/r/f1visa/",
+    group: "communities",
+    about: "Student visa questions and experiences.",
+  },
+  {
+    name: "r/gradadmissions",
+    url: "https://www.reddit.com/r/gradadmissions/",
+    group: "communities",
+    about: "Graduate applicants comparing notes.",
+  },
+  {
+    name: "r/Indians_StudyAbroad",
+    url: "https://www.reddit.com/r/Indians_StudyAbroad/",
+    group: "communities",
+    about: "Advice from and for Indian students.",
+  },
   {
     name: "Apartments.com",
     url: "https://www.apartments.com",
@@ -390,4 +541,40 @@ export const sites: readonly ResourceSite[] = [
     group: "jobs",
     about: "Company reviews and salaries.",
   },
+];
+
+/** File name of a site's icon in `public/logos/`. */
+export function logoSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Plain-language ways into a group. `starters` are well-known sites, not a ranking. */
+export const needs: readonly {
+  label: string;
+  group: ResourceGroupId;
+  starters: readonly string[];
+}[] = [
+  { label: "Choose a university", group: "admissions", starters: ["YMGrad", "Yocket", "GradCafe"] },
+  { label: "Sort out my visa", group: "visa", starters: ["Study in the States", "U.S. Visas"] },
+  {
+    label: "Find a place to live",
+    group: "renting",
+    starters: ["Apartments.com", "Zillow", "Amber"],
+  },
+  {
+    label: "Check a place is safe",
+    group: "walkthroughs",
+    starters: ["FTC rental scams", "Google Street View"],
+  },
+  { label: "Learn the neighbourhood", group: "maps", starters: ["Google Maps", "Walk Score"] },
+  { label: "Meet people", group: "communities", starters: ["Reddit", "WhatsApp Communities"] },
+  { label: "Book a flight", group: "flights", starters: ["Google Flights", "Skyscanner"] },
+  { label: "Get around", group: "getting-around", starters: ["Transit", "Citymapper"] },
+  { label: "Set up money and a phone", group: "money", starters: ["Wise", "Mint Mobile"] },
+  { label: "Furnish my room", group: "furnishing", starters: ["IKEA", "Facebook Marketplace"] },
+  { label: "Find work", group: "jobs", starters: ["Handshake", "LinkedIn"] },
+  { label: "Find things to do", group: "things-to-do", starters: ["Eventbrite", "Yelp"] },
 ];
