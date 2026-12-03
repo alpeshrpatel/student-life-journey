@@ -18,6 +18,13 @@ const APP_HOST = new URL(process.env.PUBLIC_APP_URL || "https://slj-production.l
 const SITE_HOST = new URL(process.env.PUBLIC_SITE_URL || "https://slj-site.landed.workers.dev")
   .host;
 
+/** What is wrong with the scripts in one page; `listed` pages may load files from this host. */
+function scriptProblems(html, listed) {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs, body]) => !listed || !/\ssrc="\/(?!\/)/.test(attrs) || body.trim() !== "")
+    .map(([tag]) => tag.slice(0, 120));
+}
+
 /** Local files the page asks the browser to load, by extension. */
 function referenced(extension) {
   const pattern = new RegExp(`(?:href|src)="/([^"]+\\.${extension})"`, "g");
@@ -54,14 +61,24 @@ test("the Latin font file stays within 100 KB", () => {
   assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
 });
 
-test("no page ships or loads a script", () => {
-  assert.deepEqual(
-    files.filter((name) => /\.m?js$/.test(name)),
-    [],
-  );
+test("only listed pages ship a script, and only a file from this site (ADR-0031)", () => {
+  const allowed = JSON.parse(readFileSync(new URL("script-pages.json", import.meta.url), "utf8"));
+  const listed = new Set(allowed.map((name) => join(...name.split("/"))));
   for (const name of files.filter((file) => file.endsWith(".html"))) {
-    assert.doesNotMatch(read(name), /<script[\s>]/i, name);
+    assert.deepEqual(scriptProblems(read(name), listed.has(name)), [], name);
   }
+});
+
+test("the script rule catches what it must", () => {
+  const external = '<script type="module" src="/_astro/a.js"></script>';
+  assert.deepEqual(scriptProblems(external, true), []);
+  assert.equal(scriptProblems(external, false).length, 1);
+  assert.equal(
+    scriptProblems('<script src="https://other.example/a.js"></script>', true).length,
+    1,
+  );
+  assert.equal(scriptProblems('<script src="//other.example/a.js"></script>', true).length, 1);
+  assert.equal(scriptProblems("<script>alert(1)</script>", true).length, 1);
 });
 
 test("motion is CSS only, so reduced motion can switch it off", () => {
