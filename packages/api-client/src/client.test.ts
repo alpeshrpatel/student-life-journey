@@ -56,6 +56,13 @@ describe("createApiClient", () => {
     const body = {
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: false,
+      profile: {
+        displayName: null,
+        locale: "en",
+        currency: "USD",
+        units: "metric",
+        analyticsConsent: "unset",
+      },
     };
     let url = "";
     const fetchImpl = ((input: RequestInfo | URL) => {
@@ -64,6 +71,33 @@ describe("createApiClient", () => {
     }) as typeof fetch;
     await expect(clientWith(fetchImpl).me()).resolves.toEqual(body);
     expect(url).toBe("https://api.test/api/v1/me");
+  });
+
+  it("updateMe() PATCHes the JSON body and parses the me contract", async () => {
+    const body = {
+      user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
+      onboarded: true,
+      profile: {
+        displayName: null,
+        locale: "en",
+        currency: "EUR",
+        units: "metric",
+        analyticsConsent: "unset",
+      },
+    };
+    const calls: { url: string; method: string | undefined; body: unknown }[] = [];
+    const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push({
+        url: typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
+        method: init?.method,
+        body: init?.body,
+      });
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).updateMe({ currency: "EUR" })).resolves.toEqual(body);
+    expect(calls).toEqual([
+      { url: "https://api.test/api/v1/me", method: "PATCH", body: '{"currency":"EUR"}' },
+    ]);
   });
 
   it("completeOnboarding() PUTs the JSON body and getRelocation() GETs the profile", async () => {

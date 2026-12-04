@@ -7,6 +7,7 @@ import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
 import { DrizzleOnboardingSnapshotReader } from "../infra/db/repositories/onboarding-snapshot-reader.js";
+import { DrizzleProfileRepository } from "../infra/db/repositories/profile-repository.js";
 import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-repository.js";
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
@@ -21,7 +22,8 @@ import {
 } from "../modules/events/outbox-dispatcher.js";
 import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
-import type { SessionResolver } from "../modules/identity/ports.js";
+import type { ProfileRepository, SessionResolver } from "../modules/identity/ports.js";
+import { ProfileService } from "../modules/identity/profile-service.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
 import { PlanService } from "../modules/planning/plan-service.js";
@@ -42,6 +44,8 @@ export interface Container {
   clock: Clock;
   ids: IdGenerator;
   relocationRepo: RelocationRepository;
+  profileRepo: ProfileRepository;
+  profiles: ProfileService;
   taskRepo: TaskRepository;
   planRepo: PlanRepository;
   /** Publishes domain events into the caller's unit of work (transactional outbox). */
@@ -88,6 +92,7 @@ export function buildContainer(
   const events = createEventBus(outboxRepo, clock, uuidGenerator);
   const uow = () => createUnitOfWork(db);
   const snapshots = new DrizzleOnboardingSnapshotReader(db);
+  const profileRepo = new DrizzleProfileRepository(db);
   const userContext = new UserContextService(new DrizzleUserContextReader(db), clock);
   const plans = new PlanService({
     tasks: taskRepo,
@@ -105,6 +110,8 @@ export function buildContainer(
     clock,
     ids: uuidGenerator,
     relocationRepo,
+    profileRepo,
+    profiles: new ProfileService({ repo: profileRepo, uow, clock }),
     taskRepo,
     planRepo,
     events,

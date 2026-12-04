@@ -6,8 +6,8 @@ export { ERROR_STATUS, ErrorCodeSchema, ErrorEnvelopeSchema } from "./errors.js"
 export type { ErrorCode, ErrorEnvelope } from "./errors.js";
 export { HealthResponseSchema } from "./health.js";
 export type { HealthResponse } from "./health.js";
-export { MeResponseSchema } from "./me.js";
-export type { MeResponse } from "./me.js";
+export { MeResponseSchema, ProfileSchema, UpdateMeRequestSchema } from "./me.js";
+export type { MeResponse, ProfileDto, UpdateMeRequest } from "./me.js";
 export {
   OnboardingRequestSchema,
   RelocationResponseSchema,

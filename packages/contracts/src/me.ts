@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+export const ProfileSchema = z.object({
+  displayName: z.string().nullable(),
+  locale: z.enum(["en", "es", "zh-Hans"]),
+  currency: z.string().regex(/^[A-Z]{3}$/),
+  units: z.enum(["metric", "imperial"]),
+  analyticsConsent: z.enum(["unset", "granted", "denied"]),
+});
+export type ProfileDto = z.infer<typeof ProfileSchema>;
+
 export const MeResponseSchema = z.object({
   user: z.object({
     id: z.string(),
@@ -8,5 +17,13 @@ export const MeResponseSchema = z.object({
     image: z.string().nullable(),
   }),
   onboarded: z.boolean(),
+  profile: ProfileSchema,
 });
 export type MeResponse = z.infer<typeof MeResponseSchema>;
+
+export const UpdateMeRequestSchema = ProfileSchema.extend({
+  displayName: z.string().trim().min(1).max(60).nullable(),
+})
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, { message: "Nothing to change" });
+export type UpdateMeRequest = z.infer<typeof UpdateMeRequestSchema>;

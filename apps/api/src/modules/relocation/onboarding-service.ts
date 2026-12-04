@@ -2,7 +2,12 @@ import type { Clock, HousingStatus, IsoDate, TransportPref } from "@slj/domain";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
 import type { EventBus } from "../events/event-bus.js";
 import { PLAN_LOCALE, type PlanService } from "../planning/plan-service.js";
-import type { OnboardingSnapshotReader, RelocationProfile, RelocationRepository } from "./ports.js";
+import type {
+  OnboardingSnapshotReader,
+  RelocationProfile,
+  RelocationRepository,
+  RelocationResult,
+} from "./ports.js";
 
 export interface OnboardingInput {
   origin: string;
@@ -32,7 +37,7 @@ export class OnboardingService {
    * Idempotent: a repeated call updates the same profile and reconciles the plan without
    * duplicates. Two database calls: one read batch and one commit. Geo fields stay `null`.
    */
-  async complete(userId: string, input: OnboardingInput): Promise<RelocationProfile> {
+  async complete(userId: string, input: OnboardingInput): Promise<RelocationResult> {
     const { repo, snapshots, plans, events, clock } = this.deps;
     const now = clock.now();
     const snapshot = await snapshots.load(userId);
@@ -71,7 +76,7 @@ export class OnboardingService {
     });
     if (snapshot.profile === null) events.publish(uow, { type: "OnboardingCompleted", userId });
     await uow.commit();
-    return profile;
+    return { profile, preferences: snapshot.preferences };
   }
 
   async isOnboarded(userId: string): Promise<boolean> {

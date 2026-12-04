@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "../../app/router.js";
 import { SessionProvider } from "../../app/session.js";
 import { ToastProvider } from "../../ui/toast.js";
+import { aProfile } from "../../test/profile.js";
 
 const { me, completeOnboarding } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
@@ -87,7 +88,7 @@ describe("OnboardingScreen", () => {
   beforeEach(() => {
     me.mockReset();
     completeOnboarding.mockReset();
-    me.mockResolvedValue({ user, onboarded: false });
+    me.mockResolvedValue({ user, onboarded: false, profile: aProfile });
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -101,7 +102,7 @@ describe("OnboardingScreen", () => {
     await u.type(field("Total monthly budget"), "2400");
     await u.type(field("Monthly housing budget"), "1250");
     completeOnboarding.mockImplementation(() => {
-      me.mockResolvedValue({ user, onboarded: true });
+      me.mockResolvedValue({ user, onboarded: true, profile: aProfile });
       return Promise.resolve(RELOCATION);
     });
     await u.click(screen.getByRole("button", { name: "Show my plan" }));

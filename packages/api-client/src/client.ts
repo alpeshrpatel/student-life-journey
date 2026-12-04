@@ -14,6 +14,7 @@ import {
   type OnboardingRequestInput,
   type RelocationResponse,
   RelocationResponseSchema,
+  type UpdateMeRequest,
   type UpdateRelocationRequest,
   type CreateTaskRequestInput,
   type PlanResponse,
@@ -51,6 +52,7 @@ export interface ApiClient {
   health(): Promise<HealthResponse>;
   config(): Promise<ConfigResponse>;
   me(): Promise<MeResponse>;
+  updateMe(body: UpdateMeRequest): Promise<MeResponse>;
   completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
   getRelocation(): Promise<RelocationResponse>;
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
@@ -145,6 +147,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     health: () => request("GET", "/api/v1/health", HealthResponseSchema),
     config: () => request("GET", "/api/v1/config", ConfigResponseSchema),
     me: () => request("GET", "/api/v1/me", MeResponseSchema),
+    updateMe: (body) => request("PATCH", "/api/v1/me", MeResponseSchema, { body }),
     completeOnboarding: (body) =>
       request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
     getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
