@@ -9,6 +9,7 @@ describe("ai core", () => {
     expect(e).toBeInstanceOf(AiError);
     expect(e.kind).toBe("TIMEOUT");
     expect(e.providerId).toBe("p1");
+    expect(e.name).toBe("AiError");
   });
   it("estimateTokens is ceil(length/4)", () => {
     expect(estimateTokens("abcdefgh")).toBe(2);
