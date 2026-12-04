@@ -1,0 +1,17 @@
+{
+  "name": "@slj/ai",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@slj/contracts": "workspace:*",
+    "@slj/domain": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
