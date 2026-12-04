@@ -20,3 +20,5 @@ export * from "./decorators/tracing";
 export * from "./providers/chain-config";
 export * from "./decorators/fallback-chain";
 export * from "./providers/provider-factory";
+export * from "./guardrails/patterns";
+export * from "./guardrails/output-guardrails";
