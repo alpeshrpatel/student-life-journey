@@ -5,6 +5,7 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleHousingOptionRepository } from "../infra/db/repositories/housing-option-repository.js";
 import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
 import { DrizzleOnboardingSnapshotReader } from "../infra/db/repositories/onboarding-snapshot-reader.js";
 import { DrizzleProfileRepository } from "../infra/db/repositories/profile-repository.js";
@@ -146,7 +147,12 @@ export function buildContainer(
       clock,
     }),
     dashboard: new DashboardService(userContext),
-    housing: new HousingService(relocationRepo),
+    housing: new HousingService({
+      options: new DrizzleHousingOptionRepository(db),
+      uow,
+      clock,
+      ids: uuidGenerator,
+    }),
     get auth(): Auth {
       auth ??= createAuth(env, db);
       return auth;

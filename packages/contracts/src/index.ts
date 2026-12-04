@@ -51,3 +51,16 @@ export type {
 } from "./tasks.js";
 export { PlanResponseSchema } from "./plan.js";
 export type { PlanResponse } from "./plan.js";
+export {
+  HousingOptionListResponseSchema,
+  HousingOptionSchema,
+  SaveHousingOptionRequestSchema,
+  UpdateHousingOptionRequestSchema,
+} from "./housing-options.js";
+export type {
+  HousingOptionDto,
+  HousingOptionListResponse,
+  SaveHousingOptionRequest,
+  SaveHousingOptionRequestInput,
+  UpdateHousingOptionRequest,
+} from "./housing-options.js";

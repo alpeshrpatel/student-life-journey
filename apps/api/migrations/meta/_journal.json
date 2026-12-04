@@ -43,6 +43,13 @@
       "when": 1796422051708,
       "tag": "0005_profile",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796423584043,
+      "tag": "0006_housing_option",
+      "breakpoints": true
     }
   ]
 }

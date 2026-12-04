@@ -4,3 +4,4 @@ export * from "./relocation.js";
 export * from "./planning.js";
 export * from "./outbox.js";
 export * from "./profile.js";
+export * from "./housing.js";
