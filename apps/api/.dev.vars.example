@@ -11,6 +11,8 @@ GOOGLE_CLIENT_SECRET=
 TEST_SUPPORT_TOKEN=local-test-token
 # Error reporting DSN. Optional. (S-R0-040)
 SENTRY_DSN=
+# Global monthly AI spend cap in US dollars. Default 10. (S-R1-023)
+AI_MONTHLY_BUDGET_USD=10
 # Places provider key. Optional; a demo provider is used without it. (S-R1-027)
 GEOAPIFY_API_KEY=
 # Workers AI credentials. Optional; the heuristic provider is used without them. (S-R1-061)

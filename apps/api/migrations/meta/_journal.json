@@ -50,6 +50,13 @@
       "when": 1796423584043,
       "tag": "0006_housing_option",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796426003312,
+      "tag": "0007_usage_counter",
+      "breakpoints": true
     }
   ]
 }

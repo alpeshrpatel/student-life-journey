@@ -13,6 +13,7 @@ import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-reposit
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { DrizzleUsageRepository } from "../infra/db/repositories/usage-repository.js";
 import { DrizzleUserContextReader } from "../infra/db/repositories/user-context-reader.js";
 import { createUnitOfWork, type DbUnitOfWork } from "../infra/db/unit-of-work.js";
 import { createEventBus, type EventBus } from "../modules/events/event-bus.js";
@@ -25,6 +26,8 @@ import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { ProfileRepository, SessionResolver } from "../modules/identity/ports.js";
 import { ProfileService } from "../modules/identity/profile-service.js";
+import { D1BudgetService } from "../modules/usage/budget-service.js";
+import type { BudgetService, UsageRepository } from "../modules/usage/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
 import { DashboardService } from "../modules/planning/dashboard-service.js";
 import { PlanService } from "../modules/planning/plan-service.js";
@@ -61,6 +64,9 @@ export interface Container {
   relocation: RelocationService;
   dashboard: DashboardService;
   housing: HousingService;
+  usageRepo: UsageRepository;
+  /** Daily limits and the AI cost budget, counted in D1. */
+  budget: BudgetService;
   /** Better Auth for this request; built on first access. */
   readonly auth: Auth;
   readonly sessions: SessionResolver;
@@ -104,6 +110,7 @@ export function buildContainer(
     clock,
     ids: uuidGenerator,
   });
+  const usageRepo = new DrizzleUsageRepository(db);
   const container: Container = {
     env,
     db,
@@ -147,6 +154,12 @@ export function buildContainer(
       clock,
     }),
     dashboard: new DashboardService(userContext),
+    usageRepo,
+    budget: new D1BudgetService({
+      repo: usageRepo,
+      clock,
+      monthlyBudgetUsd: env.AI_MONTHLY_BUDGET_USD,
+    }),
     housing: new HousingService({
       options: new DrizzleHousingOptionRepository(db),
       uow,

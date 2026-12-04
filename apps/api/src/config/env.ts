@@ -12,6 +12,8 @@ export interface AppEnv {
   GOOGLE_CLIENT_SECRET?: string;
   TEST_SUPPORT_TOKEN?: string;
   SENTRY_DSN?: string;
+  /** Global monthly AI spend cap in US dollars (ADR-0008). */
+  AI_MONTHLY_BUDGET_USD: number;
 }
 
 const DEV_SECRET = "dev-only-secret-not-for-production-0000";
@@ -26,6 +28,7 @@ const RawEnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   TEST_SUPPORT_TOKEN: z.string().optional(),
   SENTRY_DSN: z.string().optional(),
+  AI_MONTHLY_BUDGET_USD: z.coerce.number().positive().default(10),
 });
 
 function nonEmpty(value: string | undefined): string | undefined {
@@ -84,6 +87,7 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
     APP_BASE_URL: env.APP_BASE_URL,
     flags,
     BETTER_AUTH_SECRET: secret,
+    AI_MONTHLY_BUDGET_USD: env.AI_MONTHLY_BUDGET_USD,
   };
   if (googleClientId !== undefined) result.GOOGLE_CLIENT_ID = googleClientId;
   if (googleClientSecret !== undefined) result.GOOGLE_CLIENT_SECRET = googleClientSecret;
