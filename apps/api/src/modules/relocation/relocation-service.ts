@@ -4,7 +4,12 @@ import { OnboardingRequiredError, ValidationError } from "../../shared/errors.js
 import type { EventBus } from "../events/event-bus.js";
 import type { PlanTrigger } from "../planning/ports.js";
 import { PLAN_LOCALE, type PlanService } from "../planning/plan-service.js";
-import type { OnboardingSnapshotReader, RelocationProfile, RelocationRepository } from "./ports.js";
+import type {
+  OnboardingSnapshotReader,
+  RelocationProfile,
+  RelocationRepository,
+  RelocationResult,
+} from "./ports.js";
 
 /** The fields a mover can change after onboarding (`PATCH /api/v1/relocation`). */
 export interface RelocationPatch {
@@ -56,7 +61,7 @@ export class RelocationService {
    * Partial update. Two database calls: one read batch and one commit (none when nothing changes).
    * Only the caller's own profile is read or written.
    */
-  async update(userId: string, patch: RelocationPatch): Promise<RelocationProfile> {
+  async update(userId: string, patch: RelocationPatch): Promise<RelocationResult> {
     const { repo, snapshots, plans, events, clock } = this.deps;
     const snapshot = await snapshots.load(userId);
     const current = snapshot.profile;
@@ -76,7 +81,7 @@ export class RelocationService {
     }
 
     const changed = FIELDS.filter((f) => JSON.stringify(merged[f]) !== JSON.stringify(current[f]));
-    if (changed.length === 0) return current;
+    if (changed.length === 0) return { profile: current, preferences: snapshot.preferences };
 
     if (changed.includes("destination")) {
       merged.destinationCountryCode = null;
@@ -114,6 +119,6 @@ export class RelocationService {
     }
     events.publish(uow, { type: "RelocationChanged", userId, changed: [...coarse] });
     await uow.commit();
-    return merged;
+    return { profile: merged, preferences: snapshot.preferences };
   }
 }

@@ -7,6 +7,10 @@ import {
   type EvaluateHousingRequestInput,
   type EvaluateHousingResponse,
   EvaluateHousingResponseSchema,
+  type HousingOptionDto,
+  type HousingOptionListResponse,
+  HousingOptionListResponseSchema,
+  HousingOptionSchema,
   type HealthResponse,
   HealthResponseSchema,
   type MeResponse,
@@ -14,6 +18,9 @@ import {
   type OnboardingRequestInput,
   type RelocationResponse,
   RelocationResponseSchema,
+  type SaveHousingOptionRequestInput,
+  type UpdateHousingOptionRequest,
+  type UpdateMeRequest,
   type UpdateRelocationRequest,
   type CreateTaskRequestInput,
   type PlanResponse,
@@ -51,6 +58,7 @@ export interface ApiClient {
   health(): Promise<HealthResponse>;
   config(): Promise<ConfigResponse>;
   me(): Promise<MeResponse>;
+  updateMe(body: UpdateMeRequest): Promise<MeResponse>;
   completeOnboarding(body: OnboardingRequestInput): Promise<RelocationResponse>;
   getRelocation(): Promise<RelocationResponse>;
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
@@ -60,6 +68,13 @@ export interface ApiClient {
     body: EvaluateHousingRequestInput,
     opts?: { explain?: boolean },
   ): Promise<EvaluateHousingResponse>;
+  listHousingOptions(): Promise<HousingOptionListResponse>;
+  saveHousingOption(
+    body: SaveHousingOptionRequestInput,
+    opts?: { idempotencyKey?: string },
+  ): Promise<HousingOptionDto>;
+  updateHousingOption(id: string, body: UpdateHousingOptionRequest): Promise<HousingOptionDto>;
+  archiveHousingOption(id: string): Promise<void>;
   listTasks(filter?: { status?: TaskDto["status"] }): Promise<TaskListResponse>;
   /** Send a fresh `idempotencyKey` per user action so a retried request creates one task. */
   createTask(body: CreateTaskRequestInput, opts?: { idempotencyKey?: string }): Promise<TaskDto>;
@@ -145,6 +160,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     health: () => request("GET", "/api/v1/health", HealthResponseSchema),
     config: () => request("GET", "/api/v1/config", ConfigResponseSchema),
     me: () => request("GET", "/api/v1/me", MeResponseSchema),
+    updateMe: (body) => request("PATCH", "/api/v1/me", MeResponseSchema, { body }),
     completeOnboarding: (body) =>
       request("PUT", "/api/v1/onboarding", RelocationResponseSchema, { body }),
     getRelocation: () => request("GET", "/api/v1/relocation", RelocationResponseSchema),
@@ -158,6 +174,20 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         EvaluateHousingResponseSchema,
         { body },
       ),
+    listHousingOptions: () =>
+      request("GET", "/api/v1/housing/options", HousingOptionListResponseSchema),
+    saveHousingOption: (body, opts = {}) =>
+      request("POST", "/api/v1/housing/options", HousingOptionSchema, {
+        body,
+        ...(opts.idempotencyKey === undefined ? {} : { idempotencyKey: opts.idempotencyKey }),
+      }),
+    updateHousingOption: (id, body) =>
+      request("PATCH", `/api/v1/housing/options/${encodeURIComponent(id)}`, HousingOptionSchema, {
+        body,
+      }),
+    archiveHousingOption: async (id) => {
+      await request("DELETE", `/api/v1/housing/options/${encodeURIComponent(id)}`, z.undefined());
+    },
     listTasks: (filter = {}) =>
       request(
         "GET",

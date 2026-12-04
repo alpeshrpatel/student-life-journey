@@ -19,6 +19,10 @@ export const OnboardingRequestSchema = z
     housingStatus: HousingStatusSchema,
     housingBudgetMinor: MoneyMinor.nullable(),
     transportPrefs: z.array(TransportPrefSchema).max(5).default(["PUBLIC_TRANSIT"]),
+    ageConfirmed: z.boolean().optional(),
+    analyticsConsent: z.enum(["granted", "denied"]).optional(),
+    acceptedTermsVersion: z.string().max(40).optional(),
+    acceptedPrivacyVersion: z.string().max(40).optional(),
   })
   .refine((v) => v.housingStatus !== "SEARCHING" || v.housingBudgetMinor !== null, {
     path: ["housingBudgetMinor"],

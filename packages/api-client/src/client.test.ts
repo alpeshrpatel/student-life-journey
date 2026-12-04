@@ -56,6 +56,14 @@ describe("createApiClient", () => {
     const body = {
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: false,
+      profile: {
+        displayName: null,
+        locale: "en",
+        currency: "USD",
+        units: "metric",
+        analyticsConsent: "unset",
+      },
+      legal: { ageConfirmed: false, needsAcceptance: true },
     };
     let url = "";
     const fetchImpl = ((input: RequestInfo | URL) => {
@@ -64,6 +72,76 @@ describe("createApiClient", () => {
     }) as typeof fetch;
     await expect(clientWith(fetchImpl).me()).resolves.toEqual(body);
     expect(url).toBe("https://api.test/api/v1/me");
+  });
+
+  it("updateMe() PATCHes the JSON body and parses the me contract", async () => {
+    const body = {
+      user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
+      onboarded: true,
+      profile: {
+        displayName: null,
+        locale: "en",
+        currency: "EUR",
+        units: "metric",
+        analyticsConsent: "unset",
+      },
+      legal: { ageConfirmed: false, needsAcceptance: true },
+    };
+    const calls: { url: string; method: string | undefined; body: unknown }[] = [];
+    const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push({
+        url: typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
+        method: init?.method,
+        body: init?.body,
+      });
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).updateMe({ currency: "EUR" })).resolves.toEqual(body);
+    expect(calls).toEqual([
+      { url: "https://api.test/api/v1/me", method: "PATCH", body: '{"currency":"EUR"}' },
+    ]);
+  });
+
+  it("housing option methods use the /housing/options routes", async () => {
+    const inputs = {
+      currency: "USD",
+      rent: 1,
+      utilities: 0,
+      internet: 0,
+      transportation: 0,
+      laundry: 0,
+      recurringFees: 0,
+      deposit: 0,
+      applicationFee: 0,
+      connectivitySetup: 0,
+      furnitureSetup: 0,
+      initialGroceries: 0,
+      transportationSetup: 0,
+    };
+    const calls: { url: string; method: string | undefined }[] = [];
+    const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {
+      calls.push({
+        url: typeof input === "string" ? input : input instanceof URL ? input.href : input.url,
+        method: init?.method,
+      });
+      return Promise.resolve(
+        init?.method === "DELETE"
+          ? new Response(null, { status: 204 })
+          : jsonResponse({ options: [], housingBudgetMinor: null }),
+      );
+    }) as typeof fetch;
+    const client = clientWith(fetchImpl);
+    await expect(client.listHousingOptions()).resolves.toEqual({
+      options: [],
+      housingBudgetMinor: null,
+    });
+    await expect(client.archiveHousingOption("a b")).resolves.toBeUndefined();
+    await expect(client.saveHousingOption({ label: "x", inputs })).rejects.toThrow();
+    expect(calls.map((c) => `${c.method} ${c.url}`)).toEqual([
+      "GET https://api.test/api/v1/housing/options",
+      "DELETE https://api.test/api/v1/housing/options/a%20b",
+      "POST https://api.test/api/v1/housing/options",
+    ]);
   });
 
   it("completeOnboarding() PUTs the JSON body and getRelocation() GETs the profile", async () => {

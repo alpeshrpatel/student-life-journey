@@ -11,10 +11,7 @@ import { OnboardingRequiredError } from "../../shared/errors.js";
 import type { AppBindings } from "../bindings.js";
 import { requireSession } from "../middleware/session.js";
 
-/** Currency is fixed until S-R1-022 derives it from the destination. */
-const CURRENCY = "USD";
-
-function toResponse(profile: RelocationProfile): RelocationResponse {
+function toResponse(profile: RelocationProfile, currency: string): RelocationResponse {
   return {
     origin: profile.origin,
     destination: profile.destination,
@@ -25,7 +22,7 @@ function toResponse(profile: RelocationProfile): RelocationResponse {
     housingBudgetMinor: profile.housingBudgetMinor,
     transportPrefs: profile.transportPrefs,
     homeLabel: profile.homeLabel,
-    currency: CURRENCY,
+    currency,
     onboardingCompletedAt:
       profile.onboardingCompletedAt === null
         ? null
@@ -99,8 +96,11 @@ const updateRoute = createRoute({
 
 export function registerRelocationRoutes(app: OpenAPIHono<AppBindings>): void {
   app.openapi(onboardingRoute, async (c) => {
-    const profile = await c.var.container.onboarding.complete(c.var.userId, c.req.valid("json"));
-    return c.json(toResponse(profile), 200);
+    const { profile, preferences } = await c.var.container.onboarding.complete(
+      c.var.userId,
+      c.req.valid("json"),
+    );
+    return c.json(toResponse(profile, preferences.currency), 200);
   });
 
   app.openapi(relocationRoute, async (c) => {
@@ -108,11 +108,15 @@ export function registerRelocationRoutes(app: OpenAPIHono<AppBindings>): void {
     if (profile === null) {
       throw new OnboardingRequiredError();
     }
-    return c.json(toResponse(profile), 200);
+    const prefs = await c.var.container.profileRepo.get(c.var.userId);
+    return c.json(toResponse(profile, prefs.currency), 200);
   });
 
   app.openapi(updateRoute, async (c) => {
-    const profile = await c.var.container.relocation.update(c.var.userId, c.req.valid("json"));
-    return c.json(toResponse(profile), 200);
+    const { profile, preferences } = await c.var.container.relocation.update(
+      c.var.userId,
+      c.req.valid("json"),
+    );
+    return c.json(toResponse(profile, preferences.currency), 200);
   });
 }

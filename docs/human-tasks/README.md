@@ -59,7 +59,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
-| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 99 stories | [S-R0-011.md](S-R0-011.md) |
-| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 101 stories | [S-R0-036.md](S-R0-036.md) |
+| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 97 stories | [S-R0-011.md](S-R0-011.md) |
+| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 100 stories | [S-R0-036.md](S-R0-036.md) |
 | S-R0-039 | Create Sentry project | under 30 min | 1 stories | [S-R0-039.md](S-R0-039.md) |
 | chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [chore-google-oauth-redirect-uris.md](chore-google-oauth-redirect-uris.md) |

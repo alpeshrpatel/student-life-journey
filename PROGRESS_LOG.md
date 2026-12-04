@@ -2,7 +2,7 @@
 
 > **The single source of truth.** Read this first, as a person or as an agent. It replaces the old `docs/BOARD.md`. Anything between `GENERATED` markers is written by `python3 docs/plan/tools/tracker.py render` from the tracker, the ledger and the human-task guides: never edit it by hand. Everything else is yours to edit.
 
-**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-03
+**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-04
 
 ## How the pieces fit
 | Question | Where |
@@ -24,14 +24,14 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 6 | 0 | 0 | 0 | 54 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 31 of 95 finished** `███████░░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
+**R1: 37 of 95 finished** `████████░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
 
-**Next story for the executor:** S-R1-022 — Add profile preferences endpoint (tier 2, size S).
+**Next story for the executor:** S-R1-023 — Add usage counters and budgets (tier 2, size M).
 <!-- END GENERATED:status -->
 
 ### In flight
@@ -39,18 +39,19 @@
 | PR | Stories | What it carries |
 |---|---|---|
 | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
+| [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | S-R1-022, S-R1-032, S-R1-082, S-R1-070, S-R1-024, S-R1-078 | Add profile preferences endpoint; Add age attestation and consent fields; Add legal pages and links; … |
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
+| 11 | R1 | `claude/project-thread-848sv7` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | in review | 6 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
 | 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
-| 05 | R0 | `exec/batch-05-r0` | [#10](https://github.com/alpeshrpatel/student-life-journey/pull/10) | merged | 1 |
 
 Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 <!-- END GENERATED:batches -->
@@ -91,7 +92,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 <!-- BEGIN GENERATED:blockers -->
 | Story | Release | Holds back | Why (see the story's record) |
 |---|---|---|---|
-| [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 83 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
+| [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 82 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
 | [S-R0-044](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md) — Prove Capacitor Google sign-in | past release | 1 directly, 35 downstream | [section 12](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md#12-execution-record) |
 | [S-R0-047](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md) — Prove Web Push from Worker | past release | 1 directly, 24 downstream | [section 12](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md#12-execution-record) |
 <!-- END GENERATED:blockers -->
@@ -107,9 +108,14 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Resources follow-up (needs a story): user ratings and comments per site (API, a D1 table, sign-in to post, moderation; read-only on the public page); search; a city-aware list; check that each link still loads
 - [ ] After the next deploy confirm both cron triggers under Workers → slj-production → Settings → Triggers (S-R1-015)
 - [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
-- [ ] Web bundle is about 246 kB gzip (measured 2026-12-03, 246.01 kB after the Housing tab and redirect work), over the 200 kB R1 limit
+- [ ] Web bundle is about 255 kB gzip (measured 2026-12-04 after the legal pages and compare view), over the 200 kB R1 limit; route-level code splitting would fix it
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 - [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
+- [ ] Batch 11 (PR for `claude/project-thread-848sv7`): merging deploys migrations 0005 (`profile`) and 0006 (`housing_option`) automatically; nothing to run by hand
+- [ ] Read the privacy notice and terms at `/legal/privacy` and `/legal/terms` and give a contact address (`CONTACT` in `apps/web/src/screens/legal/legal-layout.tsx`); liability and governing law are marked `[FOUNDER/LAWYER REVIEW]` (S-R1-082)
+- [ ] First-time onboarding now needs the "I am 16 or older" box; people who onboarded before this change are asked only if they re-run onboarding (S-R1-032)
+- [ ] Try Housing: run the numbers, Save option, save a second, open Compare (S-R1-078); screenshots in project files `r1-compare/`
+- [ ] Housing amounts must now be in the currency chosen in the profile (S-R1-022); there is no settings screen yet (S-R1-081), so everyone stays on USD for now
 
 ### Landing page
 - [ ] Opening animation: see Decisions needed
@@ -174,6 +180,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-04 — Batch 11 (R1): profile preferences API (S-R1-022), age attestation and consent (S-R1-032), legal pages (S-R1-082), animated dialog (S-R1-070), housing options API (S-R1-024), housing compare view with animated budget meters (S-R1-078); PR #31 (ideas inbox, docs) merged first
 - 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
 - 2026-12-03 — Resources groups are drifting rows (wheel scrolls a hovered row); Pause buttons removed; home city photos loop slowly; 15 animation skills added to `.claude/skills/` (no-story, PR 30)
 - 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)

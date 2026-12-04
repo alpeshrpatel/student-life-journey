@@ -6,8 +6,8 @@ export { ERROR_STATUS, ErrorCodeSchema, ErrorEnvelopeSchema } from "./errors.js"
 export type { ErrorCode, ErrorEnvelope } from "./errors.js";
 export { HealthResponseSchema } from "./health.js";
 export type { HealthResponse } from "./health.js";
-export { MeResponseSchema } from "./me.js";
-export type { MeResponse } from "./me.js";
+export { MeResponseSchema, ProfileSchema, UpdateMeRequestSchema } from "./me.js";
+export type { MeResponse, ProfileDto, UpdateMeRequest } from "./me.js";
 export {
   OnboardingRequestSchema,
   RelocationResponseSchema,
@@ -51,3 +51,16 @@ export type {
 } from "./tasks.js";
 export { PlanResponseSchema } from "./plan.js";
 export type { PlanResponse } from "./plan.js";
+export {
+  HousingOptionListResponseSchema,
+  HousingOptionSchema,
+  SaveHousingOptionRequestSchema,
+  UpdateHousingOptionRequestSchema,
+} from "./housing-options.js";
+export type {
+  HousingOptionDto,
+  HousingOptionListResponse,
+  SaveHousingOptionRequest,
+  SaveHousingOptionRequestInput,
+  UpdateHousingOptionRequest,
+} from "./housing-options.js";

@@ -1,0 +1,130 @@
+{
+  "beta": "Beta draft. This text will be reviewed before public launch.",
+  "version": "Version {{version}}",
+  "back": "Back",
+  "privacy": {
+    "title": "Privacy Notice",
+    "sections": [
+      {
+        "heading": "Who we are and how to reach us",
+        "paragraphs": [
+          "Landed is a planning aid for people moving to a new city or country. It is run by its founder during a private beta.",
+          "To ask a question or make a request about your data, write to {{contactEmail}}. We answer within 30 days."
+        ]
+      },
+      {
+        "heading": "What we collect",
+        "paragraphs": [
+          "From your Google account: your name, email address and profile picture.",
+          "What you enter: your origin and destination cities, arrival date and time, monthly and housing budgets, whether you have housing, your transport preferences and, if you choose, a rough home area.",
+          "What the app makes for you: your tasks and plan, the housing numbers you save and the places you save.",
+          "Concierge messages, stored with email addresses, phone numbers and long runs of digits removed.",
+          "Technical logs that carry a request ID, so we can fix faults. Your session records an IP address and a browser description for security.",
+          "Anonymous usage statistics, only if you tick the box at sign-up."
+        ]
+      },
+      {
+        "heading": "What we do not collect",
+        "paragraphs": [
+          "Passwords. Passport, visa, national ID or student numbers. Your date of birth (we only ask you to confirm you are 16 or older). Nationality, gender or ethnicity. Phone number. Your exact street address. Your device location. Contacts, photos or documents. Bank or card details. University, course or employer. Interests. Advertising identifiers."
+        ]
+      },
+      {
+        "heading": "How we use it",
+        "paragraphs": [
+          "To build your plan and answer your questions. We do not show advertising and we do not sell or share your personal information."
+        ]
+      },
+      {
+        "heading": "AI processing",
+        "paragraphs": [
+          "Parts of your details, such as city names, budget amounts, and task titles, are sent to AI model providers so they can write answers. We remove your name and contact details first. Your home area is never sent.",
+          "A listing you paste is read once to pull out the numbers and is not stored.",
+          "AI answers are checked by rules, but they can still be wrong. Check facts yourself before you act on them."
+        ]
+      },
+      {
+        "heading": "Who else handles your data",
+        "paragraphs": [
+          "Cloudflare hosts the app and its database. Google handles sign-in. AI model providers write answers. Geoapify answers place searches, and receives the text you type and a coarse location. Sentry receives scrubbed error reports. PostHog receives anonymous usage statistics if you allowed them.",
+          "Only the services that are switched on at the time are used. We keep this list current on this page."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "paragraphs": [
+          "Account data stays until you delete the account. Concierge messages are kept for 90 days and AI call records for 30 days. Logs are short-lived."
+        ]
+      },
+      {
+        "heading": "Your choices",
+        "paragraphs": [
+          "You can change your details in Settings and turn usage statistics off at any time.",
+          "Deleting your account and downloading your data will be available in the app in a later release. Until then, email {{contactEmail}} and we will do it by hand."
+        ]
+      },
+      {
+        "heading": "Age",
+        "paragraphs": [
+          "Landed is for people aged 16 or older and is not aimed at children. If we learn that someone is under 16, we delete the account."
+        ]
+      },
+      {
+        "heading": "Changes to this notice",
+        "paragraphs": [
+          "This notice has a version, shown at the top. When it changes, we will ask you to read it again."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "sections": [
+      {
+        "heading": "What the service is",
+        "paragraphs": [
+          "Landed is a planning aid for the practical side of moving: what to do first, what housing really costs, and where to find essentials. It is not about academic work."
+        ]
+      },
+      {
+        "heading": "What it is not",
+        "paragraphs": [
+          "Landed is not legal, immigration, medical, financial or academic advice.",
+          "It does not check listings, landlords or prices. It never books, pays or contacts anyone for you."
+        ]
+      },
+      {
+        "heading": "Your responsibilities",
+        "paragraphs": [
+          "Check the facts yourself, especially before you pay for housing. Keep your sign-in private. Give accurate details so the plan fits your move."
+        ]
+      },
+      {
+        "heading": "Beta status",
+        "paragraphs": [
+          "Landed is in private beta. Features may change or stop, and we cannot promise it will always be available."
+        ]
+      },
+      {
+        "heading": "Acceptable use",
+        "paragraphs": [
+          "Do not misuse the service: no attempts to break or overload it, to reach other people's data, or to use it for anything unlawful."
+        ]
+      },
+      {
+        "heading": "Liability",
+        "paragraphs": ["[FOUNDER/LAWYER REVIEW] Limits on our liability will be written here."]
+      },
+      {
+        "heading": "Governing law",
+        "paragraphs": [
+          "[FOUNDER/LAWYER REVIEW] The law that applies to these terms will be stated here."
+        ]
+      },
+      {
+        "heading": "Contact",
+        "paragraphs": ["Questions about these terms: {{contactEmail}}."]
+      }
+    ]
+  }
+}

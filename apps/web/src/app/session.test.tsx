@@ -7,6 +7,7 @@ import { RouterProvider } from "react-router/dom";
 import { describe, expect, it, vi } from "vitest";
 import { queryKeys } from "../lib/query-keys.js";
 import { SessionProvider, useSignOut } from "./session.js";
+import { aLegal, aProfile } from "../test/profile.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 vi.mock("../lib/api.js", () => ({ api: { me } }));
@@ -19,6 +20,8 @@ vi.mock("../lib/site-url.js", () => ({ goToLandingPage }));
 const meFor = (id: string): MeResponse => ({
   user: { id, email: `${id}@example.com`, name: id, image: null },
   onboarded: true,
+  profile: aProfile,
+  legal: aLegal,
 });
 
 function SignOutButton() {

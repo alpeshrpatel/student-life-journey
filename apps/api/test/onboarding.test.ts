@@ -2,7 +2,7 @@ import { MeResponseSchema, RelocationResponseSchema } from "@slj/contracts";
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 
 const EXAMPLE = {
   origin: "Chicago",
@@ -24,7 +24,7 @@ const put = (cookie: string, body: unknown) =>
     authed(cookie, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...LEGAL_BODY, ...(body as object) }),
     }),
   );
 
@@ -95,7 +95,7 @@ describe("PUT /api/v1/onboarding", () => {
     const res = await call("/api/v1/onboarding", {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(EXAMPLE),
+      body: JSON.stringify({ ...LEGAL_BODY, ...EXAMPLE }),
     });
     expect(res.status).toBe(401);
   });

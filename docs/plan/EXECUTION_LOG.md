@@ -141,6 +141,17 @@
 | S-R2-071 | [Check the Resources links automatically every week](stories/R2/S-R2-071-check-the-resources-links-automatically-every-week.md) | in review* | `e6502f8469` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 | S-R2-072 | [Add a quality gate for the Resources page](stories/R2/S-R2-072-add-a-quality-gate-for-the-resources-page.md) | in review | `38678e1389` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 
+## Batch 11 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/33
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R1-022 | [Add profile preferences endpoint](stories/R1/S-R1-022-add-profile-preferences-endpoint.md) | in review | `29b36a368a` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-032 | [Add age attestation and consent fields](stories/R1/S-R1-032-add-age-attestation-and-consent-fields.md) | in review | `c9174c20ab` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-082 | [Add legal pages and links](stories/R1/S-R1-082-add-legal-pages-and-links.md) | in review | `e6b705da6c` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-070 | [Build dialog primitive](stories/R1/S-R1-070-build-dialog-primitive.md) | in review | `c4e16deb95` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | in review | `74dec225ef` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | in review | `19be57b304` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |
@@ -162,9 +173,9 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R1-026 | Create Geoapify API key | human task · ready | [S-R1-026.md](../human-tasks/S-R1-026.md) |
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
 | S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061, S-R1-063 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
-| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-063, S-R1-082, S-R1-085 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
+| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-063, S-R1-085, S-R1-086 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
-| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R1-082, S-R2-019, S-R2-021 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
+| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-019, S-R2-021, S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
 | S-R2-028 | Buy domain and move DNS | human task · ready | [S-R2-028.md](../human-tasks/S-R2-028.md) |
 | S-R2-030 | Create Resend account and verify domain | human task · waiting on S-R2-028 | [S-R2-030.md](../human-tasks/S-R2-030.md) |

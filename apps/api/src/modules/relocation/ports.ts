@@ -1,4 +1,5 @@
 import type { HousingStatus, IsoDate, Task, TransportPref } from "@slj/domain";
+import type { Profile } from "../identity/ports.js";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
 import type { PlanRecord } from "../planning/ports.js";
 
@@ -42,6 +43,14 @@ export interface OnboardingSnapshot {
   profile: RelocationProfile | null;
   tasks: Task[];
   latestPlan: PlanRecord | null;
+  /** The caller's settings (defaults when none are saved), read in the same batch. */
+  preferences: Profile;
+}
+
+/** A relocation profile together with the caller's settings (for the currency in responses). */
+export interface RelocationResult {
+  profile: RelocationProfile;
+  preferences: Profile;
 }
 
 export interface OnboardingSnapshotReader {

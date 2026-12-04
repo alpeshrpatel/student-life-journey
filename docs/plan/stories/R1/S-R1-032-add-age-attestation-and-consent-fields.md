@@ -1,6 +1,6 @@
 # S-R1-032 — Add age attestation and consent fields
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `c9174c20ab` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,58 @@ pnpm test && pnpm typecheck && pnpm lint && pnpm e2e   # expected: pass
 
 ## 11. Out of scope
 Final legal text (`S-R1-082`, `S-R2-024`); re-consent flow on version change (R2, `S-R2-023`); the three-step wizard (`S-R1-071`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `c9174c20ab` — `feat(repo): add age attestation and consent fields (S-R1-032)` · PR pending
+
+### What changed
+- First-time onboarding now requires the person to confirm they are 16 or older and to accept the current Terms and Privacy Notice versions; the server stores the time and versions in the `profile` row. No birth date is collected.
+- The analytics choice is stored as granted or denied (denied when the box is left unticked).
+- `GET /api/v1/me` reports `legal: { ageConfirmed, needsAcceptance }`.
+- The last wizard step has the two checkboxes and the line 'By continuing you agree to the Terms and acknowledge the Privacy Notice.'
+
+### Where to look
+- `apps/api/src/modules/relocation/onboarding-service.ts` — the `attest` rule
+- `apps/api/src/config/legal.ts` — current document versions (also served by `/api/v1/config`)
+- `apps/web/src/screens/onboarding/money-step.tsx` — the checkboxes
+- `apps/api/test/onboarding-consent.test.ts` — API tests
+- `apps/api/test/helpers/db.ts` — `LEGAL_BODY`, spread into every first-time onboarding body
+
+### Decisions and why
+- Versions moved into `legal.ts` so the config route and the onboarding check cannot drift apart.
+- Instead of a shared `onboardingBody()` function I added a `LEGAL_BODY` constant to the test helpers and spread it into the existing bodies; smaller diff, same effect.
+- `needsAcceptance` is true for anyone whose stored versions differ from the current ones, including people who onboarded before this change (informational only until R2).
+- The age box has no separate store: it is the `ageConfirmedAt` timestamp, so there is no way to hold a 'false'.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm test` | pass (api 205, web 276) |
+| `playwright smoke (3 tests, system Chromium)` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: with the box and the current versions…` |
+| AC2 | PASS | test `AC2` (422, no relocation_profile, profile, plan or task rows) |
+| AC3 | PASS | test `AC3: stale version strings are 422` |
+| AC4 | PASS | test `AC4` (denied by default, granted when ticked) |
+| AC5 | PASS | web test `AC5: without the age box the submit shows the error and sends nothing` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+People who onboarded before this change have no stored attestation; if they re-run onboarding they will be asked for the box. Final legal text is still S-R1-082 and R2.
+
+### Re-check and rollback
+`pnpm --filter @slj/api test -- onboarding-consent`. Undo: `git revert c9174c20ab`; stored attestations remain.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit c9174c20ab)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

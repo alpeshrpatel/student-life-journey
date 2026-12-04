@@ -9,6 +9,7 @@ import { NAV_ITEMS } from "./navigation.js";
 import { routes } from "./router.js";
 import { SessionProvider } from "./session.js";
 import { ToastProvider } from "../ui/toast.js";
+import { aLegal, aProfile } from "../test/profile.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
@@ -47,6 +48,8 @@ describe("AppShell", () => {
     me.mockResolvedValue({
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: true,
+      profile: aProfile,
+      legal: aLegal,
     });
   });
 

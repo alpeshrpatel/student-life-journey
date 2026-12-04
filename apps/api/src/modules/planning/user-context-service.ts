@@ -11,23 +11,20 @@ import {
   todayInTimeZone,
 } from "@slj/domain";
 import { OnboardingRequiredError } from "../../shared/errors.js";
-import type { SessionUser } from "../identity/ports.js";
+import type { Profile, SessionUser } from "../identity/ports.js";
 import type { RelocationProfile } from "../relocation/ports.js";
-import { PLAN_LOCALE } from "./plan-service.js";
 
 /** Raw data behind `UserContextService`, read in one database call. */
 export interface UserContextData {
   profile: RelocationProfile | null;
   openTasks: Task[];
   doneCount: number;
+  preferences: Profile;
 }
 
 export interface UserContextReader {
   load(userId: string): Promise<UserContextData>;
 }
-
-/** Currency is fixed until S-R1-022 derives it from the destination. */
-export const PLAN_CURRENCY = "USD";
 
 /** Everything about this mover, loaded once (reused by the AI layer, S-R1-045). */
 export interface UserSnapshot {
@@ -53,7 +50,7 @@ export class UserContextService {
 
   /** One database call. Throws OnboardingRequiredError until onboarding is complete. */
   async load(user: SessionUser): Promise<UserSnapshot> {
-    const { profile, openTasks, doneCount } = await this.reader.load(user.id);
+    const { profile, openTasks, doneCount, preferences } = await this.reader.load(user.id);
     if (profile?.onboardingCompletedAt == null) throw new OnboardingRequiredError();
     const now = this.clock.now();
     const days = daysUntilArrival(profile.arrivalDate, now, profile.destinationTz);
@@ -61,8 +58,8 @@ export class UserContextService {
     return {
       user,
       relocation: profile,
-      locale: PLAN_LOCALE,
-      currency: PLAN_CURRENCY,
+      locale: preferences.locale,
+      currency: preferences.currency,
       today,
       daysUntilArrival: days,
       journey: journeyPhaseFor(days),

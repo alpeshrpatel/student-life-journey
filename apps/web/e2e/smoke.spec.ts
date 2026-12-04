@@ -22,6 +22,7 @@ test("new mover reaches a personalised dashboard", async ({ page }) => {
   await page.getByLabel("Total monthly budget").fill("2400");
   await page.getByText("Still searching").click();
   await page.getByLabel("Monthly housing budget").fill("1250");
+  await page.getByText("I am 16 or older").click();
   await page.getByRole("button", { name: "Show my plan" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);

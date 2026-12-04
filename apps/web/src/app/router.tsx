@@ -1,5 +1,7 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
+import { PrivacyScreen } from "../screens/legal/privacy-screen.js";
+import { TermsScreen } from "../screens/legal/terms-screen.js";
 import { HousingScreen } from "../screens/housing/housing-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
 import { SignInScreen } from "../screens/signin/signin-screen.js";
@@ -14,6 +16,9 @@ export const routes: RouteObject[] = [
     // One error screen for every route.
     errorElement: <RouteError />,
     children: [
+      // Public documents: readable signed out and signed in.
+      { path: "/legal/privacy", element: <PrivacyScreen /> },
+      { path: "/legal/terms", element: <TermsScreen /> },
       {
         element: <RedirectIfSignedIn />,
         children: [{ path: "/signin", element: <SignInScreen /> }],

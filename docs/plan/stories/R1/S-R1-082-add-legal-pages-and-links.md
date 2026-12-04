@@ -1,6 +1,6 @@
 # S-R1-082 — Add legal pages and links
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `e6b705da6c` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,54 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Final reviewed text and cookie or consent banners (`S-R2-024`, `S-R2-023`); the marketing site's copies of these pages (`S-R2-057`).
+
+## 12. Execution record
+
+- **Result:** DONE*
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `e6b705da6c` — `docs(web): add legal pages and links (S-R1-082)` · PR pending
+
+### What changed
+- Public pages at `/legal/privacy` and `/legal/terms` (readable signed out), each with a title, version line, beta-draft notice and numbered sections written from 06 §15.
+- The sign-in screen and the last onboarding step now link to both documents (onboarding opens them in a new tab so answers are kept).
+- Text is in `legal.json` as heading and paragraph lists so R3 can translate it.
+
+### Where to look
+- `apps/web/src/screens/legal/` — layout, two screens, tests
+- `apps/web/src/i18n/locales/en/legal.json` — all the text
+- `apps/web/src/app/router.tsx` — the two public routes
+
+### Decisions and why
+- The contact address is not invented: pages show the literal `{CONTACT_EMAIL}` until the founder supplies one (one constant in `legal-layout.tsx`).
+- Where 06 §15 lists a vendor, the notice lists it; Resend, Apple sign-in, Firebase and PostHog beyond the beta are left out because they are not live yet. Liability and governing law are the two `[FOUNDER/LAWYER REVIEW]` markers.
+- Version shown comes from `GET /api/v1/config` so it always matches what onboarding records.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm --filter @slj/web test` | pass (283) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | tests `AC1: … renders without a session, with version and beta lines` |
+| AC2 | PASS | test `AC2: the sign-in screen links to both pages` |
+| AC3 | NOT RUNNABLE LOCALLY | needs the founder to compare the text with 06 §15 (reviewer check); processors named: Cloudflare, Google, AI providers, Geoapify, Sentry, PostHog |
+| AC4 | PASS | test `AC4: only the allowed placeholders remain` (plus the one `{CONTACT_EMAIL}` constant) |
+| AC5 | PASS | tests `AC5: … no axe violations` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+- Read both pages (`/legal/privacy`, `/legal/terms`) and give a contact address; replace the `CONTACT` constant in `apps/web/src/screens/legal/legal-layout.tsx`.
+- Facts not in 06 §15 were left out (for example any statement about cookies).
+
+### Re-check and rollback
+`pnpm --filter @slj/web test -- legal`. Undo: `git revert e6b705da6c`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit e6b705da6c)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

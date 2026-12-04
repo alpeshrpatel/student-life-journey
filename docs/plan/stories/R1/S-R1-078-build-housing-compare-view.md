@@ -1,6 +1,6 @@
 # S-R1-078 — Build housing compare view
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `19be57b304` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -73,3 +73,62 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Sharing a comparison (parked); AI commentary on the comparison (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `19be57b304` — `feat(web): build housing compare view (S-R1-078)` · PR pending
+
+### What changed
+- The Housing screen has a row of saved places (`label · monthly cost`), plus Compare and New. Choosing a place loads its numbers and result; running the numbers shows Save option (or Update option for a saved place) and Remove (asks twice, resets after 4 seconds).
+- Compare shows up to three places in a table: real monthly cost, move-in cash, verdict, headroom, internet and safety flags. The best value in each numeric row is bold and says '(lowest)' or '(most headroom)'. Above the table is one deterministic sentence (no AI).
+- Motion: switcher buttons and table columns rise in one after another, and each column has a budget meter that fills from the left (amber when tight or over). Reduced motion turns all of it off.
+- A 409 from the server shows 'You have 10 saved options. Remove one to add another.'
+
+### Where to look
+- `apps/web/src/screens/housing/housing-screen.tsx` — switcher, save/update/remove
+- `apps/web/src/screens/housing/housing-compare.tsx` — table and meters
+- `apps/web/src/screens/housing/compare-recommendation.ts` — the four rules plus tie and currency handling
+- `apps/web/src/lib/queries/use-housing-options.ts`, `lib/mutations/use-save-housing-option.ts`
+- `apps/web/src/styles/app.css` — `rise-in` and `meter-grow` keyframes
+- screenshots: project files `r1-compare/`
+
+### Decisions and why
+- The meter is decorative (aria-hidden); the numbers and verdict words carry the meaning.
+- Options saved in another currency than the profile's appear with their own currency, show a note, and are never marked best or used in the sentence.
+- The result for a saved place comes from the stored evaluation (judged today), so no extra server call is made when switching places.
+- `inputSource` is always MANUAL until the paste flow (S-R1-077) exists.
+- Rule order for the sentence: all flagged, then the only clean option (if not over budget), then lowest cost among options within budget, then all over budget (closest named).
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm --filter @slj/web test` | pass (302) |
+| `manual: local Worker with 3 saved places, screenshots at 1280 and 390 px` | looked right; see r1-compare/ |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: Save option posts once with an idempotency key…` |
+| AC2 | PASS | test `AC2: two options compare in a table…` |
+| AC3 | PASS | test `AC3: one option asks for a second` |
+| AC4 | PASS | test `AC4: a 409 shows the limit message…` |
+| AC5 | PASS | test `AC5: choosing a saved option fills the form…` |
+| AC6 | PASS | unit test `AC6: every option flagged names none as best` |
+| AC7 | PASS | test `AC7: the compare table has no axe violations` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+On phones the table scrolls sideways inside its box (as the story says). A sticky first column would help and is a small follow-up.
+
+### Re-check and rollback
+`pnpm --filter @slj/web test -- housing`. Undo: `git revert 19be57b304`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 19be57b304)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

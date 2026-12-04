@@ -67,5 +67,48 @@
     "writtenWithAi": "Written with AI from your numbers",
     "disclaimer": "Calculated from your inputs only. We never invent listings or prices and do not verify properties — always confirm terms with the landlord.",
     "announce": "Result ready: {{verdict}}. Monthly cost {{total}}."
+  },
+  "switcher": {
+    "label": "Your places",
+    "new": "New",
+    "compare": "Compare",
+    "untitled": "Option {{n}}"
+  },
+  "save": {
+    "save": "Save option",
+    "update": "Update option",
+    "remove": "Remove",
+    "confirmRemove": "Remove — are you sure?",
+    "saved": "Option saved",
+    "updated": "Option updated",
+    "removed": "Option removed",
+    "limit": "You have 10 saved options. Remove one to add another.",
+    "failed": "We couldn't save that just now. Your numbers are still here."
+  },
+  "compare": {
+    "title": "Compare saved options",
+    "caption": "Compare saved options",
+    "needTwo": "Save two options to compare them.",
+    "moreThanThree": "Showing the three most recently updated of your {{count}} options.",
+    "otherCurrency": "Saved in {{currency}}; not compared.",
+    "rows": {
+      "monthly": "Real monthly cost",
+      "moveIn": "Move-in cash",
+      "verdict": "Against your budget",
+      "headroom": "Headroom per month",
+      "internet": "Internet",
+      "flags": "Safety flags"
+    },
+    "lowest": "(lowest)",
+    "mostHeadroom": "(most headroom)",
+    "none": "none",
+    "notIncluded": "not included",
+    "over": "{{amount}} over",
+    "rec": {
+      "allRisky": "Every option has a safety flag. Verify each one before paying anything.",
+      "onlyClean": "{{label}} is the only option without safety flags.",
+      "lowest": "{{label}} has the lowest real monthly cost at {{amount}}.",
+      "allOver": "All options are over your housing budget. The closest is {{label}}."
+    }
   }
 }
