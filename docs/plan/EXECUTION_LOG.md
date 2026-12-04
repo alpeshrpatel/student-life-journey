@@ -157,6 +157,7 @@
 | Story | Title | Status | Commit | PR | Date |
 |---|---|---|---|---|---|
 | S-R1-023 | [Add usage counters and budgets](stories/R1/S-R1-023-add-usage-counters-and-budgets.md) | pr pending | `dbbd175183` | — | 2026-12-04 |
+| S-R1-033 | [Create AI package with core interfaces](stories/R1/S-R1-033-create-ai-package-with-core-interfaces.md) | pr pending | `8fe3c24ef3` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

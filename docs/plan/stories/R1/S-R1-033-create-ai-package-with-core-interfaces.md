@@ -1,6 +1,6 @@
 # S-R1-033 — Create AI package with core interfaces
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `8fe3c24ef3`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,50 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Any provider implementation (`S-R1-034` to `S-R1-037`); agents; prompts.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `8fe3c24ef3` — `feat(ai): create AI package with core interfaces (S-R1-033)` · PR pending
+
+### What changed
+- New `@slj/ai` package with the provider interface, `AiError`, shared types and `estimateTokens`, with no vendor SDK.
+- `apps/api` now depends on `@slj/ai` (workspace).
+
+### Where to look
+- `packages/ai/src/core/{provider,errors,types}.ts`
+- `packages/ai/src/core/core.test.ts`
+- `apps/api/package.json`
+
+### Decisions and why
+- Interfaces are copied verbatim from 05_AI_ARCHITECTURE §3; the `ai-is-portable` depcruise rule already covered `packages/ai`.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (3) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `@slj/ai` is a workspace dependency of the API and typecheck passes |
+| AC2 | PASS | test `AiError carries its kind and provider` |
+| AC3 | PASS | test `estimateTokens is ceil(length/4)` |
+| AC4 | PASS | `ai-is-portable` rule covers `^packages/ai`; depcruise passes today |
+| AC5 | PASS | test `package.json has no vendor SDK` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 8fe3c24ef3`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 8fe3c24ef3)
