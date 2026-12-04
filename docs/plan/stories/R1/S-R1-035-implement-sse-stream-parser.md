@@ -1,6 +1,6 @@
 # S-R1-035 — Implement SSE stream parser
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `4e6100ae49`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -78,3 +78,50 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 The HTTP adapter (`S-R1-036`); the client-side SSE reader (`S-R1-080`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `4e6100ae49` — `feat(ai): implement SSE stream parser (S-R1-035)` · PR pending
+
+### What changed
+- A dependency-free Server-Sent Events parser (`parseSseStream`) and an OpenAI-style helper (`parseOpenAiStream`).
+
+### Where to look
+- `packages/ai/src/providers/sse-parser.ts`
+- `packages/ai/src/providers/sse-parser.test.ts`
+
+### Decisions and why
+- Line scanning resumes from an index, so a chunk is never re-scanned from the start.
+- A trailing carriage return waits for the next chunk, so a CRLF split across chunks is not read as two line ends.
+- Not exported from the package index, as the story says (internal module).
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (26) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 4e6100ae49`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 4e6100ae49)
