@@ -146,6 +146,7 @@
 | Story | Title | Status | Commit | PR | Date |
 |---|---|---|---|---|---|
 | S-R1-022 | [Add profile preferences endpoint](stories/R1/S-R1-022-add-profile-preferences-endpoint.md) | pr pending | `29b36a368a` | — | 2026-12-04 |
+| S-R1-032 | [Add age attestation and consent fields](stories/R1/S-R1-032-add-age-attestation-and-consent-fields.md) | pr pending | `c9174c20ab` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

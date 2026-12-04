@@ -675,7 +675,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | TODO | — | — |
 | S-R1-030 | Add saved places API | 2 | S | S-R1-029 | TODO | — | — |
 | S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | TODO | — | — |
-| S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | TODO | — | — |
+| S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | DONE | c9174c20ab | — |
 | S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | TODO | — | — |
 | S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | TODO | — | — |
 | S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | TODO | — | — |
