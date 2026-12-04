@@ -162,6 +162,7 @@
 | S-R1-035 | [Implement SSE stream parser](stories/R1/S-R1-035-implement-sse-stream-parser.md) | in review | `4e6100ae49` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
 | S-R1-038 | [Add retry and timeout decorator](stories/R1/S-R1-038-add-retry-and-timeout-decorator.md) | in review | `40e24ae8ab` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
 | S-R1-039 | [Add circuit breaker decorator](stories/R1/S-R1-039-add-circuit-breaker-decorator.md) | in review | `ed85ef8632` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-043 | [Add prompt registry](stories/R1/S-R1-043-add-prompt-registry.md) | pr pending | `2cf24aafb9` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

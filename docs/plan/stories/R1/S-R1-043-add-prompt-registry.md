@@ -1,6 +1,6 @@
 # S-R1-043 — Add prompt registry
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `2cf24aafb9`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -100,3 +100,48 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Individual prompt modules (`S-R1-050`, `S-R1-052` to `S-R1-055`); a prompt management service (refused, ADR-0018).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `2cf24aafb9` — `feat(ai): add prompt registry (S-R1-043)` · PR pending
+
+### What changed
+- Prompt modules, `render`, `PromptRegistry`, the shared safety rules text (spec §23), `wrapUntrusted` for untrusted text and `promptFingerprint` for snapshot tests.
+- Corrected `core/types.ts` and `AiError` to the story's exact definitions (the first version of S-R1-033 had drifted); this is its own fix commit.
+
+### Where to look
+- `packages/ai/src/prompts/`
+- `packages/ai/src/prompts/prompts.test.ts` (fingerprint table is empty; each prompt story adds a row)
+
+### Decisions and why
+- `wrapUntrusted` repeats its clean-up until the text stops changing, so removing one tag cannot assemble another.
+- The default registry is empty by design; later prompt stories register modules.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (54) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` and the assembled-tag test |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+
+### Deviations from the story
+Also fixed S-R1-033's `core/types.ts` and `AiError.name` in two fix commits, because the first version did not match the story's exact interfaces.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 2cf24aafb9`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 2cf24aafb9)
