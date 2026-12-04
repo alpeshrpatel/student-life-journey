@@ -693,7 +693,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | TODO | — | — |
 | S-R1-048 | Implement input guardrails | 2 | M | S-R1-033, S-R1-044, S-R1-045 | DONE | 5c897af597 | — |
 | S-R1-049 | Implement output guardrails | 3 | M | S-R1-044, S-R1-048 | DONE | e31323114c | — |
-| S-R1-050 | Implement intent router chain | 2 | M | S-R1-042, S-R1-043, S-R1-044 | TODO | — | — |
+| S-R1-050 | Implement intent router chain | 2 | M | S-R1-042, S-R1-043, S-R1-044 | DONE | 2f03c096fa | — |
 | S-R1-051 | Implement base agent template | 2 | S | S-R1-045, S-R1-046, S-R1-048, S-R1-049 | TODO | — | — |
 | S-R1-052 | Implement planning agent | 3 | M | S-R1-043, S-R1-051 | TODO | — | — |
 | S-R1-053 | Implement housing agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | TODO | — | — |

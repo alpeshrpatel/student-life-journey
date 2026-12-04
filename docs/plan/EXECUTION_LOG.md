@@ -173,6 +173,7 @@
 | S-R1-041 | [Add tracing decorator and call log](stories/R1/S-R1-041-add-tracing-decorator-and-call-log.md) | pr pending | `1caa15b110` | — | 2026-12-04 |
 | S-R1-042 | [Implement provider factory](stories/R1/S-R1-042-implement-provider-factory.md) | pr pending | `9ce296b06a` | — | 2026-12-04 |
 | S-R1-049 | [Implement output guardrails](stories/R1/S-R1-049-implement-output-guardrails.md) | pr pending | `e31323114c` | — | 2026-12-04 |
+| S-R1-050 | [Implement intent router chain](stories/R1/S-R1-050-implement-intent-router-chain.md) | pr pending | `2f03c096fa` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

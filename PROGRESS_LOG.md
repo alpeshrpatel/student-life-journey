@@ -24,14 +24,14 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 12 | 11 | 0 | 0 | 37 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 12 | 12 | 0 | 0 | 36 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 54 of 95 finished** `███████████░░░░░░░░░` (human tasks count as finished once you mark them done).
+**R1: 55 of 95 finished** `████████████░░░░░░░░` (human tasks count as finished once you mark them done).
 
-**Next story for the executor:** S-R1-050 — Implement intent router chain (tier 2, size M).
+**Next story for the executor:** S-R1-051 — Implement base agent template (tier 2, size S).
 <!-- END GENERATED:status -->
 
 ### In flight
@@ -42,14 +42,14 @@
 | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | S-R1-022, S-R1-032, S-R1-082, S-R1-070, S-R1-024, S-R1-078 | Add profile preferences endpoint; Add age attestation and consent fields; Add legal pages and links; … |
 | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | S-R1-023, S-R1-033, S-R1-034, S-R1-035, S-R1-038, S-R1-039 | Add usage counters and budgets; Create AI package with core interfaces; Add fake provider for tests; … |
 
-**Committed, PR not opened yet:** S-R1-043 (branch `claude/project-thread-848sv7`), S-R1-044 (branch `claude/project-thread-848sv7`), S-R1-037 (branch `claude/project-thread-848sv7`), S-R1-045 (branch `claude/project-thread-848sv7`), S-R1-046 (branch `claude/project-thread-848sv7`), S-R1-048 (branch `claude/project-thread-848sv7`), S-R1-036 (branch `claude/project-thread-848sv7`), S-R1-040 (branch `claude/project-thread-848sv7`), S-R1-041 (branch `claude/project-thread-848sv7`), S-R1-042 (branch `claude/project-thread-848sv7`), S-R1-049 (branch `claude/project-thread-848sv7`)
+**Committed, PR not opened yet:** S-R1-043 (branch `claude/project-thread-848sv7`), S-R1-044 (branch `claude/project-thread-848sv7`), S-R1-037 (branch `claude/project-thread-848sv7`), S-R1-045 (branch `claude/project-thread-848sv7`), S-R1-046 (branch `claude/project-thread-848sv7`), S-R1-048 (branch `claude/project-thread-848sv7`), S-R1-036 (branch `claude/project-thread-848sv7`), S-R1-040 (branch `claude/project-thread-848sv7`), S-R1-041 (branch `claude/project-thread-848sv7`), S-R1-042 (branch `claude/project-thread-848sv7`), S-R1-049 (branch `claude/project-thread-848sv7`), S-R1-050 (branch `claude/project-thread-848sv7`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
-| 12 | R1 | `claude/project-thread-848sv7` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | in review | 17 |
+| 12 | R1 | `claude/project-thread-848sv7` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | in review | 18 |
 | 11 | R1 | `claude/project-thread-848sv7` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | in review | 6 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |

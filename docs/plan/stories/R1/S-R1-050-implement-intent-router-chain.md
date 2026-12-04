@@ -1,6 +1,6 @@
 # S-R1-050 — Implement intent router chain
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `2f03c096fa`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -101,3 +101,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Agents and the orchestrator (`S-R1-051` to `S-R1-056`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `2f03c096fa` — `feat(ai): implement intent router chain (S-R1-050)` · PR pending
+
+### What changed
+- `IntentRouter`: free keyword rules first, then the cheap model (never when the budget is exhausted), then GENERAL; a topic tagger for analytics; the `intent-classify` prompt (version 1) registered with a fingerprint test.
+
+### Where to look
+- `packages/ai/src/router/`
+- `packages/ai/src/prompts/intent-classify.ts`
+- `packages/ai/src/prompts/prompt-registry.ts`, `prompts.test.ts`
+
+### Decisions and why
+- Classifiers carry a `usesModel` flag so the router can skip model-based ones at EXHAUSTED; the model's confidence is checked inside the classifier, so an LLM route reports a fixed 0.6 floor.
+- `OUT_OF_SCOPE` and `EMERGENCY` are ignored when the model returns them; only the input guardrails decide those.
+- The fingerprint table in `prompts.test.ts` now carries sample variables per prompt, and a test fails if a registered prompt has no row.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (315) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+The prompt fingerprint table gained a sample-variables column (the story's pattern had no variables).
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 2f03c096fa`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 2f03c096fa)
