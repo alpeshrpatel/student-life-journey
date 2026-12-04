@@ -1,6 +1,6 @@
 # S-R1-051 — Implement base agent template
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `73f97dc5d1`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -98,3 +98,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Concrete agents (`S-R1-052` to `S-R1-055`); persistence and SSE (`S-R1-058`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `73f97dc5d1` — `feat(ai): implement base agent template (S-R1-051)` · PR pending
+
+### What changed
+- `BaseAgent.run`: runs tools, builds facts and a prompt, streams from the provider through a sentence gate, checks each sentence and the whole reply with the output guardrails, and falls back to the agent's own text when anything is blocked or fails.
+- `SentenceGate` and `AgentRegistry` (one agent per intent).
+
+### Where to look
+- `packages/ai/src/agents/{base-agent,sentence-gate,agent-registry}.ts`
+- `packages/ai/src/agents/base-agent.test.ts`
+
+### Decisions and why
+- `buildPrompt` may return null for tool-only intents; the reply is then the agent's fallback text, marked `template` and not counted as a fallback.
+- Sentences are released with their trailing space and a terminator before a digit is not a boundary, so the pieces rebuild the reply exactly and "3.5" is not split.
+- A blocked sentence aborts the provider stream; the name of the guardrail that fired is found by running the output chain on that sentence.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (330) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 73f97dc5d1`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 73f97dc5d1)
