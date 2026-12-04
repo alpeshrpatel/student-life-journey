@@ -14,6 +14,8 @@
 | How do I run the executor? | [`docs/plan/EXECUTOR_PROMPT.md`](docs/plan/EXECUTOR_PROMPT.md), command `/run-stories` |
 | Story statuses (source for all of this) | Tracker in [`docs/plan/00_PROGRESS_LOG.md`](docs/plan/00_PROGRESS_LOG.md) §5, edited only through `tracker.py` |
 | Problems in the plan itself | [`docs/plan/PLAN_ISSUES.md`](docs/plan/PLAN_ISSUES.md) |
+| Problems students and movers face (founder, users, observed) | [`docs/CHALLENGES.md`](docs/CHALLENGES.md); each feeds ideas |
+| New ideas, before they become stories | [`docs/IDEAS.md`](docs/IDEAS.md); ideas waiting for a usage signal are in [`docs/plan/14_PARKING_LOT.md`](docs/plan/14_PARKING_LOT.md) |
 
 ---
 
@@ -177,6 +179,8 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 - 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)
 - 2026-12-03 — Resources page rebuilt (batch 10): city hubs with photos, 69 sites in 12 groups with icons, search, saved list, needs picker, motion, weekly link check
 - 2026-12-03 — Resources page stories (S-R2-063 to S-R2-072) pulled into current work; founder chose fetched site icons and eight US city hubs
+- 2026-12-03 — Competitor review of ReLoc (`docs/research/competitor-relocapp.md`): 14 gaps with fit to our plan; top six added to `docs/IDEAS.md` quick capture
+- 2026-12-03 — `docs/CHALLENGES.md` and `docs/IDEAS.md` added: real-life problems to understand and ideate on, and new ideas to talk through before they become stories (challenge → idea → story)
 - 2026-12-03 — Human tasks: Google OAuth redirect URI updated; old `slj-preview` Worker and database deleted; Cloudflare token rolled (GitHub secret still to update)
 - 2026-12-02 — Workflow reorganised: this file is the single source of truth (board merged in), `docs/human-tasks/` holds a guide per human task, `EXECUTION_LOG.md` is a slim ledger, each story keeps its own execution record (section 12), `tracker.py render` regenerates the views
 - 2026-12-01 — Public Resources page on the landing site (PR #26, no story): `/resources` lists 55 sites in 10 groups with jump links, no sign-in; header and footer links; the app is unchanged
