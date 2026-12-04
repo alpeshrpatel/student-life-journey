@@ -1,6 +1,6 @@
 # S-R1-038 — Add retry and timeout decorator
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `40e24ae8ab`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -76,3 +76,50 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Circuit breaking (`S-R1-039`); moving to the next provider (`S-R1-042`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `40e24ae8ab` — `feat(ai): add retry and timeout decorator (S-R1-038)` · PR pending
+
+### What changed
+- `withRetryTimeout` wraps any provider with a per-attempt timeout and one retry (400 ms backoff) on UPSTREAM, RATE_LIMITED and TIMEOUT.
+- Streams time out on the first chunk and on each gap; they are retried only if they fail before the first chunk.
+
+### Where to look
+- `packages/ai/src/decorators/retry-timeout.ts`
+- `packages/ai/src/decorators/retry-timeout.test.ts`
+
+### Decisions and why
+- Timeouts are enforced by racing the inner call against a timer as well as aborting the signal, so a provider that ignores the signal still cannot hang the reply.
+- Signals are joined by hand, not `AbortSignal.any`, so it runs in every runtime.
+- The per-attempt timer is cleared in a `finally`; a test checks no timers remain.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (36) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 40e24ae8ab`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 40e24ae8ab)

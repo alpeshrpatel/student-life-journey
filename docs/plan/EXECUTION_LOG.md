@@ -160,6 +160,7 @@
 | S-R1-033 | [Create AI package with core interfaces](stories/R1/S-R1-033-create-ai-package-with-core-interfaces.md) | pr pending | `8fe3c24ef3` | — | 2026-12-04 |
 | S-R1-034 | [Add fake provider for tests](stories/R1/S-R1-034-add-fake-provider-for-tests.md) | pr pending | `16987f9a69` | — | 2026-12-04 |
 | S-R1-035 | [Implement SSE stream parser](stories/R1/S-R1-035-implement-sse-stream-parser.md) | pr pending | `4e6100ae49` | — | 2026-12-04 |
+| S-R1-038 | [Add retry and timeout decorator](stories/R1/S-R1-038-add-retry-and-timeout-decorator.md) | pr pending | `40e24ae8ab` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 
