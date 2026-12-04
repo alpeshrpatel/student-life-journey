@@ -1,4 +1,4 @@
-import type { ApiClientError } from "@slj/api-client";
+import { ApiClientError } from "@slj/api-client";
 import type {
   EvaluateHousingRequest,
   HousingOptionDto,
@@ -45,4 +45,9 @@ export function useArchiveHousingOption() {
     mutationFn: (id) => api.archiveHousingOption(id),
     onSettled: () => invalidate(client, "housingOptionChanged"),
   });
+}
+
+/** True when the server refused the save because ten options are already kept (409). */
+export function isOptionLimit(error: unknown): boolean {
+  return error instanceof ApiClientError && error.status === 409;
 }

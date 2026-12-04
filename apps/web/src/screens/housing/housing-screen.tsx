@@ -1,4 +1,3 @@
-import { ApiClientError } from "@slj/api-client";
 import type { HousingOptionDto } from "@slj/contracts";
 import { Plus } from "lucide-react";
 import { type JSX, useEffect, useRef, useState } from "react";
@@ -7,6 +6,7 @@ import { cn } from "../../lib/cn.js";
 import { formatMoney } from "../../lib/format.js";
 import { minorToInputText } from "../../lib/money-input.js";
 import {
+  isOptionLimit,
   useArchiveHousingOption,
   useSaveHousingOption,
   useUpdateHousingOption,
@@ -128,7 +128,7 @@ export function HousingScreen(): JSX.Element {
           setResult(payloadFor(option));
         },
         onError: (error) => {
-          if (error instanceof ApiClientError && error.status === 409) setLimitHit(true);
+          if (isOptionLimit(error)) setLimitHit(true);
         },
       },
     );
