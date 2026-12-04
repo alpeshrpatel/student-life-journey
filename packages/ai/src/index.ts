@@ -13,3 +13,5 @@ export * from "./providers/heuristic-provider";
 export * from "./context";
 export * from "./tools";
 export * from "./guardrails";
+export * from "./providers/openai-compatible-provider";
+export * from "./providers/pricing";
