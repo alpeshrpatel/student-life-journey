@@ -17,6 +17,8 @@
 
 > **Note (2026-12-01):** the site now exists (ADR-0029) with no script. The form goes in `apps/site/src/components/start-cta.astro`; its script and the app host must be added to `apps/site/public/_headers`, and the "no script" tests in `apps/site/test/` updated.
 
+> **Note (2026-12-01, second):** S-R2-063 writes the rule for which site pages may ship a script (`apps/site/test/script-pages.json`, ADR-0031). Whichever of S-R2-058 and S-R2-063 lands first creates that file; the other adds its page to it.
+
 ## 1. Why
 When sign-ups are closed (`signupsOpen: false`, used on traffic days and between beta batches) visitors need a way to leave an email so they can be invited in batches of 50 (`11_GO_TO_MARKET.md` §10).
 

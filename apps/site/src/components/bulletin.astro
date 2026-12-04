@@ -1,0 +1,51 @@
+---
+/**
+ * A strip of tips that runs across the top of the page, like a news ticker. It moves only once the
+ * page script starts it, never under reduced motion, and stops while the pointer or focus is on it
+ * (no Pause button, by the founder's decision, 2026-12-03).
+ * Without the script it is a row the visitor can scroll sideways.
+ */
+import { resources, sites } from "../content/resources.js";
+import { logoSrc } from "../lib/logos.js";
+
+const { bulletin } = resources;
+const items = bulletin.items.map((item) => {
+  const site = sites.find((s) => s.name === item.site);
+  if (!site) throw new Error(`Bulletin: no site called ${item.site}`);
+  return { ...item, url: site.url, logo: logoSrc(site.name) };
+});
+---
+
+<div class="bulletin" data-bulletin>
+  <div class="wrap bulletin__inner">
+    <p class="bulletin__label" id="bulletin-label">
+      {bulletin.label}
+    </p>
+    <div class="bulletin__window" role="region" aria-labelledby="bulletin-label" tabindex="0">
+      <div class="bulletin__track">
+        {[0, 1].map((copy) => (
+          <ul class="bulletin__list" aria-hidden={copy ? "true" : undefined} inert={copy === 1}>
+            {items.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener noreferrer">
+                  {item.logo ? (
+                    <img
+                      src={item.logo}
+                      alt=""
+                      width="20"
+                      height="20"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : null}
+                  <b>{item.site}</b>
+                  <span>{item.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>

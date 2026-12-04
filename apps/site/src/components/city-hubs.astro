@@ -1,0 +1,153 @@
+---
+import { cities } from "../content/cities.js";
+import credits from "../content/photo-credits.json";
+import { resources } from "../content/resources.js";
+import { logoSrc } from "../lib/logos.js";
+
+const labels = resources.cityLabels;
+const q = encodeURIComponent;
+/** Each brand's mark beside its links. */
+const mark = {
+  reddit: logoSrc("Reddit"),
+  facebook: logoSrc("Facebook groups"),
+  map: logoSrc("Google Maps"),
+  yelp: logoSrc("Yelp"),
+};
+const credit = credits as Record<
+  string,
+  { title: string; author: string; licence: string; source: string }
+>;
+---
+
+<section class="cities wrap" aria-labelledby="cities-title">
+  <h2 id="cities-title">{resources.cityTitle}</h2>
+  <ul class="tiles">
+    {cities.map((city, index) => (
+      <li style={`--i: ${index}`}>
+        <a class="tile" href={`#city-${city.id}`} data-city={city.id}>
+          <img
+            src={`/cities/${city.id}.webp`}
+            alt=""
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="tile__name">{city.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {cities.map((city) => (
+    <article class="hub" id={`city-${city.id}`} data-hub={city.id}>
+      <div class="hub__photo">
+        <img
+          src={`/cities/${city.id}.webp`}
+          alt=""
+          width="960"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="hub__title">
+          <h3 tabindex="-1">{city.name}</h3>
+          <p>{city.universities}</p>
+        </div>
+        <a
+          class="hub__credit"
+          href={credit[city.id]!.source}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {labels.photo}: {credit[city.id]!.author}, {credit[city.id]!.licence}
+        </a>
+      </div>
+      <div class="hub__lists">
+        <div>
+          <h4>{labels.reddit}</h4>
+          <ul>
+            {city.subreddits.map((name) => (
+              <li>
+                <a
+                  class="pill"
+                  href={`https://www.reddit.com/r/${name}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {mark.reddit && (
+                    <img src={mark.reddit} alt="" width="20" height="20" loading="lazy" />
+                  )}
+                  r/{name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>{labels.facebook}</h4>
+          <ul>
+            {city.facebookSearches.map((term) => (
+              <li>
+                <a
+                  class="pill"
+                  href={`https://www.facebook.com/search/groups/?q=${q(term)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {mark.facebook && (
+                    <img src={mark.facebook} alt="" width="20" height="20" loading="lazy" />
+                  )}
+                  {term}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h4>{labels.around}</h4>
+          <ul>
+            <li>
+              <a
+                class="pill"
+                href={`https://www.google.com/maps/search/?api=1&query=${q(city.place)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {mark.map && <img src={mark.map} alt="" width="20" height="20" loading="lazy" />}
+                {labels.map}
+              </a>
+            </li>
+            <li>
+              <a
+                class="pill"
+                href={`https://www.yelp.com/search?find_loc=${q(city.place)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {mark.yelp && <img src={mark.yelp} alt="" width="20" height="20" loading="lazy" />}
+                {labels.yelp}
+              </a>
+            </li>
+            <li>
+              <a
+                class="pill"
+                href={`https://www.google.com/search?q=${q(`student events in ${city.place}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {labels.events}
+              </a>
+            </li>
+            <li>
+              <a class="pill" href={city.transit.url} target="_blank" rel="noopener noreferrer">
+                {city.transit.name}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  ))}
+  <p class="muted cities__note">{resources.cityNote}</p>
+</section>

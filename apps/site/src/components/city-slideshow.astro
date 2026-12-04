@@ -1,0 +1,48 @@
+---
+/**
+ * City photos that change on their own every few seconds and wait while the pointer or focus is on
+ * them. Without the script, or under reduced motion, it stays on the first city.
+ */
+import { cities } from "../content/cities.js";
+import { resources } from "../content/resources.js";
+
+const { slideshow } = resources;
+---
+
+<div
+  class="slides"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={slideshow.label}
+  data-slides
+>
+  <ul class="slides__list" aria-live="off" data-slide-list>
+    {cities.map((city, index) => (
+      <li
+        class="slide"
+        aria-roledescription="slide"
+        aria-label={`${index + 1} / ${cities.length}`}
+        data-slide
+        hidden={index > 0}
+      >
+        <img
+          src={`/cities/${city.id}.webp`}
+          alt=""
+          width="960"
+          height="640"
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+        <a class="slide__caption" href={`#city-${city.id}`} data-city-link={city.id}>
+          <b>{city.name}</b>
+          <span>{slideshow.open}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <span class="slides__dots" aria-hidden="true" data-slide-dots hidden>
+    {cities.map(() => (
+      <i></i>
+    ))}
+  </span>
+</div>

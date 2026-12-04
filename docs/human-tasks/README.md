@@ -13,6 +13,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
+| S-R2-064 | Decide how to source and show other companies' logos | 10 minutes | closing S-R2-064 and S-R2-065 | [S-R2-064.md](S-R2-064.md) |
 | chore-roll-cloudflare-token | Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [chore-roll-cloudflare-token.md](chore-roll-cloudflare-token.md) |
 | S-R1-026 | Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [S-R1-026.md](S-R1-026.md) |
 | S-R1-083 | Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [S-R1-083.md](S-R1-083.md) |

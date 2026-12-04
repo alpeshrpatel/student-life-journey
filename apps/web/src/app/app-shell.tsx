@@ -168,7 +168,7 @@ export function AppShell({
         tabIndex={-1}
         className="min-w-0 flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0"
       >
-        <div className="mx-auto max-w-280">
+        <div key={pathname} className="page-in mx-auto max-w-280">
           <Outlet />
         </div>
       </main>
@@ -181,21 +181,27 @@ export function AppShell({
         data-nav="tabs"
         className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="grid grid-cols-5">
+        <ul className="grid grid-cols-6">
           {mobileItems.map((item) => (
             <li key={item.id}>
               <NavLink
                 to={item.path}
                 className={({ isActive }) =>
                   cn(
-                    "relative flex min-h-14 flex-col items-center justify-center gap-1 whitespace-nowrap px-1 text-meta font-semibold",
+                    "group relative flex min-h-14 flex-col items-center justify-center gap-1 whitespace-nowrap px-0.5 text-meta font-semibold transition-colors duration-(--duration-base)",
+                    "before:absolute before:inset-x-2 before:top-0 before:h-0.75 before:origin-center before:bg-accent before:transition-transform before:duration-(--duration-base) before:ease-out",
                     isActive
-                      ? "text-accent before:absolute before:inset-x-3 before:top-0 before:h-0.75 before:bg-accent"
-                      : "text-ink-secondary",
+                      ? "text-accent before:scale-x-100"
+                      : "text-ink-secondary before:scale-x-0",
                   )
                 }
               >
-                <item.icon size={20} strokeWidth={2} aria-hidden="true" />
+                <item.icon
+                  size={20}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className="transition-transform duration-(--duration-base) group-aria-[current=page]:-translate-y-px group-aria-[current=page]:scale-110"
+                />
                 <span>{t(item.mobileLabelKey ?? item.labelKey)}</span>
               </NavLink>
             </li>

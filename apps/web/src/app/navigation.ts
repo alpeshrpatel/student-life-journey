@@ -49,7 +49,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     path: "/housing",
     labelKey: "nav.housing",
     icon: Building2,
-    mobile: false,
+    mobile: true,
     desktop: true,
   },
   { id: "places", path: "/places", labelKey: "nav.places", icon: Map, mobile: true, desktop: true },

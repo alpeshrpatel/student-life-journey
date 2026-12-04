@@ -1,0 +1,185 @@
+---
+/**
+ * The Resources teaser on the home page: a slow loop of eight city photos and two rows of site marks.
+ * CSS only (the home page ships no script). Everything stops while the pointer or focus is on it, and
+ * stands still under reduced motion. No Pause switch, by the founder's decision (2026-12-03).
+ */
+import { cities } from "../content/cities.js";
+import { landing } from "../content/landing.js";
+import { logoSrc } from "../lib/logos.js";
+import Scene from "./scene.astro";
+
+const { explore } = landing;
+const rows = explore.rows.map((row) =>
+  row.map((name) => {
+    const src = logoSrc(name);
+    if (!src) throw new Error(`Explore: no mark for ${name}`);
+    return { name, src };
+  }),
+);
+---
+
+<Scene id="explore">
+  <div class="explore">
+    <div class="explore__intro">
+      <h2 id="explore-title">{explore.title}</h2>
+      <p class="muted">{explore.lead}</p>
+      <a class="text-link" href="/resources">
+        {explore.link}
+      </a>
+    </div>
+
+    <div class="explore__strip">
+      <ul class="explore__cities">
+        {[0, 1].map((copy) =>
+          cities.map((city) => (
+            <li aria-hidden={copy ? "true" : undefined} inert={copy === 1}>
+              <a href={`/resources?city=${city.id}#cities-title`}>
+                <img
+                  src={`/cities/${city.id}.webp`}
+                  alt=""
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{city.name}</span>
+              </a>
+            </li>
+          )),
+        )}
+      </ul>
+    </div>
+
+    <div class="marquee">
+      {rows.map((row, index) => (
+        <div class:list={["marquee__row", { "marquee__row--back": index === 1 }]}>
+          <ul class="marquee__track">
+            {[0, 1].map((copy) =>
+              row.map((item) => (
+                <li aria-hidden={copy ? "true" : undefined}>
+                  <img src={item.src} alt="" width="28" height="28" loading="lazy" />
+                  {item.name}
+                </li>
+              )),
+            )}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</Scene>
+
+<!-- Global, but every rule starts at .explore: scoped styles would tag each element. -->
+<style is:global>
+  .explore {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    container-type: inline-size;
+  }
+
+  .explore__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 60ch;
+    font-size: var(--text-lead);
+  }
+
+  /* Standing still: a grid. With motion: one row that loops slowly (styles/motion.css). */
+  .explore__cities {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* The second copy is only there to make the moving row loop. */
+  .explore__cities li[aria-hidden] {
+    display: none;
+  }
+
+  .explore__cities a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+    background: var(--color-accent);
+    color: var(--color-ground);
+    text-decoration: none;
+  }
+
+  .explore__cities img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .explore__cities span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 40px 14px 12px;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--color-on-selected) 88%, transparent)
+    );
+    font-size: var(--text-title);
+    font-weight: 800;
+  }
+
+  .marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .marquee__track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* The second copy is only there to make a moving row loop. */
+  .marquee__track li[aria-hidden] {
+    display: none;
+  }
+
+  .marquee__track li {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 18px 8px 10px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .marquee__track img {
+    padding: 2px;
+    border-radius: 50%;
+    background: var(--color-google-surface);
+  }
+
+  @media (max-width: 719px) {
+    .explore {
+      gap: 24px;
+    }
+
+    .explore__cities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .explore__cities span {
+      font-size: var(--text-control);
+    }
+  }
+</style>

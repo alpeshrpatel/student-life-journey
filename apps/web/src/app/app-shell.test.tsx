@@ -50,9 +50,9 @@ describe("AppShell", () => {
     });
   });
 
-  it("AC1: five tabs and six sidebar links, in NAV_ITEMS order", async () => {
+  it("AC1: six tabs and six sidebar links, in NAV_ITEMS order", async () => {
     await renderAt("/dashboard");
-    expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Places", "Chat"]);
+    expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places", "Chat"]);
     expect(linkNames(sidebar())).toEqual([
       "Home",
       "Plan",
@@ -100,12 +100,15 @@ describe("AppShell", () => {
     expect(screen.getByRole("main")).toHaveFocus();
   });
 
-  it("AC4: Housing is absent from the mobile tabs", async () => {
+  it("AC4: Housing has a mobile tab, active on /housing, with the six-column grid", async () => {
     await renderAt("/housing");
     const nav = tabs();
     if (nav === null) throw new Error("nav missing");
-    expect(within(nav).queryByRole("link", { name: "Housing" })).not.toBeInTheDocument();
-    expect(within(nav).queryByRole("link", { name: /housing/i })).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Housing" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(nav.querySelector("ul")?.className).toContain("grid-cols-6");
   });
 
   it("shows the user block linking to Settings and moves focus to main on navigation", async () => {

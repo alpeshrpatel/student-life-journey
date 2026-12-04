@@ -18,6 +18,13 @@ const APP_HOST = new URL(process.env.PUBLIC_APP_URL || "https://slj-production.l
 const SITE_HOST = new URL(process.env.PUBLIC_SITE_URL || "https://slj-site.landed.workers.dev")
   .host;
 
+/** What is wrong with the scripts in one page; `listed` pages may load files from this host. */
+function scriptProblems(html, listed) {
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+    .filter(([, attrs, body]) => !listed || !/\ssrc="\/(?!\/)/.test(attrs) || body.trim() !== "")
+    .map(([tag]) => tag.slice(0, 120));
+}
+
 /** Local files the page asks the browser to load, by extension. */
 function referenced(extension) {
   const pattern = new RegExp(`(?:href|src)="/([^"]+\\.${extension})"`, "g");
@@ -42,10 +49,10 @@ test("the home page has one h1 and a canonical link", () => {
   assert.match(index, /<link rel="canonical" href="https:\/\/[^"]+\/"/);
 });
 
-test("HTML, CSS and JavaScript for the home page stay within 60 KB", () => {
+test("HTML, CSS and JavaScript for the home page stay within 80 KB (raised from 60 by the founder, 2026-12-03)", () => {
   const assets = ["index.html", ...referenced("css"), ...referenced("js")];
   const total = assets.reduce((sum, name) => sum + statSync(join(dist, name)).size, 0);
-  assert.ok(total <= 60 * 1024, `${total} bytes`);
+  assert.ok(total <= 80 * 1024, `${total} bytes`);
 });
 
 test("the Latin font file stays within 100 KB", () => {
@@ -54,14 +61,24 @@ test("the Latin font file stays within 100 KB", () => {
   assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
 });
 
-test("no page ships or loads a script", () => {
-  assert.deepEqual(
-    files.filter((name) => /\.m?js$/.test(name)),
-    [],
-  );
+test("only listed pages ship a script, and only a file from this site (ADR-0031)", () => {
+  const allowed = JSON.parse(readFileSync(new URL("script-pages.json", import.meta.url), "utf8"));
+  const listed = new Set(allowed.map((name) => join(...name.split("/"))));
   for (const name of files.filter((file) => file.endsWith(".html"))) {
-    assert.doesNotMatch(read(name), /<script[\s>]/i, name);
+    assert.deepEqual(scriptProblems(read(name), listed.has(name)), [], name);
   }
+});
+
+test("the script rule catches what it must", () => {
+  const external = '<script type="module" src="/_astro/a.js"></script>';
+  assert.deepEqual(scriptProblems(external, true), []);
+  assert.equal(scriptProblems(external, false).length, 1);
+  assert.equal(
+    scriptProblems('<script src="https://other.example/a.js"></script>', true).length,
+    1,
+  );
+  assert.equal(scriptProblems('<script src="//other.example/a.js"></script>', true).length, 1);
+  assert.equal(scriptProblems("<script>alert(1)</script>", true).length, 1);
 });
 
 test("motion is CSS only, so reduced motion can switch it off", () => {
@@ -117,4 +134,18 @@ test("the design tokens reach the page as plain custom properties", () => {
   assert.match(css, /--color-ground: #f2f5f4;/);
   assert.doesNotMatch(css, /initial|@theme|data-theme/);
   assert.match(index, /--color-accent: #226a66;/);
+});
+
+test("the Latin font is preloaded and never swaps in late", () => {
+  const html = read("index.html");
+  assert.match(
+    html,
+    /<link rel="preload" href="\/_astro\/archivo-latin-wdth-normal[^"]*\.woff2" as="font"/,
+  );
+  const css = files
+    .filter((name) => name.endsWith(".css"))
+    .map(read)
+    .join("");
+  assert.match(css, /font-display:optional/);
+  assert.doesNotMatch(css, /font-display:swap/);
 });

@@ -1,14 +1,28 @@
 ---
+import GroupIconSprite from "../components/group-icon-sprite.astro";
+import Bulletin from "../components/bulletin.astro";
+import CitySlideshow from "../components/city-slideshow.astro";
+import CityHubs from "../components/city-hubs.astro";
+import NeedPicker from "../components/need-picker.astro";
+import ResourceGroup from "../components/resource-group.astro";
+import { cities } from "../content/cities.js";
 import { landing } from "../content/landing.js";
+import credits from "../content/photo-credits.json";
 import { resources, sites } from "../content/resources.js";
 import Base from "../layouts/base.astro";
 import { appLink } from "../lib/links.js";
+import "../styles/resources.css";
+import "../styles/resources-motion.css";
 
-const { groups } = resources;
-const byGroup = groups.map((group) => ({
+const groups = resources.groups.map((group) => ({
   ...group,
   sites: sites.filter((site) => site.group === group.id),
 }));
+const { shortlist } = resources;
+const credit = credits as Record<
+  string,
+  { title: string; author: string; licence: string; source: string }
+>;
 ---
 
 <Base
@@ -16,205 +30,147 @@ const byGroup = groups.map((group) => ({
   description={resources.meta.description}
   canonicalPath="/resources"
 >
-  <div class="wrap resources">
-    <header class="resources__intro">
-      <h1>{resources.title}</h1>
-      <p class="muted resources__lead">{resources.lead}</p>
-      <nav aria-label={resources.jumpLabel}>
-        <ul class="jump">
-          {byGroup.map((group) => (
-            <li>
-              <a class="jump__link" href={`#${group.id}`}>
-                {group.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <div class="note" role="note">
-        <p class="note__title">{resources.ratingsSoon.title}</p>
-        <p class="muted">{resources.ratingsSoon.body}</p>
+  <div class="res">
+    <GroupIconSprite />
+    <Bulletin />
+    <header class="res-hero">
+      <div class="wrap res-hero__inner">
+        <div class="res-hero__text">
+          <h1>{resources.title}</h1>
+          <p class="res-hero__lead">{resources.lead}</p>
+          <p class="res-hero__count">
+            {sites.length} sites in {groups.length} groups, and {cities.length} city guides
+          </p>
+        </div>
+        <CitySlideshow />
       </div>
     </header>
 
-    <div class="groups">
-      {byGroup.map((group) => (
-        <section class="group" aria-labelledby={`${group.id}-title`} id={group.id}>
-          <header class="group__head">
-            <div class="heading-row">
-              <h2 id={`${group.id}-title`}>{group.title}</h2>
-              <span class="tag">
-                {group.sites.length}{" "}
-                {group.sites.length === 1 ? resources.count.one : resources.count.other}
-              </span>
-            </div>
-            <p class="muted">{group.blurb}</p>
-          </header>
-          <ul class="sites">
-            {group.sites.map((site) => (
-              <li>
-                <a class="site" href={site.url} target="_blank" rel="noopener noreferrer">
-                  <span class="site__name">
-                    {site.name}
-                    <span class="visually-hidden">{resources.opensInNewTab}</span>
-                  </span>
-                  <span class="site__about muted">{site.about}</span>
-                </a>
-              </li>
+    <CityHubs />
+    <NeedPicker />
+
+    <details
+      class="shortlist wrap"
+      data-shortlist
+      data-remove={shortlist.remove}
+      data-copied={shortlist.copied}
+      data-save-word={shortlist.save}
+      data-saved-word={shortlist.saved}
+      hidden
+    >
+      <summary>
+        {shortlist.title} (<span data-count>0</span>)
+      </summary>
+      <p class="muted">{shortlist.note}</p>
+      <p data-none>{shortlist.empty}</p>
+      <ul data-saved></ul>
+      <div class="shortlist__actions" data-actions hidden>
+        <button class="chip" type="button" data-copy>
+          {shortlist.copy}
+        </button>
+        <button class="chip" type="button" data-wipe>
+          {shortlist.clear}
+        </button>
+      </div>
+      <textarea aria-label={shortlist.copy} rows="4" readonly data-text-copy hidden></textarea>
+    </details>
+
+    <div class="toolbar" data-results>
+      <div class="wrap">
+        <input
+          class="search"
+          type="search"
+          aria-label={resources.searchLabel}
+          placeholder={resources.searchPlaceholder}
+          data-search
+          data-js="filter"
+          hidden
+        />
+        <nav aria-label={resources.jumpLabel}>
+          <div
+            class="chips"
+            role="radiogroup"
+            aria-label={resources.filterLabel}
+            data-js="filter"
+            hidden
+          >
+            <button class="chip" type="button" role="radio" data-filter="" aria-checked="true">
+              {resources.all}
+            </button>
+            {groups.map((group) => (
+              <button
+                class="chip"
+                type="button"
+                role="radio"
+                data-filter={group.id}
+                aria-checked="false"
+              >
+                {group.title}
+              </button>
             ))}
-          </ul>
-        </section>
+          </div>
+          <noscript>
+            <ul class="chips">
+              {groups.map((group) => (
+                <li>
+                  <a class="chip" href={`#${group.id}`}>
+                    {group.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </noscript>
+        </nav>
+        <p class="visually-hidden" role="status" data-status data-none={resources.noResults}></p>
+      </div>
+    </div>
+
+    <div class="wrap groups">
+      <div class="nothing" data-empty hidden>
+        <p data-empty-text></p>
+        <button class="button-outline" type="button" data-clear>
+          {resources.clear}
+        </button>
+      </div>
+      {groups.map((group) => (
+        <ResourceGroup group={group} sites={group.sites} />
       ))}
     </div>
 
-    <footer class="resources__end">
-      <p class="muted">{resources.disclaimer}</p>
+    <footer class="wrap res-end">
       <a class="button" href={appLink("/signin")}>
         {landing.cta}
       </a>
+      <div class="muted">
+        <p>
+          <strong>{resources.ratingsSoon.title}.</strong> {resources.ratingsSoon.body}
+        </p>
+        <p>{resources.disclaimer}</p>
+        <details>
+          <summary>{resources.creditsTitle}</summary>
+          <p>{resources.iconNote}</p>
+          <ul>
+            {cities.map((city) => (
+              <li>
+                <a href={credit[city.id]!.source} target="_blank" rel="noopener noreferrer">
+                  {city.name}: {credit[city.id]!.title}
+                </a>
+                , {credit[city.id]!.author}, {credit[city.id]!.licence}, cropped
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
     </footer>
   </div>
 </Base>
 
-<style>
-  .resources {
-    display: flex;
-    flex-direction: column;
-    gap: 56px;
-    padding-block: 56px 72px;
-  }
-
-  .resources__intro {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 760px;
-  }
-
-  .resources__lead {
-    font-size: var(--text-lead);
-  }
-
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .jump__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--color-control);
-    border-radius: var(--radius-sm);
-    color: var(--color-ink);
-    font-size: var(--text-control);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .jump__link:hover {
-    background: var(--color-selected);
-    color: var(--color-on-selected);
-  }
-
-  .note {
-    padding: 14px 16px;
-    border-top: 2px solid var(--color-ink);
-    background: var(--color-surface);
-  }
-
-  .note__title {
-    font-weight: 800;
-  }
-
-  .groups {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px 32px;
-  }
-
-  .group {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    border-top: 2px solid var(--color-ink);
-    padding-top: 16px;
-  }
-
-  .group__head {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .sites {
-    border: 1px solid var(--color-rule);
-  }
-
-  .sites li + li {
-    border-top: 1px solid var(--color-rule);
-  }
-
-  .site {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-height: 56px;
-    padding: 12px 16px;
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-
-  .site:hover {
-    background: var(--color-selected);
-    color: var(--color-on-selected);
-  }
-
-  .site__name {
-    font-weight: 800;
-    overflow-wrap: anywhere;
-  }
-
-  /* The name carries an arrow so an outbound link reads as one. */
-  .site__name::after {
-    content: " ↗";
-    color: var(--color-accent);
-  }
-
-  .site__about {
-    font-size: var(--text-small);
-  }
-
-  .site:hover .site__about {
-    color: var(--color-on-selected);
-  }
-
-  .resources__end {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding-top: 24px;
-    border-top: 2px solid var(--color-rule);
-  }
-
-  @media (max-width: 1023px) {
-    .groups {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 719px) {
-    .resources {
-      gap: 40px;
-      padding-block: 40px 56px;
-    }
-
-    .groups {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>
+<script>
+  import "../scripts/resources-bulletin.js";
+  import "../scripts/resources-cities.js";
+  import "../scripts/resources-slideshow.js";
+  import "../scripts/resources-filter.js";
+  import "../scripts/resources-picker.js";
+  import "../scripts/resources-rows.js";
+  import "../scripts/resources-shortlist.js";
+</script>

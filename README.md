@@ -87,6 +87,8 @@ legacy/
 | `production` | Cloudflare Worker `slj-production` with D1 (the app) | automatically, after CI passes on a push to `main` |
 | `production` | Cloudflare Worker `slj-site` (the landing page)      | same workflow, only when `DEPLOY_SITE` is `true`   |
 
+Signed-out visitors who open the app's `/`, and people who sign out, are sent to the landing page. Its address is the build-time variable `VITE_SITE_URL` (default `https://slj-site.landed.workers.dev`; the repository variable of the same name is optional). `/signin` always stays the sign-in page, and the landing page's "open the app" links point at it.
+
 One Worker serves both the web app and the API ([ADR-0028](docs/plan/adr/ADR-0028-single-deployed-environment.md)). The landing page is a second, static Worker with no database or secrets ([ADR-0029](docs/plan/adr/ADR-0029-landing-page-worker.md)). It publishes with each deploy of `main` while the repository variable `DEPLOY_SITE` is `true`. Each pull request from a branch of this repository also gets preview links ([ADR-0030](docs/plan/adr/ADR-0030-pull-request-previews.md)). The app preview uses the production database and cannot sign in or apply migrations, so try those changes locally. Deploy, rollback, restore and secrets are in [`docs/runbooks/deploy-and-rollback.md`](docs/runbooks/deploy-and-rollback.md).
 
 ## Safety rules
