@@ -24,3 +24,6 @@ export * from "./guardrails/patterns";
 export * from "./guardrails/output-guardrails";
 export * from "./prompts/intent-classify";
 export * from "./router";
+export * from "./agents/sentence-gate";
+export * from "./agents/base-agent";
+export * from "./agents/agent-registry";
