@@ -16,6 +16,8 @@ const dailySteps: ((c: Container) => Promise<number>)[] = [
   (c) => c.outbox.deleteDoneBefore(c.clock.now() - DONE_RETENTION_MS),
   /** Daily usage counters older than 35 days (S-R1-023). */
   (c) => c.usageRepo.deleteDailyBefore(utcDay(c.clock.now() - 35 * DAY)),
+  /** Model-call log rows older than 30 days (S-R1-041). */
+  (c) => c.aiCallRepo.deleteBefore(c.clock.now() - 30 * DAY),
 ];
 
 export async function runDailyMaintenance(container: Container): Promise<number> {

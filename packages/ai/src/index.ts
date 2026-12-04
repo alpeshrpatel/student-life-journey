@@ -16,3 +16,4 @@ export * from "./guardrails";
 export * from "./providers/openai-compatible-provider";
 export * from "./providers/pricing";
 export * from "./decorators/budget";
+export * from "./decorators/tracing";
