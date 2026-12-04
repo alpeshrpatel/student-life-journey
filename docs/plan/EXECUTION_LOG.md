@@ -152,6 +152,12 @@
 | S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | in review | `74dec225ef` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 | S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | in review | `19be57b304` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 
+## Batch 12 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: pending
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R1-023 | [Add usage counters and budgets](stories/R1/S-R1-023-add-usage-counters-and-budgets.md) | pr pending | `dbbd175183` | — | 2026-12-04 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |
