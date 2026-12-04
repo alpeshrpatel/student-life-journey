@@ -725,7 +725,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | TODO | — | — |
 | S-R1-080 | Build concierge screen | 3 | M | S-R1-058, S-R1-065, S-R1-068, S-R1-069 | TODO | — | — |
 | S-R1-081 | Build settings screen | 2 | M | S-R1-021, S-R1-022, S-R1-065, S-R1-066, S-R1-068, S-R1-071 | TODO | — | — |
-| S-R1-082 | Add legal pages and links | 2 | S | S-R0-023 | TODO | — | — |
+| S-R1-082 | Add legal pages and links | 2 | S | S-R0-023 | DONE | e6b705da6c | — |
 | S-R1-083 | Create PostHog project | HUMAN | XS | — | WAITING HUMAN | — | — |
 | S-R1-084 | Add analytics event pipeline | 2 | M | S-R1-013, S-R1-032, S-R1-083 | TODO | — | — |
 | S-R1-085 | Instrument core funnel events | 2 | S | S-R1-017, S-R1-018, S-R1-024, S-R1-025, S-R1-029, S-R1-030, S-R1-058, S-R1-059, S-R1-060, S-R1-084 | TODO | — | — |
