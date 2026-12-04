@@ -1,6 +1,6 @@
 # S-R1-022 — Add profile preferences endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `29b36a368a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -87,3 +87,56 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 Age attestation and legal versions (`S-R1-032`); settings UI (`S-R1-081`); currency conversion (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `29b36a368a` — `feat(api): add profile preferences endpoint (S-R1-022)` · PR pending
+
+### What changed
+- Each person now has settings: display name, language, currency, units and analytics consent. New people get defaults (English, USD, metric, consent unset) without a database row being written.
+- `PATCH /api/v1/me` changes any subset of them; `GET /api/v1/me` now returns them in `profile`.
+- Currency in `/relocation`, `/onboarding` and `/dashboard` responses now comes from the person's settings instead of a hard-coded USD.
+- New table `profile` (migration 0005); the API client has `updateMe`.
+
+### Where to look
+- `apps/api/src/http/routes/me.ts` — GET and PATCH `/api/v1/me`
+- `apps/api/src/modules/identity/` — `Profile` type, defaults, `ProfileService`
+- `apps/api/src/infra/db/repositories/profile-repository.ts` — reads defaults when no row, upsert
+- `apps/api/migrations/0005_profile.sql` — table (applied by deploy.yml on merge)
+- `packages/contracts/src/me.ts` — `ProfileSchema`, `UpdateMeRequestSchema`
+- `apps/api/test/me-profile.test.ts` — the tests
+
+### Decisions and why
+- Profile and onboarding status are read in one D1 batch, and the settings ride in the existing onboarding snapshot and user-context batches, so no route gained a database call.
+- `PLAN_LOCALE`/`PLAN_CURRENCY` replaced by the profile values for the dashboard snapshot; the plan generator still writes English (only English ships until R3).
+- Housing evaluation still insists on USD (`housing-service.ts` is not on the story's file list); see follow-ups.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm test` | pass: domain 127, contracts 7, api-client 16, web 274, api 199 |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: a new user gets the defaults and no row is written` |
+| AC2 | PASS | test `AC2: a PATCH changes GET /me, /relocation and /dashboard …` |
+| AC3 | PASS | tests `AC3` (currency eur, locale fr, blank name, bad units → 422, nothing written) |
+| AC4 | PASS | test `AC4: an empty object is 422 'Nothing to change'` |
+| AC5 | PASS | test `AC5` (x-db-calls ≤ 3 for GET and PATCH) |
+
+### Deviations from the story
+Web test fixtures got a `profile` field (new `apps/web/src/test/profile.ts`) so typecheck passes, as stop condition S9 allows; no UI.
+
+### Follow-ups for the founder
+- Housing evaluation (`apps/api/src/modules/housing/housing-service.ts`) still requires USD amounts, so a person who switches currency cannot evaluate housing until that is wired to the profile. It needs its own story (S-R1-081 settings UI will make this reachable).
+
+### Re-check and rollback
+`pnpm --filter @slj/api test -- me-profile`. Undo: `git revert 29b36a368a`; the `profile` table can stay (rollback note in the story).
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 29b36a368a)

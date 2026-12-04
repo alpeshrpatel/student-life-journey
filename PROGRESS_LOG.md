@@ -2,7 +2,7 @@
 
 > **The single source of truth.** Read this first, as a person or as an agent. It replaces the old `docs/BOARD.md`. Anything between `GENERATED` markers is written by `python3 docs/plan/tools/tracker.py render` from the tracker, the ledger and the human-task guides: never edit it by hand. Everything else is yours to edit.
 
-**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-03
+**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-04
 
 ## How the pieces fit
 | Question | Where |
@@ -24,14 +24,14 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 0 | 0 | 0 | 0 | 60 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 0 | 1 | 0 | 0 | 59 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 31 of 95 finished** `███████░░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
+**R1: 32 of 95 finished** `███████░░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
 
-**Next story for the executor:** S-R1-022 — Add profile preferences endpoint (tier 2, size S).
+**Next story for the executor:** S-R1-023 — Add usage counters and budgets (tier 2, size M).
 <!-- END GENERATED:status -->
 
 ### In flight
@@ -39,18 +39,20 @@
 | PR | Stories | What it carries |
 |---|---|---|
 | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
+
+**Committed, PR not opened yet:** S-R1-022 (branch `claude/project-thread-848sv7`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
+| 11 | R1 | `claude/project-thread-848sv7` | pending | pr pending | 1 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
 | 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
-| 05 | R0 | `exec/batch-05-r0` | [#10](https://github.com/alpeshrpatel/student-life-journey/pull/10) | merged | 1 |
 
 Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 <!-- END GENERATED:batches -->

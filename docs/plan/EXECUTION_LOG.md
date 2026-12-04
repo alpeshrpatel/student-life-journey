@@ -141,6 +141,12 @@
 | S-R2-071 | [Check the Resources links automatically every week](stories/R2/S-R2-071-check-the-resources-links-automatically-every-week.md) | in review* | `e6502f8469` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 | S-R2-072 | [Add a quality gate for the Resources page](stories/R2/S-R2-072-add-a-quality-gate-for-the-resources-page.md) | in review | `38678e1389` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 
+## Batch 11 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: pending
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R1-022 | [Add profile preferences endpoint](stories/R1/S-R1-022-add-profile-preferences-endpoint.md) | pr pending | `29b36a368a` | — | 2026-12-04 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |
