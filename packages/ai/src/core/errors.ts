@@ -13,5 +13,7 @@ export class AiError extends Error {
     readonly providerId?: string,
   ) {
     super(message);
+    this.name = "AiError";
+    Object.setPrototypeOf(this, AiError.prototype);
   }
 }
