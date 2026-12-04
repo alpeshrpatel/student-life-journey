@@ -152,16 +152,16 @@
 | S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | in review | `74dec225ef` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 | S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | in review | `19be57b304` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 
-## Batch 12 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: pending
+## Batch 12 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/34
 
 | Story | Title | Status | Commit | PR | Date |
 |---|---|---|---|---|---|
-| S-R1-023 | [Add usage counters and budgets](stories/R1/S-R1-023-add-usage-counters-and-budgets.md) | pr pending | `dbbd175183` | — | 2026-12-04 |
-| S-R1-033 | [Create AI package with core interfaces](stories/R1/S-R1-033-create-ai-package-with-core-interfaces.md) | pr pending | `8fe3c24ef3` | — | 2026-12-04 |
-| S-R1-034 | [Add fake provider for tests](stories/R1/S-R1-034-add-fake-provider-for-tests.md) | pr pending | `16987f9a69` | — | 2026-12-04 |
-| S-R1-035 | [Implement SSE stream parser](stories/R1/S-R1-035-implement-sse-stream-parser.md) | pr pending | `4e6100ae49` | — | 2026-12-04 |
-| S-R1-038 | [Add retry and timeout decorator](stories/R1/S-R1-038-add-retry-and-timeout-decorator.md) | pr pending | `40e24ae8ab` | — | 2026-12-04 |
-| S-R1-039 | [Add circuit breaker decorator](stories/R1/S-R1-039-add-circuit-breaker-decorator.md) | pr pending | `ed85ef8632` | — | 2026-12-04 |
+| S-R1-023 | [Add usage counters and budgets](stories/R1/S-R1-023-add-usage-counters-and-budgets.md) | in review | `dbbd175183` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-033 | [Create AI package with core interfaces](stories/R1/S-R1-033-create-ai-package-with-core-interfaces.md) | in review | `8fe3c24ef3` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-034 | [Add fake provider for tests](stories/R1/S-R1-034-add-fake-provider-for-tests.md) | in review | `16987f9a69` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-035 | [Implement SSE stream parser](stories/R1/S-R1-035-implement-sse-stream-parser.md) | in review | `4e6100ae49` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-038 | [Add retry and timeout decorator](stories/R1/S-R1-038-add-retry-and-timeout-decorator.md) | in review | `40e24ae8ab` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-039 | [Add circuit breaker decorator](stories/R1/S-R1-039-add-circuit-breaker-decorator.md) | in review | `ed85ef8632` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
 
 ## Direct work (outside batches)
 

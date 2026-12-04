@@ -666,7 +666,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | DONE | 5e9eb907dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | DONE | adf18763b4 | https://github.com/alpeshrpatel/student-life-journey/pull/27 |
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | DONE | 29b36a368a | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | DONE | dbbd175183 | — |
+| S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | DONE | dbbd175183 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | DONE | 74dec225ef | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
 | S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-026 | Create Geoapify API key | HUMAN | XS | — | WAITING HUMAN | — | — |
@@ -676,13 +676,13 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-030 | Add saved places API | 2 | S | S-R1-029 | TODO | — | — |
 | S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | TODO | — | — |
 | S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | DONE | c9174c20ab | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | DONE | 8fe3c24ef3 | — |
-| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | DONE | 16987f9a69 | — |
-| S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | DONE | 4e6100ae49 | — |
+| S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | DONE | 8fe3c24ef3 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | DONE | 16987f9a69 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | DONE | 4e6100ae49 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | TODO | — | — |
 | S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | TODO | — | — |
-| S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | DONE | 40e24ae8ab | — |
-| S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | — |
+| S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | DONE | 40e24ae8ab | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
 | S-R1-041 | Add tracing decorator and call log | 2 | M | S-R1-013, S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
 | S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | TODO | — | — |

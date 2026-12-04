@@ -1,6 +1,6 @@
 # S-R1-023 — Add usage counters and budgets
 
-**Status:** DONE · pr pending · commit `dbbd175183`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `dbbd175183` · PR https://github.com/alpeshrpatel/student-life-journey/pull/34   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -144,3 +144,4 @@ none
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit dbbd175183)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/34

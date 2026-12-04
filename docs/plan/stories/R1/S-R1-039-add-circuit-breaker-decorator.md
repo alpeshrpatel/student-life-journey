@@ -1,6 +1,6 @@
 # S-R1-039 — Add circuit breaker decorator
 
-**Status:** DONE · pr pending · commit `ed85ef8632`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `ed85ef8632` · PR https://github.com/alpeshrpatel/student-life-journey/pull/34   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -123,3 +123,4 @@ Undo: `git revert ed85ef8632`.
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit ed85ef8632)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/34
