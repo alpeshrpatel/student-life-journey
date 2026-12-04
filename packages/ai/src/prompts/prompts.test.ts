@@ -59,7 +59,7 @@ describe("registry and render", () => {
     expect(() => r.get("zzz")).toThrow(/Unknown prompt/);
     expect(r.get("a").id).toBe("a");
     expect(r.list()).toEqual([{ id: "a", version: 1 }]);
-    expect(createDefaultPromptRegistry().list()).toEqual([]);
+    expect(new PromptRegistry().list()).toEqual([]);
   });
   it("render places system first and user last, with history between", () => {
     const out = render(mod("a"), { n: "x" }, [
@@ -79,15 +79,24 @@ describe("registry and render", () => {
   });
 });
 
-/** Each prompt story adds one row: [id, version, fingerprint of its rendering for fixed sample vars]. */
-const FINGERPRINTS: [id: string, version: number, fingerprint: string][] = [];
+/** Each prompt story adds one row: [id, version, sample variables, fingerprint of the rendering]. */
+const SAMPLES: [id: string, version: number, vars: unknown, fingerprint: string][] = [
+  ["intent-classify", 1, { message: "Where can I buy a SIM?", locale: "en" }, "e4694b62"],
+];
 describe("prompt versions", () => {
   const registry = createDefaultPromptRegistry();
-  it.each(FINGERPRINTS)("%s v%i is unchanged", (id, version, expected) => {
+  it.each(SAMPLES)("%s v%i is unchanged", (id, version, vars, expected) => {
     const m = registry.get<unknown>(id);
     expect(m.version).toBe(version);
-    const fp = promptFingerprint(render(m, {}));
+    const fp = promptFingerprint(render(m, vars));
     expect(fp, "Prompt text changed: bump version and update the fingerprint.").toBe(expected);
   });
-  it("starts empty", () => expect(FINGERPRINTS).toHaveLength(0));
+  it("every registered prompt has a fingerprint row", () => {
+    expect(
+      registry
+        .list()
+        .map((p) => p.id)
+        .sort(),
+    ).toEqual(SAMPLES.map((s) => s[0]).sort());
+  });
 });

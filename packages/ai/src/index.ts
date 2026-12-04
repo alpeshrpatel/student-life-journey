@@ -22,3 +22,5 @@ export * from "./decorators/fallback-chain";
 export * from "./providers/provider-factory";
 export * from "./guardrails/patterns";
 export * from "./guardrails/output-guardrails";
+export * from "./prompts/intent-classify";
+export * from "./router";

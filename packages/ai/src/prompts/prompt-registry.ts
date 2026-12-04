@@ -1,3 +1,4 @@
+import { IntentClassifyPrompt } from "./intent-classify";
 import type { PromptModule } from "./types";
 
 export class PromptRegistry {
@@ -19,7 +20,9 @@ export class PromptRegistry {
   }
 }
 
-/** Empty here; each prompt story registers its module in this function. */
+/** Each prompt story registers its module in this function. */
 export function createDefaultPromptRegistry(): PromptRegistry {
-  return new PromptRegistry();
+  const registry = new PromptRegistry();
+  registry.register(IntentClassifyPrompt);
+  return registry;
 }
