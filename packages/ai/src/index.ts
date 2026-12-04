@@ -10,3 +10,4 @@ export * from "./prompts/shared/safety-rules";
 export * from "./prompts/shared/untrusted";
 export * from "./schemas";
 export * from "./providers/heuristic-provider";
+export * from "./context";
