@@ -17,3 +17,6 @@ export * from "./providers/openai-compatible-provider";
 export * from "./providers/pricing";
 export * from "./decorators/budget";
 export * from "./decorators/tracing";
+export * from "./providers/chain-config";
+export * from "./decorators/fallback-chain";
+export * from "./providers/provider-factory";

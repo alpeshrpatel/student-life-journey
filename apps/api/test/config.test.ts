@@ -98,3 +98,22 @@ describe("parseEnv", () => {
     expect(() => parseEnv({ ...devEnv, ENVIRONMENT: "staging" })).toThrow(/ENVIRONMENT/);
   });
 });
+
+describe("AI provider settings (S-R1-042)", () => {
+  it("are optional, and empty strings count as unset", () => {
+    const env = parseEnv({ ...devEnv, AI_STRONG_CHAIN: "", OPENAI_API_KEY: "" });
+    expect(env.AI_STRONG_CHAIN).toBeUndefined();
+    expect(env.OPENAI_API_KEY).toBeUndefined();
+  });
+  it("are passed through when set", () => {
+    const env = parseEnv({
+      ...devEnv,
+      AI_CHEAP_CHAIN: "openai:gpt-5-nano,heuristic",
+      OPENAI_API_KEY: "k",
+      CLOUDFLARE_ACCOUNT_ID: "acc",
+    });
+    expect(env.AI_CHEAP_CHAIN).toBe("openai:gpt-5-nano,heuristic");
+    expect(env.OPENAI_API_KEY).toBe("k");
+    expect(env.CLOUDFLARE_ACCOUNT_ID).toBe("acc");
+  });
+});

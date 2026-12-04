@@ -18,6 +18,10 @@ GEOAPIFY_API_KEY=
 # Workers AI credentials. Optional; the heuristic provider is used without them. (S-R1-061)
 CLOUDFLARE_ACCOUNT_ID=
 WORKERS_AI_API_TOKEN=
+# Model chains, most preferred first, always ending in the offline heuristic. (S-R1-042)
+# Example: AI_STRONG_CHAIN=openai:gpt-5-mini,heuristic ; empty means heuristic only.
+AI_CHEAP_CHAIN=
+AI_STRONG_CHAIN=
 # Optional paid AI providers. (S-R1-094)
 OPENAI_API_KEY=
 GEMINI_API_KEY=
