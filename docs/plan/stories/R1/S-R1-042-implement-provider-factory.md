@@ -1,6 +1,6 @@
 # S-R1-042 — Implement provider factory
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `9ce296b06a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -91,3 +91,55 @@ pnpm typecheck && pnpm lint                                 # expected: exit 0
 
 ## 11. Out of scope
 Live verification of Workers AI (`S-R1-061`); paid key creation (`S-R1-094`); response cache (`S-R3-020`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `9ce296b06a` — `feat(ai): implement provider factory (S-R1-042)` · PR pending
+
+### What changed
+- `parseChain`, the endpoint table, `withFallbackChain` and `createProviderSet`: two environment strings choose the CHEAP and STRONG model chains, each ending in the offline heuristic, so the product answers with no secrets at all.
+- Optional API settings for the chains and provider keys, and the `.dev.vars.example` entries.
+
+### Where to look
+- `packages/ai/src/providers/{chain-config,provider-factory}.ts`
+- `packages/ai/src/decorators/fallback-chain.ts`
+- `apps/api/src/config/env.ts`, `apps/api/.dev.vars.example`
+
+### Decisions and why
+- Each paid provider is wrapped as tracing(budget(circuit breaker(retry and timeout(adapter)))), with 8 s timeouts for CHEAP and 20 s for STRONG.
+- A provider whose key is missing, or an unknown key, is skipped and reported through an optional `onSkip` callback, never thrown.
+- `withFallbackChain` takes a sink that may have `amendLast`; the API's buffered sink does.
+- `EXHAUSTED` gives the heuristic only, `ECONOMY` the CHEAP chain for both tiers.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (210) |
+| `pnpm --filter @slj/api test` | pass (238) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+The 8 s and 20 s timeouts are checked by advancing fake timers against a fetch that never answers, not by a spy on the options.
+
+### Follow-ups for the founder
+The chains stay at heuristic until you set `AI_CHEAP_CHAIN` and `AI_STRONG_CHAIN` plus the provider key as Worker settings (S-R1-094). Do not use a free-tier Gemini key for user content (ADR-0008).
+
+### Re-check and rollback
+Undo: `git revert 9ce296b06a`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 9ce296b06a)

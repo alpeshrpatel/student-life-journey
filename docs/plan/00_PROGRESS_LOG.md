@@ -685,7 +685,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | DONE | 8b03c3fbc2 | — |
 | S-R1-041 | Add tracing decorator and call log | 2 | M | S-R1-013, S-R1-023, S-R1-034, S-R1-036 | DONE | 1caa15b110 | — |
-| S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | TODO | — | — |
+| S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | DONE | 9ce296b06a | — |
 | S-R1-043 | Add prompt registry | 2 | S | S-R1-033 | DONE | 2cf24aafb9 | — |
 | S-R1-044 | Define AI task schemas | 2 | S | S-R1-004, S-R1-005, S-R1-033 | DONE | 3f94daae12 | — |
 | S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | DONE | 81af2e710b | — |
