@@ -166,6 +166,7 @@
 | S-R1-044 | [Define AI task schemas](stories/R1/S-R1-044-define-ai-task-schemas.md) | pr pending | `3f94daae12` | — | 2026-12-04 |
 | S-R1-037 | [Port heuristic provider](stories/R1/S-R1-037-port-heuristic-provider.md) | pr pending | `079c14aace` | — | 2026-12-04 |
 | S-R1-045 | [Implement context builder with redaction](stories/R1/S-R1-045-implement-context-builder-with-redaction.md) | pr pending | `81af2e710b` | — | 2026-12-04 |
+| S-R1-046 | [Implement tool registry](stories/R1/S-R1-046-implement-tool-registry.md) | pr pending | `26b1683375` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

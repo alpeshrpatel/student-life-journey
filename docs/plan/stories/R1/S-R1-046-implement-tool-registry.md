@@ -1,6 +1,6 @@
 # S-R1-046 — Implement tool registry
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `26b1683375`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -91,3 +91,48 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 The seven concrete tools (`S-R1-047`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `26b1683375` — `feat(ai): implement tool registry (S-R1-046)` · PR pending
+
+### What changed
+- Read-only tool interfaces and ports, plus `ToolRegistry`: validates input, runs, validates output and times each call, and never throws.
+- `toFacts` turns results into a facts object and lists failed tools under `unavailable`.
+
+### Where to look
+- `packages/ai/src/tools/`
+
+### Decisions and why
+- A tool whose output fails its schema counts as failed, so a bad tool cannot poison a prompt.
+- The `tool_error` code is followed by the thrown message, the whole string capped at 200 characters.
+- Calls run one after another, as the story says, because ports may share a database connection.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (106) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 26b1683375`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 26b1683375)
