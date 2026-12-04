@@ -688,7 +688,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | TODO | — | — |
 | S-R1-043 | Add prompt registry | 2 | S | S-R1-033 | DONE | 2cf24aafb9 | — |
 | S-R1-044 | Define AI task schemas | 2 | S | S-R1-004, S-R1-005, S-R1-033 | DONE | 3f94daae12 | — |
-| S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | TODO | — | — |
+| S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | DONE | 81af2e710b | — |
 | S-R1-046 | Implement tool registry | 2 | S | S-R1-033, S-R1-045 | TODO | — | — |
 | S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | TODO | — | — |
 | S-R1-048 | Implement input guardrails | 2 | M | S-R1-033, S-R1-044, S-R1-045 | TODO | — | — |

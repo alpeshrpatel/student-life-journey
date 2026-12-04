@@ -1,6 +1,6 @@
 # S-R1-045 — Implement context builder with redaction
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `81af2e710b`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -86,3 +86,54 @@ pnpm typecheck && pnpm lint                                 # expected: exit 0
 
 ## 11. Out of scope
 Conversation storage and summaries (`S-R1-057`); input guardrails that call the redactor (`S-R1-048`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `81af2e710b` — `feat(ai): implement context builder with redaction (S-R1-045)` · PR pending
+
+### What changed
+- `UserContext` type and Zod schema, `redactPii` (emails, phone numbers, long digit runs) and `ContextBuilder`, which makes a minimal digest and trims history, summary, facts and message to the token budget.
+- The API's `toUserContext(snapshot)`; the context reader now loads housing options in the same single D1 batch.
+
+### Where to look
+- `packages/ai/src/context/`
+- `apps/api/src/modules/planning/user-context-service.ts` (`toUserContext`)
+- `apps/api/src/infra/db/repositories/user-context-reader.ts`
+- `apps/api/test/user-context.test.ts`
+
+### Decisions and why
+- The digest and facts never carry user id, name, email, home label, coordinates or origin city; facts are scrubbed by key name and their text redacted as a second guard.
+- ISO dates are masked while phone numbers are matched, so a date range is not read as a phone number.
+- Housing options are summarised in the API (label, totals, verdict, risk count) and the label is redacted there too.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (100) |
+| `pnpm --filter @slj/api test` | pass (228) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` with marker values |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | `apps/api/test/user-context.test.ts` |
+
+### Deviations from the story
+The "dashboard x-db-calls unchanged" test is covered by the existing dashboard test, which still passes with a 2-call budget; no separate new assertion was added.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 81af2e710b`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 81af2e710b)
