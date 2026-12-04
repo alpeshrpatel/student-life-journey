@@ -31,7 +31,7 @@
     "label": "Help improve the app with anonymous usage statistics"
   },
   "legal": {
-    "line": "By continuing you agree to the Terms and acknowledge the Privacy Notice."
+    "line": "By continuing you agree to the <terms>Terms</terms> and acknowledge the <privacy>Privacy Notice</privacy>."
   },
   "errors": {
     "cities": "Tell us both cities so we can plan the journey.",

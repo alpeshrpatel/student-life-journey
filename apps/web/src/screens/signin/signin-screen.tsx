@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { MapPin } from "lucide-react";
 import { type JSX, useState, useSyncExternalStore } from "react";
-import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { Trans, useTranslation } from "react-i18next";
+import { Link, useSearchParams } from "react-router";
 import { api } from "../../lib/api.js";
 import { authClient } from "../../lib/auth-client.js";
 import { Button } from "../../ui/button.js";
@@ -87,7 +87,16 @@ export function SignInScreen(): JSX.Element {
           {t("signin.google")}
         </Button>
         {signupsClosed && <p className="text-small text-ink-secondary">{t("signin.closed")}</p>}
-        <p className="text-meta text-ink-secondary">{t("signin.legal")}</p>
+        <p className="text-meta text-ink-secondary">
+          <Trans
+            t={t}
+            i18nKey="signin.legal"
+            components={{
+              terms: <Link to="/legal/terms" className="font-semibold text-accent underline" />,
+              privacy: <Link to="/legal/privacy" className="font-semibold text-accent underline" />,
+            }}
+          />
+        </p>
       </div>
     </main>
   );
