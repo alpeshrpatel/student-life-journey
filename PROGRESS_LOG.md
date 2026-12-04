@@ -24,12 +24,12 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 0 | 5 | 0 | 0 | 55 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 0 | 6 | 0 | 0 | 54 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 36 of 95 finished** `████████░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
+**R1: 37 of 95 finished** `████████░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
 
 **Next story for the executor:** S-R1-023 — Add usage counters and budgets (tier 2, size M).
 <!-- END GENERATED:status -->
@@ -40,14 +40,14 @@
 |---|---|---|
 | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
 
-**Committed, PR not opened yet:** S-R1-022 (branch `claude/project-thread-848sv7`), S-R1-032 (branch `claude/project-thread-848sv7`), S-R1-082 (branch `claude/project-thread-848sv7`), S-R1-070 (branch `claude/project-thread-848sv7`), S-R1-024 (branch `claude/project-thread-848sv7`)
+**Committed, PR not opened yet:** S-R1-022 (branch `claude/project-thread-848sv7`), S-R1-032 (branch `claude/project-thread-848sv7`), S-R1-082 (branch `claude/project-thread-848sv7`), S-R1-070 (branch `claude/project-thread-848sv7`), S-R1-024 (branch `claude/project-thread-848sv7`), S-R1-078 (branch `claude/project-thread-848sv7`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
-| 11 | R1 | `claude/project-thread-848sv7` | pending | pr pending | 5 |
+| 11 | R1 | `claude/project-thread-848sv7` | pending | pr pending | 6 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
@@ -93,7 +93,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 <!-- BEGIN GENERATED:blockers -->
 | Story | Release | Holds back | Why (see the story's record) |
 |---|---|---|---|
-| [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 83 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
+| [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 82 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
 | [S-R0-044](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md) — Prove Capacitor Google sign-in | past release | 1 directly, 35 downstream | [section 12](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md#12-execution-record) |
 | [S-R0-047](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md) — Prove Web Push from Worker | past release | 1 directly, 24 downstream | [section 12](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md#12-execution-record) |
 <!-- END GENERATED:blockers -->
