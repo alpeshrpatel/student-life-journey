@@ -8,3 +8,4 @@ export * from "./prompts/types";
 export * from "./prompts/prompt-registry";
 export * from "./prompts/shared/safety-rules";
 export * from "./prompts/shared/untrusted";
+export * from "./schemas";
