@@ -1,6 +1,6 @@
 # S-R1-070 — Build dialog primitive
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c4e16deb95`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,53 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 The paste dialog's content (`S-R1-077`); bottom-sheet gestures.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `c4e16deb95` — `feat(web): build dialog primitive (S-R1-070)` · PR pending
+
+### What changed
+- A reusable modal (`ui/dialog.tsx`) on Radix: traps focus, closes with Escape, locks scroll, returns focus to the button that opened it.
+- On phones (below 480 px) it is a full-screen sheet that slides up; on larger screens a centred panel that rises and settles. The overlay fades. Under reduced motion there is no animation.
+
+### Where to look
+- `apps/web/src/ui/dialog.tsx` — the component
+- `apps/web/src/styles/app.css` — `dialog-*` keyframes
+- `apps/web/src/ui/dialog.test.tsx` — tests
+- `apps/web/src/i18n/locales/en/common.json` — `dialog.close`
+
+### Decisions and why
+- Radix only returns focus to a `Dialog.Trigger`. This component is controlled (no trigger), so it remembers the element that was focused when it opened and focuses it again on close (AC5).
+- Motion is CSS keyframes keyed on Radix `data-state`, so closing animates before unmount. Durations come from the existing tokens, which are 0 under reduced motion.
+- Nothing uses the dialog yet, so the bundle does not grow from it (S-R1-077 is the first user).
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm --filter @slj/web test` | pass (289) |
+| `pnpm --filter @slj/web build` | pass; 254.98 kB gzip (see follow-ups) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: opens a named dialog and moves focus inside` |
+| AC2 | PASS | test `AC2: Tab from the last control wraps to the first` |
+| AC3 | PASS | test `AC3: Escape and the close button each report one close` |
+| AC4 | PASS | test `AC4: not dismissible…` |
+| AC5 | PASS | test `AC5: closing returns focus to the opener` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+The web bundle is 254.98 kB gzip (limit 200 kB, already over before this change; the legal pages added about 9 kB). A route-level code split would fix it; no story owns that yet apart from S-R1-091.
+
+### Re-check and rollback
+`pnpm --filter @slj/web test -- dialog`. Undo: `git revert c4e16deb95` and remove `@radix-ui/react-dialog`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit c4e16deb95)
