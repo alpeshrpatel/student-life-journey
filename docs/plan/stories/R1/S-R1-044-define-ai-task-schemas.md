@@ -1,6 +1,6 @@
 # S-R1-044 — Define AI task schemas
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `3f94daae12`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -73,3 +73,48 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Business rules after Zod (`S-R1-052`, `S-R1-054`); prompts.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `3f94daae12` — `feat(ai): define AI task schemas (S-R1-044)` · PR pending
+
+### What changed
+- Zod schemas for the model's structured outputs: intent classification, plan enhancement, housing explanation and listing extraction, with inferred types.
+
+### Where to look
+- `packages/ai/src/schemas/`
+
+### Decisions and why
+- Copied from 05 §9; the housing explanation has no verdict or number, and the listing extraction carries evidence for each value.
+- Unknown keys are stripped by Zod's default behaviour; there is no passthrough.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (60) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 3f94daae12`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 3f94daae12)
