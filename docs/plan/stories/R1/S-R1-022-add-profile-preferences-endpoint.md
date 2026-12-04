@@ -1,6 +1,6 @@
 # S-R1-022 — Add profile preferences endpoint
 
-**Status:** DONE · pr pending · commit `29b36a368a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `29b36a368a` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -140,3 +140,4 @@ Web test fixtures got a `profile` field (new `apps/web/src/test/profile.ts`) so 
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit 29b36a368a)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

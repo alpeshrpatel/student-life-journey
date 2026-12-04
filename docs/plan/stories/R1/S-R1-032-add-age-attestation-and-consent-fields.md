@@ -1,6 +1,6 @@
 # S-R1-032 — Add age attestation and consent fields
 
-**Status:** DONE · pr pending · commit `c9174c20ab`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `c9174c20ab` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -136,3 +136,4 @@ People who onboarded before this change have no stored attestation; if they re-r
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit c9174c20ab)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

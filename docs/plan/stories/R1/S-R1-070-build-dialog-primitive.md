@@ -1,6 +1,6 @@
 # S-R1-070 — Build dialog primitive
 
-**Status:** DONE · pr pending · commit `c4e16deb95`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `c4e16deb95` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -131,3 +131,4 @@ The web bundle is 254.98 kB gzip (limit 200 kB, already over before this change;
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit c4e16deb95)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

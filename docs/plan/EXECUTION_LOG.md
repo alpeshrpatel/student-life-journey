@@ -141,16 +141,16 @@
 | S-R2-071 | [Check the Resources links automatically every week](stories/R2/S-R2-071-check-the-resources-links-automatically-every-week.md) | in review* | `e6502f8469` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 | S-R2-072 | [Add a quality gate for the Resources page](stories/R2/S-R2-072-add-a-quality-gate-for-the-resources-page.md) | in review | `38678e1389` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | 2026-12-03 |
 
-## Batch 11 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: pending
+## Batch 11 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/33
 
 | Story | Title | Status | Commit | PR | Date |
 |---|---|---|---|---|---|
-| S-R1-022 | [Add profile preferences endpoint](stories/R1/S-R1-022-add-profile-preferences-endpoint.md) | pr pending | `29b36a368a` | — | 2026-12-04 |
-| S-R1-032 | [Add age attestation and consent fields](stories/R1/S-R1-032-add-age-attestation-and-consent-fields.md) | pr pending | `c9174c20ab` | — | 2026-12-04 |
-| S-R1-082 | [Add legal pages and links](stories/R1/S-R1-082-add-legal-pages-and-links.md) | pr pending | `e6b705da6c` | — | 2026-12-04 |
-| S-R1-070 | [Build dialog primitive](stories/R1/S-R1-070-build-dialog-primitive.md) | pr pending | `c4e16deb95` | — | 2026-12-04 |
-| S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | pr pending | `74dec225ef` | — | 2026-12-04 |
-| S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | pr pending | `19be57b304` | — | 2026-12-04 |
+| S-R1-022 | [Add profile preferences endpoint](stories/R1/S-R1-022-add-profile-preferences-endpoint.md) | in review | `29b36a368a` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-032 | [Add age attestation and consent fields](stories/R1/S-R1-032-add-age-attestation-and-consent-fields.md) | in review | `c9174c20ab` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-082 | [Add legal pages and links](stories/R1/S-R1-082-add-legal-pages-and-links.md) | in review | `e6b705da6c` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-070 | [Build dialog primitive](stories/R1/S-R1-070-build-dialog-primitive.md) | in review | `c4e16deb95` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | in review | `74dec225ef` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
+| S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | in review | `19be57b304` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 
 ## Direct work (outside batches)
 

@@ -1,6 +1,6 @@
 # S-R1-082 — Add legal pages and links
 
-**Status:** DONE · pr pending · commit `e6b705da6c`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `e6b705da6c` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -131,3 +131,4 @@ none
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit e6b705da6c)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33

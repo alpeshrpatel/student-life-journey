@@ -1,6 +1,6 @@
 # S-R1-078 — Build housing compare view
 
-**Status:** DONE · pr pending · commit `19be57b304`   <!-- maintained by tools/tracker.py; the record is section 12 -->
+**Status:** DONE · in review · commit `19be57b304` · PR https://github.com/alpeshrpatel/student-life-journey/pull/33   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -131,3 +131,4 @@ On phones the table scrolls sideways inside its box (as the story says). A stick
 ### History
 - 2026-12-04 — status -> IN PROGRESS
 - 2026-12-04 — status -> DONE (commit 19be57b304)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/33
