@@ -109,9 +109,14 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Resources follow-up (needs a story): user ratings and comments per site (API, a D1 table, sign-in to post, moderation; read-only on the public page); search; a city-aware list; check that each link still loads
 - [ ] After the next deploy confirm both cron triggers under Workers → slj-production → Settings → Triggers (S-R1-015)
 - [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
-- [ ] Web bundle is about 246 kB gzip (measured 2026-12-03, 246.01 kB after the Housing tab and redirect work), over the 200 kB R1 limit
+- [ ] Web bundle is about 255 kB gzip (measured 2026-12-04 after the legal pages and compare view), over the 200 kB R1 limit; route-level code splitting would fix it
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 - [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
+- [ ] Batch 11 (PR for `claude/project-thread-848sv7`): merging deploys migrations 0005 (`profile`) and 0006 (`housing_option`) automatically; nothing to run by hand
+- [ ] Read the privacy notice and terms at `/legal/privacy` and `/legal/terms` and give a contact address (`CONTACT` in `apps/web/src/screens/legal/legal-layout.tsx`); liability and governing law are marked `[FOUNDER/LAWYER REVIEW]` (S-R1-082)
+- [ ] First-time onboarding now needs the "I am 16 or older" box; people who onboarded before this change are asked only if they re-run onboarding (S-R1-032)
+- [ ] Try Housing: run the numbers, Save option, save a second, open Compare (S-R1-078); screenshots in project files `r1-compare/`
+- [ ] Housing amounts must now be in the currency chosen in the profile (S-R1-022); there is no settings screen yet (S-R1-081), so everyone stays on USD for now
 
 ### Landing page
 - [ ] Opening animation: see Decisions needed
@@ -176,6 +181,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-04 — Batch 11 (R1): profile preferences API (S-R1-022), age attestation and consent (S-R1-032), legal pages (S-R1-082), animated dialog (S-R1-070), housing options API (S-R1-024), housing compare view with animated budget meters (S-R1-078); PR #31 (ideas inbox, docs) merged first
 - 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
 - 2026-12-03 — Resources groups are drifting rows (wheel scrolls a hovered row); Pause buttons removed; home city photos loop slowly; 15 animation skills added to `.claude/skills/` (no-story, PR 30)
 - 2026-12-03 — Animated front page and Resources: tips ticker, city slideshow, group reveal on scroll, brand marks on city links (Simple Icons for six sites), home "Everything else" section with city photos and moving site marks, step cards (no-story, PR 30)
