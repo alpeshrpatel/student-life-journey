@@ -170,6 +170,7 @@
 | S-R1-048 | [Implement input guardrails](stories/R1/S-R1-048-implement-input-guardrails.md) | pr pending | `5c897af597` | — | 2026-12-04 |
 | S-R1-036 | [Implement OpenAI-compatible adapter](stories/R1/S-R1-036-implement-openai-compatible-adapter.md) | pr pending | `22774c642d` | — | 2026-12-04 |
 | S-R1-040 | [Add budget decorator](stories/R1/S-R1-040-add-budget-decorator.md) | pr pending | `8b03c3fbc2` | — | 2026-12-04 |
+| S-R1-041 | [Add tracing decorator and call log](stories/R1/S-R1-041-add-tracing-decorator-and-call-log.md) | pr pending | `1caa15b110` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

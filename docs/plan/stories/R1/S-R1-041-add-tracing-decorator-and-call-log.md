@@ -1,6 +1,6 @@
 # S-R1-041 — Add tracing decorator and call log
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `1caa15b110`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -88,3 +88,53 @@ pnpm typecheck && pnpm lint                            # expected: exit 0
 
 ## 11. Out of scope
 Dashboards and alerts (`S-R3-015`, `S-R3-025`); analytics events (`S-R1-085`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `1caa15b110` — `feat(repo): add tracing decorator and call log (S-R1-041)` · PR pending
+
+### What changed
+- `withTracing` records one call record per attempt (ids, tokens, cost, latency, outcome); it never holds a prompt or a reply.
+- New `ai_call` table (migration 0008), a buffered sink that writes the rows in the request's own batch, and a daily clean-up of rows older than 30 days.
+
+### Where to look
+- `packages/ai/src/decorators/tracing.ts`
+- `apps/api/migrations/0008_ai_call.sql`, `schema/usage.ts`
+- `apps/api/src/infra/ai/ai-call-sink.ts`, `infra/db/repositories/ai-call-repository.ts`
+- `apps/api/src/cron/scheduled.ts`
+
+### Decisions and why
+- Flush stages every row into the caller's unit of work, so nothing is written during a model call.
+- `amendLast` changes the last record that is still `ok`, so a later failure is not overwritten.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (196) |
+| `pnpm --filter @slj/api test` | pass (236) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | `apps/api/test/ai-call-sink.test.ts` |
+| AC4 | PASS | tests `AC4` in both packages |
+| AC5 | PASS | test `AC5` runs the daily cron |
+
+### Deviations from the story
+The migration is 0008 (the story's `NNNN` placeholder).
+
+### Follow-ups for the founder
+Migration 0008 is applied by the deploy workflow on merge, with nothing else to do.
+
+### Re-check and rollback
+Undo: `git revert 1caa15b110`; the table stays, empty and harmless.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 1caa15b110)
