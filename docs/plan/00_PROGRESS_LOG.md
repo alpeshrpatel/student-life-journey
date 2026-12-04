@@ -677,7 +677,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | TODO | — | — |
 | S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | DONE | c9174c20ab | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
 | S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | DONE | 8fe3c24ef3 | — |
-| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | TODO | — | — |
+| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | DONE | 16987f9a69 | — |
 | S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | TODO | — | — |
 | S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | TODO | — | — |
 | S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | TODO | — | — |
