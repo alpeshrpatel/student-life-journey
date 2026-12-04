@@ -683,7 +683,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | DONE | 079c14aace | — |
 | S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | DONE | 40e24ae8ab | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
-| S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
+| S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | DONE | 8b03c3fbc2 | — |
 | S-R1-041 | Add tracing decorator and call log | 2 | M | S-R1-013, S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
 | S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | TODO | — | — |
 | S-R1-043 | Add prompt registry | 2 | S | S-R1-033 | DONE | 2cf24aafb9 | — |

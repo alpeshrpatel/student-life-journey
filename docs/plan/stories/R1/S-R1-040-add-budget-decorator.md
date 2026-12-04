@@ -1,6 +1,6 @@
 # S-R1-040 — Add budget decorator
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `8b03c3fbc2`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -86,3 +86,52 @@ pnpm typecheck && pnpm lint                                 # expected: exit 0
 
 ## 11. Out of scope
 Choosing the chain by budget level (`S-R1-042`); global kill switch (`S-R3-021`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `8b03c3fbc2` — `feat(ai): add budget decorator (S-R1-040)` · PR pending
+
+### What changed
+- `withBudget` refuses paid calls once the AI budget is exhausted and charges each successful call to a budget port, with no database access.
+- `RequestBudgetPort` in the API collects a request's cost in memory and `flush` stages it into the user's daily and the global monthly counters in one batch.
+
+### Where to look
+- `packages/ai/src/decorators/budget.ts` and its test
+- `apps/api/src/infra/ai/budget-port.ts`
+- `apps/api/test/ai-budget-port.test.ts`
+
+### Decisions and why
+- A stream is charged when its `done` chunk arrives, before that chunk is passed on, so a consumer that stops reading after `done` is still charged once.
+- `flush` does nothing at zero cost or without a user id.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (191) |
+| `pnpm --filter @slj/api test` | pass (231) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | `apps/api/test/ai-budget-port.test.ts` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 8b03c3fbc2`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 8b03c3fbc2)
