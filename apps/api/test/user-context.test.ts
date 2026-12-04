@@ -64,6 +64,7 @@ describe("toUserContext (S-R1-045)", () => {
       id: user.userId,
       email: "ctx-demo@example.com",
       name: "Alex",
+      image: null,
     });
     const context = UserContextSchema.parse(toUserContext(snapshot));
 
