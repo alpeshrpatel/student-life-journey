@@ -168,6 +168,7 @@
 | S-R1-045 | [Implement context builder with redaction](stories/R1/S-R1-045-implement-context-builder-with-redaction.md) | pr pending | `81af2e710b` | — | 2026-12-04 |
 | S-R1-046 | [Implement tool registry](stories/R1/S-R1-046-implement-tool-registry.md) | pr pending | `26b1683375` | — | 2026-12-04 |
 | S-R1-048 | [Implement input guardrails](stories/R1/S-R1-048-implement-input-guardrails.md) | pr pending | `5c897af597` | — | 2026-12-04 |
+| S-R1-036 | [Implement OpenAI-compatible adapter](stories/R1/S-R1-036-implement-openai-compatible-adapter.md) | pr pending | `22774c642d` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

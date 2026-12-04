@@ -679,7 +679,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | DONE | 8fe3c24ef3 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | DONE | 16987f9a69 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | DONE | 4e6100ae49 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
-| S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | TODO | — | — |
+| S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | DONE | 22774c642d | — |
 | S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | DONE | 079c14aace | — |
 | S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | DONE | 40e24ae8ab | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
