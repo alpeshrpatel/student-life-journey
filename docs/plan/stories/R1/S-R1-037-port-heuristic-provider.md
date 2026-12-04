@@ -1,6 +1,6 @@
 # S-R1-037 — Port heuristic provider
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `079c14aace`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Agent `fallback()` methods (they call these helpers, S-R1-052 to S-R1-055); translations (R3).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `079c14aace` — `refactor(ai): port heuristic provider (S-R1-037)` · PR pending
+
+### What changed
+- `HeuristicProvider`, the last link of every AI chain: it answers without a network from the facts it is given, so the product still replies with no key, no budget or a vendor outage.
+- Deterministic concierge replies per intent and a housing explanation built from the evaluation numbers, with fixed tips per cost flag.
+
+### Where to look
+- `packages/ai/src/providers/heuristic-provider.ts`
+- `packages/ai/src/providers/heuristic/{concierge-replies,housing-explanation}.ts`
+- `packages/ai/src/providers/heuristic-provider.test.ts`
+
+### Decisions and why
+- Wording avoids the banned words (verified, available, booked), links, prices, brand names and local facts such as emergency numbers.
+- Amounts are formatted with `Intl.NumberFormat` from the currency and locale in the facts only.
+- The first-shop list is 12 generic items kept in the module because the domain package has no catalogue yet.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (83) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+The story names the prototype file as a source; it was a reference only and nothing was copied. The first-shop list lives in this module rather than the domain catalogue.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 079c14aace`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 079c14aace)
