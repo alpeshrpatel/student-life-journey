@@ -62,5 +62,8 @@
     "done": "Done",
     "undo": "Undo",
     "failed": "That didn't save. Try again."
+  },
+  "dialog": {
+    "close": "Close"
   }
 }

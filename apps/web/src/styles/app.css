@@ -11,20 +11,103 @@
    border-rule, border-control, rounded-sm|md|lg, shadow-sm|md|lg, text-eyebrow … text-hero-lg. */
 
 @layer base {
-  html { font-family: var(--font-sans); background: var(--color-ground); color: var(--color-ink); }
-  body { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  body {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+  }
 }
 
 /* Page fade on route change; durations are 0 under prefers-reduced-motion (tokens.css). */
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.page-in { animation: page-in var(--duration-base, 200ms) ease-out both; }
+.page-in {
+  animation: page-in var(--duration-base, 200ms) ease-out both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .page-in { animation: none; }
+  .page-in {
+    animation: none;
+  }
+}
+
+/* Dialog (ui/dialog.tsx): the overlay fades; the panel rises and settles, as a sheet on phones.
+   Radix keeps the node mounted until the closing animation ends. No transform under reduced motion. */
+@keyframes dialog-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dialog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dialog-sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.dialog-overlay[data-state="open"] {
+  animation: dialog-fade var(--duration-base, 200ms) ease-out both;
+}
+.dialog-overlay[data-state="closed"] {
+  animation: dialog-fade var(--duration-fast, 120ms) ease-in reverse both;
+}
+.dialog-content[data-state="open"] {
+  animation: dialog-rise var(--duration-slow, 400ms) cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+.dialog-content[data-state="closed"] {
+  animation: dialog-fade var(--duration-fast, 120ms) ease-in reverse both;
+}
+@media (max-width: 479px) {
+  .dialog-content[data-state="open"] {
+    animation: dialog-sheet var(--duration-slow, 400ms) cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog-overlay[data-state],
+  .dialog-content[data-state] {
+    animation: none;
+  }
 }
