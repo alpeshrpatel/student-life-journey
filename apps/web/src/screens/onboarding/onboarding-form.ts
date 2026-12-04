@@ -18,6 +18,8 @@ export const OnboardingFormSchema = z
     monthlyBudget: money("errors.monthlyBudget"),
     housingStatus: z.enum(["SEARCHING", "SECURED"]),
     housingBudget: z.string(),
+    ageConfirmed: z.boolean().refine((v) => v, "age.error"),
+    analyticsConsent: z.boolean(),
   })
   .superRefine((v, ctx) => {
     if (v.housingStatus === "SEARCHING" && !money("x").safeParse(v.housingBudget).success) {
@@ -28,12 +30,17 @@ export type OnboardingForm = z.infer<typeof OnboardingFormSchema>;
 
 export const STEP_FIELDS = [
   ["origin", "destination", "arrivalDate", "arrivalTime"],
-  ["monthlyBudget", "housingStatus", "housingBudget"],
+  ["monthlyBudget", "housingStatus", "housingBudget", "ageConfirmed", "analyticsConsent"],
 ] as const;
 
 const toMinor = (major: string): number => Math.round(Number(major) * 100);
 
-export function toRequest(v: OnboardingForm): OnboardingRequestInput {
+export interface LegalVersions {
+  termsVersion: string;
+  privacyVersion: string;
+}
+
+export function toRequest(v: OnboardingForm, legal: LegalVersions): OnboardingRequestInput {
   return {
     origin: v.origin.trim(),
     destination: v.destination.trim(),
@@ -42,5 +49,9 @@ export function toRequest(v: OnboardingForm): OnboardingRequestInput {
     monthlyBudgetMinor: toMinor(v.monthlyBudget),
     housingStatus: v.housingStatus,
     housingBudgetMinor: v.housingStatus === "SEARCHING" ? toMinor(v.housingBudget) : null,
+    ageConfirmed: v.ageConfirmed,
+    analyticsConsent: v.analyticsConsent ? "granted" : "denied",
+    acceptedTermsVersion: legal.termsVersion,
+    acceptedPrivacyVersion: legal.privacyVersion,
   };
 }

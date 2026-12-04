@@ -23,6 +23,16 @@
     "secured": "Already secured",
     "housingBudget": "Monthly housing budget"
   },
+  "age": {
+    "label": "I am 16 or older",
+    "error": "Confirm that you are 16 or older to continue."
+  },
+  "analytics": {
+    "label": "Help improve the app with anonymous usage statistics"
+  },
+  "legal": {
+    "line": "By continuing you agree to the Terms and acknowledge the Privacy Notice."
+  },
   "errors": {
     "cities": "Tell us both cities so we can plan the journey.",
     "arrivalDate": "When do you arrive?",

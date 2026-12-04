@@ -63,6 +63,7 @@ describe("createApiClient", () => {
         units: "metric",
         analyticsConsent: "unset",
       },
+      legal: { ageConfirmed: false, needsAcceptance: true },
     };
     let url = "";
     const fetchImpl = ((input: RequestInfo | URL) => {
@@ -84,6 +85,7 @@ describe("createApiClient", () => {
         units: "metric",
         analyticsConsent: "unset",
       },
+      legal: { ageConfirmed: false, needsAcceptance: true },
     };
     const calls: { url: string; method: string | undefined; body: unknown }[] = [];
     const fetchImpl = ((input: RequestInfo | URL, init?: RequestInit) => {

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { type JSX, useEffect, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { useConfig } from "../../lib/queries/use-config.js";
 import { useCompleteOnboarding } from "../../lib/mutations/use-complete-onboarding.js";
 import { Button } from "../../ui/button.js";
 import { MoneyStep } from "./money-step.js";
@@ -28,6 +29,7 @@ export function OnboardingScreen(): JSX.Element {
   const [step, setStep] = useState<0 | 1>(0);
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
   const complete = useCompleteOnboarding();
+  const { legal } = useConfig();
   const form = useForm<OnboardingForm>({
     resolver: zodResolver(OnboardingFormSchema),
     defaultValues: {
@@ -38,6 +40,8 @@ export function OnboardingScreen(): JSX.Element {
       monthlyBudget: "",
       housingStatus: "SEARCHING",
       housingBudget: "",
+      ageConfirmed: false,
+      analyticsConsent: false,
     },
   });
   const { setFocus, setValue, clearErrors, watch } = form;
@@ -67,7 +71,7 @@ export function OnboardingScreen(): JSX.Element {
   const next = async () => {
     if (await form.trigger([...STEP_FIELDS[0]])) setStep(1);
   };
-  const submit = form.handleSubmit((values) => complete.mutate(toRequest(values)));
+  const submit = form.handleSubmit((values) => complete.mutate(toRequest(values, legal)));
   const stepName = t(step === 0 ? "steps.route" : "steps.money");
 
   return (

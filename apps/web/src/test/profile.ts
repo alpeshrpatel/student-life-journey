@@ -8,3 +8,5 @@ export const aProfile: MeResponse["profile"] = {
   units: "metric",
   analyticsConsent: "unset",
 };
+
+export const aLegal: MeResponse["legal"] = { ageConfirmed: true, needsAcceptance: false };

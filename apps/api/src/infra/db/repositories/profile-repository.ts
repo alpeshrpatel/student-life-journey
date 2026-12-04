@@ -20,6 +20,8 @@ export function toProfile(row: Row | undefined): Profile {
     units: row.units,
     analyticsConsent: row.analyticsConsent,
     ageConfirmedAt: row.ageConfirmedAt?.getTime() ?? null,
+    termsVersion: row.termsVersion,
+    privacyVersion: row.privacyVersion,
   };
 }
 
@@ -54,6 +56,8 @@ export class DrizzleProfileRepository implements ProfileRepository {
       units: next.units,
       analyticsConsent: next.analyticsConsent,
       ageConfirmedAt: next.ageConfirmedAt === null ? null : new Date(next.ageConfirmedAt),
+      termsVersion: next.termsVersion,
+      privacyVersion: next.privacyVersion,
       updatedAt: new Date(now),
     };
     asDbUnitOfWork(uow).add(

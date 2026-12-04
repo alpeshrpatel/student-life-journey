@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "../../app/router.js";
 import { SessionProvider } from "../../app/session.js";
 import { ToastProvider } from "../../ui/toast.js";
-import { aProfile } from "../../test/profile.js";
+import { aLegal, aProfile } from "../../test/profile.js";
 
 const { me, completeOnboarding } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
@@ -20,6 +20,12 @@ vi.mock("../../lib/api.js", () => ({
   api: {
     me,
     completeOnboarding,
+    config: () =>
+      Promise.resolve({
+        flags: {},
+        minClientVersion: "0.0.0",
+        legal: { privacyVersion: "2026-11-beta", termsVersion: "2026-11-beta" },
+      }),
     dashboard: () =>
       Promise.resolve({
         greetingName: "Alex Rivera",
@@ -88,7 +94,7 @@ describe("OnboardingScreen", () => {
   beforeEach(() => {
     me.mockReset();
     completeOnboarding.mockReset();
-    me.mockResolvedValue({ user, onboarded: false, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -102,9 +108,10 @@ describe("OnboardingScreen", () => {
     await u.type(field("Total monthly budget"), "2400");
     await u.type(field("Monthly housing budget"), "1250");
     completeOnboarding.mockImplementation(() => {
-      me.mockResolvedValue({ user, onboarded: true, profile: aProfile });
+      me.mockResolvedValue({ user, onboarded: true, profile: aProfile, legal: aLegal });
       return Promise.resolve(RELOCATION);
     });
+    await u.click(screen.getByLabelText("I am 16 or older"));
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
     expect(
       await screen.findByRole("heading", { name: "12 days until you land in Phoenix" }),
@@ -119,7 +126,39 @@ describe("OnboardingScreen", () => {
       monthlyBudgetMinor: 240000,
       housingStatus: "SEARCHING",
       housingBudgetMinor: 125000,
+      ageConfirmed: true,
+      analyticsConsent: "denied",
+      acceptedTermsVersion: "2026-11-beta",
+      acceptedPrivacyVersion: "2026-11-beta",
     });
+  });
+
+  it("AC5: without the age box the submit shows the error and sends nothing", async () => {
+    const u = userEvent.setup();
+    await renderWizard();
+    await fillRoute(u);
+    await u.type(field("Total monthly budget"), "2400");
+    await u.type(field("Monthly housing budget"), "1250");
+    await u.click(screen.getByRole("button", { name: "Show my plan" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Confirm that you are 16 or older to continue.",
+    );
+    expect(completeOnboarding).not.toHaveBeenCalled();
+  });
+
+  it("the analytics box is optional and is sent as granted when ticked", async () => {
+    const u = userEvent.setup();
+    await renderWizard();
+    await fillRoute(u);
+    await u.type(field("Total monthly budget"), "2400");
+    await u.type(field("Monthly housing budget"), "1250");
+    await u.click(screen.getByLabelText("I am 16 or older"));
+    await u.click(screen.getByLabelText("Help improve the app with anonymous usage statistics"));
+    completeOnboarding.mockReturnValue(new Promise<RelocationResponse>(() => undefined));
+    await u.click(screen.getByRole("button", { name: "Show my plan" }));
+    expect(completeOnboarding).toHaveBeenCalledWith(
+      expect.objectContaining({ ageConfirmed: true, analyticsConsent: "granted" }),
+    );
   });
 
   it("AC2: an empty destination blocks Continue and announces the message", async () => {
@@ -140,6 +179,7 @@ describe("OnboardingScreen", () => {
     await renderWizard();
     await fillRoute(u);
     await u.type(field("Total monthly budget"), "2400");
+    await u.click(screen.getByLabelText("I am 16 or older"));
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("A rough housing budget is fine.");
     expect(completeOnboarding).not.toHaveBeenCalled();
@@ -154,6 +194,7 @@ describe("OnboardingScreen", () => {
     await u.click(screen.getByLabelText("Already secured"));
     expect(screen.queryByLabelText("Monthly housing budget", { exact: false })).toBeNull();
     completeOnboarding.mockReturnValue(new Promise<RelocationResponse>(() => undefined));
+    await u.click(screen.getByLabelText("I am 16 or older"));
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
     expect(completeOnboarding).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -171,6 +212,7 @@ describe("OnboardingScreen", () => {
     await u.type(field("Total monthly budget"), "2400");
     await u.type(field("Monthly housing budget"), "1250");
     completeOnboarding.mockReturnValue(new Promise<RelocationResponse>(() => undefined));
+    await u.click(screen.getByLabelText("I am 16 or older"));
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
     expect(await screen.findByRole("status")).toHaveTextContent("Building your plan for Phoenix…");
   });
@@ -182,6 +224,7 @@ describe("OnboardingScreen", () => {
     await u.type(field("Total monthly budget"), "2400");
     await u.type(field("Monthly housing budget"), "1250");
     completeOnboarding.mockRejectedValue(new ApiClientError(500, "INTERNAL", "boom"));
+    await u.click(screen.getByLabelText("I am 16 or older"));
     await u.click(screen.getByRole("button", { name: "Show my plan" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "We couldn't save that. Your answers are still here — try again.",

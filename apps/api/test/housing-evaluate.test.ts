@@ -3,7 +3,7 @@ import { RISK_WARNING } from "@slj/domain";
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 
 const PROFILE = {
   origin: "Chicago",
@@ -47,7 +47,11 @@ const json = (cookie: string, method: string, path: string, body: unknown) =>
 
 async function onboarded(email: string, overrides: Record<string, unknown> = {}): Promise<string> {
   const { cookie } = await signInAs(email);
-  const res = await json(cookie, "PUT", "/api/v1/onboarding", { ...PROFILE, ...overrides });
+  const res = await json(cookie, "PUT", "/api/v1/onboarding", {
+    ...LEGAL_BODY,
+    ...PROFILE,
+    ...overrides,
+  });
   expect(res.status).toBe(200);
   return cookie;
 }

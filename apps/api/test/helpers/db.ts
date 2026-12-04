@@ -115,3 +115,10 @@ export function aPlan(userId: string, overrides: Partial<PlanRecord> = {}): Plan
     ...overrides,
   };
 }
+
+/** The attestation every first-time `PUT /api/v1/onboarding` carries (S-R1-032). */
+export const LEGAL_BODY = {
+  ageConfirmed: true,
+  acceptedTermsVersion: "2026-11-beta",
+  acceptedPrivacyVersion: "2026-11-beta",
+} as const;

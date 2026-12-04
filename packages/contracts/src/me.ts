@@ -18,6 +18,7 @@ export const MeResponseSchema = z.object({
   }),
   onboarded: z.boolean(),
   profile: ProfileSchema,
+  legal: z.object({ ageConfirmed: z.boolean(), needsAcceptance: z.boolean() }),
 });
 export type MeResponse = z.infer<typeof MeResponseSchema>;
 

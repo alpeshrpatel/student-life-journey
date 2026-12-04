@@ -2,7 +2,7 @@ import { PlanResponseSchema } from "@slj/contracts";
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { authed, signInAs } from "./helpers/auth.js";
-import { aRelocationProfile, expectDbCalls } from "./helpers/db.js";
+import { aRelocationProfile, expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 
 const EXAMPLE = {
   origin: "Chicago",
@@ -28,7 +28,7 @@ async function onboarded(email: string, body: Record<string, unknown> = EXAMPLE)
     authed(user.cookie, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...LEGAL_BODY, ...body }),
     }),
   );
   expect(res.status).toBe(200);

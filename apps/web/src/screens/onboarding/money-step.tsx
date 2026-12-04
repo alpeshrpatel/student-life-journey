@@ -1,7 +1,9 @@
 import type { JSX } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { Controller } from "react-hook-form";
 import { cn } from "../../lib/cn.js";
+import { Checkbox } from "../../ui/checkbox.js";
 import { Field, fieldDescribedBy } from "../../ui/field.js";
 import { Input } from "../../ui/input.js";
 import type { OnboardingForm } from "./onboarding-form.js";
@@ -14,7 +16,7 @@ const HOUSING_OPTIONS = [
 /** Step 2: monthly budget and housing. The housing budget shows only while searching. */
 export function MoneyStep({ form }: { form: UseFormReturn<OnboardingForm> }): JSX.Element {
   const { t } = useTranslation("onboarding");
-  const { register, formState, watch } = form;
+  const { register, formState, watch, control } = form;
   const { errors } = formState;
   const msg = (key: keyof OnboardingForm): string =>
     errors[key]?.message === undefined ? "" : t(errors[key].message);
@@ -75,6 +77,38 @@ export function MoneyStep({ form }: { form: UseFormReturn<OnboardingForm> }): JS
           />
         </Field>
       ) : null}
+      <div className="flex flex-col gap-1 border-t border-control pt-4">
+        <Controller
+          control={control}
+          name="ageConfirmed"
+          render={({ field }) => (
+            <Checkbox
+              id="ageConfirmed"
+              checked={field.value}
+              onChange={field.onChange}
+              label={t("age.label")}
+            />
+          )}
+        />
+        {errors.ageConfirmed !== undefined && (
+          <p role="alert" className="text-small text-on-urgent">
+            {t("age.error")}
+          </p>
+        )}
+        <Controller
+          control={control}
+          name="analyticsConsent"
+          render={({ field }) => (
+            <Checkbox
+              id="analyticsConsent"
+              checked={field.value}
+              onChange={field.onChange}
+              label={t("analytics.label")}
+            />
+          )}
+        />
+        <p className="text-meta text-ink-secondary">{t("legal.line")}</p>
+      </div>
     </fieldset>
   );
 }

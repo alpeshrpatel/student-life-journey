@@ -2,6 +2,7 @@ import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { authed, signInAs } from "./helpers/auth.js";
 
+import { LEGAL_BODY } from "./helpers/db.js";
 const APP_ORIGIN = "http://localhost:5173";
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.ingest.sentry.io https://*.ingest.de.sentry.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com";
@@ -27,7 +28,7 @@ const putOnboarding = (cookie: string, origin?: string) =>
       cookie,
       ...(origin === undefined ? {} : { origin }),
     },
-    body: JSON.stringify(BODY),
+    body: JSON.stringify({ ...LEGAL_BODY, ...BODY }),
   });
 
 async function profileCount(userId: string): Promise<number> {
@@ -99,7 +100,7 @@ describe("origin check on cookie-authenticated writes", () => {
     const res = await call("/api/v1/onboarding", {
       method: "PUT",
       headers: { "content-type": "application/json", origin: "https://evil.example" },
-      body: JSON.stringify(BODY),
+      body: JSON.stringify({ ...LEGAL_BODY, ...BODY }),
     });
     expect(res.status).toBe(401);
   });

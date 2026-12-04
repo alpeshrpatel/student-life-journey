@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { consoleLogger } from "../src/shared/logger.js";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 import { req } from "./helpers/request.js";
 
 const EXAMPLE = {
@@ -23,7 +23,11 @@ const json = { "content-type": "application/json" };
 async function onboard(cookie: string): Promise<void> {
   const res = await exports.default.fetch(
     "http://example.com/api/v1/onboarding",
-    authed(cookie, { method: "PUT", headers: json, body: JSON.stringify(EXAMPLE) }),
+    authed(cookie, {
+      method: "PUT",
+      headers: json,
+      body: JSON.stringify({ ...LEGAL_BODY, ...EXAMPLE }),
+    }),
   );
   expect(res.status).toBe(200);
 }

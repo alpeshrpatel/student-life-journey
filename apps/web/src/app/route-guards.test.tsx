@@ -8,7 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "./router.js";
 import { SessionProvider } from "./session.js";
 import { ToastProvider } from "../ui/toast.js";
-import { aProfile } from "../test/profile.js";
+import { aLegal, aProfile } from "../test/profile.js";
 
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 
@@ -82,21 +82,21 @@ describe("route guards", () => {
   });
 
   it("AC2: signed in but not onboarded, /dashboard shows /onboarding", async () => {
-    me.mockResolvedValue({ user, onboarded: false, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/dashboard");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
   it("AC3: signed in and onboarded, /signin shows /dashboard", async () => {
-    me.mockResolvedValue({ user, onboarded: true, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: true, profile: aProfile, legal: aLegal });
     const router = renderAt("/signin");
     expect(await heading(HOME)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");
   });
 
   it("signed in but not onboarded, /signin goes to /onboarding", async () => {
-    me.mockResolvedValue({ user, onboarded: false, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/signin");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
@@ -118,7 +118,7 @@ describe("route guards", () => {
   });
 
   it("signed in but not onboarded, / goes to /onboarding", async () => {
-    me.mockResolvedValue({ user, onboarded: false, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/");
     expect(await heading("Set up your move")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
@@ -126,7 +126,7 @@ describe("route guards", () => {
   });
 
   it("/ redirects to /dashboard", async () => {
-    me.mockResolvedValue({ user, onboarded: true, profile: aProfile });
+    me.mockResolvedValue({ user, onboarded: true, profile: aProfile, legal: aLegal });
     const router = renderAt("/");
     expect(await heading(HOME)).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/dashboard");

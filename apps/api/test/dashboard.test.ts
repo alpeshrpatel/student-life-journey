@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { consoleLogger } from "../src/shared/logger.js";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 import { req } from "./helpers/request.js";
 
 const EXAMPLE_PROFILE = {
@@ -45,7 +45,7 @@ async function onboard(cookie: string, body: Record<string, unknown>): Promise<v
     authed(cookie, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...LEGAL_BODY, ...body }),
     }),
   );
   expect(res.status).toBe(200);

@@ -6,7 +6,7 @@ import {
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 
 const json = { "content-type": "application/json" };
 const ONBOARDING = {
@@ -48,7 +48,7 @@ describe("profile preferences (S-R1-022)", () => {
     const put = await call(cookie, "/api/v1/onboarding", {
       method: "PUT",
       headers: json,
-      body: JSON.stringify(ONBOARDING),
+      body: JSON.stringify({ ...LEGAL_BODY, ...ONBOARDING }),
     });
     expect(put.status).toBe(200);
     const res = await patchMe(cookie, { currency: "EUR", units: "imperial" });

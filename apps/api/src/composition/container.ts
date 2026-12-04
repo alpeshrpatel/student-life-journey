@@ -130,6 +130,7 @@ export function buildContainer(
     }),
     onboarding: new OnboardingService({
       repo: relocationRepo,
+      profiles: profileRepo,
       snapshots,
       plans,
       events,

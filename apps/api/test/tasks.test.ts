@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { consoleLogger } from "../src/shared/logger.js";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 import { req } from "./helpers/request.js";
 
 const EXAMPLE = {
@@ -33,7 +33,7 @@ const send = (cookie: string, method: string, path: string, body?: unknown, head
 
 async function onboarded(email: string) {
   const user = await signInAs(email);
-  const res = await send(user.cookie, "PUT", "/api/v1/onboarding", EXAMPLE);
+  const res = await send(user.cookie, "PUT", "/api/v1/onboarding", { ...LEGAL_BODY, ...EXAMPLE });
   expect(res.status).toBe(200);
   return user;
 }

@@ -26,6 +26,8 @@ export interface Profile {
   units: "metric" | "imperial";
   analyticsConsent: "unset" | "granted" | "denied";
   ageConfirmedAt: number | null;
+  termsVersion: string | null;
+  privacyVersion: string | null;
 }
 
 export const DEFAULT_PROFILE: Profile = {
@@ -35,6 +37,8 @@ export const DEFAULT_PROFILE: Profile = {
   units: "metric",
   analyticsConsent: "unset",
   ageConfirmedAt: null,
+  termsVersion: null,
+  privacyVersion: null,
 };
 
 export interface ProfileRepository {

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { consoleLogger } from "../src/shared/logger.js";
 import { authed, signInAs } from "./helpers/auth.js";
-import { expectDbCalls } from "./helpers/db.js";
+import { expectDbCalls, LEGAL_BODY } from "./helpers/db.js";
 import { req } from "./helpers/request.js";
 
 const PROFILE = {
@@ -30,7 +30,7 @@ async function onboarded(email: string, now = TWELVE_DAYS_BEFORE, body = PROFILE
     authed(user.cookie, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
+      body: JSON.stringify({ ...LEGAL_BODY, ...body }),
     }),
   );
   expect(res.status).toBe(200);

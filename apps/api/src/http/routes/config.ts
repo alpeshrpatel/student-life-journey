@@ -1,3 +1,4 @@
+import { LEGAL_VERSIONS } from "../../config/legal.js";
 import { createRoute, type OpenAPIHono } from "@hono/zod-openapi";
 import { ConfigResponseSchema } from "@slj/contracts";
 import type { AppBindings } from "../bindings.js";
@@ -21,7 +22,7 @@ export function registerConfigRoutes(app: OpenAPIHono<AppBindings>): void {
       {
         flags: env.flags,
         minClientVersion: "0.0.0",
-        legal: { privacyVersion: "2026-11-beta", termsVersion: "2026-11-beta" },
+        legal: LEGAL_VERSIONS,
       },
       200,
     );

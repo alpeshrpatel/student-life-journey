@@ -10,7 +10,7 @@ import { routes } from "../../app/router.js";
 import { SessionProvider } from "../../app/session.js";
 import { expectNoAxeViolations } from "../../test/axe.js";
 import { ToastProvider } from "../../ui/toast.js";
-import { aProfile } from "../../test/profile.js";
+import { aLegal, aProfile } from "../../test/profile.js";
 
 const { me, dashboard, listTasks, createTask, updateTask } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
@@ -99,6 +99,7 @@ describe("TasksScreen", () => {
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: true,
       profile: aProfile,
+      legal: aLegal,
     });
     dashboard.mockResolvedValue(DASHBOARD);
     listTasks.mockResolvedValue({ tasks: TASKS });
