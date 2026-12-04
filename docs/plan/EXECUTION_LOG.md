@@ -149,6 +149,7 @@
 | S-R1-032 | [Add age attestation and consent fields](stories/R1/S-R1-032-add-age-attestation-and-consent-fields.md) | pr pending | `c9174c20ab` | — | 2026-12-04 |
 | S-R1-082 | [Add legal pages and links](stories/R1/S-R1-082-add-legal-pages-and-links.md) | pr pending | `e6b705da6c` | — | 2026-12-04 |
 | S-R1-070 | [Build dialog primitive](stories/R1/S-R1-070-build-dialog-primitive.md) | pr pending | `c4e16deb95` | — | 2026-12-04 |
+| S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | pr pending | `74dec225ef` | — | 2026-12-04 |
 
 ## Direct work (outside batches)
 

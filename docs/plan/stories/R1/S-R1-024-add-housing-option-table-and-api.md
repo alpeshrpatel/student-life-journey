@@ -1,6 +1,6 @@
 # S-R1-024 — Add housing option table and API
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `74dec225ef`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -93,3 +93,57 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 Stateless evaluate route (`S-R1-025`); explanation and extraction (`S-R1-060`); compare UI (`S-R1-078`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `74dec225ef` — `feat(api): add housing option table and API (S-R1-024)` · PR pending
+
+### What changed
+- A mover can now keep up to 10 places to compare: save, list, edit and remove them (`/api/v1/housing/options`). Only numbers, a label and the risk checklist are stored; never the listing text, address or landlord.
+- Every option is judged on read against the budgets as they are now, so changing the housing budget changes every verdict at once.
+- Removing an option archives it (the row stays, hidden). The 11th active option is refused with 'You can keep up to 10 options. Remove one first.'
+- Housing amounts must use the person's chosen currency (from S-R1-022), which also fixes the earlier USD-only evaluate route.
+
+### Where to look
+- `apps/api/src/modules/housing/housing-service.ts` — evaluate, list, create, update, archive
+- `apps/api/src/infra/db/repositories/housing-option-repository.ts` — one-batch context read, limit-guarded insert
+- `apps/api/src/http/routes/housing.ts` — the four new routes
+- `apps/api/migrations/0006_housing_option.sql` — table with CHECKs (applied by deploy on merge)
+- `packages/contracts/src/housing-options.ts`; client methods in `packages/api-client/src/client.ts`
+
+### Decisions and why
+- The limit is one `INSERT … SELECT … WHERE count < 10` statement, so two parallel saves cannot both pass; zero rows changed means 409.
+- The saved risk keys are the ones the domain function returns (known keys, in order), so junk cannot be stored.
+- Budgets and currency are read in the same D1 batch as the options, keeping every route at 3 database calls or fewer including sign-in.
+- The currency check in `POST /housing/evaluate` now compares with the profile currency instead of a USD constant; the existing evaluate tests still pass.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm test` | pass (api 218, web 289, api-client 17) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: the verdict follows the current budget…` (TIGHT at 125000, COMPATIBLE at 140000) |
+| AC2 | PASS | test `AC2: an eleventh option is 409 and ten rows remain` |
+| AC3 | PASS | test `AC3: DELETE hides the option and keeps the row…` |
+| AC4 | PASS | test `AC4: another user's option is 404…` |
+| AC5 | PASS | test `AC5: inputs in another currency…` |
+| AC6 | PASS | test `AC6: every route uses at most 3 database calls` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none (the compare screen is S-R1-078).
+
+### Re-check and rollback
+`pnpm --filter @slj/api test -- housing-options`. Undo: `git revert 74dec225ef`; the table stays.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 74dec225ef)
