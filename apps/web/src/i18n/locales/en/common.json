@@ -65,5 +65,11 @@
   },
   "dialog": {
     "close": "Close"
+  },
+  "source": {
+    "official": "Official",
+    "checked": "checked {{date}}",
+    "unchecked": "not checked yet",
+    "maybeOld": "may be out of date"
   }
 }

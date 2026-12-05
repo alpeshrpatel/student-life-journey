@@ -12,6 +12,7 @@ import { Skeleton } from "../../ui/skeleton.js";
 import { StateBlock } from "../../ui/state-block.js";
 import { useToast } from "../../ui/toast.js";
 import { CountdownHero } from "./countdown-hero.js";
+import { OfficialLinksCard } from "./official-links-card.js";
 import { NextActionCard } from "./next-action-card.js";
 import { JourneyScrubLazy } from "./journey-scrub-lazy.js";
 import { PriorityList } from "./priority-list.js";
@@ -142,6 +143,7 @@ function DashboardContent({
       ) : (
         <PriorityList items={priorities} expandFirst={expandFirst} />
       )}
+      <OfficialLinksCard destination={data.destination} />
       <JourneyScrubLazy origin={data.origin} destination={data.destination} />
     </div>
   );

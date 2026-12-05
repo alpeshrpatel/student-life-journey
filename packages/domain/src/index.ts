@@ -104,3 +104,5 @@ export type {
   MoveInMoneyLine,
   MoveInMoneyVerdict,
 } from "./housing/move-in-money.js";
+export { COUNTRY_LINKS, countryForDestination, linkFreshness } from "./content/official-links.js";
+export type { CountryLinks, Freshness, OfficialLink } from "./content/official-links.js";
