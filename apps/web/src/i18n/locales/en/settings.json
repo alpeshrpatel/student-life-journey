@@ -1,0 +1,87 @@
+{
+  "title": "Settings",
+  "sections": {
+    "account": "Account",
+    "relocation": "Relocation",
+    "housing": "Housing",
+    "transport": "Getting around",
+    "preferences": "Preferences"
+  },
+  "account": {
+    "name": "Name",
+    "email": "Email",
+    "signIn": "Sign-in method",
+    "google": "Google"
+  },
+  "relocation": {
+    "origin": "Coming from",
+    "destination": "Moving to",
+    "arrivalDate": "Arrival date",
+    "arrivalTime": "Arrival time (optional)",
+    "monthlyBudget": "Total monthly budget",
+    "homeLabel": "Home area (optional)",
+    "homeHint": "A neighbourhood is enough, e.g. Downtown Phoenix. Don't enter your exact address."
+  },
+  "housing": {
+    "status": "Housing",
+    "searching": "Still searching",
+    "secured": "Already secured",
+    "budget": "Monthly housing budget"
+  },
+  "transport": {
+    "label": "Transport preferences",
+    "options": {
+      "PUBLIC_TRANSIT": "Public transit",
+      "WALKING": "Walking",
+      "BIKE": "Bike",
+      "CAR": "Car",
+      "RIDESHARE": "Rideshare"
+    }
+  },
+  "preferences": {
+    "language": "Language",
+    "english": "English",
+    "spanish": "Español (coming soon)",
+    "chinese": "简体中文 (coming soon)",
+    "currency": "Currency",
+    "currencyNotice": "Amounts you already entered stay as numbers and will be shown in the new currency. Nothing is converted.",
+    "units": "Distance units",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "analytics": "Help improve the app with anonymous usage statistics"
+  },
+  "planNote": "Changing your arrival date or housing status updates your plan.",
+  "actions": {
+    "save": "Save changes",
+    "saving": "Saving…",
+    "signOut": "Sign out"
+  },
+  "toast": {
+    "savedPlan": "Saved. Your plan is updating.",
+    "saved": "Saved."
+  },
+  "errors": {
+    "cities": "Tell us both cities so we can plan the journey.",
+    "arrivalDate": "When do you arrive?",
+    "arrivalTime": "Use a time like 15:40.",
+    "monthlyBudget": "Use a number like 2400.",
+    "housingBudget": "A rough housing budget is fine.",
+    "homeLabel": "Keep it under 80 characters.",
+    "displayName": "Keep your name under 60 characters.",
+    "server": "Some answers need another look.",
+    "save": "We couldn't save that. Try again.",
+    "partial": "Relocation details saved. Preferences were not — try again.",
+    "loadTitle": "We couldn't load your settings."
+  },
+  "offline": "Offline — changes need a connection.",
+  "unsaved": {
+    "title": "You have unsaved changes.",
+    "discard": "Discard",
+    "keep": "Keep editing"
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "version": "Version {{version}}"
+}
