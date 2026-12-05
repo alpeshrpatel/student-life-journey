@@ -5,6 +5,11 @@ import {
   type EssentialPlacesResponse,
   EssentialPlacesResponseSchema,
   type PlaceCategoryDto,
+  type SavePlaceRequest,
+  type SavedPlaceDto,
+  SavedPlaceSchema,
+  type SavedPlacesResponse,
+  SavedPlacesResponseSchema,
   DashboardResponseSchema,
   ErrorEnvelopeSchema,
   type EvaluateHousingRequestInput,
@@ -67,6 +72,9 @@ export interface ApiClient {
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
   essentialPlaces(category: PlaceCategoryDto): Promise<EssentialPlacesResponse>;
+  listSavedPlaces(): Promise<SavedPlacesResponse>;
+  savePlace(input: SavePlaceRequest): Promise<SavedPlaceDto>;
+  removeSavedPlace(id: string): Promise<void>;
   /** `explain: false` asks for the numbers only (query `?explain=0`). */
   evaluateHousing(
     body: EvaluateHousingRequestInput,
@@ -195,6 +203,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       request("PATCH", `/api/v1/housing/options/${encodeURIComponent(id)}`, HousingOptionSchema, {
         body,
       }),
+    listSavedPlaces: () => request("GET", "/api/v1/places/saved", SavedPlacesResponseSchema),
+    savePlace: (input) =>
+      request("POST", "/api/v1/places/saved", SavedPlaceSchema, { body: input }),
+    removeSavedPlace: async (id) => {
+      await request("DELETE", `/api/v1/places/saved/${encodeURIComponent(id)}`, z.undefined());
+    },
     archiveHousingOption: async (id) => {
       await request("DELETE", `/api/v1/housing/options/${encodeURIComponent(id)}`, z.undefined());
     },

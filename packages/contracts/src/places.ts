@@ -36,3 +36,19 @@ export const EssentialPlacesResponseSchema = z.object({
   fetchedAt: IsoInstantSchema.nullable(),
 });
 export type EssentialPlacesResponse = z.infer<typeof EssentialPlacesResponseSchema>;
+
+export const SavedPlaceSchema = PlaceSchema.omit({ distanceMeters: true }).extend({
+  id: z.string(),
+  savedAt: IsoInstantSchema,
+});
+export type SavedPlaceDto = z.infer<typeof SavedPlaceSchema>;
+export const SavedPlacesResponseSchema = z.object({ places: z.array(SavedPlaceSchema) });
+export type SavedPlacesResponse = z.infer<typeof SavedPlacesResponseSchema>;
+export const SavePlaceRequestSchema = PlaceSchema.omit({ distanceMeters: true }).extend({
+  name: z.string().trim().min(1).max(120),
+  address: z.string().trim().max(240),
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+export type SavePlaceRequest = z.infer<typeof SavePlaceRequestSchema>;
+export const SavedPlaceParamsSchema = z.object({ id: z.string().min(1).max(64) });

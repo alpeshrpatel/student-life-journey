@@ -1,11 +1,22 @@
-import type { EssentialPlacesResponse } from "@slj/contracts";
+import type {
+  EssentialPlacesResponse,
+  SavePlaceRequest,
+  SavedPlaceDto,
+  SavedPlacesResponse,
+} from "@slj/contracts";
 import { haversineMeters } from "@slj/domain";
-import { OnboardingRequiredError, UpstreamUnavailableError } from "../../shared/errors.js";
+import {
+  ConflictError,
+  NotFoundError,
+  OnboardingRequiredError,
+  UpstreamUnavailableError,
+} from "../../shared/errors.js";
 import type { SessionUser } from "../identity/ports.js";
 import type { RelocationRepository } from "../relocation/ports.js";
 import type { BudgetService } from "../usage/ports.js";
 import type { CachedPlaces } from "./cached-places.js";
-import type { PlaceCategory } from "./ports.js";
+import { MAX_SAVED_PLACES } from "./ports.js";
+import type { PlaceCategory, SavedPlaceRecord, SavedPlaceRepository } from "./ports.js";
 
 const MAX_PLACES = 8;
 
@@ -15,6 +26,9 @@ export class PlacesService {
       relocation: RelocationRepository;
       places: CachedPlaces;
       budget: BudgetService;
+      saved: SavedPlaceRepository;
+      clock: { now(): number };
+      newId?: () => string;
     },
   ) {}
 
@@ -66,4 +80,50 @@ export class PlacesService {
       fetchedAt: new Date(found.fetchedAt).toISOString(),
     };
   }
+
+  async listSaved(userId: string): Promise<SavedPlacesResponse> {
+    return { places: (await this.deps.saved.list(userId)).map(toSavedDto) };
+  }
+
+  /** `created` is false when the place was already saved: the same row comes back. */
+  async save(
+    userId: string,
+    input: SavePlaceRequest,
+  ): Promise<{ place: SavedPlaceDto; created: boolean }> {
+    const id = (this.deps.newId ?? (() => crypto.randomUUID()))();
+    const stored = await this.deps.saved.saveWithinLimit({
+      id,
+      userId,
+      provider: input.provider,
+      externalId: input.externalId,
+      name: input.name,
+      category: input.category,
+      address: input.address,
+      lat: input.lat,
+      lng: input.lng,
+      savedAt: this.deps.clock.now(),
+    });
+    if (stored === null) {
+      throw new ConflictError(`You can save up to ${String(MAX_SAVED_PLACES)} places.`);
+    }
+    return { place: toSavedDto(stored), created: stored.id === id };
+  }
+
+  async removeSaved(userId: string, id: string): Promise<void> {
+    if (!(await this.deps.saved.remove(userId, id))) throw new NotFoundError("Saved place");
+  }
+}
+
+function toSavedDto(r: SavedPlaceRecord): SavedPlaceDto {
+  return {
+    id: r.id,
+    provider: r.provider,
+    externalId: r.externalId,
+    name: r.name,
+    category: r.category,
+    address: r.address,
+    lat: r.lat,
+    lng: r.lng,
+    savedAt: new Date(r.savedAt).toISOString(),
+  };
 }

@@ -69,5 +69,16 @@ export {
   EssentialPlacesResponseSchema,
   PlaceCategorySchema,
   PlaceSchema,
+  SavePlaceRequestSchema,
+  SavedPlaceParamsSchema,
+  SavedPlaceSchema,
+  SavedPlacesResponseSchema,
 } from "./places.js";
-export type { EssentialPlacesResponse, PlaceCategoryDto, PlaceDto } from "./places.js";
+export type {
+  EssentialPlacesResponse,
+  PlaceCategoryDto,
+  PlaceDto,
+  SavedPlaceDto,
+  SavePlaceRequest,
+  SavedPlacesResponse,
+} from "./places.js";

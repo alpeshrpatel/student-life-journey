@@ -93,7 +93,13 @@ function serviceWith(lat: (n: number) => number | null, handler: Parameters<type
       return Promise.resolve(profile(la, la === null ? null : la / 2));
     },
   };
-  const service = new PlacesService({ relocation: relocation as never, places, budget });
+  const service = new PlacesService({
+    relocation: relocation as never,
+    places,
+    budget,
+    saved: {} as never,
+    clock,
+  });
   return { service, fetcher };
 }
 const USER = { id: "places-user", email: "p@example.com", name: null, image: null };

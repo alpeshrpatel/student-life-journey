@@ -5,6 +5,7 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleSavedPlaceRepository } from "../infra/db/repositories/saved-place-repository.js";
 import { DrizzleHousingOptionRepository } from "../infra/db/repositories/housing-option-repository.js";
 import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
 import { DrizzleOnboardingSnapshotReader } from "../infra/db/repositories/onboarding-snapshot-reader.js";
@@ -207,7 +208,13 @@ export function buildContainer(
     conversations: new DrizzleConversationRepository(db),
     geo,
     places,
-    placesService: new PlacesService({ relocation: relocationRepo, places, budget }),
+    placesService: new PlacesService({
+      relocation: relocationRepo,
+      places,
+      budget,
+      saved: new DrizzleSavedPlaceRepository(db),
+      clock,
+    }),
     budget,
     housing: new HousingService({
       options: new DrizzleHousingOptionRepository(db),

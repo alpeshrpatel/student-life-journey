@@ -62,3 +62,23 @@ export interface PlaceCache {
     ttlMs: number,
   ): Promise<void>;
 }
+
+export const MAX_SAVED_PLACES = 50;
+
+export interface SavedPlaceRecord extends ProviderPlace {
+  id: string;
+  userId: string;
+  savedAt: number;
+}
+
+export interface SavedPlaceRepository {
+  /** Newest first. */
+  list(userId: string): Promise<SavedPlaceRecord[]>;
+  /**
+   * Inserts unless the user already has this (provider, externalId) or holds the maximum, then returns the row
+   * stored for that key (or null when the limit stopped it). One database round trip.
+   */
+  saveWithinLimit(record: SavedPlaceRecord): Promise<SavedPlaceRecord | null>;
+  /** True when a row of this user was deleted. */
+  remove(userId: string, id: string): Promise<boolean>;
+}
