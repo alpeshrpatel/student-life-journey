@@ -42,7 +42,10 @@ import type { PlanRepository, TaskRepository } from "../modules/planning/ports.j
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
 import { RelocationService } from "../modules/relocation/relocation-service.js";
-import { DemoGeocoder } from "../infra/geo/demo-providers.js";
+import { DrizzlePlaceCache } from "../infra/db/repositories/place-cache-repository.js";
+import { DemoGeocoder, DemoPlacesProvider } from "../infra/geo/demo-providers.js";
+import { GeoapifyPlacesProvider } from "../infra/geo/geoapify-places.js";
+import { CachedPlaces } from "../modules/places/cached-places.js";
 import { GeoapifyGeocoder } from "../infra/geo/geoapify-geocoder.js";
 import { GeoService } from "../modules/places/geo-service.js";
 import { consoleLogger } from "../shared/logger.js";
@@ -78,6 +81,8 @@ export interface Container {
   conversations: ConversationRepository;
   /** Geocoding with a cache and a daily credit gate; demo cities when no key is set. */
   geo: GeoService;
+  /** Place search with a grid-cell cache; demo places when no key is set. */
+  places: CachedPlaces;
   /** Daily limits and the AI cost budget, counted in D1. */
   budget: BudgetService;
   /** Better Auth for this request; built on first access. */
@@ -140,6 +145,18 @@ export function buildContainer(
     clock,
     logger: consoleLogger,
   });
+  const places = new CachedPlaces({
+    provider: live
+      ? new GeoapifyPlacesProvider({
+          apiKey: env.GEOAPIFY_API_KEY ?? "",
+          fetch: (...a) => fetch(...a),
+        })
+      : new DemoPlacesProvider(),
+    cache: new DrizzlePlaceCache(db),
+    budget,
+    clock,
+    logger: consoleLogger,
+  });
   const container: Container = {
     env,
     db,
@@ -187,6 +204,7 @@ export function buildContainer(
     aiCallRepo,
     conversations: new DrizzleConversationRepository(db),
     geo,
+    places,
     budget,
     housing: new HousingService({
       options: new DrizzleHousingOptionRepository(db),

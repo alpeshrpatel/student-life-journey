@@ -78,6 +78,13 @@
       "when": 1796430440498,
       "tag": "0010_geocode_cache",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796430705909,
+      "tag": "0011_place_cache",
+      "breakpoints": true
     }
   ]
 }

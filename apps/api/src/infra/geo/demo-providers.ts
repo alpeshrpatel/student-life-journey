@@ -1,4 +1,11 @@
-import type { GeocodeResult, Geocoder } from "../../modules/places/ports.js";
+import type {
+  GeoPoint,
+  GeocodeResult,
+  Geocoder,
+  PlaceCategory,
+  PlacesProvider,
+  ProviderPlace,
+} from "../../modules/places/ports.js";
 
 const city = (
   label: string,
@@ -34,5 +41,39 @@ export class DemoGeocoder implements Geocoder {
     // "Phoenix, USA" and "Phoenix, AZ": match on the part before the first comma.
     const head = words.split(",")[0]?.trim() ?? "";
     return Promise.resolve(CITIES[head] ?? null);
+  }
+}
+
+const DEMO_WORDS: Record<PlaceCategory, string> = {
+  GROCERY: "Grocery",
+  PHARMACY: "Pharmacy",
+  HEALTHCARE: "Clinic",
+  TRANSIT: "Transit Stop",
+  LAUNDRY: "Laundry",
+};
+/** Fixed offsets in degrees (roughly 250 m, 550 m and 1 km), so demo results are stable. */
+const DEMO_OFFSETS: readonly [number, number][] = [
+  [0.0022, 0.0011],
+  [-0.0035, 0.0034],
+  [0.0061, -0.0062],
+];
+
+/** Three plainly named places per category: obviously not real. */
+export class DemoPlacesProvider implements PlacesProvider {
+  readonly id = "demo" as const;
+  readonly sourceLabel = "Demo data";
+
+  search(category: PlaceCategory, centre: GeoPoint): Promise<ProviderPlace[]> {
+    return Promise.resolve(
+      DEMO_OFFSETS.map(([dLat, dLng], i) => ({
+        provider: this.id,
+        externalId: `demo-${category}-${String(i + 1)}`,
+        name: `Demo ${DEMO_WORDS[category]} ${String(i + 1)}`,
+        category,
+        address: "Demo data: not a real place",
+        lat: centre.lat + dLat,
+        lng: centre.lng + dLng,
+      })),
+    );
   }
 }
