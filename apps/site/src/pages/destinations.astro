@@ -1,0 +1,423 @@
+---
+/**
+ * Destinations: a dotted world map that zooms to a continent, and the continent → country → city
+ * list under it. CSS only (no script): the continent switch is a set of radio buttons, and `:has()`
+ * moves the map. Without `:has()` the page shows the whole world and every city, which still works.
+ */
+import WorldMap from "../components/world-map.astro";
+import { allPlaces, continents } from "../content/destinations.js";
+import { destinationsPage as page } from "../content/site.js";
+import Base from "../layouts/base.astro";
+import { appLink } from "../lib/links.js";
+import { frame, toGrid } from "../lib/map.js";
+
+const zoomRules = continents
+  .map((continent) => {
+    const points = allPlaces
+      .filter((place) => place.continent === continent.id)
+      .map((place) => toGrid(place.lat, place.lon));
+    const { s, tx, ty } = frame(points);
+    const on = `.dest:has(#show-${continent.id}:checked)`;
+    return [
+      `${on}{--s:${s};--tx:${tx}px;--ty:${ty}px;--labels:1}`,
+      `${on} .dest__continent:not([data-continent="${continent.id}"]){display:none}`,
+      `${on} .pin:not([data-continent="${continent.id}"]){opacity:.2}`,
+    ].join("");
+  })
+  .join("");
+
+// Pointing at a city in the list lifts its pin on the map and shows its name.
+const cityRules = allPlaces
+  .map(
+    (place) =>
+      `.dest:has([data-city="${place.id}"]:is(:hover,:focus-within)) .pin[data-place="${place.id}"]{--hi:1.9;--labels:1}`,
+  )
+  .join("");
+
+const cityCount = (continent: (typeof continents)[number]) =>
+  continent.countries.reduce((sum, country) => sum + country.cities.length, 0);
+---
+
+<Base title={page.meta.title} description={page.meta.description} canonicalPath="/destinations">
+  <style is:inline set:html={zoomRules + cityRules}></style>
+  <div class="dest">
+    <section class="dest__top" aria-labelledby="dest-title">
+      <div class="wrap">
+        <p class="dest__eyebrow">{page.eyebrow}</p>
+        <h1 id="dest-title">{page.title}</h1>
+        <p class="muted dest__lead">{page.lead}</p>
+
+        <fieldset class="dest__filter">
+          <legend class="visually-hidden">{page.legend}</legend>
+          <label class="chip">
+            <input class="visually-hidden" type="radio" name="continent" id="show-world" checked />
+            {page.world}
+          </label>
+          {continents.map((continent) => (
+            <label class="chip">
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="continent"
+                id={`show-${continent.id}`}
+              />
+              {continent.name}
+            </label>
+          ))}
+        </fieldset>
+
+        <figure class="dest__map">
+          <WorldMap label={page.mapLabel} labels />
+          <figcaption class="dest__legend muted">
+            <span>
+              <span class="dot dot--guide" aria-hidden="true"></span>
+              {page.guide}
+            </span>
+            <span>
+              <span class="dot" aria-hidden="true"></span>
+              {page.noGuide}
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap dest__list">
+      {continents.map((continent) => (
+        <section
+          class="dest__continent"
+          id={continent.id}
+          data-continent={continent.id}
+          aria-labelledby={`${continent.id}-title`}
+        >
+          <div class="dest__continent-head">
+            <h2 id={`${continent.id}-title`}>{continent.name}</h2>
+            <span class="muted">{page.cities(cityCount(continent))}</span>
+          </div>
+          <div class="dest__countries">
+            {continent.countries.map((country) => (
+              <div class="country">
+                <h3>{country.name}</h3>
+                <ul class="country__cities">
+                  {country.cities.map((city) => (
+                    <li class:list={["city", { "city--guide": city.guide }]} data-city={city.id}>
+                      {city.guide ? (
+                        <a class="city__link" href={`/city-guides/${city.guide}`}>
+                          <img
+                            src={`/cities/${city.guide}.webp`}
+                            alt=""
+                            width="960"
+                            height="640"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span class="city__name">{city.name}</span>
+                          <span class="city__more">{page.guide}</span>
+                        </a>
+                      ) : (
+                        <div class="city__plain">
+                          <span class="city__pin" aria-hidden="true" />
+                          <span class="city__name">{city.name}</span>
+                          <span class="city__more muted">{page.noGuide}</span>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="dest__end" aria-labelledby="dest-end-title">
+      <div class="wrap dest__end-inner">
+        <h2 id="dest-end-title" class="dest__end-lead">
+          {page.planLead}
+        </h2>
+        <a class="button" href={appLink("/signin")}>
+          {page.plan}
+        </a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .dest__top {
+    padding-block: clamp(40px, 6vw, 80px) 32px;
+  }
+
+  .dest__top .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .dest__eyebrow {
+    font-size: var(--text-lead, 1.125rem);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .dest__lead {
+    max-width: 36rem;
+    font-size: var(--text-lead, 1.25rem);
+  }
+
+  .dest__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-ground);
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast, 120ms),
+      color var(--duration-fast, 120ms),
+      transform var(--duration-fast, 120ms) var(--ease-standard);
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  .chip:has(:checked) {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .chip:has(:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .dest__map {
+    margin: 8px 0 0;
+    padding: clamp(8px, 2vw, 24px);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .dest__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 12px;
+    font-size: var(--text-small);
+  }
+
+  .dest__legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-ground);
+  }
+
+  .dot--guide {
+    border-color: var(--color-urgent-edge);
+    background: var(--color-urgent);
+  }
+
+  .dest__list {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-block: 32px 80px;
+  }
+
+  .dest__continent {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 4px solid var(--color-ink);
+  }
+
+  .dest__continent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .dest__countries {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .country {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px 24px;
+  }
+
+  .country h3 {
+    padding-top: 10px;
+  }
+
+  .country__cities {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .city__link,
+  .city__plain {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+    min-height: 96px;
+    height: 100%;
+    padding: 14px 16px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      transform var(--duration-base, 200ms) var(--ease-standard),
+      box-shadow var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  /* A guide's card is its city photo, darkened at the foot so the name reads. */
+  .city__link {
+    min-height: 132px;
+    color: var(--color-on-accent);
+  }
+
+  .city__link img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms var(--ease-standard);
+  }
+
+  .city__link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ink) 88%, transparent),
+      color-mix(in srgb, var(--color-ink) 8%, transparent) 75%
+    );
+  }
+
+  .city__link > span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .city__name {
+    font-size: var(--text-title, 1.25rem);
+    font-weight: 800;
+  }
+
+  .city__more {
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .city__pin {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+  }
+
+  @media (hover: hover) {
+    .city__link:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      color: var(--color-on-accent);
+    }
+
+    .city__link:hover img {
+      transform: scale(1.06);
+    }
+  }
+
+  .dest__end {
+    padding-block: 64px;
+    background: var(--color-surface);
+  }
+
+  .dest__end-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .dest__end-lead {
+    max-width: 30rem;
+    font-size: var(--text-title, 1.5rem);
+    font-stretch: 100%;
+  }
+
+  @media (max-width: 719px) {
+    .country {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .country h3 {
+      padding-top: 0;
+    }
+
+    .country__cities {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+  }
+
+  /* Each continent rises into view as you scroll to it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .city {
+        animation: dest-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes dest-rise {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+    }
+  }
+</style>

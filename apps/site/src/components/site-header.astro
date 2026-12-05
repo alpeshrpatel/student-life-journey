@@ -1,6 +1,11 @@
 ---
-import { landing } from "../content/landing.js";
+import { nav, site } from "../content/site.js";
 import { appLink } from "../lib/links.js";
+
+/** The current page, so its link is marked; `/city-guides/boston` marks City guides. */
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="header">
@@ -21,21 +26,57 @@ import { appLink } from "../lib/links.js";
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
       </span>
-      <span>{landing.header.name}</span>
+      <span>{site.name}</span>
     </a>
-    <nav class="header__nav" aria-label="Site">
-      <a class="header__link" href="/resources">
-        {landing.header.resources}
-      </a>
-      <a class="button-outline" href={appLink("/signin")}>
-        {landing.header.openApp}
-      </a>
+
+    <nav class="header__nav" aria-label={site.navLabel}>
+      <ul class="header__links">
+        {nav.map((item) => (
+          <li>
+            <a
+              class="header__link"
+              href={item.href}
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
+
+    <div class="header__actions">
+      <!-- Phones and tablets: the same links in a disclosure, so no script is needed. -->
+      <details class="menu">
+        <summary class="menu__button">
+          <span class="menu__icon" aria-hidden="true"></span>
+          {site.menu}
+        </summary>
+        <nav class="menu__panel" aria-label={site.navLabel}>
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a
+                  class="menu__link"
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+      <a class="button-outline header__plan" href={appLink("/signin")}>
+        {site.myPlan}
+      </a>
+    </div>
   </div>
 </header>
 
 <style>
-  /* Stays on screen, so "Open the app" is always one tap away. */
+  /* Stays on screen, so "My plan" is always one tap away. */
   .header {
     position: sticky;
     top: 0;
@@ -58,32 +99,12 @@ import { appLink } from "../lib/links.js";
   }
 
   .header__inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 16px;
     min-height: 76px;
-  }
-
-  .header__nav {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .header__link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 12px;
-    color: var(--color-ink);
-    font-size: var(--text-control);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .header__link:hover {
-    color: var(--color-accent);
   }
 
   .brand {
@@ -105,57 +126,200 @@ import { appLink } from "../lib/links.js";
     height: 32px;
     background: var(--color-accent);
     color: var(--color-on-accent);
+    transition: transform var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .brand:hover .brand__mark {
+      transform: translateY(-2px) rotate(-6deg);
+    }
+  }
+
+  .header__links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .header__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--color-ink);
+    font-size: var(--text-control);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* A route line draws under the link you point at, and stays under the page you are on. */
+  .header__link::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: 6px;
+    left: 12px;
+    height: 3px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  .header__link:hover {
+    color: var(--color-accent);
+  }
+
+  .header__link:hover::after,
+  .header__link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .header__link[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header__plan {
+    flex-shrink: 0;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .menu__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    color: var(--color-ink);
+    font-size: var(--text-control);
+    font-weight: 800;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Three bars that fold into a cross while the menu is open. */
+  .menu__icon,
+  .menu__icon::before,
+  .menu__icon::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform var(--duration-base, 200ms) var(--ease-standard),
+      opacity var(--duration-fast, 120ms);
+  }
+
+  .menu__icon {
+    position: relative;
+  }
+
+  .menu__icon::before,
+  .menu__icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu__icon::before {
+    transform: translateY(-6px);
+  }
+
+  .menu__icon::after {
+    transform: translateY(6px);
+  }
+
+  .menu[open] .menu__icon {
+    background: transparent;
+  }
+
+  .menu[open] .menu__icon::before {
+    background: var(--color-ink);
+    transform: rotate(45deg);
+  }
+
+  .menu[open] .menu__icon::after {
+    background: var(--color-ink);
+    transform: rotate(-45deg);
+  }
+
+  .menu__panel {
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 0;
+    left: 0;
+    padding: 8px var(--gutter) 16px;
+    border-bottom: 2px solid var(--color-rule);
+    background: var(--color-ground);
+    box-shadow: var(--shadow-md);
+  }
+
+  .menu[open] .menu__panel {
+    animation: menu-open var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  @keyframes menu-open {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid var(--color-rule);
+    color: var(--color-ink);
+    font-size: var(--text-lead, 1.125rem);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu__link[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
+  .menu__link[aria-current="page"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    margin-right: 12px;
+    background: var(--color-accent);
+  }
+
+  /* Below 1024 px the links move into the menu. */
+  @media (max-width: 1023px) {
+    .header__nav {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+    }
   }
 
   /* Short screens (a phone on its side) keep the height for content. */
   @media (max-height: 479px) {
     .header {
       position: relative;
-    }
-  }
-
-  /* Phones: the name wraps to two lines so Resources fits beside the app button. */
-  @media (max-width: 479px) {
-    .header__inner {
-      gap: 4px;
-    }
-
-    .brand {
-      min-width: 0;
-      font-size: var(--text-small);
-      line-height: 1.1;
-    }
-
-    .brand > span:last-child {
-      max-width: 5.5rem;
-    }
-
-    .header__link {
-      padding: 0 8px;
-      font-size: var(--text-small);
-    }
-
-    .header__nav {
-      gap: 0;
-    }
-  }
-
-  /* The narrowest phones (320 px): a little tighter again. */
-  @media (max-width: 359px) {
-    .brand {
-      gap: 6px;
-    }
-
-    .brand > span:last-child {
-      max-width: 4.5rem;
-    }
-
-    .header__link {
-      padding: 0 6px;
-    }
-
-    .header__nav .button-outline {
-      padding-inline: 10px;
     }
   }
 
@@ -174,9 +338,54 @@ import { appLink } from "../lib/links.js";
       height: 28px;
     }
 
-    .header__nav .button-outline {
-      flex-shrink: 0;
+    .header__plan {
       font-size: var(--text-small);
+    }
+  }
+
+  /* Phones: the name wraps to two lines so the menu and the plan button fit beside it. */
+  @media (max-width: 479px) {
+    .header__inner {
+      gap: 4px;
+    }
+
+    .header__actions {
+      gap: 0;
+    }
+
+    .brand {
+      min-width: 0;
+      font-size: var(--text-small);
+      line-height: 1.1;
+    }
+
+    .brand > span:last-child {
+      max-width: 5.5rem;
+    }
+
+    .menu__button {
+      padding: 0 8px;
+      font-size: var(--text-small);
+    }
+  }
+
+  /* The narrowest phones (320 px): the menu shows its icon only. */
+  @media (max-width: 359px) {
+    .brand {
+      gap: 6px;
+    }
+
+    .brand > span:last-child {
+      max-width: 4.5rem;
+    }
+
+    .menu__button {
+      gap: 0;
+      font-size: 0;
+    }
+
+    .header__plan {
+      padding-inline: 10px;
     }
   }
 </style>

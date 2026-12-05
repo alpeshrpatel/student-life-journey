@@ -11,8 +11,6 @@ export const landing = {
   },
   header: {
     name: "Student Life Journey",
-    openApp: "Open the app",
-    resources: "Resources",
     skip: "Skip to content",
   },
   cta: "Start my plan — free",
@@ -138,7 +136,7 @@ export const landing = {
  */
 export const features = {
   plan: false,
-  housing: false,
+  housing: true,
 };
 
 export const sections = {

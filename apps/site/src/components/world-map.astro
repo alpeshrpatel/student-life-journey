@@ -1,0 +1,166 @@
+---
+/**
+ * The dotted world map with a pin on every destination. CSS and inline SVG only, so it works on
+ * pages that ship no script. On /destinations a parent zooms it by setting `--tx`, `--ty`, `--s`
+ * (see destinations.astro); pins keep their size while the land grows.
+ * Amber pins have a city guide; teal rings are on the map without one yet.
+ */
+import { allPlaces } from "../content/destinations.js";
+import { worldDots } from "../content/world-dots.js";
+import { mapBox, toGrid } from "../lib/map.js";
+
+interface Props {
+  /** Accessible name. Without one the map is decoration and hidden from assistive technology. */
+  label?: string;
+  /** City names beside the pins, shown when a parent zooms in (`--labels: 1`). */
+  labels?: boolean;
+}
+
+const { label, labels = false } = Astro.props;
+
+const pins = allPlaces.map((place, index) => ({
+  ...place,
+  ...toGrid(place.lat, place.lon),
+  index,
+}));
+const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
+---
+
+<svg
+  class="world-map"
+  viewBox={viewBox}
+  {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" })}
+  focusable="false"
+>
+  <g class="world-map__world">
+    <path class="world-map__land" d={worldDots}></path>
+    {pins.map((pin) => (
+      <g
+        class:list={["pin", { "pin--guide": pin.guide }]}
+        data-place={pin.id}
+        data-continent={pin.continent}
+        style={`--x:${pin.x}px;--y:${pin.y}px;--i:${pin.index}`}
+      >
+        <circle class="pin__ring" r="1.1" />
+        <circle class="pin__dot" r="0.8" />
+        {labels && (
+          <text class="pin__label" x="1.4" y="0.55">
+            {pin.name}
+          </text>
+        )}
+      </g>
+    ))}
+  </g>
+</svg>
+
+<style is:global>
+  .world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .world-map__world {
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+    transform-origin: 0 0;
+    transition: transform 700ms var(--ease-standard);
+  }
+
+  .world-map__land {
+    fill: none;
+    /* A colour mix, not opacity: the still page has nothing faded. */
+    stroke: color-mix(in srgb, var(--color-marker-muted) 60%, var(--color-ground));
+    stroke-width: 0.62;
+    stroke-linecap: round;
+  }
+
+  /* A pin sits at its place and keeps its size on screen whatever the zoom. */
+  .pin {
+    --pin: 1;
+    transform: translate(var(--x), var(--y)) scale(calc(var(--pin) * var(--hi, 1) / var(--s, 1)));
+    transition:
+      transform 700ms var(--ease-standard),
+      opacity 300ms var(--ease-standard);
+  }
+
+  .pin__dot {
+    fill: var(--color-ground);
+    stroke: var(--color-accent);
+    stroke-width: 0.45;
+  }
+
+  .pin--guide .pin__dot {
+    fill: var(--color-urgent);
+    stroke: var(--color-urgent-edge);
+  }
+
+  .pin__ring {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 0.25;
+    /* Hidden by size between pulses, so a still page fades nothing. */
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .pin--guide .pin__ring {
+    stroke: var(--color-urgent-edge);
+  }
+
+  .pin__label {
+    font-size: 1.5px;
+    font-weight: 700;
+    fill: var(--color-ink);
+    paint-order: stroke;
+    stroke: var(--color-ground);
+    stroke-width: 0.5px;
+    stroke-linejoin: round;
+    opacity: var(--labels, 0);
+    transition: opacity 300ms var(--ease-standard);
+  }
+
+  /* Phones: the map is small, so pins are drawn larger and names stay in the list below. */
+  @media (max-width: 559px) {
+    .pin {
+      --pin: 1.9;
+    }
+
+    .pin__label {
+      display: none;
+    }
+  }
+
+  /* Pins land one after another, then each sends out three slow rings. Off under reduced motion. */
+  .pin__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pin-land 520ms var(--ease-standard) backwards;
+    animation-delay: calc(300ms + var(--i) * 45ms);
+  }
+
+  .pin__ring {
+    animation: pin-ring 2.6s ease-out 3;
+    animation-delay: calc(900ms + var(--i) * 45ms);
+  }
+
+  @keyframes pin-land {
+    from {
+      opacity: 0;
+      transform: translateY(-3px) scale(0.2);
+    }
+  }
+
+  @keyframes pin-ring {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(3.2);
+    }
+  }
+</style>

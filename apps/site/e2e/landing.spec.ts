@@ -11,6 +11,11 @@ const SIZES = [
 
 const PAGES = [
   { path: "/", name: "home" },
+  { path: "/how-it-works", name: "how-it-works" },
+  { path: "/destinations", name: "destinations" },
+  { path: "/city-guides", name: "city-guides" },
+  { path: "/city-guides/boston", name: "city-guide-boston" },
+  { path: "/pricing", name: "pricing" },
   { path: "/resources", name: "resources" },
 ] as const;
 
@@ -75,17 +80,22 @@ for (const slot of [
   });
 }
 
-test("with reduced motion nothing animates and nothing is hidden", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  const faded = await page.evaluate(
-    () =>
-      [...document.querySelectorAll("main *")].filter((el) => getComputedStyle(el).opacity !== "1")
-        .length,
-  );
-  expect(faded).toBe(0);
-});
+for (const path of ["/", "/how-it-works", "/city-guides", "/city-guides/boston", "/pricing"]) {
+  test(`with reduced motion nothing animates and nothing is hidden on ${path}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    const faded = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("main *")].filter(
+          (el) => getComputedStyle(el).opacity !== "1",
+        ).length,
+    );
+    expect(faded).toBe(0);
+  });
+}
 
 /** How far along each animation on the page is, from 0 to 1. */
 function animationProgress(): { name: string; progress: number }[] {
@@ -109,7 +119,7 @@ for (const size of [
     page,
   }) => {
     await page.setViewportSize(size);
-    await page.goto("/");
+    await page.goto("/how-it-works");
 
     // At the top, some of the page has still to play.
     const atTop = await page.evaluate(animationProgress);
@@ -151,7 +161,7 @@ for (const motion of ["no-preference", "reduce"] as const) {
   test(`the route is teal all the way to the destination (motion: ${motion})`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: motion });
-    await page.goto("/");
+    await page.goto("/how-it-works");
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const action = (await page.locator("[data-destination]").boundingBox())!;
     const rail = (await page.locator("[data-route]").last().boundingBox())!;
@@ -166,7 +176,7 @@ for (const motion of ["no-preference", "reduce"] as const) {
 
 test("a traveller rides the end of the route while scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/how-it-works");
   // Positions before the last scene, where the destination marker takes over.
   for (const y of [900, 1400, 1900]) {
     await page.evaluate((top) => window.scrollTo(0, top), y);
@@ -198,13 +208,13 @@ test("a traveller rides the end of the route while scrolling", async ({ page }) 
 
 test("the header stays on screen while scrolling", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/how-it-works");
   await page.evaluate(() => window.scrollTo(0, 1500));
-  await expect(page.getByRole("link", { name: "Open the app" })).toBeInViewport();
+  await expect(page.getByRole("link", { name: "My plan", exact: true })).toBeInViewport();
 });
 
 test("the example countdown reads as one sentence", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/how-it-works");
   // `textContent`, not layout: the build strips line breaks between elements, and spaces with them.
   expect(await page.locator("figure p").first().textContent()).toMatch(
     /21 days until you land in Phoenix/,
@@ -224,7 +234,7 @@ test("security headers are sent and unknown paths show the 404 page", async ({ p
 test("the city photos and site marks run slowly, stop under the pointer, and stand still with reduced motion", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/how-it-works");
   await page.locator(".marquee").scrollIntoViewIfNeeded();
   await page.mouse.move(1, 1);
   const states = () =>

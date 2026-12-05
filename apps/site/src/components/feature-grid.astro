@@ -1,0 +1,228 @@
+---
+/**
+ * The feature cards on Home, from `content/feature-catalog.ts`. A ready feature links to where it
+ * works; one still being built is labelled and links nowhere. Each card has an anchor id
+ * (`#feature-<id>`) so later pages can point at it.
+ */
+import { catalog } from "../content/feature-catalog.js";
+import { home } from "../content/site.js";
+import { appLink } from "../lib/links.js";
+
+const href = (target: string) =>
+  target.startsWith("app:") ? appLink(target.slice(4) as `/${string}`) : target;
+// Ready features first, so the grid opens with what works today.
+const ordered = [...catalog].sort(
+  (a, b) => Number(a.status === "soon") - Number(b.status === "soon"),
+);
+---
+
+<section class="features" aria-labelledby="features-title">
+  <div class="wrap">
+    <div class="features__head">
+      <h2 id="features-title">{home.features.title}</h2>
+      <p class="muted">{home.features.lead}</p>
+    </div>
+    <ul class="features__grid">
+      {ordered.map((feature, index) => (
+        <li
+          id={`feature-${feature.id}`}
+          class:list={["feature", `feature--${feature.status}`]}
+          style={`--i:${index % 3}`}
+        >
+          <span class="feature__icon" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d={feature.icon} />
+            </svg>
+          </span>
+          <span class:list={["feature__status", { tag: feature.status === "soon" }]}>
+            {feature.status === "live" ? home.features.live : home.features.soon}
+          </span>
+          <h3>
+            {feature.status === "live" && feature.href ? (
+              <a class="feature__link" href={href(feature.href)}>
+                {feature.title}
+              </a>
+            ) : (
+              feature.title
+            )}
+          </h3>
+          <p class="muted">{feature.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .features {
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+
+  .features__head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 40rem;
+    margin-bottom: 40px;
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .feature {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 12px 16px;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      transform var(--duration-base, 200ms) var(--ease-standard),
+      box-shadow var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  /* The rule along the top draws across when you point at a card. */
+  .feature::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--color-accent);
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 320ms var(--ease-standard);
+  }
+
+  .feature--soon::before {
+    background: var(--color-marker-muted);
+  }
+
+  .feature h3,
+  .feature p {
+    grid-column: 1 / -1;
+  }
+
+  .feature__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--color-ground);
+    color: var(--color-accent);
+    transition: transform 320ms var(--ease-standard);
+  }
+
+  .feature--soon .feature__icon {
+    color: var(--color-ink-secondary);
+  }
+
+  .feature__status {
+    justify-self: end;
+    font-size: var(--text-small);
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .feature__status:not(.tag)::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    background: var(--color-accent);
+  }
+
+  .feature__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link's target; the focus ring goes round the card. */
+  .feature__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .feature__link:focus-visible {
+    outline: none;
+  }
+
+  .feature:has(.feature__link:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .feature--live:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature--live:hover::before {
+      transform: scaleX(1);
+    }
+
+    .feature--live:hover .feature__icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .feature--live:hover .feature__link {
+      color: var(--color-accent);
+    }
+  }
+
+  @media (max-width: 959px) {
+    .features__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 599px) {
+    .features__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Cards rise into place as they scroll in, a beat apart across each row. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .feature {
+        animation: feature-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry calc(70% + var(--i) * 10%);
+      }
+    }
+  }
+
+  @keyframes feature-rise {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+    }
+  }
+</style>
