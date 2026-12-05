@@ -1,6 +1,6 @@
 # S-R1-071 — Build full onboarding wizard
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `4c156ccb93`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,62 @@ pnpm typecheck && pnpm lint                # expected: exit 0
 
 ## 11. Out of scope
 Onboarding timing metric (`S-R2-017`); experiments on step order (`S-R3-019`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `4c156ccb93` — `feat(web): build full onboarding wizard (S-R1-071)` · PR #34
+
+### What changed
+- Onboarding is now three steps: Route, Money and housing, and Getting around, with a 3 px progress bar (`role=progressbar`) and "Step n of 3" text.
+- Both city fields suggest cities as you type (after 300 ms and three characters), with full keyboard support; a failed lookup is silent and free text always works.
+- Step 2 has a currency picker (amounts convert with that currency's own minor units, JPY has none) and a segmented Still searching or Already secured control.
+- Step 3 has transport chips (Public transit preselected), a summary with an Edit link per group, the age box, the optional analytics box and the Terms and Privacy line.
+- Answers are kept in sessionStorage so a visit to the Terms page loses nothing; the browser back button walks the steps through `#step-n`.
+- A 422 from the server jumps to the step that owns the first bad field. After success the currency is saved to the profile when it differs, and the dashboard shows its toast.
+
+### Where to look
+- `apps/web/src/screens/onboarding/onboarding-screen.tsx` — steps, draft, hash, error jumps
+- `city-field.tsx`, `route-step.tsx`, `money-step.tsx`, `transport-step.tsx`, `onboarding-form.ts`
+- `apps/web/src/lib/queries/use-autocomplete.ts`, `lib/mutations/use-complete-onboarding.ts`
+- `apps/web/src/i18n/locales/en/onboarding.json`
+- tests: `onboarding-screen.test.tsx`, `city-field.test.tsx`, `apps/web/e2e/smoke.spec.ts`
+
+### Decisions and why
+- Focus goes to the first field of each step instead of an `h1`: the page already has one `h1`, and the first field is where the next keystroke belongs.
+- The Terms and Privacy links open in the same tab (as the story says); the draft in sessionStorage makes that safe.
+- The summary is a list, not a description list: axe rejects a button inside a `dl`.
+- The e2e dashboard check now accepts 11 to 13 days: the count is in Phoenix time (since geocoding, S-R1-027), which can trail the UTC date the test used.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/web test` | pass (316) |
+| `playwright e2e (system chromium)` | pass (3) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: three steps send one PUT…` |
+| AC2 | PASS | `city-field.test.tsx` `AC2: suggestions appear after the debounce…` |
+| AC3 | PASS | `city-field.test.tsx` `AC3: a failing lookup shows no error…` |
+| AC4 | PASS | test `AC4: step 3 without the age box…` |
+| AC5 | PASS | test `AC5: searching with an empty housing budget…` |
+| AC6 | PASS | test `AC6: answers are restored…` |
+| AC7 | PASS | test `AC7: no axe violations on any of the three steps` |
+
+### Deviations from the story
+None. Live city suggestions need the Geoapify key (S-R1-026); without it the demo list answers.
+
+### Follow-ups for the founder
+S-R1-089 builds on this wizard. Bundle size is still about 255 kB gzip against the 200 kB limit (route splitting is open).
+
+### Re-check and rollback
+`git revert 4c156ccb93` restores the two-step wizard, which the API still accepts.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 4c156ccb93)

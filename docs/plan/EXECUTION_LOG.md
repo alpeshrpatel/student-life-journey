@@ -190,6 +190,7 @@
 | S-R1-030 | [Add saved places API](stories/R1/S-R1-030-add-saved-places-api.md) | pr pending | `b2d9979eb0` | — | 2026-12-05 |
 | S-R1-031 | [Add destination autocomplete endpoint](stories/R1/S-R1-031-add-destination-autocomplete-endpoint.md) | pr pending | `dbffc04415` | — | 2026-12-05 |
 | S-R1-047 | [Register core deterministic tools](stories/R1/S-R1-047-register-core-deterministic-tools.md) | pr pending | `0a716ae861` | — | 2026-12-05 |
+| S-R1-071 | [Build full onboarding wizard](stories/R1/S-R1-071-build-full-onboarding-wizard.md) | pr pending | `4c156ccb93` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 
