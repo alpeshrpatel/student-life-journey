@@ -670,7 +670,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | DONE | 74dec225ef | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
 | S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-026 | Create Geoapify API key | HUMAN | XS | — | WAITING HUMAN | — | — |
-| S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | TODO | — | — |
+| S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | DONE | c5402d3d92 | — |
 | S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | TODO | — | — |
 | S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | TODO | — | — |
 | S-R1-030 | Add saved places API | 2 | S | S-R1-029 | TODO | — | — |
