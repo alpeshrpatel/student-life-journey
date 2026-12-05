@@ -182,6 +182,7 @@
 | S-R1-056 | [Implement orchestrator](stories/R1/S-R1-056-implement-orchestrator.md) | pr pending | `f7e34367cf` | — | 2026-12-05 |
 | S-R1-057 | [Add conversation tables and memory](stories/R1/S-R1-057-add-conversation-tables-and-memory.md) | pr pending | `7a80a641b8` | — | 2026-12-05 |
 | S-R1-062 | [Build eval harness runner](stories/R1/S-R1-062-build-eval-harness-runner.md) | pr pending | `2a82ac962a` | — | 2026-12-05 |
+| S-R1-063 | [Author safety golden set](stories/R1/S-R1-063-author-safety-golden-set.md) | pr pending | `8db0cfc24b` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 
@@ -203,8 +204,8 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R0-045 | Verify production walking skeleton | human task · ready | [S-R0-045.md](../human-tasks/S-R0-045.md) |
 | S-R1-026 | Create Geoapify API key | human task · ready | [S-R1-026.md](../human-tasks/S-R1-026.md) |
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
-| S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061, S-R1-063 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
-| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-063, S-R1-085, S-R1-086 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
+| S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
+| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-019, S-R2-021, S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
