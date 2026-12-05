@@ -7,6 +7,16 @@ describe("official links", () => {
     expect(countryForDestination("Berlin")?.code).toBe("DE");
     expect(countryForDestination("manchester, UK")?.code).toBe("GB");
     expect(countryForDestination("Reykjavik")).toBeNull();
+    expect(countryForDestination("Berlin, Germany")?.code).toBe("DE");
+  });
+
+  it("lets the last part decide, so a city name shared by two countries is not guessed", () => {
+    expect(countryForDestination("Birmingham, Alabama")?.code).toBe("US");
+    expect(countryForDestination("London, Ontario")?.code).toBe("CA");
+    expect(countryForDestination("Perth, Western Australia")?.code).toBe("AU");
+    expect(countryForDestination("Perth, WA")).toBeNull();
+    expect(countryForDestination("Birmingham, England")?.code).toBe("GB");
+    expect(countryForDestination("Springfield, Nowhere")).toBeNull();
   });
 
   it("dates freshness: fresh to 180 days, stale to 365, then old; null is unchecked", () => {

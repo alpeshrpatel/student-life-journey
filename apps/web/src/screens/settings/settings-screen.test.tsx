@@ -32,6 +32,7 @@ vi.mock("../../lib/api.js", () => ({
     getRelocation,
     updateRelocation,
     updateMe,
+    listPastPlans: () => Promise.resolve({ plans: [] }),
     autocompleteCity: () => Promise.resolve({ suggestions: [] }),
   },
 }));
@@ -263,7 +264,14 @@ describe("SettingsScreen (S-R1-081)", () => {
   it("AC7: every section has an h2 and axe reports no violations", async () => {
     await renderScreen();
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(headings).toEqual(["Account", "Relocation", "Housing", "Getting around", "Preferences"]);
+    expect(headings).toEqual([
+      "Account",
+      "Relocation",
+      "Housing",
+      "Getting around",
+      "Preferences",
+      "Past plans",
+    ]);
     await expectNoAxeViolations(document.body);
   });
 

@@ -69,3 +69,21 @@ export const task = sqliteTable(
     uniqueIndex("task_user_template_uq").on(t.userId, t.templateKey), // NULLs are distinct on SQLite and Postgres
   ],
 );
+
+/** A plan kept read-only after the destination changed (S-R2 past plans). At most 5 per user. */
+export const pastPlan = sqliteTable(
+  "past_plan",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    destination: text("destination").notNull(),
+    arrivalDate: text("arrival_date").notNull(), // YYYY-MM-DD
+    summary: text("summary").notNull(),
+    /** JSON array of { title, phase, status, dueDate } for every task that was not dismissed. */
+    tasksJson: text("tasks_json").notNull(),
+    archivedAt: integer("archived_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("past_plan_user_idx").on(t.userId, t.archivedAt)],
+);

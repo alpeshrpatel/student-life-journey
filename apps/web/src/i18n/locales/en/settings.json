@@ -5,7 +5,8 @@
     "relocation": "Relocation",
     "housing": "Housing",
     "transport": "Getting around",
-    "preferences": "Preferences"
+    "preferences": "Preferences",
+    "pastPlans": "Past plans"
   },
   "account": {
     "name": "Name",
@@ -84,5 +85,16 @@
     "privacy": "Privacy",
     "terms": "Terms"
   },
-  "version": "Version {{version}}"
+  "version": "Version {{version}}",
+  "pastPlans": {
+    "title": "Past plans",
+    "intro": "When you change your destination, the old plan is kept here to read. It never changes.",
+    "none": "No past plans yet.",
+    "summary": "{{destination}}, arriving {{date}}",
+    "counts": "{{done}} of {{total}} tasks done",
+    "archived": "Kept on {{date}}",
+    "done": "Done",
+    "open": "Open",
+    "error": "We couldn't load your past plans."
+  }
 }

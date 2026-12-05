@@ -173,16 +173,78 @@ export const COUNTRY_LINKS: readonly CountryLinks[] = Object.freeze([
   },
 ] satisfies readonly CountryLinks[]);
 
-/** The country a destination text points at ("Phoenix, AZ", "berlin, germany"), or null. */
+const US_STATES =
+  "alabama al,alaska ak,arizona az,arkansas ar,california ca,colorado co,connecticut ct,delaware de,florida fl,georgia ga,hawaii hi,idaho id,illinois il,indiana in,iowa ia,kansas ks,kentucky ky,louisiana la,maine me,maryland md,massachusetts ma,michigan mi,minnesota mn,mississippi ms,missouri mo,montana mt,nebraska ne,nevada nv,new hampshire nh,new jersey nj,new mexico nm,new york ny,north carolina nc,north dakota nd,ohio oh,oklahoma ok,oregon or,pennsylvania pa,rhode island ri,south carolina sc,south dakota sd,tennessee tn,texas tx,utah ut,vermont vt,virginia va,washington wa,west virginia wv,wisconsin wi,wyoming wy,district of columbia dc";
+const REGIONS: Record<CountryLinks["code"], readonly string[]> = {
+  US: US_STATES.split(",").flatMap((entry) => {
+    const at = entry.lastIndexOf(" ");
+    return [entry.slice(0, at), entry.slice(at + 1)];
+  }),
+  CA: [
+    "ontario",
+    "on",
+    "quebec",
+    "qc",
+    "british columbia",
+    "bc",
+    "alberta",
+    "ab",
+    "manitoba",
+    "mb",
+    "saskatchewan",
+    "sk",
+    "nova scotia",
+    "ns",
+    "new brunswick",
+    "nb",
+    "newfoundland",
+    "nl",
+    "prince edward island",
+    "pe",
+  ],
+  AU: [
+    "new south wales",
+    "nsw",
+    "victoria",
+    "vic",
+    "queensland",
+    "qld",
+    "western australia",
+    "wa",
+    "south australia",
+    "sa",
+    "tasmania",
+    "tas",
+    "act",
+  ],
+  GB: ["england", "scotland", "wales", "northern ireland"],
+  DE: [],
+};
+
+/**
+ * The country a destination text points at ("Phoenix, AZ", "Berlin", "London, Ontario"), or null.
+ * With a comma the last part decides (a country, or a state or province of one), so
+ * "Birmingham, Alabama" is the US and "London, Ontario" is Canada. A bare city is looked up by name.
+ */
 export function countryForDestination(destination: string): CountryLinks | null {
-  const words = destination
+  const parts = destination
     .toLowerCase()
     .split(/[,;/]+/)
-    .map((part) => part.trim());
-  for (const country of COUNTRY_LINKS) {
-    if (words.some((word) => country.aliases.includes(word))) return country;
-  }
-  return null;
+    .map((part) => part.trim())
+    .filter((part) => part !== "");
+  const last = parts.at(-1);
+  if (last === undefined) return null;
+  const named = (word: string) => COUNTRY_LINKS.find((c) => c.aliases.includes(word)) ?? null;
+  if (parts.length === 1) return named(last);
+  const byRegion = COUNTRY_LINKS.filter((c) => REGIONS[c.code].includes(last));
+  // "WA" is both Washington and Western Australia: two matches mean we do not guess.
+  if (byRegion.length > 1) return null;
+  if (byRegion[0] !== undefined) return byRegion[0];
+  // The last part may be a country that is also a plain word ("England", "UK"); a city alone is not enough.
+  const country = COUNTRY_LINKS.find(
+    (c) => c.aliases.includes(last) && c.name.toLowerCase() === last,
+  );
+  return country ?? named(last) ?? null;
 }
 
 /** "fresh" up to 180 days, "stale" up to 365, "old" beyond, "unchecked" when never opened. */

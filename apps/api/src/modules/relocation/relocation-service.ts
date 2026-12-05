@@ -93,6 +93,14 @@ export class RelocationService {
 
     const uow = this.deps.uow();
     repo.stageUpsert(uow, merged);
+    if (changed.includes("destination")) {
+      plans.stageArchive(uow, {
+        userId,
+        profile: current,
+        summary: snapshot.latestPlan?.summary ?? null,
+        tasks: snapshot.tasks,
+      });
+    }
     if (changed.some((f) => PLAN_FIELDS.includes(f))) {
       const dateMoved = changed.includes("arrivalDate") || changed.includes("arrivalTime");
       const trigger: PlanTrigger = dateMoved

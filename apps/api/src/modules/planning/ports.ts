@@ -55,4 +55,26 @@ export interface PlanRepository {
   insert(uow: UnitOfWork, plan: PlanRecord): void;
   /** Deletes versions <= (max − keep). */
   pruneOld(uow: UnitOfWork, userId: string, keep: number): void;
+  /** Stores a read-only copy of a plan and keeps only the newest `keep` copies. */
+  archive(uow: UnitOfWork, record: PastPlanRecord, keep: number): void;
+  /** Newest first. */
+  listPast(userId: string): Promise<PastPlanRecord[]>;
+}
+
+export interface PastPlanTask {
+  title: string;
+  phase: string;
+  status: "OPEN" | "DONE";
+  dueDate: string | null;
+}
+
+export interface PastPlanRecord {
+  id: string;
+  userId: string;
+  destination: string;
+  arrivalDate: string;
+  summary: string;
+  tasks: PastPlanTask[];
+  /** Epoch milliseconds. */
+  archivedAt: number;
 }
