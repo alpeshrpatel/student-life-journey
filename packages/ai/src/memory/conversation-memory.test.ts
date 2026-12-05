@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { buildMemoryView } from "./conversation-memory";
 
-const msgs = (n: number) =>
+const msgs = (n: number): { role: "USER" | "ASSISTANT"; content: string }[] =>
   Array.from({ length: n }, (_, i) => ({
-    role: i % 2 === 0 ? "USER" : "ASSISTANT",
+    role: i % 2 === 0 ? ("USER" as const) : ("ASSISTANT" as const),
     content: `m${i}`,
   }));
 const state = (total: number, summarizedTurns = 0, held = total) => ({
