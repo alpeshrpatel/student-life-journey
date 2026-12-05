@@ -95,6 +95,7 @@ const SAMPLES: [id: string, version: number, vars: unknown, fingerprint: string]
     },
     "71ab36aa",
   ],
+  ["housing-explain", 1, { facts: { a: 1 }, locale: "en" }, "b13bcdc2"],
   [
     "plan-enhance",
     1,

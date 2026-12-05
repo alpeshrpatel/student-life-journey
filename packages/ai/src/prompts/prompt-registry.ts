@@ -1,4 +1,5 @@
 import { ConciergeReplyPrompt } from "./concierge-reply";
+import { HousingExplainPrompt } from "./housing-explain";
 import { IntentClassifyPrompt } from "./intent-classify";
 import { PlanEnhancePrompt } from "./plan-enhance";
 import type { PromptModule } from "./types";
@@ -28,5 +29,6 @@ export function createDefaultPromptRegistry(): PromptRegistry {
   registry.register(IntentClassifyPrompt);
   registry.register(ConciergeReplyPrompt);
   registry.register(PlanEnhancePrompt);
+  registry.register(HousingExplainPrompt);
   return registry;
 }

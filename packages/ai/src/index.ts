@@ -32,3 +32,5 @@ export * from "./prompts/plan-enhance";
 export * from "./agents/fallback-facts";
 export * from "./agents/plan-enhancement-rules";
 export * from "./agents/planning-agent";
+export * from "./prompts/housing-explain";
+export * from "./agents/housing-agent";
