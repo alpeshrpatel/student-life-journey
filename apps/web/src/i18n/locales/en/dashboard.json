@@ -40,5 +40,11 @@
   },
   "scrub": {
     "alt": "Your move from {{origin}} to {{destination}}, drawn as you scroll."
+  },
+  "officialLinks": {
+    "title": "Official sites for {{country}}",
+    "body": "Start here for rules about your stay. Landed does not give visa or legal advice: check the official site.",
+    "emergency": "Emergency number: {{number}}",
+    "open": ", opens in a new tab"
   }
 }

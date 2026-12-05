@@ -22,11 +22,13 @@ import type {
   OnboardingSnapshotReader,
   RelocationProfile,
 } from "../relocation/ports.js";
-import type { PlanRepository, PlanTrigger, TaskRepository } from "./ports.js";
+import type { PastPlanRecord, PlanRepository, PlanTrigger, TaskRepository } from "./ports.js";
 
 /** Plan versions kept per user; older ones are pruned in the same batch. */
 export const PLAN_VERSIONS_KEPT = 10;
 /** Locale of generated plan text until the user profile table exists (S-R1-022). */
+/** Past plans kept per user. */
+export const PAST_PLANS_KEPT = 5;
 export const PLAN_LOCALE = "en";
 
 export interface StageBaselineArgs {
@@ -165,6 +167,41 @@ export class PlanService {
       contextHash,
     });
     return { version, ...common };
+  }
+
+  /**
+   * Keeps what the plan looked like before the destination changed: destination, arrival date,
+   * summary and every task that was not dismissed. Does nothing when there was no plan yet.
+   * Adds to `uow`; does not commit.
+   */
+  stageArchive(
+    uow: UnitOfWork,
+    args: { userId: string; profile: RelocationProfile; summary: string | null; tasks: Task[] },
+  ): void {
+    const tasks = args.tasks.filter((t) => t.status !== "DISMISSED");
+    if (args.summary === null || tasks.length === 0) return;
+    this.deps.plans.archive(
+      uow,
+      {
+        id: this.deps.ids.next(),
+        userId: args.userId,
+        destination: args.profile.destination,
+        arrivalDate: args.profile.arrivalDate,
+        summary: args.summary,
+        tasks: tasks.map((t) => ({
+          title: t.title,
+          phase: t.phase,
+          status: t.status === "DONE" ? "DONE" : "OPEN",
+          dueDate: t.dueDate,
+        })),
+        archivedAt: this.deps.clock.now(),
+      },
+      PAST_PLANS_KEPT,
+    );
+  }
+
+  async listPast(userId: string): Promise<PastPlanRecord[]> {
+    return this.deps.plans.listPast(userId);
   }
 
   /** One read batch; a profile without a plan (R0 users) gets its baseline plan once. */

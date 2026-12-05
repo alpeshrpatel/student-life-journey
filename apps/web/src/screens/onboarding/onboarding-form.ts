@@ -131,3 +131,25 @@ export function clearDraft(): void {
     // Nothing to clear.
   }
 }
+
+/**
+ * Prefill from a link such as `/onboarding?to=Phoenix&from=Pune`. Only plain place names are
+ * accepted (letters, spaces, commas, dots, hyphens, apostrophes, up to 120); anything else is ignored.
+ */
+export function linkPrefill(
+  search: string,
+): Partial<Pick<OnboardingForm, "origin" | "destination">> {
+  const params = new URLSearchParams(search);
+  const place = (name: string): string | undefined => {
+    const value = params.get(name)?.trim();
+    return value !== undefined && value.length >= 2 && /^[\p{L}][\p{L} ,.'-]{1,119}$/u.test(value)
+      ? value
+      : undefined;
+  };
+  const destination = place("to");
+  const origin = place("from");
+  return {
+    ...(destination === undefined ? {} : { destination }),
+    ...(origin === undefined ? {} : { origin }),
+  };
+}
