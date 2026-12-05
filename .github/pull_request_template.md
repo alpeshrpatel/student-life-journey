@@ -1,6 +1,6 @@
 ## Story
 
-<!-- Link the story file or ID, for example S-R0-001. Use "no-story" only for housekeeping. -->
+<!-- Link the story files or IDs, for example S-R0-001, S-R0-002. One PR carries one feature or a few; commits are per feature, not per story. Use "no-story" only for housekeeping. -->
 
 ## What changed
 

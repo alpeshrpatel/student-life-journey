@@ -77,7 +77,7 @@ Your input line is `ARGS:` (given by the founder). If it is empty, use the defau
 
 ### B. Hard rules (no exceptions)
 
-1. One story at a time, in order. Never start a second story before the first is committed and logged.
+1. One **feature** at a time. A feature is a group of related, dependency-ordered stories that deliver one user-visible outcome (for example "onboarding wizard" or "places"). Build and verify its stories one by one, in order, but commit once per feature (see E7 and E8). Never start the next feature before this one is committed and logged. A story that stands alone is a feature of one.
 2. Implement **exactly** what the story says: file paths, names, constants, strings, numbers, error codes, flag names, table and column names. Copy them; do not rephrase them. Safety text (for example the housing risk warning) is copied byte for byte.
 3. Every acceptance criterion needs evidence from a test or a command you ran. Every **negative** criterion needs a test that fails when the protection is removed. "It should work" is not evidence.
 4. Never `git push` to `main`/`master`; never `--force`; never `--no-verify`; never `git reset --hard`, `git clean -fd`, `git rebase`, `git commit --amend` after pushing, or any history rewrite; never merge a PR; never delete branches. To set aside failed work use `git stash push -u -m "<story id> <reason>"`.
@@ -117,7 +117,7 @@ Later, once you are on the right batch branch (section D), run `python3 docs/pla
   - Register it in the ledger: `python3 docs/plan/tools/tracker.py batch-new --release R<n> --branch <name> --base <base>` (it numbers the batch and writes the heading with `PR: pending`).
 - A PR never mixes releases: if the next eligible story is in another release than the batch, flush the batch first (section H).
 
-### E. The loop — repeat per story
+### E. The loop — repeat per story, commit per feature
 
 **E1. Choose.** Run `python3 docs/plan/tools/tracker.py next --maxtier <your maxtier> [--release Rn] [--only S-Rn-NNN]` (`--release` when ARGS names a release, `--only` when ARGS names a story).
 - Output `NEXT <id>` → continue. `RESUME yes` means you are finishing a story an earlier session started.
@@ -136,14 +136,14 @@ Later, once you are on the right batch branch (section D), run `python3 docs/pla
 
 **E6. Walk the acceptance criteria.** For each AC write `PASS` with its evidence (test name or command), or `NOT RUNNABLE LOCALLY` with the reason (needs a deployment, an account, a device, a store console, a real key). Any AC that is `FAIL` → fix it or `BLOCKED`. The Definition-of-Done boxes in the story must all be true; "Docs updated" means what the story names.
 
-**E7. Commit the code.** Stage by explicit path. Run the secret scan (rule B5). Check `git diff --cached --stat` against the story's file lists; an unexpected file means stop and investigate. Commit with the **exact message** from the story's last step (format `type(scope): subject (S-Rn-NNN)`; scope from `api, web, domain, contracts, ai, client, mobile, site, repo`). If a hook rejects the commit, fix the cause — never bypass. Add the attribution line your harness instructs for commits, if any. Get the hash: `git rev-parse --short=10 HEAD`.
+**E7. Commit the code (once per feature).** After each story passes E5 and E6, keep it staged and carry on with the next story of the same feature (back to E2; skip E8 until the feature is complete). When the feature's last story passes, commit once. Stage by explicit path. Run the secret scan (rule B5). Check `git diff --cached --stat` against the story's file lists; an unexpected file means stop and investigate. Commit once with a subject that names the feature, not a story title: `type(scope): feature subject (S-Rn-NNN, S-Rn-NNN)` listing every story it delivers (a single story is `(S-Rn-NNN)`; the story file's own commit message is a suggestion, not a requirement;  scope from `api, web, domain, contracts, ai, client, mobile, site, repo`; use the main scope, or `repo` for a cross-cutting feature). Put one line per story in the commit body. If a hook rejects the commit, fix the cause — never bypass. Add the attribution line your harness instructs for commits, if any. Get the hash: `git rev-parse --short=10 HEAD`.
 
 **E8. Record.**
-1. Status: `python3 docs/plan/tools/tracker.py set <id> DONE --commit <hash>` — or `DONE*` when at least one AC is `NOT RUNNABLE LOCALLY` (everything else is done; the founder or a deployment finishes it).
+1. Status, for **each** story of the feature: `python3 docs/plan/tools/tracker.py set <id> DONE --commit <hash>` (the same hash for all of them) — or `DONE*` when at least one AC is `NOT RUNNABLE LOCALLY` (everything else is done; the founder or a deployment finishes it).
 2. Write the story's **section 12** (format in section G): replace every `_pending_`. Keep it plain and specific enough that the founder can revisit the story in a month and understand what exists and why.
 3. Founder actions: for a human step the code cannot do, add or update a guide in `docs/human-tasks/` (a `chore-<slug>.md` with the header fields shown in `docs/human-tasks/README.md`, or improve the story's guide) with exact steps, commands and a "how you know it is done" check. Plan problems: one line in `docs/plan/PLAN_ISSUES.md`.
 4. `python3 docs/plan/tools/tracker.py render` (ledger, `PROGRESS_LOG.md` blocks, human-task index and story status lines are regenerated), then `python3 docs/plan/tools/tracker.py check` must print `tracker OK`.
-5. Commit only the record files, by explicit path: the story file, `docs/plan/00_PROGRESS_LOG.md`, `docs/plan/EXECUTION_LOG.md`, `PROGRESS_LOG.md`, `docs/human-tasks/` and `docs/plan/PLAN_ISSUES.md` when touched. Message: `docs(repo): record <id> result (<id>)`.
+5. Commit only the record files, by explicit path: the story file, `docs/plan/00_PROGRESS_LOG.md`, `docs/plan/EXECUTION_LOG.md`, `PROGRESS_LOG.md`, `docs/human-tasks/` and `docs/plan/PLAN_ISSUES.md` when touched. One record commit per feature. Message: `docs(repo): record <feature> results (<id>, <id>)`.
 
 **E9. Next.** Check the flush conditions (section H). If none holds, go to E1.
 
