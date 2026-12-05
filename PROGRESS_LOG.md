@@ -110,7 +110,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Resources follow-up (needs a story): user ratings and comments per site (API, a D1 table, sign-in to post, moderation; read-only on the public page); search; a city-aware list; check that each link still loads
 - [ ] After the next deploy confirm both cron triggers under Workers → slj-production → Settings → Triggers (S-R1-015)
 - [ ] S-R1-076 follow-up: wire the second request for the explanation once S-R1-060 lands
-- [ ] Web bundle is about 255 kB gzip (measured 2026-12-04 after the legal pages and compare view), over the 200 kB R1 limit; route-level code splitting would fix it
+- [x] Web bundle: route-level splitting and a lazy Sentry took first-load JS from about 269 kB to about 199 kB gzip (CSS 8 kB), measured 2026-12-05; the S-R1-091 budget script (180 kB JS) is still to be written
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 - [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
 - [ ] Batch 11 (PR for `claude/project-thread-848sv7`): merging deploys migrations 0005 (`profile`) and 0006 (`housing_option`) automatically; nothing to run by hand
