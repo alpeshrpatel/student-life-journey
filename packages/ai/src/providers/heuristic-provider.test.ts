@@ -117,7 +117,7 @@ describe("concierge replies", () => {
   });
   it("junk facts fall back to the generic line", () => {
     expect(conciergeFallback("TODAY_PLAN", { topPriorities: "nope", destination: 5 })).toContain(
-      "Open your plan",
+      "Open Tasks",
     );
   });
 });

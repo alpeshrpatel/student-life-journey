@@ -82,13 +82,13 @@ export function conciergeFallback(intent: Intent, facts: Record<string, unknown>
   switch (intent) {
     case "TODAY_PLAN": {
       const top = (priorities.length ? priorities : open).slice(0, 3);
-      if (top.length === 0) return `${status(facts)}\n\nOpen your plan to see what to do next.`;
-      return `${status(facts)}\n\nHere is what matters most right now:\n${numbered(top)}\n\nStart with the first one.`;
+      if (top.length === 0) return `${status(facts)}\n\nOpen Tasks to see what to do next.`;
+      return `${status(facts)}\n\nHere is what matters most right now:\n${numbered(top)}\n\nStart with the first one, and open Tasks to see the rest.`;
     }
     case "TOP_TASKS": {
       const top = (priorities.length ? priorities : open).slice(0, 5);
       if (top.length === 0) return "Open the Tasks tab to see your most important tasks.";
-      return `Your most important open tasks:\n${numbered(top)}`;
+      return `Your most important open tasks:\n${numbered(top)}\n\nOpen Tasks to see them all.`;
     }
     case "FLIGHT_PREP": {
       const base = [
@@ -98,7 +98,7 @@ export function conciergeFallback(intent: Intent, facts: Record<string, unknown>
         "Offline maps of the area downloaded",
       ].map((title) => ({ title }));
       const own = open.slice(0, 3);
-      return `Before your flight, lock in:\n${numbered(base)}${own.length ? `\n\nFrom your own task list:\n${numbered(own)}` : ""}`;
+      return `Before your flight, lock in:\n${numbered(base)}${own.length ? `\n\nFrom your own task list:\n${numbered(own)}` : ""}\n\nOpen Tasks to tick them off.`;
     }
     case "AFFORDABILITY":
       return "To check whether a place fits, open the Housing tab and enter its rent and the costs you know. The numbers and the verdict come from your own entries.";

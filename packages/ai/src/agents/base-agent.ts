@@ -119,8 +119,12 @@ export abstract class BaseAgent {
       };
     };
 
-    // 2. Tool-only intents.
-    if (prompt === null) {
+    // 2. Tool-only intents, and the heuristic provider (budget exhausted): the agent's own template is better
+    //    than a generic one because it knows which tool facts to show.
+    if (
+      prompt === null ||
+      deps.providers.forTier(this.tier(input.intent), input.budgetLevel).id === "heuristic"
+    ) {
       const r = check(this.fallback(agentInput, facts, toolFacts));
       const text = r.blocked ? GENERIC_SAFE_LINE : r.text;
       yield { type: "delta", text };
