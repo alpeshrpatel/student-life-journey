@@ -1,6 +1,5 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
-import auth from "./locales/en/auth.json";
 import common from "./locales/en/common.json";
 import dashboard from "./locales/en/dashboard.json";
 import errors from "./locales/en/errors.json";
@@ -17,19 +16,9 @@ void i18next.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   defaultNS: "common",
-  ns: [
-    "common",
-    "auth",
-    "dashboard",
-    "errors",
-    "housing",
-    "legal",
-    "onboarding",
-    "places",
-    "tasks",
-  ],
+  ns: ["common", "dashboard", "errors", "housing", "legal", "onboarding", "places", "tasks"],
   resources: {
-    en: { common, auth, dashboard, errors, housing, legal, onboarding, places, settings, tasks },
+    en: { common, dashboard, errors, housing, legal, onboarding, places, settings, tasks },
   },
   interpolation: { escapeValue: false },
 });

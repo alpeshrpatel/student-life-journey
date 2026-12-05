@@ -5,6 +5,8 @@ export interface SessionUser {
   email: string;
   name: string | null;
   image: string | null;
+  /** A guest account made on first visit (no sign-in). */
+  isGuest?: boolean;
 }
 
 export interface ResolvedSession {

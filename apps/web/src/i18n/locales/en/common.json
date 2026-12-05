@@ -44,7 +44,9 @@
     "reload": "Reload"
   },
   "session": {
-    "loading": "Checking your session…"
+    "loading": "Checking your session…",
+    "unavailable": "We couldn't open Landed.",
+    "unavailableLead": "Check your connection and try again. Nothing you saved is lost."
   },
   "shell": {
     "skip": "Skip to content",

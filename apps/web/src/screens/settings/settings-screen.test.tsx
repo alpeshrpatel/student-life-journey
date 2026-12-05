@@ -97,6 +97,17 @@ describe("SettingsScreen (S-R1-081)", () => {
     signOut.mockResolvedValue(undefined);
   });
 
+  it("open access: a guest sees a guest note instead of an email, and no sign-out", async () => {
+    me.mockResolvedValue({
+      ...ME,
+      user: { ...user, email: "temp-x@guest.landed.invalid", name: null, isGuest: true },
+    });
+    await renderScreen();
+    expect(screen.getByText(/You're using Landed without an account/)).toBeInTheDocument();
+    expect(screen.queryByText("temp-x@guest.landed.invalid")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Sign out" })).not.toBeInTheDocument();
+  });
+
   it("AC3: a pristine form has Save changes disabled", async () => {
     await renderScreen();
     expect(save()).toBeDisabled();

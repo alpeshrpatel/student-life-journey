@@ -134,7 +134,7 @@ function SettingsBody({
         />
       ) : null}
       <fieldset disabled={!online || saving} className="flex flex-col gap-5">
-        <AccountSection form={form} email={me.user.email} />
+        <AccountSection form={form} email={me.user.email} isGuest={me.user.isGuest === true} />
         <RelocationForm form={form} />
         <PreferencesSection form={form} savedCurrency={baseline.currency} />
       </fieldset>
@@ -149,9 +149,12 @@ function SettingsBody({
         >
           {t("actions.save")}
         </Button>
-        <Button type="button" variant="secondary" onClick={() => void signOut()}>
-          {t("actions.signOut")}
-        </Button>
+        {/* A guest who signed out would lose their plan for good, so only real accounts get it. */}
+        {me.user.isGuest === true ? null : (
+          <Button type="button" variant="secondary" onClick={() => void signOut()}>
+            {t("actions.signOut")}
+          </Button>
+        )}
       </div>
       <footer className="flex flex-wrap items-center gap-x-4 text-meta text-ink-secondary">
         <Link
