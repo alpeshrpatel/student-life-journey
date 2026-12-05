@@ -41,3 +41,4 @@ export * from "./prompts/conversation-summary";
 export * from "./reply-templates";
 export * from "./agents/concierge-agent";
 export * from "./orchestrator";
+export * from "./memory/conversation-memory";

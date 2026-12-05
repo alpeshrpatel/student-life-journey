@@ -13,6 +13,7 @@ import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-reposit
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { DrizzleConversationRepository } from "../infra/db/repositories/conversation-repository.js";
 import { DrizzleAiCallRepository } from "../infra/db/repositories/ai-call-repository.js";
 import { DrizzleUsageRepository } from "../infra/db/repositories/usage-repository.js";
 import { DrizzleUserContextReader } from "../infra/db/repositories/user-context-reader.js";
@@ -28,6 +29,7 @@ import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { ProfileRepository, SessionResolver } from "../modules/identity/ports.js";
 import { ProfileService } from "../modules/identity/profile-service.js";
 import { D1BudgetService } from "../modules/usage/budget-service.js";
+import type { ConversationRepository } from "../modules/concierge/ports.js";
 import type { AiCallRepository } from "../modules/usage/ai-call-ports.js";
 import type { BudgetService, UsageRepository } from "../modules/usage/ports.js";
 import { HousingService } from "../modules/housing/housing-service.js";
@@ -68,6 +70,7 @@ export interface Container {
   housing: HousingService;
   usageRepo: UsageRepository;
   aiCallRepo: AiCallRepository;
+  conversations: ConversationRepository;
   /** Daily limits and the AI cost budget, counted in D1. */
   budget: BudgetService;
   /** Better Auth for this request; built on first access. */
@@ -160,6 +163,7 @@ export function buildContainer(
     dashboard: new DashboardService(userContext),
     usageRepo,
     aiCallRepo,
+    conversations: new DrizzleConversationRepository(db),
     budget: new D1BudgetService({
       repo: usageRepo,
       clock,
