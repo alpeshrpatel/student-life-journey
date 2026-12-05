@@ -14,7 +14,8 @@ import { IntentRouter, type RoutedBy } from "./router/intent-router";
 import { tagTopic, type Topic } from "./router/topic-tagger";
 import type { Intent } from "./schemas/intent";
 import type { ToolContext } from "./tools/tool";
-import { ToolRegistry } from "./tools/tool-registry";
+import { createCoreToolRegistry } from "./tools/core-tools";
+import type { ToolRegistry } from "./tools/tool-registry";
 
 export interface OrchestratorDeps {
   inputChain: GuardrailChain;
@@ -185,7 +186,7 @@ export function createOrchestrator(
     outputChain: createOutputChain(),
     router: new IntentRouter(),
     agents: createDefaultAgentRegistry(),
-    tools: new ToolRegistry(),
+    tools: createCoreToolRegistry(),
     prompts: createDefaultPromptRegistry(),
     contextBuilder: new ContextBuilder(),
     ...overrides,
