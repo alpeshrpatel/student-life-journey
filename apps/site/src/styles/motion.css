@@ -542,7 +542,7 @@
     .scene .journey .journey__phases::after {
       content: "";
       display: block;
-      height: 130vh;
+      height: 55vh;
     }
 
     .scene .journey .journey__pin {
@@ -569,7 +569,7 @@
       opacity: 0.6;
       animation: lag 1ms linear both;
       animation-timeline: --journey;
-      animation-range: cover calc(100vh - var(--pin-top)) cover calc(230vh - var(--pin-top));
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
     }
 
     /* Twice the stage wide, so a 50% move shows the last card exactly. */
@@ -581,7 +581,7 @@
       will-change: translate;
       animation: pan 1ms linear both;
       animation-timeline: --journey;
-      animation-range: cover calc(110vh - var(--pin-top)) cover calc(220vh - var(--pin-top));
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
     }
 
     .scene .journey .journey__row .journey__phase {
@@ -595,17 +595,17 @@
 
     .scene .journey .journey__row .journey__phase:nth-child(1) {
       animation-name: spot-out;
-      animation-range: cover calc(110vh - var(--pin-top)) cover calc(165vh - var(--pin-top));
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(128vh - var(--pin-top));
     }
 
     .scene .journey .journey__row .journey__phase:nth-child(2) {
       animation-name: spot-mid;
-      animation-range: cover calc(110vh - var(--pin-top)) cover calc(220vh - var(--pin-top));
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
     }
 
     .scene .journey .journey__row .journey__phase:nth-child(3) {
       animation-name: spot-in;
-      animation-range: cover calc(165vh - var(--pin-top)) cover calc(220vh - var(--pin-top));
+      animation-range: cover calc(128vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
     }
 
     .scene .journey .journey__row .journey__phase li,
@@ -630,7 +630,7 @@
       transform: scaleX(0);
       animation: fill-bar 1ms linear both;
       animation-timeline: --journey;
-      animation-range: cover calc(110vh - var(--pin-top)) cover calc(220vh - var(--pin-top));
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
     }
   }
 }
