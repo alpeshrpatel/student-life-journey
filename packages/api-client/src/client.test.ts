@@ -62,6 +62,7 @@ describe("createApiClient", () => {
         currency: "USD",
         units: "metric",
         analyticsConsent: "unset",
+        contactEmail: null,
       },
       legal: { ageConfirmed: false, needsAcceptance: true },
     };
@@ -84,6 +85,7 @@ describe("createApiClient", () => {
         currency: "EUR",
         units: "metric",
         analyticsConsent: "unset",
+        contactEmail: null,
       },
       legal: { ageConfirmed: false, needsAcceptance: true },
     };
@@ -155,6 +157,7 @@ describe("createApiClient", () => {
       housingBudgetMinor: 125000,
       transportPrefs: ["PUBLIC_TRANSIT"],
       homeLabel: null,
+      intake: null,
       currency: "USD",
       onboardingCompletedAt: "2026-11-30T19:00:00.000Z",
     };

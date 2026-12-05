@@ -1,29 +1,122 @@
 {
-  "title": "Set up your move",
-  "stepIndicator": "Step {{step}} of {{total}} · {{name}}",
-  "steps": {
+  "title": "Plan your move",
+  "stages": {
     "route": "Route",
-    "money": "Money and housing",
-    "transport": "Getting around"
+    "questions": "About you",
+    "you": "Your plan"
   },
+  "stageLabel": "Step {{n}} of 3",
   "route": {
-    "heading": "Where are you headed?",
-    "origin": "Coming from",
-    "originPlaceholder": "City you're leaving",
-    "destination": "Moving to",
-    "destinationPlaceholder": "City you're moving to",
-    "arrivalDate": "Arrival date",
-    "arrivalTime": "Arrival time (optional)",
-    "arrivalTimeHint": "Helps us plan a late arrival"
+    "heading": "Where's your next chapter?",
+    "subheading": "Pick where you're leaving and where you're landing. We'll build the plan around both.",
+    "endsLabel": "Ends of your move",
+    "from": "From",
+    "to": "To",
+    "choose": "Choose a country",
+    "chooseCountry": "Choose a country",
+    "search": "Search countries and cities",
+    "noMatch": "Not in our list yet. Type it under \"Somewhere else\" below.",
+    "badgeFrom": "From",
+    "badgeTo": "To",
+    "elsewhereFrom": "Leaving somewhere else?",
+    "elsewhereTo": "Moving somewhere else?",
+    "typeFrom": "The city or country you're leaving",
+    "typeTo": "The city or country you're moving to",
+    "typePlaceholder": "For example, Lagos, Nigeria",
+    "domesticTitle": "Moving within {{country}}.",
+    "domesticBody": "That works too: the plan skips anything about crossing a border.",
+    "cityHeading": "Which city in {{country}}?",
+    "cityHint": "You can change it any time in Settings.",
+    "undecided": "Not decided yet",
+    "next": "Next: a few quick questions"
   },
-  "money": {
-    "heading": "Budget and housing",
-    "monthlyBudget": "Total monthly budget",
-    "housing": "Housing",
-    "searching": "Still searching",
-    "secured": "Already secured",
-    "housingBudget": "Monthly housing budget",
-    "currency": "Currency"
+  "questions": {
+    "counter": "Question {{n}} of {{total}}",
+    "progress": "Question progress",
+    "purpose": {
+      "title": "What's driving your move?",
+      "hint": "This shapes which tasks come first.",
+      "options": {
+        "STUDY": "Education",
+        "WORK": "Work",
+        "FAMILY": "Family",
+        "BUSINESS": "Starting a business",
+        "FRESH_START": "A fresh start"
+      }
+    },
+    "work": {
+      "title": "What's your work situation?",
+      "hint": "We'll add the right paperwork and money steps.",
+      "options": {
+        "OFFER": "I have a job offer",
+        "JOB_HUNTING": "Looking for work",
+        "STARTING_BUSINESS": "Starting my own business",
+        "STUDENT": "Full-time student",
+        "NOT_WORKING": "Not working for now"
+      }
+    },
+    "companions": {
+      "title": "Who's on this journey with you?",
+      "hint": "Housing and settling-in tips change with who's coming.",
+      "options": {
+        "SOLO": "Solo mission",
+        "PARTNER": "With my partner",
+        "FAMILY": "With family or kids",
+        "FRIENDS": "With friends"
+      }
+    },
+    "takeoff": {
+      "title": "When do you take off?",
+      "hint": "A rough window is fine. You can set the exact date later.",
+      "dateLabel": "Arrival date in {{country}}",
+      "options": {
+        "UNDER_1_MONTH": "Within a month",
+        "1_3_MONTHS": "1 – 3 months",
+        "3_6_MONTHS": "3 – 6 months",
+        "6_PLUS_MONTHS": "6 months or more",
+        "KNOWN_DATE": "I know my date"
+      }
+    },
+    "fund": {
+      "title": "How much have you set aside for the move?",
+      "hint": "In US dollars, roughly. It stays private and only sizes the money tips.",
+      "options": {
+        "UNDER_5K": "Under $5,000",
+        "5K_15K": "$5,000 – $15,000",
+        "15K_50K": "$15,000 – $50,000",
+        "50K_PLUS": "Over $50,000",
+        "NOT_SURE": "Not sure yet"
+      }
+    }
+  },
+  "answers": {
+    "title": "Your answers",
+    "edit": "Edit",
+    "editLabel": "Edit: {{question}}"
+  },
+  "pass": {
+    "label": "Your move so far",
+    "title": "Your move",
+    "chooseFrom": "Leaving from",
+    "chooseTo": "Landing in",
+    "purpose": "Purpose",
+    "moving": "Moving",
+    "who": "Who"
+  },
+  "you": {
+    "heading": "Who's this plan for?",
+    "subheading": "No account, no password. Add a name to make it yours and an email if you'd like a copy later.",
+    "name": "Your first name (optional)",
+    "namePlaceholder": "Amira",
+    "email": "Email (optional)",
+    "emailPlaceholder": "you@example.com",
+    "emailHint": "We'll only use it for your plan. Never shared, never sold.",
+    "emailInvalid": "That email doesn't look right. Check it or leave it empty.",
+    "housing": "Have you found a place to live?",
+    "housingSearching": "Still looking",
+    "housingSecured": "Yes, it's sorted",
+    "submit": "Build my plan",
+    "building": "Building your plan"
   },
   "age": {
     "label": "I am 16 or older",
@@ -36,46 +129,34 @@
     "line": "By continuing you agree to the <terms>Terms</terms> and acknowledge the <privacy>Privacy Notice</privacy>."
   },
   "errors": {
-    "cities": "Tell us both cities so we can plan the journey.",
-    "arrivalDate": "When do you arrive?",
-    "monthlyBudget": "A monthly budget keeps every recommendation honest.",
-    "housingBudget": "A rough housing budget is fine.",
-    "arrivalTime": "Use a time like 15:40.",
-    "submit": "We couldn't save that. Your answers are still here — try again.",
+    "submit": "We couldn't save that. Your answers are still here, so try again.",
     "offline": "You're offline. Your answers stay on this screen until you reconnect.",
     "submitFields": "Some answers need another look."
   },
   "actions": {
     "continue": "Continue",
-    "back": "Back",
-    "submit": "Show my plan"
+    "back": "Back"
   },
   "submitting": "Building your plan for {{destination}}…",
-  "progress": "Onboarding progress",
   "cityField": {
     "suggestions": "City suggestions",
     "none": "No matches — keep typing or use what you wrote"
   },
-  "transport": {
-    "heading": "How will you get around?",
-    "label": "Transport preferences",
-    "options": {
-      "PUBLIC_TRANSIT": "Public transit",
-      "WALKING": "Walking",
-      "BIKE": "Bike",
-      "CAR": "Car",
-      "RIDESHARE": "Rideshare"
-    }
-  },
-  "summary": {
-    "heading": "Your answers",
-    "route": "Route",
-    "routeValue": "{{origin}} to {{destination}}, arriving {{date}}",
-    "money": "Money and housing",
-    "moneyValue": "{{monthly}} a month · {{housing}}",
-    "housingSearching": "still searching, up to {{budget}}",
-    "housingSecured": "housing secured",
-    "edit": "Edit",
-    "editLabel": "Edit {{group}}"
+  "ready": {
+    "greeting": "{{name}}, your plan is ready",
+    "greetingNoName": "Your plan is ready",
+    "route": "{{origin}} to {{destination}}",
+    "daysLabel": "Days until you land",
+    "daysEstimated": "Estimated from your answer. Set the exact date in Settings.",
+    "daysExact": "Arriving {{date}}",
+    "landed": "You've landed",
+    "tasksLabel": "Tasks in your plan",
+    "tasksNote": "Ranked so the urgent ones come first",
+    "firstLabel": "Start with",
+    "firstNone": "Nothing urgent. Explore your city.",
+    "answersLabel": "What we planned around",
+    "open": "Open my dashboard",
+    "emailSaved": "We saved {{email}} to your plan. Sending a copy by email is coming soon.",
+    "loading": "Getting your plan ready"
   }
 }

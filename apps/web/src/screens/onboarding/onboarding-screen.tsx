@@ -1,36 +1,48 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { MeResponse } from "@slj/contracts";
-import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
-import { type JSX, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { type FieldPath, useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
+import { Plane } from "lucide-react";
 import {
-  serverIssueFields,
+  type FormEvent,
+  type JSX,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+import { cn } from "../../lib/cn.js";
+import {
+  serverIssueStage,
   useCompleteOnboarding,
 } from "../../lib/mutations/use-complete-onboarding.js";
 import { useConfig } from "../../lib/queries/use-config.js";
-import { queryKeys } from "../../lib/query-keys.js";
+import { useMe } from "../../lib/queries/use-me.js";
+import { formatDate } from "../../lib/format.js";
 import { Button } from "../../ui/button.js";
-import { MoneyStep } from "./money-step.js";
+import { AnswersPanel } from "./answers-panel.js";
+import { MovePass, type PassFact } from "./move-pass.js";
 import {
   clearDraft,
-  DEFAULT_VALUES,
-  linkPrefill,
+  currencyFor,
+  destination,
+  destinationText,
+  emailIssue,
   loadDraft,
-  type OnboardingForm,
-  OnboardingFormSchema,
+  QUESTIONS,
+  type QuestionKey,
+  questionsComplete,
+  routeComplete,
   saveDraft,
-  STEP_FIELDS,
-  stepOf,
+  type Stage,
+  type StartState,
+  stateFromLink,
   toRequest,
 } from "./onboarding-form.js";
+import { QuestionStep } from "./question-step.js";
 import { RouteStep } from "./route-step.js";
-import { TransportStep } from "./transport-step.js";
+import { YouStep } from "./you-step.js";
 
-type Step = 0 | 1 | 2;
-const STEP_KEYS = ["steps.route", "steps.money", "steps.transport"] as const;
-const FIRST_FIELD: FieldPath<OnboardingForm>[] = ["origin", "currency", "transportPrefs"];
+const STAGES: readonly Stage[] = ["route", "questions", "you"];
 
 const subscribeOnline = (cb: () => void) => {
   window.addEventListener("online", cb);
@@ -41,174 +53,277 @@ const subscribeOnline = (cb: () => void) => {
   };
 };
 
-const stepFromHash = (): Step | null => {
-  const match = /^#step-([123])$/.exec(window.location.hash);
-  return match === null ? null : ((Number(match[1]) - 1) as Step);
-};
+/** `#route`, `#q-1`…`#q-5` or `#you`, so the browser's back button walks the flow. */
+const hashFor = (stage: Stage, question: number) =>
+  stage === "questions" ? `#q-${String(question + 1)}` : `#${stage}`;
 
+function fromHash(hash: string): { stage: Stage; question: number } | null {
+  if (hash === "#route") return { stage: "route", question: 0 };
+  if (hash === "#you") return { stage: "you", question: 0 };
+  const match = /^#q-([1-5])$/.exec(hash);
+  return match === null ? null : { stage: "questions", question: Number(match[1]) - 1 };
+}
+
+/** Today's calendar date where the person is, as YYYY-MM-DD. */
+const localToday = () => new Date().toLocaleDateString("en-CA");
+
+/**
+ * The start flow: route (flags and photos), five quick questions, then an optional name and
+ * email. A boarding pass on the side fills in as the person goes. No account is needed.
+ */
 export function OnboardingScreen(): JSX.Element {
-  const { t } = useTranslation("onboarding");
-  const queryClient = useQueryClient();
-  const draft = useRef(loadDraft());
-  const [step, setStepState] = useState<Step>(draft.current?.step ?? 0);
+  const { t, i18n } = useTranslation("onboarding");
+  const { search } = useLocation();
+  const [state, setState] = useState<StartState>(() => loadDraft() ?? stateFromLink(search));
+  const [showErrors, setShowErrors] = useState(false);
   const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
   const complete = useCompleteOnboarding();
   const { legal } = useConfig();
-  const profileCurrency =
-    queryClient.getQueryData<MeResponse>(queryKeys.me)?.profile.currency ?? "USD";
-  const form = useForm<OnboardingForm>({
-    resolver: zodResolver(OnboardingFormSchema),
-    defaultValues: draft.current?.values ?? {
-      ...DEFAULT_VALUES,
-      currency: profileCurrency,
-      ...linkPrefill(window.location.search),
-    },
-  });
-  const { setFocus, setValue, clearErrors, watch, setError } = form;
-  const housingStatus = watch("housingStatus");
-  const stepRef = useRef(step);
-  stepRef.current = step;
+  const me = useMe().data;
+  const askAge = me?.legal.ageConfirmed !== true;
+  const content = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
 
-  const goTo = useCallback((next: Step) => {
-    window.history.pushState(window.history.state, "", `#step-${String(next + 1)}`);
-    setStepState(next);
+  const update = useCallback((patch: Partial<StartState>) => {
+    setState((current) => ({ ...current, ...patch }));
   }, []);
 
-  // The hash is `#step-n`; the browser's back and forward buttons walk the steps.
+  const go = useCallback((stage: Stage, question = 0) => {
+    window.history.pushState(window.history.state, "", hashFor(stage, question));
+    setState((current) => ({ ...current, stage, question }));
+  }, []);
+
+  // Start at the saved stage; back and forward follow the hash.
   useEffect(() => {
-    window.history.replaceState(window.history.state, "", `#step-${String(stepRef.current + 1)}`);
-    const onPop = () => setStepState(stepFromHash() ?? 0);
+    window.history.replaceState(window.history.state, "", hashFor(state.stage, state.question));
+    const onPop = () => {
+      const next = fromHash(window.location.hash);
+      if (next !== null) setState((current) => ({ ...current, ...next }));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
+    // Only on mount: later changes push their own hash.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Keep the answers for a visit to the Terms or Privacy page.
+  // Keep the answers for a visit to the Terms or Privacy page (this tab only).
   useEffect(() => {
-    const sub = watch((values) => {
-      saveDraft({
-        step: stepRef.current,
-        values: { ...DEFAULT_VALUES, ...values },
-      });
-    });
-    return () => sub.unsubscribe();
-  }, [watch]);
-  useEffect(() => {
-    saveDraft({ step, values: { ...DEFAULT_VALUES, ...form.getValues() } });
-  }, [step, form]);
+    saveDraft(state);
+  }, [state]);
 
+  // Move focus to the new stage's heading so screen readers hear where they are.
   useEffect(() => {
-    const field = FIRST_FIELD[step];
-    if (field !== undefined) setFocus(field);
-  }, [step, setFocus]);
-  useEffect(() => {
-    if (housingStatus === "SECURED") {
-      setValue("housingBudget", "");
-      clearErrors("housingBudget");
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
     }
-  }, [housingStatus, setValue, clearErrors]);
+    if (state.stage === "questions") return; // QuestionStep focuses its own heading.
+    const heading = content.current?.querySelector("h1");
+    if (heading instanceof HTMLElement) {
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+    window.scrollTo({ top: 0 });
+  }, [state.stage]);
+
+  const answer = (key: QuestionKey, value: string) => {
+    const next: StartState = { ...state, answers: { ...state.answers, [key]: value } };
+    setState(next);
+    if (value === "KNOWN_DATE") return; // Ask for the date first.
+    advanceFrom(state.question, next);
+  };
+
+  function advanceFrom(index: number, next: StartState) {
+    const following = QUESTIONS[index + 1];
+    if (following !== undefined && next.answers[following] === undefined) {
+      go("questions", index + 1);
+    } else if (questionsComplete(next)) {
+      go("you");
+    } else {
+      const open = QUESTIONS.findIndex((key) => next.answers[key] === undefined);
+      go("questions", Math.max(open, 0));
+    }
+  }
+
+  const backFromQuestion = () => {
+    if (state.question === 0) go("route");
+    else go("questions", state.question - 1);
+  };
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (state.stage !== "you") return;
+    if (emailIssue(state.email) !== null || (askAge && !state.ageConfirmed)) {
+      setShowErrors(true);
+      return;
+    }
+    complete.mutate(
+      {
+        body: toRequest(
+          { ...state, ageConfirmed: state.ageConfirmed || !askAge },
+          legal,
+          localToday(),
+        ),
+        currency: currencyFor(state, me?.profile.currency ?? "USD"),
+        name: state.name,
+        email: state.email,
+      },
+      {
+        onSuccess: clearDraft,
+        onError: (error) => {
+          const stage = serverIssueStage(error);
+          if (stage !== null && stage !== "you") go(stage);
+        },
+      },
+    );
+  };
 
   if (complete.isPending) {
     return (
       <main
-        className="flex min-h-screen items-center justify-center bg-ground p-6 text-ink"
+        className="flex min-h-screen flex-col items-center justify-center gap-6 bg-ground p-6 text-center text-ink"
         aria-busy="true"
       >
+        <span className="flex size-16 items-center justify-center rounded-full bg-selected text-accent">
+          <Plane size={30} aria-hidden="true" className="pass-dot" />
+        </span>
         <p role="status" className="text-title font-extrabold">
-          {t("submitting", { destination: form.getValues("destination").trim() })}
+          {t("submitting", { destination: destinationText(state) })}
         </p>
       </main>
     );
   }
 
-  const next = async () => {
-    if (step < 2 && (await form.trigger([...STEP_FIELDS[step]]))) goTo((step + 1) as Step);
-  };
-  const submit = form.handleSubmit(
-    (values) =>
-      complete.mutate(
-        { body: toRequest(values, legal), currency: values.currency },
-        {
-          onSuccess: clearDraft,
-          onError: (error) => {
-            const fields = serverIssueFields(error);
-            const first = fields[0];
-            if (first === undefined) return;
-            for (const field of fields) setError(field, { message: "errors.submitFields" });
-            setStepState(stepOf(first));
-          },
-        },
-      ),
-    (errors) => {
-      const first = Object.keys(errors)[0];
-      if (first !== undefined && stepOf(first) !== step) goTo(stepOf(first));
+  const stageIndex = STAGES.indexOf(state.stage);
+  const takeoff = state.answers.takeoff;
+  const facts: PassFact[] = [
+    {
+      label: t("pass.purpose"),
+      value:
+        state.answers.purpose === undefined
+          ? null
+          : t(`questions.purpose.options.${state.answers.purpose}`),
     },
-  );
-  const stepName = t(STEP_KEYS[step]);
-  const percent = Math.round(((step + 1) / 3) * 100);
-  const serverRejected = complete.isError && serverIssueFields(complete.error).length > 0;
+    {
+      label: t("pass.moving"),
+      value:
+        takeoff === undefined
+          ? null
+          : takeoff === "KNOWN_DATE" && state.arrivalDate !== ""
+            ? formatDate(state.arrivalDate, i18n.language)
+            : t(`questions.takeoff.options.${takeoff}`),
+    },
+    {
+      label: t("pass.who"),
+      value:
+        state.answers.companions === undefined
+          ? null
+          : t(`questions.companions.options.${state.answers.companions}`),
+    },
+  ];
+  const stepLabel = t("stageLabel", { n: stageIndex + 1 });
+  const countryName = destination(state)?.name ?? destinationText(state);
+  const serverRejected = complete.isError && serverIssueStage(complete.error) !== null;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-6 bg-ground p-6 text-ink">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-screen font-extrabold">{t("title")}</h1>
-        <p className="text-meta text-ink-secondary">
-          {t("stepIndicator", { step: step + 1, total: 3, name: stepName })}
-        </p>
-        <div
-          role="progressbar"
-          aria-label={t("progress")}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={percent}
-          className="h-[3px] bg-track"
-        >
-          <div
-            className="h-[3px] bg-accent transition-[width] duration-300 motion-reduce:transition-none"
-            style={{ width: `${String(percent)}%` }}
-          />
+    <div className="min-h-screen bg-surface text-ink">
+      <header className="border-b border-rule bg-ground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <p className="flex items-center gap-2 text-body font-extrabold tracking-tight">
+            <span className="flex size-8 items-center justify-center rounded-md bg-accent text-on-accent">
+              <Plane size={16} aria-hidden="true" className="rotate-45" />
+            </span>
+            {t("title")}
+          </p>
+          <ol
+            className="flex items-center gap-1.5"
+            aria-label={t("stageLabel", { n: stageIndex + 1 })}
+          >
+            {STAGES.map((stage, index) => (
+              <li key={stage} className="flex items-center gap-1.5">
+                <span
+                  aria-current={index === stageIndex ? "step" : undefined}
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-meta font-semibold transition-colors duration-(--duration-base)",
+                    index === stageIndex
+                      ? "bg-accent text-on-accent"
+                      : index < stageIndex
+                        ? "bg-selected text-on-selected"
+                        : "text-ink-secondary",
+                    index !== stageIndex && "hidden sm:inline",
+                  )}
+                >
+                  {t(`stages.${stage}`)}
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
       </header>
-      {!online && (
-        <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
-          {t("errors.offline")}
-        </p>
-      )}
-      {complete.isError && (
-        <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
-          {serverRejected ? t("errors.submitFields") : t("errors.submit")}
-        </p>
-      )}
-      <form
-        noValidate
-        className="flex flex-1 flex-col gap-6"
-        onSubmit={(event) => {
-          if (step < 2) {
-            event.preventDefault();
-            void next();
-          } else {
-            void submit(event);
-          }
-        }}
-      >
-        {step === 0 && <RouteStep form={form} />}
-        {step === 1 && <MoneyStep form={form} profileCurrency={profileCurrency} />}
-        {step === 2 && <TransportStep form={form} onEdit={goTo} />}
-        <div className="mt-auto flex items-center gap-3">
-          {step > 0 && (
-            <Button
-              type="button"
-              variant="icon"
-              aria-label={t("actions.back")}
-              onClick={() => goTo((step - 1) as Step)}
-            >
-              <ArrowLeft size={18} aria-hidden="true" />
-            </Button>
+      <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10">
+        <form noValidate onSubmit={submit} className="flex min-w-0 flex-col gap-6">
+          {!online && (
+            <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
+              {t("errors.offline")}
+            </p>
           )}
-          <Button type="submit" size="lg" className="flex-1" disabled={step === 2 && !online}>
-            {t(step < 2 ? "actions.continue" : "actions.submit")}
-          </Button>
+          {complete.isError && (
+            <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
+              {serverRejected ? t("errors.submitFields") : t("errors.submit")}
+            </p>
+          )}
+          <div ref={content} key={state.stage} className="page-in flex flex-col gap-6">
+            {state.stage === "route" && (
+              <>
+                <RouteStep state={state} update={update} />
+                <div className="sticky bottom-0 -mx-4 border-t border-rule bg-surface/95 px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
+                  <Button
+                    size="lg"
+                    className="w-full"
+                    disabled={!routeComplete(state)}
+                    onClick={() => go("questions", 0)}
+                  >
+                    {t("route.next")}
+                  </Button>
+                </div>
+              </>
+            )}
+            {state.stage === "questions" && (
+              <QuestionStep
+                state={state}
+                index={state.question}
+                countryName={countryName}
+                onAnswer={answer}
+                onDate={(date) => update({ arrivalDate: date })}
+                onNext={() => advanceFrom(state.question, state)}
+                onBack={backFromQuestion}
+              />
+            )}
+            {state.stage === "you" && (
+              <YouStep
+                state={state}
+                update={update}
+                askAge={askAge}
+                showErrors={showErrors}
+                submitting={complete.isPending}
+                online={online}
+                onBack={() => go("questions", QUESTIONS.length - 1)}
+              />
+            )}
+          </div>
+        </form>
+        <div
+          className={cn(
+            "flex flex-col gap-4 lg:sticky lg:top-6 lg:self-start",
+            state.stage === "route" ? "order-first lg:order-none" : "",
+          )}
+        >
+          <MovePass state={state} stepLabel={stepLabel} facts={facts} />
+          {state.stage === "route" ? null : (
+            <AnswersPanel state={state} onEdit={(index) => go("questions", index)} />
+          )}
         </div>
-      </form>
-    </main>
+      </main>
+    </div>
   );
 }

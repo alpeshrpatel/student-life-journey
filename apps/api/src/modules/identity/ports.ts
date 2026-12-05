@@ -23,6 +23,7 @@ export interface SessionResolver {
 /** Per-user settings (06 §2 `profile`). */
 export interface Profile {
   displayName: string | null;
+  contactEmail: string | null;
   locale: "en" | "es" | "zh-Hans";
   currency: string;
   units: "metric" | "imperial";
@@ -34,6 +35,7 @@ export interface Profile {
 
 export const DEFAULT_PROFILE: Profile = {
   displayName: null,
+  contactEmail: null,
   locale: "en",
   currency: "USD",
   units: "metric",

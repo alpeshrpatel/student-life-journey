@@ -68,6 +68,7 @@ export function aRelocationProfile(
     housingStatus: "SEARCHING",
     housingBudgetMinor: 120_000,
     transportPrefs: ["PUBLIC_TRANSIT"],
+    intake: null,
     homeLabel: null,
     homeLat: null,
     homeLng: null,

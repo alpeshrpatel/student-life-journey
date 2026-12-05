@@ -50,6 +50,7 @@ const RELOCATION: RelocationResponse = {
   housingBudgetMinor: 125000,
   transportPrefs: ["PUBLIC_TRANSIT"],
   homeLabel: null,
+  intake: null,
   currency: "USD",
   onboardingCompletedAt: "2026-11-01T10:00:00.000Z",
 };
@@ -155,7 +156,7 @@ describe("SettingsScreen (S-R1-081)", () => {
     expect(updateMe).toHaveBeenCalledWith({ displayName: "Alex", analyticsConsent: "granted" });
   });
 
-  it("AC4: switching to Still searching with an empty housing budget shows the error and sends nothing", async () => {
+  it("switching to Still searching may leave the housing budget empty (the Housing screen asks)", async () => {
     const u = userEvent.setup();
     getRelocation.mockResolvedValue({
       ...RELOCATION,
@@ -166,9 +167,12 @@ describe("SettingsScreen (S-R1-081)", () => {
     expect(screen.queryByLabelText("Monthly housing budget", { exact: false })).toBeNull();
     await u.click(screen.getByRole("radio", { name: "Still searching" }));
     await u.click(save());
-    expect(await screen.findByText("A rough housing budget is fine.")).toBeInTheDocument();
-    expect(updateRelocation).not.toHaveBeenCalled();
-    expect(updateMe).not.toHaveBeenCalled();
+    await vi.waitFor(() =>
+      expect(updateRelocation).toHaveBeenCalledWith(
+        expect.objectContaining({ housingStatus: "SEARCHING", housingBudgetMinor: null }),
+      ),
+    );
+    expect(screen.queryByText("A rough housing budget is fine.")).toBeNull();
   });
 
   it("Already secured clears the housing budget and sends status and null together", async () => {

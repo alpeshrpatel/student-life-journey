@@ -32,7 +32,7 @@ export class DashboardService {
     const top = snapshot.ranked.slice(0, TOP_PRIORITIES).map(({ task }) => task);
     const next = top[0];
     return {
-      greetingName: firstWord(user.name),
+      greetingName: firstWord(snapshot.displayName ?? user.name),
       origin: profile.origin,
       destination: profile.destination,
       arrivalDate: profile.arrivalDate,

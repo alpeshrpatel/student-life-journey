@@ -25,6 +25,7 @@ export function toRelocationProfile(row: Row): RelocationProfile {
     housingStatus: row.housingStatus,
     housingBudgetMinor: row.housingBudgetMinor,
     transportPrefs: row.transportPrefs,
+    intake: row.intake ?? null,
     homeLabel: row.homeLabel,
     homeLat: row.homeLat,
     homeLng: row.homeLng,

@@ -6,8 +6,7 @@ import { Checkbox } from "../../ui/checkbox.js";
 import { Field, fieldDescribedBy } from "../../ui/field.js";
 import { Input } from "../../ui/input.js";
 import { SegmentedControl } from "../../ui/segmented-control.js";
-import { CURRENCIES } from "../onboarding/onboarding-form.js";
-import type { SettingsValues } from "./settings-form.js";
+import { CURRENCIES, type SettingsValues } from "./settings-form.js";
 
 const SELECT =
   "min-h-11 w-full rounded-md border border-control bg-surface px-2.5 text-body text-ink focus:border-accent";

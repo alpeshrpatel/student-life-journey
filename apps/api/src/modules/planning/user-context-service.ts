@@ -33,6 +33,8 @@ export interface UserContextReader {
 export interface UserSnapshot {
   user: SessionUser;
   relocation: RelocationProfile;
+  /** The name typed in the start flow or Settings, which wins over the sign-in name. */
+  displayName: string | null;
   locale: string;
   currency: string;
   today: IsoDate;
@@ -64,6 +66,7 @@ export class UserContextService {
     return {
       user,
       relocation: profile,
+      displayName: preferences.displayName,
       locale: preferences.locale,
       currency: preferences.currency,
       today,

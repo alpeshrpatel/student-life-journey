@@ -1,56 +1,51 @@
 import { ApiClientError } from "@slj/api-client";
-import type { MeResponse, OnboardingRequestInput } from "@slj/contracts";
+import type { MeResponse, OnboardingRequestInput, UpdateMeRequest } from "@slj/contracts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import type { FieldPath } from "react-hook-form";
-import type { OnboardingForm } from "../../screens/onboarding/onboarding-form.js";
 import { api } from "../api.js";
 import { invalidate, queryKeys } from "../query-keys.js";
 
 export interface CompleteOnboardingInput {
   body: OnboardingRequestInput;
-  /** The currency the amounts were typed in; saved to the profile when it differs. */
+  /** The destination's currency; saved to the profile when it differs. */
   currency: string;
+  /** Optional name and email from the last step (no account is made). */
+  name: string;
+  email: string;
 }
 
-/** Saves the onboarding answers (and the currency), refreshes the app and opens the dashboard. */
+/** Saves the answers and the name/email, refreshes the app and opens the plan-ready screen. */
 export function useCompleteOnboarding() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   return useMutation({
-    mutationFn: async ({ body, currency }: CompleteOnboardingInput) => {
+    mutationFn: async ({ body, currency, name, email }: CompleteOnboardingInput) => {
       const relocation = await api.completeOnboarding(body);
-      const current = queryClient.getQueryData<MeResponse>(queryKeys.me)?.profile.currency;
-      if (current !== undefined && current !== currency) await api.updateMe({ currency });
+      const profile = queryClient.getQueryData<MeResponse>(queryKeys.me)?.profile;
+      const patch: UpdateMeRequest = {};
+      if (profile?.currency !== currency) patch.currency = currency;
+      if (name.trim() !== "") patch.displayName = name.trim();
+      if (email.trim() !== "") patch.contactEmail = email.trim();
+      if (Object.keys(patch).length > 0) await api.updateMe(patch);
       return relocation;
     },
     onSuccess: async () => {
       await invalidate(queryClient, "relocationChanged");
-      await navigate("/dashboard", { replace: true, state: { justOnboarded: true } });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.me });
+      await navigate("/welcome", { replace: true });
     },
   });
 }
 
-/** Issue paths in a 422 body, mapped from the API's field names to the form's. */
-const SERVER_FIELD: Record<string, FieldPath<OnboardingForm>> = {
-  origin: "origin",
-  destination: "destination",
-  arrivalDate: "arrivalDate",
-  arrivalTime: "arrivalTime",
-  monthlyBudgetMinor: "monthlyBudget",
-  housingBudgetMinor: "housingBudget",
-  housingStatus: "housingStatus",
-  transportPrefs: "transportPrefs",
-};
-
-export function serverIssueFields(error: unknown): FieldPath<OnboardingForm>[] {
-  if (!(error instanceof ApiClientError) || error.status !== 422) return [];
+/** Which part of the start flow owns a field the server rejected (422), or null. */
+export function serverIssueStage(error: unknown): "route" | "questions" | "you" | null {
+  if (!(error instanceof ApiClientError) || error.status !== 422) return null;
   const issues = (error.details as { issues?: { path?: unknown }[] } | undefined)?.issues ?? [];
-  const fields: FieldPath<OnboardingForm>[] = [];
   for (const issue of issues) {
     const head = Array.isArray(issue.path) ? String(issue.path[0] ?? "") : "";
-    const field = SERVER_FIELD[head];
-    if (field !== undefined) fields.push(field);
+    if (head === "origin" || head === "destination") return "route";
+    if (head === "arrivalDate" || head === "intake") return "questions";
+    if (head !== "") return "you";
   }
-  return fields;
+  return null;
 }

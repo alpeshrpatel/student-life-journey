@@ -39,8 +39,19 @@ describe("profile preferences (S-R1-022)", () => {
       currency: "USD",
       units: "metric",
       analyticsConsent: "unset",
+      contactEmail: null,
     });
     expect(await profileRows(userId)).toHaveLength(0);
+  });
+
+  it("saves a contact email for the plan and rejects one that is not an email", async () => {
+    const { cookie } = await signInAs("profile-email@example.com");
+    const bad = await patchMe(cookie, { contactEmail: "not-an-email" });
+    expect(bad.status).toBe(422);
+    const ok = await patchMe(cookie, { displayName: "Amar", contactEmail: "amar@example.com" });
+    expect(ok.status).toBe(200);
+    const me = await getMe(cookie);
+    expect(me.profile).toMatchObject({ displayName: "Amar", contactEmail: "amar@example.com" });
   });
 
   it("AC2: a PATCH changes GET /me, /relocation and /dashboard to the new currency", async () => {

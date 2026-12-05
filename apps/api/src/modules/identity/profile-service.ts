@@ -25,6 +25,7 @@ export class ProfileService {
     const next: Profile = {
       ...current,
       ...(patch.displayName !== undefined ? { displayName: patch.displayName } : {}),
+      ...(patch.contactEmail !== undefined ? { contactEmail: patch.contactEmail } : {}),
       ...(patch.locale !== undefined ? { locale: patch.locale } : {}),
       ...(patch.currency !== undefined ? { currency: patch.currency } : {}),
       ...(patch.units !== undefined ? { units: patch.units } : {}),

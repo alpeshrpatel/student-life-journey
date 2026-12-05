@@ -182,18 +182,17 @@ describe("PATCH /api/v1/relocation", () => {
     expect(await (await past(b.cookie)).json()).toEqual({ plans: [] });
   });
 
-  it("switching to SEARCHING without a budget answers 422 naming housingBudgetMinor", async () => {
+  it("switching to SEARCHING without a budget is allowed (the Housing screen asks for it)", async () => {
     const { cookie, userId } = await signInAs("reloc-422@example.com");
     await onboard(cookie);
     await patch(cookie, { housingStatus: "SECURED" });
     const res = await patch(cookie, { housingStatus: "SEARCHING" });
-    expect(res.status).toBe(422);
-    expect(JSON.stringify(await res.json())).toContain("housingBudgetMinor");
-    const rows = await all<{ housing_status: string }>(
-      "SELECT housing_status FROM relocation_profile WHERE user_id = ?",
+    expect(res.status).toBe(200);
+    const rows = await all<{ housing_status: string; housing_budget_minor: number | null }>(
+      "SELECT housing_status, housing_budget_minor FROM relocation_profile WHERE user_id = ?",
       userId,
     );
-    expect(rows[0]?.housing_status).toBe("SECURED");
+    expect(rows[0]).toEqual({ housing_status: "SEARCHING", housing_budget_minor: null });
   });
 
   it("an empty patch is rejected, a user who never onboarded gets 409", async () => {
