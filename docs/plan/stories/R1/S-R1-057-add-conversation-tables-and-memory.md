@@ -1,6 +1,6 @@
 # S-R1-057 — Add conversation tables and memory
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `7a80a641b8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -89,3 +89,56 @@ pnpm typecheck && pnpm lint                            # expected: exit 0
 
 ## 11. Out of scope
 The endpoint (`S-R1-058`); 90-day message purge (`S-R2-021`); multiple conversations per user (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `7a80a641b8` — `feat(repo): add conversation tables and memory (S-R1-057)` · PR pending
+
+### What changed
+- Tables `conversation` (one per user, unique `user_id`) and `message` with the 06 §2 columns and the `(conversation_id, created_at)` index: migration 0009.
+- `DrizzleConversationRepository`: `load` (conversation row, message count and last 12 messages in one batch), `stageTurn` (creates the conversation if needed, inserts both messages, optional summary update, all in the caller's unit of work), `history` (max 50, newest last) and `clear` (messages cascade).
+- `buildMemoryView` in `@slj/ai`: last six turns for the model, `needsSummary` once 12 turns are unsummarised, and the messages that fell out of the window and still need summarising.
+- The repository is on the container as `conversations`.
+
+### Where to look
+- `apps/api/src/infra/db/schema/concierge.ts`, `apps/api/migrations/0009_conversation.sql`
+- `apps/api/src/infra/db/repositories/conversation-repository.ts`, `apps/api/src/modules/concierge/ports.ts`
+- `packages/ai/src/memory/conversation-memory.ts` (+ tests)
+- `apps/api/test/conversation-repository.test.ts`
+
+### Decisions and why
+- The assistant message is stored at least 1 ms after the user message so ordering is stable inside one turn.
+- Message text is cut to 2,000 characters in the repository, so no caller can store more.
+- `toSummarise` counts what an earlier summary already covers, so the same turns are not summarised twice.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/api test` | pass (248) |
+| `pnpm --filter @slj/ai test` | pass |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+Migration 0009 is applied automatically by the deploy on merge. Messages hold redacted text only; the 90-day purge is S-R2-021.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 7a80a641b8` (tables stay).
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 7a80a641b8)

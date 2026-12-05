@@ -700,7 +700,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-054 | Implement listing extraction | 3 | M | S-R1-043, S-R1-044, S-R1-048 | DONE | d9e6ae6065 | — |
 | S-R1-055 | Implement concierge agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | DONE | 2b71f4b26d | — |
 | S-R1-056 | Implement orchestrator | 3 | M | S-R1-050, S-R1-052, S-R1-053, S-R1-055 | DONE | f7e34367cf | — |
-| S-R1-057 | Add conversation tables and memory | 2 | M | S-R1-013, S-R1-033, S-R1-055 | TODO | — | — |
+| S-R1-057 | Add conversation tables and memory | 2 | M | S-R1-013, S-R1-033, S-R1-055 | DONE | 7a80a641b8 | — |
 | S-R1-058 | Add concierge streaming endpoint | 3 | M | S-R1-023, S-R1-047, S-R1-056, S-R1-057, S-R0-043 | TODO | — | — |
 | S-R1-059 | Wire plan enhancement handler | 2 | M | S-R1-015, S-R1-017, S-R1-052, S-R1-058 | TODO | — | — |
 | S-R1-060 | Wire housing explanation and extraction | 2 | S | S-R1-025, S-R1-053, S-R1-054, S-R1-058 | TODO | — | — |
