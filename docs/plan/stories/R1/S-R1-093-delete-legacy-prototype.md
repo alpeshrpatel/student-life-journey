@@ -1,6 +1,6 @@
 # S-R1-093 — Delete legacy prototype
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** BLOCKED · blocked   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -72,3 +72,43 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm e2e   # expected:
 
 ## 11. Out of scope
 Rewriting git history to purge the prototype (forbidden); deleting the two specification documents (they stay, with banners).
+
+## 12. Execution record
+
+<!-- Written by the executor, kept current by it and by tools/tracker.py. Come back here to see what was built and why.
+     Replace every _pending_. Never edit sections 1 to 11. -->
+
+- **Result:** BLOCKED by the story's own stop condition (section 9). Three porting stories from the section 3 list are not DONE: S-R1-058 (concierge streaming endpoint, waits on the Worker CPU trial S-R0-043), S-R1-074 (plan screen, waits on S-R1-059) and S-R1-080 (concierge screen, waits on S-R1-058). `legacy/` stays until they are done. Checked 2026-12-05; every other story in the list is DONE.
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · no code change
+
+### What changed
+Nothing in the code. The precondition check (section 3) found three porting stories not yet DONE, so the deletion did not start.
+
+### Where to look
+Section 3 of this story lists the porting stories; their own files carry their status.
+
+### Decisions and why
+Stopped as section 9 says. Deleting `legacy/` early would remove the only reference for the concierge endpoint, the plan screen and the concierge screen.
+
+### Verification
+| Command | Result |
+|---|---|
+| precondition check of the section 3 list | 3 stories not DONE (S-R1-058, S-R1-074, S-R1-080) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 to AC5 | NOT RUN | stopped by section 9 before the deletion |
+
+### Deviations from the story
+None: the story was stopped, not changed.
+
+### Follow-ups for the founder
+Finish S-R0-043 (Worker CPU trial), which unlocks S-R1-058, S-R1-059, S-R1-074 and S-R1-080. Then run this story.
+
+### Re-check and rollback
+Re-run the precondition check: every story in the section 3 list must be DONE. Nothing to undo.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> BLOCKED
