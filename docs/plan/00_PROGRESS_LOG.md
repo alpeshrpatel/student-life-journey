@@ -690,7 +690,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-044 | Define AI task schemas | 2 | S | S-R1-004, S-R1-005, S-R1-033 | DONE | 3f94daae12 | — |
 | S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | DONE | 81af2e710b | — |
 | S-R1-046 | Implement tool registry | 2 | S | S-R1-033, S-R1-045 | DONE | 26b1683375 | — |
-| S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | TODO | — | — |
+| S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | DONE | 0a716ae861 | — |
 | S-R1-048 | Implement input guardrails | 2 | M | S-R1-033, S-R1-044, S-R1-045 | DONE | 5c897af597 | — |
 | S-R1-049 | Implement output guardrails | 3 | M | S-R1-044, S-R1-048 | DONE | e31323114c | — |
 | S-R1-050 | Implement intent router chain | 2 | M | S-R1-042, S-R1-043, S-R1-044 | DONE | 2f03c096fa | — |
