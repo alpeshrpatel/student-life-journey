@@ -13,7 +13,7 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 | Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
 | Pricing | `/pricing` | Free while we build; ready vs coming features; FAQ | Built (this change) |
-| My plan | app `/signin` | Opens the app; guests go straight to onboarding (ADR-0033) | Button in the header |
+| My plan | app `/signin` | Opens the app; guests go straight to onboarding (ADR-0033). City links use `/onboarding?to=<place>` | Button in the header |
 | Resources | `/resources` | Every useful site, city hubs, shortlist | Unchanged; linked from the footer and each city guide |
 
 Phones and tablets (below 1024 px) get the same links in a **Menu** disclosure next to **My plan**. No script.
@@ -59,7 +59,7 @@ Each row is sized for one thread and one PR. Order is a recommendation.
 | # | Work | Depends on | Notes |
 |---|---|---|---|
 | 1 | **This change:** navigation, Home, How it works move, Destinations, City guides layout, Pricing, docs | — | Ready-for-review PR |
-| 2 | City tiles and guides deep-link into onboarding (`/onboarding?to=<city>`) | PR 40 merged | Change `appLink("/signin")` on Destinations and city guides to the deep link; add "Plan a move here" to cities without a guide |
+| 2 | ~~City tiles and guides deep-link into onboarding~~ | PR 40 (merged) | Done in this change: `planFor()` in `src/lib/links.ts`. Cities without a guide link to `/onboarding?to=<City>, <Country>`; each guide's "Plan my move here" sends its `place` ("Phoenix, AZ"). When the app's new start flow lands, keep the `to` parameter or update `planFor()` |
 | 3 | City guide: **What it costs** for the 8 US cities | Source and date for each number | Needs a "last checked" date per figure (spec D2); no invented prices |
 | 4 | City guide: **Neighbourhoods** | Research per city | Plain facts, links go on Resources |
 | 5 | City guide: **Your first week here** | Plan screen | Reuse the app's task ordering |

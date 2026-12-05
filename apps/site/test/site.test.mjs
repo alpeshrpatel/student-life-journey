@@ -126,10 +126,16 @@ test("the Destinations page lists each continent once, with a switch and a pin f
     assert.ok(html.includes(`data-place="${place.id}"`), `pin for ${place.id}`);
     assert.ok(html.includes(`data-city="${place.id}"`), `list entry for ${place.id}`);
   }
-  // Cities without a guide lead nowhere.
-  const links = linksOf(html).map((link) => link.href);
-  for (const place of allPlaces.filter((p) => !p.guide)) {
-    assert.ok(!links.some((href) => href.includes(place.id)), place.id);
+  // A city with a guide opens it; one without opens onboarding with the city filled in.
+  for (const place of allPlaces) {
+    const entry = html.match(new RegExp(`<li[^>]*data-city="${place.id}"[\\s\\S]*?</li>`))[0];
+    const href = (entry.match(/href="([^"]*)"/)?.[1] ?? "").replace(/&amp;/g, "&");
+    if (place.guide) {
+      assert.equal(href, `/city-guides/${place.guide}`, place.id);
+    } else {
+      assert.match(href, /^https?:\/\/[^/]+\/onboarding\?to=/, place.id);
+      assert.equal(new URL(href).searchParams.get("to"), `${place.name}, ${place.country}`);
+    }
   }
 });
 
@@ -139,6 +145,9 @@ test("each city guide names its transit and links to its city on the Resources p
     const text = textOf(html);
     assert.ok(text.includes(city.transit.name), city.id);
     assert.ok(html.includes(`href="/resources?city=${city.id}#cities-title"`), city.id);
+    const plan = linksOf(html).find((link) => link.label === "Plan my move here");
+    const to = new URL(plan.href.replace(/&amp;/g, "&")).searchParams.get("to");
+    assert.equal(to, city.place, city.id);
     assert.equal(text.split("Coming soon").length - 1, 3, `${city.id}: three reserved sections`);
   }
 });

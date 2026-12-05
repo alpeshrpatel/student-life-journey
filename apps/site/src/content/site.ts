@@ -65,6 +65,7 @@ export const destinationsPage = {
   world: "Whole world",
   guide: "Read the guide",
   noGuide: "Guide coming soon",
+  planHere: "Plan a move here",
   cities: (count: number) => (count === 1 ? "1 city" : `${count} cities`),
   mapLabel: "World map with a pin on every city listed below",
   plan: "Start my plan — free",

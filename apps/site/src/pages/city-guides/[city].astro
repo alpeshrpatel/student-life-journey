@@ -8,7 +8,7 @@ import { type City, cities } from "../../content/cities.js";
 import credits from "../../content/photo-credits.json";
 import { guidesPage } from "../../content/site.js";
 import Base from "../../layouts/base.astro";
-import { appLink } from "../../lib/links.js";
+import { planFor } from "../../lib/links.js";
 
 export function getStaticPaths() {
   return cities.map((city) => ({ params: { city: city.id }, props: { city } }));
@@ -99,7 +99,7 @@ const others = cities.filter((other) => other.id !== city.id);
   <section class="next" aria-labelledby="next-title">
     <div class="wrap next__inner">
       <h2 id="next-title">{page.movingTo(city.name)}</h2>
-      <a class="button" href={appLink("/signin")}>
+      <a class="button" href={planFor(city.place)}>
         {page.plan}
       </a>
       <ul class="next__others">

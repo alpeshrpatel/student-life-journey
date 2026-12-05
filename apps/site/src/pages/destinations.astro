@@ -8,7 +8,7 @@ import WorldMap from "../components/world-map.astro";
 import { allPlaces, continents } from "../content/destinations.js";
 import { destinationsPage as page } from "../content/site.js";
 import Base from "../layouts/base.astro";
-import { appLink } from "../lib/links.js";
+import { appLink, planFor } from "../lib/links.js";
 import { frame, toGrid } from "../lib/map.js";
 
 const zoomRules = continents
@@ -115,11 +115,12 @@ const cityCount = (continent: (typeof continents)[number]) =>
                           <span class="city__more">{page.guide}</span>
                         </a>
                       ) : (
-                        <div class="city__plain">
+                        <a class="city__plain" href={planFor(`${city.name}, ${country.name}`)}>
                           <span class="city__pin" aria-hidden="true" />
                           <span class="city__name">{city.name}</span>
                           <span class="city__more muted">{page.noGuide}</span>
-                        </div>
+                          <span class="city__plan">{page.planHere}</span>
+                        </a>
                       )}
                     </li>
                   ))}
@@ -346,6 +347,21 @@ const cityCount = (continent: (typeof continents)[number]) =>
   .city__more {
     font-size: var(--text-small);
     font-weight: 600;
+  }
+
+  .city__plan {
+    margin-top: 6px;
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: 800;
+  }
+
+  @media (hover: hover) {
+    .city__plain:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      color: var(--color-ink);
+    }
   }
 
   .city__pin {

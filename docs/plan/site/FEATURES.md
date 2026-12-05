@@ -32,8 +32,9 @@ One section per feature the website shows. The `id` matches `apps/site/src/conte
 - Shows: dotted world map, pins (amber = guide, teal ring = guide coming), continent chips that zoom the map and filter the list, country groups, city cards (photo cards for guides).
 - Data: `content/destinations.ts` (31 cities in 6 continents), `content/world-dots.ts`.
 - Motion: pins land one by one, pulse three times; zoom eases over 700 ms; city cards rise on scroll; pointing at a city lifts its pin and shows its name.
-- Open questions: which cities next; search box (would need a script); arrival-city deep links after PR 40.
-- Next step: deep links into onboarding (plan row 2).
+- Links: a guide city opens its guide; any other city opens onboarding with the city filled in (`/onboarding?to=London, United Kingdom`).
+- Open questions: which cities next; search box (would need a script); flags per country once the app's picker settles on a set.
+- Next step: hand off into the app's new start flow (country flags and city picker) when it ships, keeping `?to=`.
 
 ### city-guides — City guides
 - Status: **live** for 8 US cities (Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas, Seattle). Where: `/city-guides`, `/city-guides/<city>`.
