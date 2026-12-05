@@ -75,9 +75,6 @@ Rewriting git history to purge the prototype (forbidden); deleting the two speci
 
 ## 12. Execution record
 
-<!-- Written by the executor, kept current by it and by tools/tracker.py. Come back here to see what was built and why.
-     Replace every _pending_. Never edit sections 1 to 11. -->
-
 - **Result:** BLOCKED by the story's own stop condition (section 9). Three porting stories from the section 3 list are not DONE: S-R1-058 (concierge streaming endpoint, waits on the Worker CPU trial S-R0-043), S-R1-074 (plan screen, waits on S-R1-059) and S-R1-080 (concierge screen, waits on S-R1-058). `legacy/` stays until they are done. Checked 2026-12-05; every other story in the list is DONE.
 - **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · no code change
 
