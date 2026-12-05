@@ -722,7 +722,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
 | S-R1-078 | Build housing compare view | 2 | S | S-R1-024, S-R1-076 | DONE | 19be57b304 | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | TODO | — | — |
+| S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | DONE | 7cde98b584 | — |
 | S-R1-080 | Build concierge screen | 3 | M | S-R1-058, S-R1-065, S-R1-068, S-R1-069 | TODO | — | — |
 | S-R1-081 | Build settings screen | 2 | M | S-R1-021, S-R1-022, S-R1-065, S-R1-066, S-R1-068, S-R1-071 | TODO | — | — |
 | S-R1-082 | Add legal pages and links | 2 | S | S-R0-023 | DONE | e6b705da6c | https://github.com/alpeshrpatel/student-life-journey/pull/33 |

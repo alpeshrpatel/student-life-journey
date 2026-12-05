@@ -1,6 +1,6 @@
 # S-R1-079 — Build places screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `7cde98b584`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,3 +79,62 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Map view (`S-R3-038`); ratings, opening hours, photos (parked); extra categories (PL-24).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `7cde98b584` — `feat(web): build places screen (S-R1-079)` · PR #34
+
+### What changed
+- `/places` is now a real screen: five category chips (Grocery, Pharmacy, Healthcare, Transit, Laundry) plus Saved, with the choice kept in the URL as `?category=`.
+- Each place shows its name, address, a distance like "~450 m" (miles for imperial profiles), a Save toggle and an Open in Maps link that names the place.
+- Saving is optimistic and toasts "Saved for offline" or "Removed"; the 50-place limit has its own toast.
+- Honest states: demo banner, no location with an Update destination link, busy search falling back to saved places, empty category, load error with Try again.
+- The source line shows where the data came from and when; the live source also carries the Geoapify and OpenStreetMap credit with links.
+
+### Where to look
+- `apps/web/src/screens/places/places-screen.tsx`, `place-row.tsx`
+- `apps/web/src/lib/queries/use-essential-places.ts`, `use-saved-places.ts`, `use-me.ts`
+- `apps/web/src/lib/mutations/use-save-place.ts`, `lib/maps-link.ts`
+- `apps/web/src/i18n/locales/en/places.json`, `app/router.tsx`
+- `places-screen.test.tsx` (15 tests)
+- `lib/mutations/use-complete-onboarding.ts` — also holds `serverIssueFields`, moved out of the onboarding screen
+
+### Decisions and why
+- The previous onboarding commit imported the API client's error class straight into a screen, which the dependency rules forbid (screens use hooks). It is fixed here by moving the 422 mapping into the mutation hook file; behaviour is unchanged and its tests pass.
+- `useMe` shares the cached `/me` query so units come from the profile with no extra request.
+- The Saved view only lists; saved places in the busy fallback are filtered by the chosen category.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/web test` | pass (331) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: three rows in the given order…` |
+| AC2 | PASS | test `AC2: choosing Pharmacy…` |
+| AC3 | PASS | test `AC3: Save sends a POST…` (then DELETE) |
+| AC4 | PASS | test `AC4: demo mode shows the demo banner…` |
+| AC5 | PASS | test `AC5: no_location shows Update destination…` |
+| AC6 | PASS | test `AC6: the live source carries the Geoapify and OpenStreetMap credit…` |
+| AC7 | PASS | test `AC7: imperial units show miles` |
+| AC8 | PASS | test `AC8: the populated screen has no axe violations` |
+
+### Deviations from the story
+Live results and the credit line need the Geoapify key (S-R1-026); until then the screen shows Demo data with the demo banner. The Update destination link points to /settings, which is still a placeholder until S-R1-081.
+
+### Follow-ups for the founder
+S-R1-081 builds Settings; S-R3-038 adds the map view.
+
+### Re-check and rollback
+`git revert 7cde98b584` restores the placeholder.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 7cde98b584)
