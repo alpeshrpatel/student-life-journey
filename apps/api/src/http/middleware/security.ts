@@ -1,5 +1,6 @@
 import type { MiddlewareHandler } from "hono";
 import type { AppEnv } from "../../config/env.js";
+import { isAllowedOrigin } from "../../config/origins.js";
 import { ForbiddenError } from "../../shared/errors.js";
 import type { AppBindings } from "../bindings.js";
 
@@ -33,11 +34,10 @@ export function securityHeaders(env: AppEnv): MiddlewareHandler<AppBindings> {
 }
 
 /**
- * CSRF guard for cookie-authenticated writes on `/api/v1/*`: the `Origin` must be `APP_BASE_URL`.
+ * CSRF guard for cookie-authenticated writes on `/api/v1/*`: the `Origin` must be `APP_BASE_URL` or one of its pull request previews.
  * Requests without a cookie, or with an `Authorization` header, pass. `/api/auth/*` is Better Auth's.
  */
 export function originCheck(env: AppEnv): MiddlewareHandler<AppBindings> {
-  const allowed = new URL(env.APP_BASE_URL).origin;
   return async (c, next) => {
     const req = c.req;
     if (
@@ -45,7 +45,7 @@ export function originCheck(env: AppEnv): MiddlewareHandler<AppBindings> {
       req.path.startsWith("/api/v1/") &&
       req.header("cookie") !== undefined &&
       req.header("authorization") === undefined &&
-      req.header("origin") !== allowed
+      !isAllowedOrigin(req.header("origin"), env.APP_BASE_URL)
     ) {
       throw new ForbiddenError("Cross-site request blocked");
     }
