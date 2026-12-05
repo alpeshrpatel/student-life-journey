@@ -37,5 +37,6 @@
   "source": "Source: {{source}} · checked {{date}}",
   "credit": "Powered by <geoapify>Geoapify</geoapify> · © <osm>OpenStreetMap</osm> contributors",
   "savedHeading": "Saved places",
-  "list": "{{category}} places"
+  "list": "{{category}} places",
+  "more": "Show more places"
 }

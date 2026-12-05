@@ -6,7 +6,7 @@ import {
   type SavePlaceRequest,
 } from "@slj/contracts";
 import { Bookmark } from "lucide-react";
-import type { JSX } from "react";
+import { type JSX, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { formatDate } from "../../lib/format.js";
@@ -16,6 +16,7 @@ import { useMe } from "../../lib/queries/use-me.js";
 import { useSavedPlaces } from "../../lib/queries/use-saved-places.js";
 import { Banner } from "../../ui/banner.js";
 import { Chip, ChipGroup } from "../../ui/chip.js";
+import { LoadMore } from "../../ui/load-more.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { StateBlock } from "../../ui/state-block.js";
@@ -23,6 +24,8 @@ import { useToast } from "../../ui/toast.js";
 import { CATEGORY_ICONS, PlaceRow } from "./place-row.js";
 
 const CATEGORIES = PlaceCategorySchema.options;
+/** How many places show at first; more arrive as the end of the list scrolls into view. */
+const PAGE = 6;
 type View = PlaceCategoryDto | "SAVED";
 
 const toRequest = (p: SavePlaceRequest): SavePlaceRequest => ({
@@ -51,6 +54,34 @@ function ExternalLink({
     >
       {children}
     </a>
+  );
+}
+
+/** Infinite scroll over the places already fetched: six at a time, the next six on reaching the end. */
+function PagedPlaces({
+  total,
+  label,
+  more,
+  render,
+}: {
+  total: number;
+  label: string;
+  more: string;
+  render: (count: number) => JSX.Element[];
+}): JSX.Element {
+  const [count, setCount] = useState(PAGE);
+  return (
+    <>
+      <ul aria-label={label}>{render(count)}</ul>
+      {count < total ? (
+        <LoadMore
+          label={more}
+          onMore={() => {
+            setCount((n) => Math.min(total, n + PAGE));
+          }}
+        />
+      ) : null}
+    </>
   );
 }
 
@@ -141,9 +172,13 @@ export function PlacesScreen(): JSX.Element {
       );
     }
     return (
-      <ul aria-label={t("list", { category: t(`categories.${data.category}`) })}>
-        {data.places.map((p) => row(p, p.distanceMeters))}
-      </ul>
+      <PagedPlaces
+        key={data.category}
+        total={data.places.length}
+        label={t("list", { category: t(`categories.${data.category}`) })}
+        more={t("more")}
+        render={(count) => data.places.slice(0, count).map((p) => row(p, p.distanceMeters))}
+      />
     );
   };
 

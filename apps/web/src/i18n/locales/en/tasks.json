@@ -57,5 +57,8 @@
     "limit": "You've added a lot of tasks today. Try again tomorrow.",
     "tooShort": "Use at least 3 characters.",
     "tooLong": "Keep it under 80 characters."
+  },
+  "jump": {
+    "label": "Jump to a phase"
   }
 }

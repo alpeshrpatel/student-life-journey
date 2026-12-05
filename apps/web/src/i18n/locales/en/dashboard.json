@@ -37,5 +37,8 @@
       "places": "Open Places",
       "tasks": "Open Tasks"
     }
+  },
+  "scrub": {
+    "alt": "Your move from {{origin}} to {{destination}}, drawn as you scroll."
   }
 }
