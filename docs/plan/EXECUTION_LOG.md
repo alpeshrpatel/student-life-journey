@@ -187,6 +187,7 @@
 | S-R1-027 | [Add geocoding provider with cache](stories/R1/S-R1-027-add-geocoding-provider-with-cache.md) | pr pending | `c5402d3d92` | — | 2026-12-05 |
 | S-R1-028 | [Add places provider with cache](stories/R1/S-R1-028-add-places-provider-with-cache.md) | pr pending | `adb7b15625` | — | 2026-12-05 |
 | S-R1-029 | [Add essential places endpoint](stories/R1/S-R1-029-add-essential-places-endpoint.md) | pr pending | `c1a2d6e6b9` | — | 2026-12-05 |
+| S-R1-030 | [Add saved places API](stories/R1/S-R1-030-add-saved-places-api.md) | pr pending | `b2d9979eb0` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 
