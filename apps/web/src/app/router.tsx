@@ -3,7 +3,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import { RouteError } from "./app-error.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
-import { RedirectIfSignedIn, RequireAuth, RequireOnboarded, RootRedirect } from "./route-guards.js";
+import { RequireOnboarded, RequireSession, RootRedirect } from "./route-guards.js";
 
 /** Route-level code splitting: each screen is its own chunk, fetched on first visit. */
 function lazyScreen<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
@@ -24,17 +24,10 @@ export const routes: RouteObject[] = [
         path: "/legal/terms",
         lazy: lazyScreen(() => import("../screens/legal/terms-screen.js"), "TermsScreen"),
       },
+      // Open access: the site's "Open the app" links still point here, so keep the path.
+      { path: "/signin", element: <RootRedirect /> },
       {
-        element: <RedirectIfSignedIn />,
-        children: [
-          {
-            path: "/signin",
-            lazy: lazyScreen(() => import("../screens/signin/signin-screen.js"), "SignInScreen"),
-          },
-        ],
-      },
-      {
-        element: <RequireAuth />,
+        element: <RequireSession />,
         children: [
           {
             path: "/onboarding",

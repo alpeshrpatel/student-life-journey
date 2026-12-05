@@ -11,7 +11,8 @@
     "name": "Name",
     "email": "Email",
     "signIn": "Sign-in method",
-    "google": "Google"
+    "google": "Google",
+    "guest": "You're using Landed without an account. Your plan is saved for this browser, so clearing its cookies or site data removes it."
   },
   "relocation": {
     "origin": "Coming from",

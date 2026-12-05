@@ -12,7 +12,10 @@ import { aLegal, aProfile } from "../test/profile.js";
 const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
 vi.mock("../lib/api.js", () => ({ api: { me } }));
 vi.mock("../lib/auth-client.js", () => ({
-  authClient: { signOut: vi.fn(() => Promise.resolve()) },
+  authClient: {
+    signOut: vi.fn(() => Promise.resolve()),
+    signIn: { anonymous: vi.fn(() => Promise.resolve({ error: null })) },
+  },
 }));
 const { goToLandingPage } = vi.hoisted(() => ({ goToLandingPage: vi.fn() }));
 vi.mock("../lib/site-url.js", () => ({ goToLandingPage }));

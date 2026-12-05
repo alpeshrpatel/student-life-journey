@@ -1,7 +1,7 @@
 import { ApiClientError } from "@slj/api-client";
 import type { MeResponse } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -38,9 +38,16 @@ vi.mock("../lib/api.js", () => ({
     dashboard: () => Promise.resolve(DASHBOARD),
   },
 }));
-vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
+const { anonymous } = vi.hoisted(() => ({
+  anonymous: vi.fn<() => Promise<{ error: unknown }>>(),
+}));
+vi.mock("../lib/auth-client.js", () => ({
+  authClient: { signOut: vi.fn(), signIn: { anonymous } },
+}));
 const { goToLandingPage } = vi.hoisted(() => ({ goToLandingPage: vi.fn() }));
 vi.mock("../lib/site-url.js", () => ({ goToLandingPage }));
+
+const UNAUTHENTICATED = new ApiClientError(401, "UNAUTHENTICATED", "Sign in required");
 
 const user = { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null };
 
@@ -64,21 +71,46 @@ const heading = (name: string) => screen.findByRole("heading", { name });
 describe("route guards", () => {
   beforeEach(() => {
     me.mockReset();
+    anonymous.mockReset();
+    anonymous.mockResolvedValue({ error: null });
     goToLandingPage.mockReset();
   });
 
-  it("AC1: signed out, /dashboard shows /signin", async () => {
-    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
+  it("open access: no session starts a guest one and continues to onboarding", async () => {
+    me.mockRejectedValueOnce(UNAUTHENTICATED).mockResolvedValue({
+      user: { ...user, name: null, isGuest: true },
+      onboarded: false,
+      profile: aProfile,
+      legal: aLegal,
+    });
     const router = renderAt("/dashboard");
-    expect(await heading("Know what to do next.")).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/signin");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(anonymous).toHaveBeenCalledTimes(1);
+    expect(router.state.location.pathname).toBe("/onboarding");
+    expect(goToLandingPage).not.toHaveBeenCalled();
   });
 
-  it("a non-auth failure of /me also lands on /signin", async () => {
+  it("if the guest session cannot start, shows a retry and never loops", async () => {
+    me.mockRejectedValue(UNAUTHENTICATED);
+    anonymous.mockResolvedValue({ error: { status: 429 } });
+    renderAt("/dashboard");
+    expect(await heading("We couldn't open Landed.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+    expect(anonymous).toHaveBeenCalledTimes(1);
+  });
+
+  it("if /me still says 401 after a guest session starts, stops after one try", async () => {
+    me.mockRejectedValue(UNAUTHENTICATED);
+    renderAt("/tasks");
+    expect(await heading("We couldn't open Landed.")).toBeInTheDocument();
+    expect(anonymous).toHaveBeenCalledTimes(1);
+  });
+
+  it("a network failure of /me shows the retry, not a guest start", async () => {
     me.mockRejectedValue(new ApiClientError(0, "NETWORK", "offline"));
-    const router = renderAt("/plan");
-    expect(await heading("Know what to do next.")).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/signin");
+    renderAt("/plan");
+    expect(await heading("We couldn't open Landed.")).toBeInTheDocument();
+    expect(anonymous).not.toHaveBeenCalled();
   });
 
   it("AC2: signed in but not onboarded, /dashboard shows /onboarding", async () => {
@@ -102,18 +134,16 @@ describe("route guards", () => {
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
-  it("signed out, / goes to the landing page and never loops through /signin", async () => {
-    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
+  it("open access: / with no session never leaves for the landing page", async () => {
+    me.mockRejectedValueOnce(UNAUTHENTICATED).mockResolvedValue({
+      user: { ...user, isGuest: true },
+      onboarded: false,
+      profile: aProfile,
+      legal: aLegal,
+    });
     const router = renderAt("/");
-    await waitFor(() => expect(goToLandingPage).toHaveBeenCalledTimes(1));
-    expect(router.state.location.pathname).toBe("/");
-  });
-
-  it("signed out, /signin stays the sign-in page and does not leave the app", async () => {
-    me.mockRejectedValue(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required"));
-    const router = renderAt("/signin");
-    expect(await heading("Know what to do next.")).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe("/signin");
+    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/onboarding");
     expect(goToLandingPage).not.toHaveBeenCalled();
   });
 

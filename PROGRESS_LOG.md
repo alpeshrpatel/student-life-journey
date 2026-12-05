@@ -134,6 +134,11 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Onboarding is now three steps with city suggestions, a summary and a saved draft (S-R1-071); Places (S-R1-079) and Settings (S-R1-081) are real screens. Click through each on a phone-sized window and tell me what feels clumsy
 - [ ] The AI eval harness runs in CI (`pnpm evals`, 70 golden cases: 45 safety, 25 quality) and fails the build on any regression (S-R1-062 to S-R1-064)
 
+- [ ] Open access (ADR-0033): merging applies migration 0013 automatically. Then open the live app in a private window and check you land on onboarding with no sign-in
+- [ ] Open access: watch new-user counts and AI spend for a week; if bots appear, add a Cloudflare rate-limiting rule on `/api/auth/sign-in/anonymous`
+- [ ] Open access: the privacy notice (`/legal/privacy`) still says people sign in with Google; add a guest-session line (S-R2-024)
+- [ ] Open access: guests lose their plan if they clear cookies or switch device; "save your plan" (link to Google or email) is the next story to write
+
 ### Landing page
 - [ ] Opening animation: see Decisions needed
 - [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
@@ -171,7 +176,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal (32 of 40 stories written) |
 | R4+ | Deferred agents (connectivity, transport, food, safety, health…). Parked; 9 stories not yet written |
 
-Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (ADR-0000 to ADR-0030).
+Counts per release are in section 1. 236 of 253 stories are on disk; 34 ADRs (ADR-0000 to ADR-0033).
 
 ### Resolved decisions
 | Decision | Outcome |
@@ -183,7 +188,9 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 | Where status lives | Here (this file), generated from the tracker; `docs/BOARD.md` merged into it (2026-12-02) |
 | Housing tasks after arrival vs pre-arrival tasks while housing is SEARCHING | Phase-aware: before arrival the +25 housing blocker goes to pre-arrival housing tasks, on and after arrival day to post-arrival ones (founder, 2026-12-03; built, PR pending) |
 | Where Housing lives in the mobile bottom tabs | A sixth tab (Home, Plan, Tasks, Housing, Places, Chat); fits at 320 px, so Places stays (founder, 2026-12-03; built, PR pending) |
-| Signed-out visitors on the app's `/` | Go to the landing page; sign-out ends there too; `/signin` unchanged (founder, 2026-12-03; built, PR pending) |
+| Signed-out visitors on the app's `/` | ~~Go to the landing page~~ Superseded 2026-12-05 by open access below |
+| Sign-in | **Open access**: nobody signs in; every visitor gets a guest session and goes straight to onboarding. Google stays configured with no screen (founder, 2026-12-05; ADR-0033) |
+| ReLoc feature decisions (D1 to D25) | Adopt, adapt or reject per `docs/research/reloc-to-landed-feature-spec.md`; D1 done as open access, the rest wait for stories (2026-12-05) |
 
 ### Repo snapshot (verified 2026-12-01)
 | Area | State |
@@ -197,6 +204,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-05 — **Open access** (ADR-0033, no-story): the sign-in screen is gone; every visitor gets a guest session (Better Auth anonymous plugin, migration 0013 adds `user.is_anonymous`) and lands on onboarding. Settings shows guests a note instead of an email and no Sign out. ReLoc feature spec added (`docs/research/reloc-to-landed-feature-spec.md`); affected R2 stories listed in `PLAN_ISSUES.md`
 - 2026-12-05 — Journey scroll story shortened (no story, PR #36): the pinned stretch was about 1.3 screens of scrolling, which read as a long dead pause before the next section. It is now about half a screen. If it still feels like a delay, the next step is to drop the pin and keep the plain fan-in
 - 2026-12-05 — Second pass on Amar's landing bugs (no story, PR #36): the hero replays on hover only once it has finished (moving over it while it plays does nothing; covered by a new e2e test); the journey scroll story was rebuilt so the title and cards pin together with no empty gap, and the pan now moves by a plain percentage so it can run on the compositor (the old `calc()` and container-unit pan likely forced the main thread, which is what lags under a mouse wheel). I could not reproduce the lag in a headless browser (frames were steady), so please re-check it on your computer
 - 2026-12-05 — Phone and desktop fixes from Amar (no story, PR pending): Resources link is back in the phone header (the brand name wraps to two lines); the landing journey pan no longer lags on a mouse wheel (scroll snapping removed); the hero animation plays once instead of looping and replays when the pointer enters it (Replay and Pause buttons stay for touch and WCAG). The landing page now ships one small script for the hover replay, so `index.html` was added to `apps/site/test/script-pages.json` (ADR-0031 allows listed pages only; say if you want it gone)
