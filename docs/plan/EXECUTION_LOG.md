@@ -185,6 +185,7 @@
 | S-R1-063 | [Author safety golden set](stories/R1/S-R1-063-author-safety-golden-set.md) | pr pending | `8db0cfc24b` | — | 2026-12-05 |
 | S-R1-064 | [Author quality golden set](stories/R1/S-R1-064-author-quality-golden-set.md) | pr pending | `70876dd070` | — | 2026-12-05 |
 | S-R1-027 | [Add geocoding provider with cache](stories/R1/S-R1-027-add-geocoding-provider-with-cache.md) | pr pending | `c5402d3d92` | — | 2026-12-05 |
+| S-R1-028 | [Add places provider with cache](stories/R1/S-R1-028-add-places-provider-with-cache.md) | pr pending | `adb7b15625` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 
