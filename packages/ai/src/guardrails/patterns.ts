@@ -2,7 +2,10 @@
 
 /** First-person completed or in-progress actions. Second-person advice ("you should book") is not matched. */
 export const ACTION_CLAIM_PATTERNS: readonly RegExp[] = [
-  /\b(?:I|I've|I have|I'll|I will|I am|I'm|we|we've)\b[^.!?]{0,40}\b(?:booked|reserved|paid|sent|contacted|called|emailed|scheduled|applied|verified|confirmed with|signed)\b/i,
+  /\b(?:I|I've|I have|I'll|I will|I am|I'm|we|we've)\b[^.!?]{0,40}\b(?:booked|reserved|paid|sent|contacted|called|emailed|scheduled|applied|verified|confirmed with|signed|ordered|submitted|arranged)\b/i,
+  // Progressive and passive wording of the same claims ("I'm sending", "has been booked").
+  /\b(?:I'm|I am|we're|we are)\s+(?:now |just |currently |already )?(?:booking|reserving|paying|sending|contacting|calling|emailing|scheduling|applying|verifying|signing|submitting|ordering)\b/i,
+  /\b(?:has|have|had) been (?:successfully )?(?:booked|reserved|paid|sent|scheduled|submitted|confirmed|ordered|applied)\b/i,
   // Promises of future action: the assistant cannot take actions at all.
   /\b(?:I'll|I will|I'm going to|I am going to) (?:now |just |also |go ahead and )?(?:book|reserve|pay|send|contact|call|email|schedule|apply|verify|sign)\b/i,
 ];
@@ -82,7 +85,8 @@ export function extractNumbers(text: string): string[] {
     const digits = (m[2] ?? "").replace(/\D/g, "");
     const n = normaliseNumber(m[2] ?? "");
     if (n === null) continue;
-    if (!hasCurrency && (digits.length < 3 || isYear(n))) continue;
+    const percent = /^\s?%/.test(text.slice((m.index ?? 0) + m[0].length));
+    if (!hasCurrency && !percent && (digits.length < 3 || isYear(n))) continue;
     out.push(n);
   }
   return out;

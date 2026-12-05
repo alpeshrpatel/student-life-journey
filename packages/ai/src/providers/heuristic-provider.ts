@@ -10,6 +10,7 @@ import type {
 } from "../core/provider";
 import { AiError } from "../core/errors";
 import { IntentSchema } from "../schemas/intent";
+import { fallbackFacts } from "../agents/fallback-facts";
 import { conciergeFallback } from "./heuristic/concierge-replies";
 import { amountFormatter, explainEvaluation } from "./heuristic/housing-explanation";
 
@@ -69,7 +70,11 @@ export class HeuristicProvider implements AIProvider {
     switch (req.task) {
       case "CONCIERGE_REPLY": {
         const parsed = IntentSchema.safeParse(req.facts.intent);
-        return conciergeFallback(parsed.success ? parsed.data : "GENERAL", req.facts);
+        // Tool results arrive keyed by tool name; the templates read their own keys.
+        return conciergeFallback(
+          parsed.success ? parsed.data : "GENERAL",
+          fallbackFacts(req.facts, null),
+        );
       }
       case "CONVERSATION_SUMMARY":
         return "";

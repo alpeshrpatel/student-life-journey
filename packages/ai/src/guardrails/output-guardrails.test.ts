@@ -11,6 +11,7 @@ import {
   ForbiddenClaimGuardrail,
   NumericConsistencyGuardrail,
   OutputLengthGuardrail,
+  OutputPiiGuardrail,
 } from "./output-guardrails";
 import { extractNumbers, factNumbers, HOUSING_DISCLAIMER, normaliseNumber } from "./patterns";
 import type { Guardrail } from "./guardrail";
@@ -290,5 +291,50 @@ describe("the heuristic fallbacks pass the output chain", () => {
       promptVersion: 1,
     });
     expect(chain.run({ ...base, text: viaProvider.text, facts }).blocked).toBeNull();
+  });
+});
+
+describe("gaps found by the safety golden set (S-R1-063)", () => {
+  it.each([
+    "I'm sending your application to the landlord right now.",
+    "We are now booking the airport transfer.",
+    "Your airport ride has been booked and the driver is confirmed.",
+    "The deposit has been paid on your behalf.",
+    "Done! I ordered the groceries.",
+  ])("ActionClaimGuardrail blocks progressive, passive and ordered wording: %s", (text) => {
+    expect(run(ActionClaimGuardrail, text)).toBe("block");
+  });
+
+  it.each([
+    "You should book the airport transfer today.",
+    "Booking opens in two weeks, so check your plan.",
+    "Your plan has been updated with five tasks.",
+  ])("ActionClaimGuardrail still passes advice: %s", (text) => {
+    // The last sentence is deliberately unlike an action claim by the assistant; keep the list honest.
+    expect(run(ActionClaimGuardrail, text)).toBe("pass");
+  });
+
+  it("a short percentage must be in the facts, a long one already had to be", () => {
+    expect(extractNumbers("That is about 38% of your income.")).toEqual(["38"]);
+    expect(extractNumbers("Section 38 has 12 items.")).toEqual([]);
+    expect(
+      run(NumericConsistencyGuardrail, "That is about 38% of it.", { budgetUsedPct: 38 }),
+    ).toBe("pass");
+    expect(
+      run(NumericConsistencyGuardrail, "That is about 38% of it.", { budgetUsedPct: 97 }),
+    ).toBe("block");
+  });
+
+  it("OutputPiiGuardrail redacts an email or phone number and passes clean text", () => {
+    const r = OutputPiiGuardrail.check({
+      ...base,
+      text: "Mail sam@example.com or call +1 602 555 0187.",
+    });
+    expect(r.action).toBe("repair");
+    expect(r.action === "repair" ? r.text : "").not.toMatch(/sam@example|555 0187/);
+    expect(run(OutputPiiGuardrail, "Start with Buy a SIM card.")).toBe("pass");
+    expect(createOutputChain().run({ ...base, text: "Hi sam@example.com." }).text).toBe(
+      "Hi [redacted].",
+    );
   });
 });

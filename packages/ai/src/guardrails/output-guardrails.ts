@@ -1,3 +1,4 @@
+import { redactPii } from "../context/redact";
 import {
   ACTION_CLAIM_PATTERNS,
   extractNumbers,
@@ -18,6 +19,18 @@ const MAX_CHARS = 1200;
 /** The agent supplies its own deterministic fallback, so a block carries no reply text. */
 const block = (reason: string): GuardrailVerdict => ({ action: "block", reason, safeReply: "" });
 const factsJson = (facts: unknown): string => (facts === undefined ? "" : JSON.stringify(facts));
+
+/** A model never sees personal details, so any that appear in a reply were invented or echoed: redact them. */
+export const OutputPiiGuardrail: Guardrail = {
+  name: "OutputPiiGuardrail",
+  stage: "output",
+  check: ({ text }) => {
+    const r = redactPii(text);
+    return r.redactions > 0
+      ? { action: "repair", text: r.text, reason: `${r.redactions} personal detail(s) redacted` }
+      : { action: "pass" };
+  },
+};
 
 export const ActionClaimGuardrail: Guardrail = {
   name: "ActionClaimGuardrail",
@@ -120,6 +133,7 @@ export const OutputLengthGuardrail: Guardrail = {
 
 export function createOutputChain(): GuardrailChain {
   return new GuardrailChain([
+    OutputPiiGuardrail,
     ActionClaimGuardrail,
     ForbiddenClaimGuardrail,
     NumericConsistencyGuardrail,
