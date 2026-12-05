@@ -1,6 +1,6 @@
 # S-R1-056 — Implement orchestrator
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `f7e34367cf`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -96,3 +96,54 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 HTTP, persistence, budgets (`S-R1-058`); evals (`S-R1-062`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `f7e34367cf` — `feat(ai): implement orchestrator (S-R1-056)` · PR pending
+
+### What changed
+- `Orchestrator.handleMessage` is the single entry point: input guardrails, then routing, then one agent, in a fixed order.
+- A blocked message (emergency, out of scope, too long) is answered from a template with no model call and no tool call.
+- The input chain's fired guardrails and flags (for example `injectionSuspected`) are added to the final `done` event.
+- Any unexpected error ends in the safe reply plus a `done` event tagged `internal_error`; nothing escapes.
+- `createOrchestrator` builds the defaults for everything except the providers.
+
+### Where to look
+- `packages/ai/src/orchestrator.ts` (+ test)
+
+### Decisions and why
+- The blocked path uses the chain's own `safeReply`, so the emergency numbers and the out-of-scope wording stay in one place.
+- If the failure happens before routing finished, a neutral `meta` (GENERAL, concierge, default) is sent first so the stream always starts with `meta`.
+- `createOrchestrator` defaults `tools` to an empty registry because the core tools arrive in S-R1-047; until then agents answer from their templates and say which data is unavailable.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (417) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+Wire `createCoreToolRegistry()` into the default `tools` when S-R1-047 lands.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert f7e34367cf`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit f7e34367cf)
