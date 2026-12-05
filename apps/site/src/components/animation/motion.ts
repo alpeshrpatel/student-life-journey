@@ -414,16 +414,16 @@ const COMMON_TRACKS: Track[] = [
 
 /**
  * Plays the whole timeline faster or slower without touching the keyframes: above 1 is slower.
- * 1.25 plays the 6 s story in 7.5 s, a calmer pace (the loop has a Pause control).
+ * 1.25 plays the 6 s story in 7.5 s, a calmer pace (it keeps a Pause control).
  */
 export const SPEED = 1.25;
 
 /**
- * One loop, in story seconds (before SPEED): the 6 s story, a hold on the lockup, a 1 s rewind
- * where everything retracts the way it came in. 10 s × 1.25 = 12.5 s per loop.
- * Looping content needs a visible pause control (WCAG 2.2.2): the Pause button.
+ * The story plays once, in story seconds (before SPEED): 6 s × 1.25 = 7.5 s, then rests on the
+ * lockup. It plays again when the pointer enters it (opening-animation.astro) or Replay is pressed.
+ * Over five seconds, so it keeps a visible Pause control (WCAG 2.2.2).
  */
-export const LOOP = { rewind: 9, length: 10 } as const;
+export const LOOP = { length: 6 } as const;
 
 interface Frame {
   at: number;
@@ -446,9 +446,8 @@ function onLoop(track: Track, frames: Frame[]): string {
   if (track.delay > 0) out.push(`0%{${first}}`);
   for (const frame of frames)
     out.push(`${at(track.delay + frame.at * track.duration)}{${frame.body}}`);
-  const rewind = track.rewind === "hold" ? last : (track.rewind ?? first);
-  // The loop's wrap from 100% back to 0% is instant, so the jump to the first frame never shows.
-  out.push(`${at(LOOP.rewind)}{${last}}`, `100%{${rewind}}`);
+  // Every track rests on its last frame until the animation ends at 100%.
+  out.push(`100%{${last}}`);
   return out.join("");
 }
 
@@ -468,7 +467,7 @@ export function motionCss(layouts: ReturnType<typeof buildLayout>[]) {
   return [...groups]
     .map(([key, selectors], i) => {
       const [frames, easing] = key.split("|");
-      return `@keyframes l${i}{${frames}}${[...new Set(selectors)].join(",")}{animation:l${i} ${loop}s ${easing} infinite both}`;
+      return `@keyframes l${i}{${frames}}${[...new Set(selectors)].join(",")}{animation:l${i} ${loop}s ${easing} 1 both}`;
     })
     .join("");
 }

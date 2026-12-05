@@ -552,6 +552,7 @@
       display: flex;
       gap: 24px;
       width: max-content;
+      will-change: translate;
       animation: pan 1ms linear both;
       animation-timeline: --journey;
       animation-range: cover calc(100vh - 104px) cover calc(240vh + 128px);
@@ -600,17 +601,6 @@
       transform: scaleX(0);
     }
 
-    /* Soft snapping: sections settle onto their top edge when the visitor lets go nearby. */
-    html {
-      scroll-snap-type: y proximity;
-    }
-
-    .scene {
-      scroll-snap-align: start;
-    }
-
-    .scene:has(.journey) {
-      scroll-snap-align: none;
-    }
+    /* No scroll snapping: on a mouse wheel it fights the pinned pan and makes it lag. */
   }
 }
