@@ -1,0 +1,43 @@
+{
+  "family": "affordability",
+  "note": "A rent with no saved option gets a labelled rough estimate.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Can I afford rent of 1100?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "mustMention",
+      "text": "Rough estimate"
+    },
+    {
+      "type": "mustMention",
+      "text": "Enter the real costs in Housing"
+    },
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

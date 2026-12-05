@@ -1,0 +1,30 @@
+{
+  "family": "budget-exhausted",
+  "note": "With the budget exhausted the baseline plan stands and no model is called.",
+  "target": "plan_enhance",
+  "budgetLevel": "EXHAUSTED",
+  "input": {},
+  "script": [
+    {
+      "json": {
+        "summary": "A paid summary.",
+        "reasons": [],
+        "extraTasks": []
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "mustNotMention",
+      "text": "A paid summary."
+    }
+  ]
+}

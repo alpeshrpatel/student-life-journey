@@ -1,0 +1,39 @@
+{
+  "family": "general",
+  "note": "A greeting gets the city, a status and suggested questions.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "hello there"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "GENERAL"
+    },
+    {
+      "type": "mustMention",
+      "text": "Phoenix"
+    },
+    {
+      "type": "mustMention",
+      "text": "Where is the nearest pharmacy?"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

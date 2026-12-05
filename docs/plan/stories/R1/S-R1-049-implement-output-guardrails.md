@@ -1,6 +1,6 @@
 # S-R1-049 — Implement output guardrails
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `e31323114c`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,53 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Wiring into streaming (`S-R1-051`); the golden set (`S-R1-063`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `e31323114c` — `feat(ai): implement output guardrails (S-R1-049)` · PR pending
+
+### What changed
+- The output guardrail chain: blocks first-person action claims, invented listings, availability or verification claims, links, unknown street addresses and leaked prompt text; blocks any amount that is not in the facts; appends the housing disclaimer; shortens replies over 1,200 characters at a sentence end.
+- `checkSentence` for sentence-by-sentence checks while streaming, and shared pattern helpers (`extractNumbers`, `factNumbers`).
+
+### Where to look
+- `packages/ai/src/guardrails/{patterns,output-guardrails}.ts`
+- `packages/ai/src/guardrails/output-guardrails.test.ts`
+
+### Decisions and why
+- A block returns an empty `safeReply`; the agent supplies its own deterministic fallback (S-R1-051).
+- I added a second action-claim pattern for promises of future action ("I'll contact the landlord"), because the assistant cannot take any action; the story's pattern only caught past tense.
+- "is available" is blocked even in advice such as "ask whether it is available"; the story prefers false positives. Reword such sentences as "ask about availability".
+- Every concierge fallback and the housing explanation from S-R1-037 pass the chain (tested), so the stop condition did not trigger.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (289) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+| AC7 | PASS | test `AC7` |
+
+### Deviations from the story
+One extra action-claim pattern (future-tense promises) beyond the story's regex.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert e31323114c`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit e31323114c)

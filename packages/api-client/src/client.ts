@@ -2,6 +2,16 @@ import {
   type ConfigResponse,
   ConfigResponseSchema,
   type DashboardResponse,
+  type EssentialPlacesResponse,
+  EssentialPlacesResponseSchema,
+  type AutocompleteResponse,
+  AutocompleteResponseSchema,
+  type PlaceCategoryDto,
+  type SavePlaceRequest,
+  type SavedPlaceDto,
+  SavedPlaceSchema,
+  type SavedPlacesResponse,
+  SavedPlacesResponseSchema,
   DashboardResponseSchema,
   ErrorEnvelopeSchema,
   type EvaluateHousingRequestInput,
@@ -63,6 +73,11 @@ export interface ApiClient {
   getRelocation(): Promise<RelocationResponse>;
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
+  essentialPlaces(category: PlaceCategoryDto): Promise<EssentialPlacesResponse>;
+  autocompleteCity(q: string): Promise<AutocompleteResponse>;
+  listSavedPlaces(): Promise<SavedPlacesResponse>;
+  savePlace(input: SavePlaceRequest): Promise<SavedPlaceDto>;
+  removeSavedPlace(id: string): Promise<void>;
   /** `explain: false` asks for the numbers only (query `?explain=0`). */
   evaluateHousing(
     body: EvaluateHousingRequestInput,
@@ -167,6 +182,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     updateRelocation: (body) =>
       request("PATCH", "/api/v1/relocation", RelocationResponseSchema, { body }),
     dashboard: () => request("GET", "/api/v1/dashboard", DashboardResponseSchema),
+    essentialPlaces: (category) =>
+      request(
+        "GET",
+        `/api/v1/places/essential?category=${encodeURIComponent(category)}`,
+        EssentialPlacesResponseSchema,
+      ),
     evaluateHousing: (body, opts = {}) =>
       request(
         "POST",
@@ -185,6 +206,18 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       request("PATCH", `/api/v1/housing/options/${encodeURIComponent(id)}`, HousingOptionSchema, {
         body,
       }),
+    autocompleteCity: (q) =>
+      request(
+        "GET",
+        `/api/v1/geo/autocomplete?q=${encodeURIComponent(q)}`,
+        AutocompleteResponseSchema,
+      ),
+    listSavedPlaces: () => request("GET", "/api/v1/places/saved", SavedPlacesResponseSchema),
+    savePlace: (input) =>
+      request("POST", "/api/v1/places/saved", SavedPlaceSchema, { body: input }),
+    removeSavedPlace: async (id) => {
+      await request("DELETE", `/api/v1/places/saved/${encodeURIComponent(id)}`, z.undefined());
+    },
     archiveHousingOption: async (id) => {
       await request("DELETE", `/api/v1/housing/options/${encodeURIComponent(id)}`, z.undefined());
     },

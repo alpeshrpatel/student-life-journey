@@ -1,6 +1,6 @@
 # S-R1-054 — Implement listing extraction
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `d9e6ae6065`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -96,3 +96,55 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 The endpoint (`S-R1-060`); the dialog (`S-R1-077`); image or PDF listings (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `d9e6ae6065` — `feat(ai): implement listing extraction (S-R1-054)` · PR pending
+
+### What changed
+- `extractListing` turns a pasted advert into housing fields in minor units, each with the phrase it came from, plus risk signals.
+- `verifyExtraction` keeps a value only if its evidence is in the paste, the amount's digits are in the evidence and the evidence is not inside an injection sentence; first valid value per field wins.
+- `regexExtractListing` is the fallback when the model fails, answers as the heuristic, finds nothing valid, or the budget is exhausted.
+- `listing-extract` prompt (fingerprint row added) takes only the wrapped paste: no user context, history or tools.
+
+### Where to look
+- `packages/ai/src/workflows/{listing-extraction,listing-regex-extractor}.ts` (+ test)
+- `packages/ai/src/prompts/listing-extract.ts`
+
+### Decisions and why
+- Risk signals go through the same verification as fields, so an injected phrase cannot raise a false warning.
+- Injection sentences are found per line and per sentence, so one injected line cannot cancel the real values around it.
+- The label survives only if it is at most 80 characters and appears in the paste.
+- No URL is ever fetched; the function takes text only.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (381) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+Synthetic adverts only; real-world listings in other languages will mostly fall to manual entry until the model is switched on.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert d9e6ae6065`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit d9e6ae6065)

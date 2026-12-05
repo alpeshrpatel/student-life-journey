@@ -1,4 +1,5 @@
 import { type Container, buildContainer } from "../composition/container.js";
+import { utcDay } from "../modules/usage/budget-service.js";
 import { consoleLogger as logger } from "../shared/logger.js";
 
 const MINUTE = 60_000;
@@ -13,6 +14,10 @@ export const DAILY_AT_3 = "0 3 * * *";
 /** Daily clean-up steps. Later stories append to this list (S-R1-016, S-R1-023, S-R1-041, S-R2-021). */
 const dailySteps: ((c: Container) => Promise<number>)[] = [
   (c) => c.outbox.deleteDoneBefore(c.clock.now() - DONE_RETENTION_MS),
+  /** Daily usage counters older than 35 days (S-R1-023). */
+  (c) => c.usageRepo.deleteDailyBefore(utcDay(c.clock.now() - 35 * DAY)),
+  /** Model-call log rows older than 30 days (S-R1-041). */
+  (c) => c.aiCallRepo.deleteBefore(c.clock.now() - 30 * DAY),
 ];
 
 export async function runDailyMaintenance(container: Container): Promise<number> {

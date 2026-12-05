@@ -121,7 +121,8 @@ describe("tasks API", () => {
 
     const plain = await send(cookie, "POST", "/api/v1/tasks", { title: "Without a key" });
     expect(plain.status).toBe(201);
-    expectDbCalls(plain, 3);
+    // Session, daily counter (S-R1-023), then the create itself (read + write).
+    expectDbCalls(plain, 4);
   });
 
   it("AC4: another user's task is 404 for PATCH and DELETE and stays unchanged", async () => {

@@ -1,6 +1,6 @@
 # S-R1-047 — Register core deterministic tools
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `0a716ae861`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,58 @@ pnpm typecheck && pnpm lint                                 # expected: exit 0
 
 ## 11. Out of scope
 Agents that select these tools (`S-R1-052` to `S-R1-055`); new tools for R4 agents.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `0a716ae861` — `feat(ai): register core deterministic tools (S-R1-047)` · PR #34
+
+### What changed
+- Seven read-only tools now exist for the agents: journey status, top priorities, open tasks, housing options, evaluate housing, estimate from rent, and essential places.
+- Four of them read the already loaded context with no database call; places go through one port.
+- `estimateFromRent` answers with `rough: true` and a list of every assumption.
+- The orchestrator now uses this registry by default.
+- The API adapter maps the same services the screens use, and a places answer that is not `ok` makes the tool unavailable.
+
+### Where to look
+- `packages/ai/src/tools/core-tools.ts` — `createCoreToolRegistry`
+- `apps/api/src/infra/ai/tool-ports.ts` — `createToolPorts`
+- `packages/ai/src/orchestrator.ts` — default registry
+- `packages/ai/src/tools/core-tools.test.ts`, `apps/api/test/tool-ports.test.ts`
+
+### Decisions and why
+- The rule test scans the code of `core-tools.ts` (its leading comment is excluded, since the comment states the rule) for LLM calls and writes.
+- `estimateFromRent` lists three assumptions: utilities 10% of rent, deposit one month, everything else 0.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/ai test` | pass (523) |
+| `pnpm --filter @slj/ai evals` | pass (80) |
+| `pnpm --filter @slj/api test` | pass (288) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: top 3 of 5 ranked tasks…` (no port call) |
+| AC2 | PASS | test `AC2: estimateFromRent of 100000…` (110000, 200000, rough) |
+| AC3 | PASS | API test `AC3: when the places service is not ok…` |
+| AC4 | PASS | test `AC4: the source has no LLM call and no write` |
+| AC5 | PASS | test `AC5: exactly the seven tools are registered` |
+
+### Deviations from the story
+None.
+
+### Follow-ups for the founder
+The chat endpoint (S-R1-058) wires `createToolPorts` per request; it waits on the CPU trial (S-R0-043).
+
+### Re-check and rollback
+`git revert 0a716ae861`; no migration.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 0a716ae861)

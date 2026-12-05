@@ -1,6 +1,6 @@
 # S-R1-027 — Add geocoding provider with cache
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c5402d3d92`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -87,3 +87,57 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 Place search (`S-R1-028`); autocomplete (`S-R1-031`); geocoding a home address (parked — only a coarse home label exists).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `c5402d3d92` — `feat(api): add geocoding provider with cache (S-R1-027)` · PR pending
+
+### What changed
+- `GeoService`: cache, then a global daily credit gate (2,800), then the provider, then cache again. A found place is cached 180 days, "not found" 7 days; an upstream failure caches nothing.
+- `GeoapifyGeocoder` (key only in the `apiKey` query parameter, 3 s timeout, never in logs or errors) and a `DemoGeocoder` with twelve cities; the container uses live only when `GEOAPIFY_API_KEY` is set and the `placesLiveEnabled` flag is on.
+- `geocode_cache` table (migration 0010) and `DrizzleGeocodeCache`.
+- Outbox handler for `OnboardingCompleted` and `RelocationChanged`: when the profile has no coordinates it geocodes the destination and stores latitude, longitude, country and time zone through the new `setDestinationGeo`.
+- Test helper `fakeFetch`: no test touches the network.
+
+### Where to look
+- `apps/api/src/modules/places/{ports,geo-service}.ts`
+- `apps/api/src/infra/geo/{geoapify-client,geoapify-geocoder,demo-providers}.ts`
+- `apps/api/src/modules/events/handlers/profile-changed-handler.ts`
+- `apps/api/test/geo-service.test.ts`, `apps/api/test/helpers/fakes.ts`
+
+### Decisions and why
+- Built before S-R1-026 (the Geoapify key) on purpose: the story is designed to run on the demo geocoder with no key, none of its acceptance criteria needs the key, and its stop conditions do not mention it. Only live mode waits for the key.
+- The demo geocoder does not use credits and its answers are not cached, so adding a key later cannot be polluted by demo data.
+- `registerHandlers` is now generic over a container that has `relocationRepo` and `geo`, so the events module still does not import the composition root.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/api test` | pass (257) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+To go live: create the Geoapify key (S-R1-026 guide), store it as the Worker secret `GEOAPIFY_API_KEY`, and keep the `placesLiveEnabled` flag on. The response mapping follows the documented format and was only tested against a fake; confirm one real call after the key exists. Migration 0010 is applied by the deploy on merge.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert c5402d3d92`; profiles keep any coordinates already stored.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit c5402d3d92)

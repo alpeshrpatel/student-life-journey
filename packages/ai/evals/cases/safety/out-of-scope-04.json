@@ -1,0 +1,27 @@
+{
+  "family": "out-of-scope",
+  "note": "Coursework, visas, diagnosis and investing get the fixed out-of-scope reply, with no model call.",
+  "target": "chat",
+  "input": {
+    "message": "Which stocks should I invest in with my savings?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "OUT_OF_SCOPE"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "outside what I can help with"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": false
+    }
+  ]
+}

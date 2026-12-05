@@ -12,6 +12,8 @@ import { registerDashboardRoutes } from "./http/routes/dashboard.js";
 import { registerConfigRoutes } from "./http/routes/config.js";
 import { registerHealthRoutes } from "./http/routes/health.js";
 import { registerHousingRoutes } from "./http/routes/housing.js";
+import { registerGeoRoutes } from "./http/routes/geo.js";
+import { registerPlacesRoutes } from "./http/routes/places.js";
 import { registerMeRoutes } from "./http/routes/me.js";
 import { registerRelocationRoutes } from "./http/routes/relocation.js";
 import { registerPlanRoutes } from "./http/routes/plan.js";
@@ -66,6 +68,8 @@ export function buildApp(
   registerRelocationRoutes(app);
   registerDashboardRoutes(app);
   registerHousingRoutes(app);
+  registerPlacesRoutes(app);
+  registerGeoRoutes(app);
   registerTaskRoutes(app);
   registerPlanRoutes(app);
   // Answers 404 unless ENVIRONMENT is dev or test (checked per request).

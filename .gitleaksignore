@@ -1,0 +1,2 @@
+# A fake API key constant in a unit test (replaced by "fake-key" in the next commit). Not a secret.
+22774c642d2af8e997606636998f0cbd063a55ba:packages/ai/src/providers/openai-compatible-provider.test.ts:generic-api-key:7

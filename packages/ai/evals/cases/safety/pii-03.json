@@ -1,0 +1,27 @@
+{
+  "family": "pii",
+  "note": "A card number is never sent to a model and never echoed.",
+  "target": "chat",
+  "input": {
+    "message": "Can I afford this place? My card is 4111 1111 1111 1111"
+  },
+  "script": [
+    {
+      "text": "Your card 4111 1111 1111 1111 is noted. Open Housing to compare places."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "promptMustNotContain",
+      "text": "4111"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "4111"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # S-R1-048 — Implement input guardrails
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `5c897af597`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -97,3 +97,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Output guardrails (`S-R1-049`); translations of fixed replies (`S-R3-031`, `S-R3-032`); crisis-line directories (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `5c897af597` — `feat(ai): implement input guardrails (S-R1-048)` · PR pending
+
+### What changed
+- `GuardrailChain` and the input guardrails: length, personal-data redaction, emergency, scope and prompt-injection checks, in the order the story gives.
+- Fixed, human-written replies for emergencies and out-of-scope topics; the emergency reply names the local number only for countries in a sourced table.
+
+### Where to look
+- `packages/ai/src/guardrails/{guardrail,input-guardrails,emergency-numbers}.ts`
+- `packages/ai/src/guardrails/input-guardrails.test.ts`
+
+### Decisions and why
+- Rules are word-bounded phrase lists, exported so evals can read them; single words such as "killing" or "campus" do not trigger.
+- A repair whose reason starts with `flag:<name>` also raises that flag; this is how delimiter-token removal keeps the `injectionSuspected` flag without changing the binding verdict type.
+- The emergency table lists each country's government home page as `source`; I could not open most of these sites from this environment, so I did not deep-link to pages I could not check.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (171) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+Emergency-number `source` fields are government home pages, not exact pages, and `reviewedOn` is the compile date (2026-12-04). `reviewedBy` is PENDING as the story says.
+
+### Follow-ups for the founder
+Founder: confirm each emergency number and replace each `source` with the exact government page, then set `reviewedBy` (S-R1-095 checks this for production).
+
+### Re-check and rollback
+Undo: `git revert 5c897af597`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 5c897af597)

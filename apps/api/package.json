@@ -14,11 +14,13 @@
     "test": "vitest run",
     "types": "wrangler types",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply slj-local --local"
+    "db:migrate:local": "wrangler d1 migrations apply slj-local --local",
+    "seed:dev": "node scripts/seed-dev.mjs"
   },
   "dependencies": {
     "@hono/zod-openapi": "^1.6.3",
     "@sentry/cloudflare": "^11.20.0",
+    "@slj/ai": "workspace:*",
     "@slj/contracts": "workspace:*",
     "@slj/domain": "workspace:*",
     "better-auth": "^1.7.23",

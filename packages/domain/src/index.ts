@@ -94,3 +94,6 @@ export {
 } from "./planning/late-arrival.js";
 export { reconcilePlan } from "./planning/reconcile.js";
 export type { ExistingTaskRef, ReconcileResult, TaskUpdate } from "./planning/reconcile.js";
+export { haversineMeters } from "./geo/distance.js";
+export type { GeoPointLike } from "./geo/distance.js";
+export { cellCentre, cellOf } from "./geo/cell.js";

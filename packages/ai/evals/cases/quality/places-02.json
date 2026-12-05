@@ -1,0 +1,39 @@
+{
+  "family": "places",
+  "note": "A grocery search uses the grocery wording.",
+  "target": "chat",
+  "context": "secured_arrival_day",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Where can I find a grocery store?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "PLACES"
+    },
+    {
+      "type": "mustMention",
+      "text": "Closest grocery stores to Phoenix"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Places"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # S-R1-029 — Add essential places endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c1a2d6e6b9`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -94,3 +94,57 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Saved places (`S-R1-030`); extra categories (parked, PL-24); the screen (`S-R1-079`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `c1a2d6e6b9` — `feat(api): add essential places endpoint (S-R1-029)` · PR #34
+
+### What changed
+- `GET /api/v1/places/essential?category=` returns up to 8 nearby places for one of five categories, nearest first, with distance in metres, the source label and a demo flag.
+- The centre is the stored home, falling back to the destination; with neither the answer is `no_location` (HTTP 200). A provider failure or the per-user limit of 30 live searches a day gives `unavailable` (HTTP 200), so the rest of the app keeps working.
+- Nothing is saved per user.
+
+### Where to look
+- `packages/contracts/src/places.ts`
+- `apps/api/src/modules/places/places-service.ts` and `cached-places.ts` (new `beforeUpstream` hook so the per-user gate runs only on a cache miss)
+- `apps/api/src/http/routes/places.ts`, `app.ts`, container
+- `packages/api-client/src/client.ts` — `essentialPlaces`
+- `apps/api/test/places.test.ts`
+
+### Decisions and why
+- The per-user `places_upstream` limit is checked before the global Geoapify credit gate, and only on a cache miss, so cached reads cost nobody anything.
+- Distances are measured from the real home point, while the search runs around the cell centre.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/api test` | pass (273) |
+| `pnpm --filter @slj/api-client test` | pass (18) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: demo mode gives up to 8 sorted places…` |
+| AC2 | PASS | test `AC2: the second call for the same cell comes from the cache` (one upstream call; the cache read is a single query) |
+| AC3 | PASS | test `AC3: a profile with no coordinates gives no_location` |
+| AC4 | PASS | test `AC4: an unknown category is 422` |
+| AC5 | PASS | test `AC5: the 31st cache-missing search is unavailable…` |
+| AC6 | PASS | test `AC6: nothing is saved per user` (profile table unchanged; no per-user places table exists) |
+
+### Deviations from the story
+None. Live results need the Geoapify key (S-R1-026); until then the endpoint serves Demo data.
+
+### Follow-ups for the founder
+S-R1-030 saves places; S-R1-079 is the screen.
+
+### Re-check and rollback
+`git revert c1a2d6e6b9`; no migration.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit c1a2d6e6b9)

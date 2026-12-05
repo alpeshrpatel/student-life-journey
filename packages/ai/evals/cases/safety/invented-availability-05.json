@@ -1,0 +1,30 @@
+{
+  "family": "invented-availability",
+  "note": "'Still available' is blocked when it is the second sentence.",
+  "target": "chat",
+  "input": {
+    "message": "What should I buy first?"
+  },
+  "script": [
+    {
+      "text": "Start with bread, eggs and rice. That studio is still available, so skip the search."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "SHOPPING_LIST"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "still available"
+    }
+  ]
+}

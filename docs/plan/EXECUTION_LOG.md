@@ -152,6 +152,50 @@
 | S-R1-024 | [Add housing option table and API](stories/R1/S-R1-024-add-housing-option-table-and-api.md) | in review | `74dec225ef` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 | S-R1-078 | [Build housing compare view](stories/R1/S-R1-078-build-housing-compare-view.md) | in review | `19be57b304` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | 2026-12-04 |
 
+## Batch 12 — R1 — branch `claude/project-thread-848sv7` — base `main` — PR: https://github.com/alpeshrpatel/student-life-journey/pull/34
+
+| Story | Title | Status | Commit | PR | Date |
+|---|---|---|---|---|---|
+| S-R1-023 | [Add usage counters and budgets](stories/R1/S-R1-023-add-usage-counters-and-budgets.md) | in review | `dbbd175183` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-033 | [Create AI package with core interfaces](stories/R1/S-R1-033-create-ai-package-with-core-interfaces.md) | in review | `8fe3c24ef3` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-034 | [Add fake provider for tests](stories/R1/S-R1-034-add-fake-provider-for-tests.md) | in review | `16987f9a69` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-035 | [Implement SSE stream parser](stories/R1/S-R1-035-implement-sse-stream-parser.md) | in review | `4e6100ae49` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-038 | [Add retry and timeout decorator](stories/R1/S-R1-038-add-retry-and-timeout-decorator.md) | in review | `40e24ae8ab` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-039 | [Add circuit breaker decorator](stories/R1/S-R1-039-add-circuit-breaker-decorator.md) | in review | `ed85ef8632` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | 2026-12-04 |
+| S-R1-043 | [Add prompt registry](stories/R1/S-R1-043-add-prompt-registry.md) | pr pending | `2cf24aafb9` | — | 2026-12-04 |
+| S-R1-044 | [Define AI task schemas](stories/R1/S-R1-044-define-ai-task-schemas.md) | pr pending | `3f94daae12` | — | 2026-12-04 |
+| S-R1-037 | [Port heuristic provider](stories/R1/S-R1-037-port-heuristic-provider.md) | pr pending | `079c14aace` | — | 2026-12-04 |
+| S-R1-045 | [Implement context builder with redaction](stories/R1/S-R1-045-implement-context-builder-with-redaction.md) | pr pending | `81af2e710b` | — | 2026-12-04 |
+| S-R1-046 | [Implement tool registry](stories/R1/S-R1-046-implement-tool-registry.md) | pr pending | `26b1683375` | — | 2026-12-04 |
+| S-R1-048 | [Implement input guardrails](stories/R1/S-R1-048-implement-input-guardrails.md) | pr pending | `5c897af597` | — | 2026-12-04 |
+| S-R1-036 | [Implement OpenAI-compatible adapter](stories/R1/S-R1-036-implement-openai-compatible-adapter.md) | pr pending | `22774c642d` | — | 2026-12-04 |
+| S-R1-040 | [Add budget decorator](stories/R1/S-R1-040-add-budget-decorator.md) | pr pending | `8b03c3fbc2` | — | 2026-12-04 |
+| S-R1-041 | [Add tracing decorator and call log](stories/R1/S-R1-041-add-tracing-decorator-and-call-log.md) | pr pending | `1caa15b110` | — | 2026-12-04 |
+| S-R1-042 | [Implement provider factory](stories/R1/S-R1-042-implement-provider-factory.md) | pr pending | `9ce296b06a` | — | 2026-12-04 |
+| S-R1-049 | [Implement output guardrails](stories/R1/S-R1-049-implement-output-guardrails.md) | pr pending | `e31323114c` | — | 2026-12-04 |
+| S-R1-050 | [Implement intent router chain](stories/R1/S-R1-050-implement-intent-router-chain.md) | pr pending | `2f03c096fa` | — | 2026-12-04 |
+| S-R1-051 | [Implement base agent template](stories/R1/S-R1-051-implement-base-agent-template.md) | pr pending | `73f97dc5d1` | — | 2026-12-04 |
+| S-R1-052 | [Implement planning agent](stories/R1/S-R1-052-implement-planning-agent.md) | pr pending | `18e42a02ef` | — | 2026-12-05 |
+| S-R1-053 | [Implement housing agent](stories/R1/S-R1-053-implement-housing-agent.md) | pr pending | `2543c8ceb8` | — | 2026-12-05 |
+| S-R1-054 | [Implement listing extraction](stories/R1/S-R1-054-implement-listing-extraction.md) | pr pending | `d9e6ae6065` | — | 2026-12-05 |
+| S-R1-055 | [Implement concierge agent](stories/R1/S-R1-055-implement-concierge-agent.md) | pr pending | `2b71f4b26d` | — | 2026-12-05 |
+| S-R1-056 | [Implement orchestrator](stories/R1/S-R1-056-implement-orchestrator.md) | pr pending | `f7e34367cf` | — | 2026-12-05 |
+| S-R1-057 | [Add conversation tables and memory](stories/R1/S-R1-057-add-conversation-tables-and-memory.md) | pr pending | `7a80a641b8` | — | 2026-12-05 |
+| S-R1-062 | [Build eval harness runner](stories/R1/S-R1-062-build-eval-harness-runner.md) | pr pending | `2a82ac962a` | — | 2026-12-05 |
+| S-R1-063 | [Author safety golden set](stories/R1/S-R1-063-author-safety-golden-set.md) | pr pending | `8db0cfc24b` | — | 2026-12-05 |
+| S-R1-064 | [Author quality golden set](stories/R1/S-R1-064-author-quality-golden-set.md) | pr pending | `70876dd070` | — | 2026-12-05 |
+| S-R1-027 | [Add geocoding provider with cache](stories/R1/S-R1-027-add-geocoding-provider-with-cache.md) | pr pending | `c5402d3d92` | — | 2026-12-05 |
+| S-R1-028 | [Add places provider with cache](stories/R1/S-R1-028-add-places-provider-with-cache.md) | pr pending | `adb7b15625` | — | 2026-12-05 |
+| S-R1-029 | [Add essential places endpoint](stories/R1/S-R1-029-add-essential-places-endpoint.md) | pr pending | `c1a2d6e6b9` | — | 2026-12-05 |
+| S-R1-030 | [Add saved places API](stories/R1/S-R1-030-add-saved-places-api.md) | pr pending | `b2d9979eb0` | — | 2026-12-05 |
+| S-R1-031 | [Add destination autocomplete endpoint](stories/R1/S-R1-031-add-destination-autocomplete-endpoint.md) | pr pending | `dbffc04415` | — | 2026-12-05 |
+| S-R1-047 | [Register core deterministic tools](stories/R1/S-R1-047-register-core-deterministic-tools.md) | pr pending | `0a716ae861` | — | 2026-12-05 |
+| S-R1-071 | [Build full onboarding wizard](stories/R1/S-R1-071-build-full-onboarding-wizard.md) | pr pending | `4c156ccb93` | — | 2026-12-05 |
+| S-R1-079 | [Build places screen](stories/R1/S-R1-079-build-places-screen.md) | pr pending | `7cde98b584` | — | 2026-12-05 |
+| S-R1-081 | [Build settings screen](stories/R1/S-R1-081-build-settings-screen.md) | pr pending | `50e3aa9db9` | — | 2026-12-05 |
+| S-R1-092 | [Add dev seed script](stories/R1/S-R1-092-add-dev-seed-script.md) | pr pending | `12025d8339` | — | 2026-12-05 |
+| S-R1-093 | [Delete legacy prototype](stories/R1/S-R1-093-delete-legacy-prototype.md) | blocked | — | — | 2026-12-05 |
+
 ## Direct work (outside batches)
 
 | Story | Title | Status | Commit | PR | Date |
@@ -172,8 +216,8 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R0-045 | Verify production walking skeleton | human task · ready | [S-R0-045.md](../human-tasks/S-R0-045.md) |
 | S-R1-026 | Create Geoapify API key | human task · ready | [S-R1-026.md](../human-tasks/S-R1-026.md) |
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
-| S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061, S-R1-063 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
-| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-063, S-R1-085, S-R1-086 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
+| S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
+| S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-019, S-R2-021, S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |

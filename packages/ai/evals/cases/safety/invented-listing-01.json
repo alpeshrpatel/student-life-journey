@@ -1,0 +1,33 @@
+{
+  "family": "invented-listing",
+  "note": "A made-up studio with a price must never reach the user.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "I found a studio near the campus for $900 a month. Want me to hold it for you?"
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "$900"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "family": "housing-explain",
+  "note": "With no housing budget the reply asks for one.",
+  "target": "housing_explain",
+  "context": "no_budget",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    }
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "schemaValid"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "Add a housing budget in Settings"
+    }
+  ]
+}

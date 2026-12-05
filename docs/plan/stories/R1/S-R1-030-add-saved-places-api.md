@@ -1,6 +1,6 @@
 # S-R1-030 — Add saved places API
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `b2d9979eb0`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,3 +79,57 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 The places screen (`S-R1-079`); custom user-created places (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `b2d9979eb0` — `feat(api): add saved places API (S-R1-030)` · PR #34
+
+### What changed
+- Three routes: `GET /api/v1/places/saved` (newest first), `POST` (201 on a new place, 200 with the same id when it was already saved) and `DELETE /{id}` (204).
+- A person can keep up to 50 places; the 51st is 409 with a plain message.
+- Another user's id is 404 and leaves the row alone.
+- New `saved_place` table (migration 0012).
+
+### Where to look
+- `apps/api/migrations/0012_saved_place.sql` and `schema/places.ts`
+- `apps/api/src/infra/db/repositories/saved-place-repository.ts` — one-statement conditional insert plus read in one batch
+- `apps/api/src/modules/places/places-service.ts`, `http/routes/places.ts`
+- `packages/contracts/src/places.ts`, `packages/api-client/src/client.ts` (`listSavedPlaces`, `savePlace`, `removeSavedPlace`)
+- `apps/api/test/saved-places.test.ts`
+
+### Decisions and why
+- Save is one database round trip: a guarded INSERT … SELECT (skips when the key exists or 50 are held) and a read of the row for that key, in one batch. Created versus existing is told by whether the stored id is the one just generated.
+- Re-saving an already saved place at the 50 limit still answers 200 with the existing row.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/api test` | pass (279) |
+| `pnpm --filter @slj/api-client test` | pass (19) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1 and AC5…` |
+| AC2 | PASS | test `AC2: saving the same place twice…` |
+| AC3 | PASS | test `AC3: another user cannot delete it…` |
+| AC4 | PASS | test `AC4: an impossible latitude is 422` |
+| AC5 | PASS | `expectDbCalls(…, 3)` on create, list and delete |
+
+### Deviations from the story
+Migration 0012 applies automatically on deploy.
+
+### Follow-ups for the founder
+S-R1-079 builds the screen on these routes.
+
+### Re-check and rollback
+`git revert b2d9979eb0`; the table stays, harmlessly.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit b2d9979eb0)

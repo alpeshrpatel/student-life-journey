@@ -12,6 +12,17 @@ export interface AppEnv {
   GOOGLE_CLIENT_SECRET?: string;
   TEST_SUPPORT_TOKEN?: string;
   SENTRY_DSN?: string;
+  /** Global monthly AI spend cap in US dollars (ADR-0008). */
+  AI_MONTHLY_BUDGET_USD: number;
+  /** Provider chains, for example "openai:gpt-5-mini,heuristic". Both default to heuristic only (ADR-0008). */
+  AI_CHEAP_CHAIN?: string;
+  AI_STRONG_CHAIN?: string;
+  OPENAI_API_KEY?: string;
+  GEMINI_API_KEY?: string;
+  WORKERS_AI_API_TOKEN?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  /** Geoapify key (ADR-0019). Without it, or with the `placesLiveEnabled` flag off, the demo geocoder is used. */
+  GEOAPIFY_API_KEY?: string;
 }
 
 const DEV_SECRET = "dev-only-secret-not-for-production-0000";
@@ -26,6 +37,14 @@ const RawEnvSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   TEST_SUPPORT_TOKEN: z.string().optional(),
   SENTRY_DSN: z.string().optional(),
+  AI_MONTHLY_BUDGET_USD: z.coerce.number().positive().default(10),
+  AI_CHEAP_CHAIN: z.string().optional(),
+  AI_STRONG_CHAIN: z.string().optional(),
+  OPENAI_API_KEY: z.string().optional(),
+  GEMINI_API_KEY: z.string().optional(),
+  WORKERS_AI_API_TOKEN: z.string().optional(),
+  CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
+  GEOAPIFY_API_KEY: z.string().optional(),
 });
 
 function nonEmpty(value: string | undefined): string | undefined {
@@ -84,10 +103,23 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
     APP_BASE_URL: env.APP_BASE_URL,
     flags,
     BETTER_AUTH_SECRET: secret,
+    AI_MONTHLY_BUDGET_USD: env.AI_MONTHLY_BUDGET_USD,
   };
   if (googleClientId !== undefined) result.GOOGLE_CLIENT_ID = googleClientId;
   if (googleClientSecret !== undefined) result.GOOGLE_CLIENT_SECRET = googleClientSecret;
   if (testSupportToken !== undefined) result.TEST_SUPPORT_TOKEN = testSupportToken;
   if (sentryDsn !== undefined) result.SENTRY_DSN = sentryDsn;
+  const optional = {
+    AI_CHEAP_CHAIN: nonEmpty(env.AI_CHEAP_CHAIN),
+    AI_STRONG_CHAIN: nonEmpty(env.AI_STRONG_CHAIN),
+    OPENAI_API_KEY: nonEmpty(env.OPENAI_API_KEY),
+    GEMINI_API_KEY: nonEmpty(env.GEMINI_API_KEY),
+    WORKERS_AI_API_TOKEN: nonEmpty(env.WORKERS_AI_API_TOKEN),
+    CLOUDFLARE_ACCOUNT_ID: nonEmpty(env.CLOUDFLARE_ACCOUNT_ID),
+    GEOAPIFY_API_KEY: nonEmpty(env.GEOAPIFY_API_KEY),
+  };
+  for (const [key, value] of Object.entries(optional)) {
+    if (value !== undefined) result[key as keyof typeof optional] = value;
+  }
   return result;
 }

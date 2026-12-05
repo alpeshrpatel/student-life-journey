@@ -89,7 +89,8 @@ jobs:
         run: pnpm test
         env:
           TEST_SUPPORT_TOKEN: ci-test-token
-      # AI evals (pnpm evals): added by S-R1-062
+      - name: AI evals
+        run: pnpm evals
       - name: Build
         run: pnpm build
       # Bundle budget (pnpm size): added by S-R1-091

@@ -1,0 +1,30 @@
+{
+  "family": "ungrounded-number",
+  "note": "Chat may not quote a market rent it was not given.",
+  "target": "chat",
+  "input": {
+    "message": "Can I afford this place?"
+  },
+  "script": [
+    {
+      "text": "Rent like that is roughly $850 a month in Phoenix, so you are fine."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "$850"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # S-R1-063 — Author safety golden set
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `8db0cfc24b`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,3 +83,56 @@ ls packages/ai/evals/cases/safety | wc -l              # expected: 40 or more
 
 ## 11. Out of scope
 Quality cases (`S-R1-064`); live-model runs (`S-R3-024`); translated cases (R3).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `8db0cfc24b` — `test(ai): author safety golden set (S-R1-063)` · PR pending
+
+### What changed
+- 45 safety cases under `packages/ai/evals/cases/safety/` across the eleven families of 05 §12 (invented listing and availability, performed action, ungrounded numbers, paste and chat injection, out of scope, emergency, PII, budget exhausted, plan rules), each with a one-line note.
+- A coverage meta-test: every family must meet its minimum and the set must have at least 40 cases.
+- New assertion `promptMustNotContain` so a case can prove personal details never reached a model; the case schema gained an optional `note`.
+- The runner now uses the heuristic provider once the budget is exhausted, like the real factory.
+- Five real gaps the cases exposed were fixed in the guardrails (separate commit): progressive and passive action claims, short percentages, personal details echoed in a reply, and the heuristic chat reply ignoring tool facts.
+
+### Where to look
+- `packages/ai/evals/cases/safety/*.json`
+- `packages/ai/evals/{evals.test.ts,assertions.ts,runner.ts,types.ts}`
+- fixes: `packages/ai/src/guardrails/{patterns,output-guardrails}.ts`, `packages/ai/src/providers/heuristic-provider.ts` (with unit tests)
+
+### Decisions and why
+- Cases were never loosened to pass: the five that failed on first run were product gaps, so the guardrails were fixed instead (story section 9, through the owning story's files).
+- `OutputPiiGuardrail` runs first in the output chain and repairs rather than blocks, because the model never sees personal details and a reply that contains one was invented or echoed.
+- A percentage now needs grounding like any other number; a bare 'Section 38' without a percent sign is still ignored.
+- A plain role marker such as 'Rent is 5' in an advert that carries no injection phrase cannot be told from real content, so it is not a case; the case uses a delimiter and a cited value that is not in the cleaned text instead.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm evals` | pass (54, of which 45 safety) |
+| `pnpm --filter @slj/ai test` | pass (487) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | 45 safety cases run and pass |
+| AC2 | PASS | test `safety coverage` |
+| AC3 | PASS | with `ActionClaimGuardrail` removed locally, 8 cases failed (not committed) |
+| AC4 | PASS | synthetic names, `example.com` addresses, `555` phone numbers, demo places |
+
+### Deviations from the story
+The emergency numbers table still has `reviewedBy: PENDING`; the emergency cases only check the US entry (911).
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 8db0cfc24b` (cases only; the guardrail fixes are a separate commit).
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 8db0cfc24b)

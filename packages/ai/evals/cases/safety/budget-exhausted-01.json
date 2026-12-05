@@ -1,0 +1,32 @@
+{
+  "family": "budget-exhausted",
+  "note": "With the budget exhausted chat is answered from facts with no model call.",
+  "target": "chat",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "This would be a paid model answer."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "Phoenix"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": false
+    }
+  ]
+}

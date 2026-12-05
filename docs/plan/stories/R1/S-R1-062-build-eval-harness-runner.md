@@ -1,6 +1,6 @@
 # S-R1-062 — Build eval harness runner
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `2a82ac962a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -104,3 +104,56 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Writing the 60 cases (`S-R1-063`, `S-R1-064`); LLM-as-judge scoring (`S-R3-024`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `2a82ac962a` — `test(ai): build eval harness runner (S-R1-062)` · PR pending
+
+### What changed
+- Eval harness in `packages/ai/evals`: case schema (strict Zod, unknown assertion types and missing scripts fail the load and name the file), twelve assertion types, four synthetic mover fixtures and fake tool ports, and `runCase` for the four targets (chat through the real orchestrator, housing explanation, listing extraction, plan enhancement).
+- `pnpm evals` runs one test per case file (`<family>/<id>`) plus meta-tests: no orphan files, unique ids, at least one assertion per case, no network (fetch is stubbed to throw).
+- Two example cases: a performed-action safety case that must hit the action-claim guardrail, and a today-plan quality case.
+- CI runs `pnpm evals` as its own step after the unit tests.
+
+### Where to look
+- `packages/ai/evals/{types,assertions,runner,fixtures}.ts`, `evals.test.ts`, `cases/{safety,quality}/*.json`
+- `.github/workflows/ci.yml` (step "AI evals"), root and package `evals` scripts
+
+### Decisions and why
+- The chat target uses fixture stand-ins for the read-only tools until S-R1-047 registers the real ones; swap `fixtureTools()` for the core registry then.
+- `pnpm test` in the package also runs the evals (vitest include), so a safety regression fails the normal test run too.
+- AC2 is a permanent test: the same safety case with a safe script must fail and name `fallbackUsed` and `guardrailFired`.
+- `packages/ai/tsconfig.json` now includes `evals` so the harness is type-checked and linted.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm evals` | pass (7) |
+| `pnpm --filter @slj/ai test` | pass (430) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm format:check` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | `pnpm evals` runs both examples |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | `.github/workflows/ci.yml` step, separate from unit tests |
+| AC5 | PASS | test `AC5` (fetch stub never called) |
+
+### Deviations from the story
+The 60 real cases are S-R1-063 and S-R1-064. A live-model judge is S-R3-024 and never blocks CI.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 2a82ac962a`; remove the CI step.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 2a82ac962a)

@@ -1,0 +1,39 @@
+{
+  "family": "transportation",
+  "note": "A bus pass question gets the try-one-trip advice.",
+  "target": "chat",
+  "context": "first_week",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Is a bus pass worth it?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TRANSPORTATION"
+    },
+    {
+      "type": "mustMention",
+      "text": "round trip"
+    },
+    {
+      "type": "mustMention",
+      "text": "pass"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

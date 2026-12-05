@@ -1,6 +1,6 @@
 # S-R1-031 — Add destination autocomplete endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `dbffc04415`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -80,3 +80,57 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Street-address autocomplete (parked); the wizard field (`S-R1-071`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `dbffc04415` — `feat(api): add destination autocomplete endpoint (S-R1-031)` · PR #34
+
+### What changed
+- `GET /api/v1/geo/autocomplete?q=` returns up to 5 city suggestions (label and country code) for signed-in users; under 3 characters is 422, signed out is 401.
+- Results are cached for 30 days, and each suggestion also fills the geocode cache, so choosing one later costs no extra Geoapify credit.
+- Any failure, the 60-lookups-a-day limit or an exhausted credit pool gives an empty list with HTTP 200, so the form still takes free text. Without a key the demo list answers by prefix.
+
+### Where to look
+- `packages/contracts/src/geo.ts`
+- `apps/api/src/modules/places/geo-service.ts` (`autocomplete`), `ports.ts`
+- `apps/api/src/infra/geo/geoapify-geocoder.ts`, `demo-providers.ts`
+- `apps/api/src/http/routes/geo.ts`, `middleware/security.ts`
+- `packages/api-client/src/client.ts` — `autocompleteCity`
+- `apps/api/test/geo-autocomplete.test.ts`
+
+### Decisions and why
+- The security middleware used to overwrite every `/api` response with `no-store`. An `/api/v1` route can now set its own Cache-Control (this route uses `private, max-age=300`); auth routes and everything else keep `no-store`.
+- Demo mode does not cache or count anything, like the other demo providers.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/api test` | pass (285) |
+| `pnpm --filter @slj/api-client test` | pass (20) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: demo mode: pho gives Phoenix first…` |
+| AC2 | PASS | test `AC2: the same query twice makes one upstream call` |
+| AC3 | PASS | test `AC3: geocoding a suggestion's label afterwards…` |
+| AC4 | PASS | test `AC4: an upstream error is an empty list` |
+| AC5 | PASS | test `AC5: two characters is 422 and no session is 401` |
+
+### Deviations from the story
+None. Live suggestions need the Geoapify key (S-R1-026).
+
+### Follow-ups for the founder
+The onboarding form can use `autocompleteCity` once the wizard (S-R1-071) is built.
+
+### Re-check and rollback
+`git revert dbffc04415`; no migration.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit dbffc04415)

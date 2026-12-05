@@ -105,6 +105,7 @@ export function registerTaskRoutes(app: OpenAPIHono<AppBindings>): void {
   });
 
   app.openapi(createTaskRoute, async (c) => {
+    await c.var.container.budget.enforce(c.var.userId, "task_creates");
     const task = await c.var.container.tasks.create(c.var.userId, c.req.valid("json"));
     return c.json(toTaskDto(task), 201);
   });

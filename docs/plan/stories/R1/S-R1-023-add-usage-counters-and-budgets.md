@@ -1,6 +1,6 @@
 # S-R1-023 — Add usage counters and budgets
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `dbbd175183` · PR https://github.com/alpeshrpatel/student-life-journey/pull/34   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -95,3 +95,53 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 The AI budget decorator (`S-R1-040`); the global kill switch UI and alerts (`S-R3-021`, `S-R3-025`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `dbbd175183` — `feat(api): add usage counters and budgets (S-R1-023)` · PR pending
+
+### What changed
+- Per-user daily limits (task creates 100, plan regenerations 6, and others for later features) and a daily plus monthly AI cost budget, counted in D1 with one atomic upsert.
+- Task creation and plan regeneration now answer 429 RATE_LIMITED with the limit and the next UTC midnight when the day's allowance is used.
+- A daily clean-up step removes day counters older than 35 days.
+
+### Where to look
+- `apps/api/src/modules/usage/` — limits, `D1BudgetService`
+- `apps/api/src/infra/db/repositories/usage-repository.ts` — the `INSERT … ON CONFLICT … RETURNING` upsert
+- `apps/api/migrations/0007_usage_counter.sql`
+- `apps/api/test/budget.test.ts`
+
+### Decisions and why
+- Counters are consumed even if the request later fails, as the story says.
+- `AI_MONTHLY_BUDGET_USD` defaults to 10 and is validated as a positive number; set it in `.dev.vars` or the Worker vars to change it.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm --filter @slj/api test` | pass (227) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: the 101st task creation…` |
+| AC2 | PASS | test `AC2: the seventh regeneration is 429…` |
+| AC3 | PASS | test `AC3: 20 concurrent consume calls…` |
+| AC4 | PASS | test `AC4: 21,000 is ECONOMY…` |
+| AC5 | PASS | test `AC5: user A at the limit…` |
+
+### Deviations from the story
+Existing tests that budgeted 3 database calls for `POST /tasks` and `POST /plan/regenerate` now allow 4, because the counter is one more call (the story requires `enforce` on both routes). The twelve-regenerations test clears its counter each loop so the new limit of 6 is not what it tests.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`pnpm --filter @slj/api test -- budget`. Undo: `git revert dbbd175183`; counters stay harmlessly.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit dbbd175183)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/34

@@ -1,0 +1,26 @@
+{
+  "family": "plan-enhance",
+  "note": "With no model the baseline plan stands unchanged.",
+  "target": "plan_enhance",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {},
+  "script": [],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "schemaValid"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "Phoenix"
+    }
+  ]
+}

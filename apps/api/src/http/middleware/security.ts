@@ -16,7 +16,7 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
-/** Sets the security headers on every response, and `Cache-Control: private, no-store` on `/api/*`. */
+/** Sets the security headers on every response, and `Cache-Control: private, no-store` on `/api/*` unless the route set one. */
 export function securityHeaders(env: AppEnv): MiddlewareHandler<AppBindings> {
   void env; // the header set does not vary by environment today
   return async (c, next) => {
@@ -24,7 +24,9 @@ export function securityHeaders(env: AppEnv): MiddlewareHandler<AppBindings> {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       c.res.headers.set(name, value);
     }
-    if (c.req.path.startsWith("/api/")) {
+    // An `/api/v1` route may choose its own (for example a short private cache); the default stays no-store.
+    const own = c.req.path.startsWith("/api/v1/") && c.res.headers.has("Cache-Control");
+    if (c.req.path.startsWith("/api/") && !own) {
       c.res.headers.set("Cache-Control", "private, no-store");
     }
   };

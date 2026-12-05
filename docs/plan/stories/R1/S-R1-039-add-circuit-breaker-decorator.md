@@ -1,6 +1,6 @@
 # S-R1-039 — Add circuit breaker decorator
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `ed85ef8632` · PR https://github.com/alpeshrpatel/student-life-journey/pull/34   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -78,3 +78,49 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Alerting on open circuits (`S-R3-025`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `ed85ef8632` — `feat(ai): add circuit breaker decorator (S-R1-039)` · PR pending
+
+### What changed
+- `withCircuitBreaker` and `BreakerRegistry`: five consecutive UPSTREAM, TIMEOUT or RATE_LIMITED failures open a provider's circuit for 60 s; calls then fail at once with CIRCUIT_OPEN.
+
+### Where to look
+- `packages/ai/src/decorators/circuit-breaker.ts`
+- `packages/ai/src/decorators/circuit-breaker.test.ts`
+
+### Decisions and why
+- State is per isolate and in memory only (no D1 or KV), as the story says.
+- Half-open is implicit: once the clock passes `openUntil`, calls pass; a failure re-opens for a full period because the failure count is still at the threshold.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (44) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert ed85ef8632`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit ed85ef8632)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/34

@@ -2,7 +2,7 @@
 
 > **The single source of truth.** Read this first, as a person or as an agent. It replaces the old `docs/BOARD.md`. Anything between `GENERATED` markers is written by `python3 docs/plan/tools/tracker.py render` from the tracker, the ledger and the human-task guides: never edit it by hand. Everything else is yours to edit.
 
-**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-04
+**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-05
 
 ## How the pieces fit
 | Question | Where |
@@ -24,14 +24,12 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 6 | 0 | 0 | 0 | 54 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 12 | 32 | 0 | 1 | 15 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 37 of 95 finished** `████████░░░░░░░░░░░░` (human tasks count as finished once you mark them done).
-
-**Next story for the executor:** S-R1-023 — Add usage counters and budgets (tier 2, size M).
+**R1: 75 of 95 finished** `████████████████░░░░` (human tasks count as finished once you mark them done).
 <!-- END GENERATED:status -->
 
 ### In flight
@@ -40,18 +38,21 @@
 |---|---|---|
 | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | S-R2-063, S-R2-065, S-R2-066, S-R2-067, S-R2-068, S-R2-069, S-R2-070, S-R2-071, S-R2-072 | Allow first-party scripts on the Resources page only; Add logo tiles to every site on the Resources page; Redesign the Resources page layout; … |
 | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | S-R1-022, S-R1-032, S-R1-082, S-R1-070, S-R1-024, S-R1-078 | Add profile preferences endpoint; Add age attestation and consent fields; Add legal pages and links; … |
+| [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | S-R1-023, S-R1-033, S-R1-034, S-R1-035, S-R1-038, S-R1-039 | Add usage counters and budgets; Create AI package with core interfaces; Add fake provider for tests; … |
+
+**Committed, PR not opened yet:** S-R1-043 (branch `claude/project-thread-848sv7`), S-R1-044 (branch `claude/project-thread-848sv7`), S-R1-037 (branch `claude/project-thread-848sv7`), S-R1-045 (branch `claude/project-thread-848sv7`), S-R1-046 (branch `claude/project-thread-848sv7`), S-R1-048 (branch `claude/project-thread-848sv7`), S-R1-036 (branch `claude/project-thread-848sv7`), S-R1-040 (branch `claude/project-thread-848sv7`), S-R1-041 (branch `claude/project-thread-848sv7`), S-R1-042 (branch `claude/project-thread-848sv7`), S-R1-049 (branch `claude/project-thread-848sv7`), S-R1-050 (branch `claude/project-thread-848sv7`), S-R1-051 (branch `claude/project-thread-848sv7`), S-R1-052 (branch `claude/project-thread-848sv7`), S-R1-053 (branch `claude/project-thread-848sv7`), S-R1-054 (branch `claude/project-thread-848sv7`), S-R1-055 (branch `claude/project-thread-848sv7`), S-R1-056 (branch `claude/project-thread-848sv7`), S-R1-057 (branch `claude/project-thread-848sv7`), S-R1-062 (branch `claude/project-thread-848sv7`), S-R1-063 (branch `claude/project-thread-848sv7`), S-R1-064 (branch `claude/project-thread-848sv7`), S-R1-027 (branch `claude/project-thread-848sv7`), S-R1-028 (branch `claude/project-thread-848sv7`), S-R1-029 (branch `claude/project-thread-848sv7`), S-R1-030 (branch `claude/project-thread-848sv7`), S-R1-031 (branch `claude/project-thread-848sv7`), S-R1-047 (branch `claude/project-thread-848sv7`), S-R1-071 (branch `claude/project-thread-848sv7`), S-R1-079 (branch `claude/project-thread-848sv7`), S-R1-081 (branch `claude/project-thread-848sv7`), S-R1-092 (branch `claude/project-thread-848sv7`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
+| 12 | R1 | `claude/project-thread-848sv7` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | in review | 39 |
 | 11 | R1 | `claude/project-thread-848sv7` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | in review | 6 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
 | 08 | R1 | `claude/project-thread-alhquk-plan` | [#20](https://github.com/alpeshrpatel/student-life-journey/pull/20) | merged | 18 |
 | 07 | R1 | `claude/project-thread-alhquk` | [#19](https://github.com/alpeshrpatel/student-life-journey/pull/19) | merged | 11 |
-| 06 | R0 | `exec/batch-06-r0` | [#11](https://github.com/alpeshrpatel/student-life-journey/pull/11) | done | 6 |
 
 Full ledger: [`docs/plan/EXECUTION_LOG.md`](docs/plan/EXECUTION_LOG.md).
 <!-- END GENERATED:batches -->
@@ -95,6 +96,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | [S-R0-043](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md) — Measure Worker CPU for streaming | past release | 1 directly, 82 downstream | [section 12](docs/plan/stories/R0/S-R0-043-measure-worker-cpu-for-streaming.md#12-execution-record) |
 | [S-R0-044](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md) — Prove Capacitor Google sign-in | past release | 1 directly, 35 downstream | [section 12](docs/plan/stories/R0/S-R0-044-prove-capacitor-google-sign-in.md#12-execution-record) |
 | [S-R0-047](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md) — Prove Web Push from Worker | past release | 1 directly, 24 downstream | [section 12](docs/plan/stories/R0/S-R0-047-prove-web-push-from-worker.md#12-execution-record) |
+| [S-R1-093](docs/plan/stories/R1/S-R1-093-delete-legacy-prototype.md) — Delete legacy prototype | R1 | 1 directly, 63 downstream | [section 12](docs/plan/stories/R1/S-R1-093-delete-legacy-prototype.md#12-execution-record) |
 <!-- END GENERATED:blockers -->
 
 **Past-release items deferred by your decision (2026-12-01):** R0's open checks are not forgotten, only later. They are the human tasks [S-R0-043](docs/human-tasks/S-R0-043.md), [S-R0-044](docs/human-tasks/S-R0-044.md), [S-R0-045](docs/human-tasks/S-R0-045.md), [S-R0-047](docs/human-tasks/S-R0-047.md), [Sentry DSN](docs/human-tasks/chore-set-sentry-dsn.md). The R0 exit criteria (`10_RELEASE_PLAN.md`) are therefore not all met, and R1 began ahead of its entry criteria.
@@ -115,7 +117,17 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Read the privacy notice and terms at `/legal/privacy` and `/legal/terms` and give a contact address (`CONTACT` in `apps/web/src/screens/legal/legal-layout.tsx`); liability and governing law are marked `[FOUNDER/LAWYER REVIEW]` (S-R1-082)
 - [ ] First-time onboarding now needs the "I am 16 or older" box; people who onboarded before this change are asked only if they re-run onboarding (S-R1-032)
 - [ ] Try Housing: run the numbers, Save option, save a second, open Compare (S-R1-078); screenshots in project files `r1-compare/`
-- [ ] Housing amounts must now be in the currency chosen in the profile (S-R1-022); there is no settings screen yet (S-R1-081), so everyone stays on USD for now
+- [ ] Housing amounts must be in the currency chosen in the profile (S-R1-022). Settings (S-R1-081) now lets people change it, with a notice that nothing is converted
+- [ ] **PR #34 (batches 12 to 14): read before merging.** It adds migrations 0007 to 0012 (usage counters, conversations, geocode and place caches, saved places); deploy applies them on merge, nothing to run by hand. Do not merge until its CI is green
+- [ ] **Geoapify key (S-R1-026):** until you create it, geocoding, place search and city suggestions answer from a built-in demo list (12 cities, labelled "Demo data"). Put the key in as `GEOAPIFY_API_KEY` (Worker secret) and turn on the `placesLiveEnabled` flag only after reading the Geoapify terms; the places screen already shows the required credit line for live data
+- [ ] **AI keys and chains:** set `AI_CHEAP_CHAIN` and `AI_STRONG_CHAIN` in the Worker vars when you are ready. Never put a free-tier Gemini key in them (free tiers may train on prompts); until then every AI feature falls back to the built-in rules and the heuristic provider
+- [ ] **Worker CPU trial (S-R0-043) is the main blocker for R1.** The concierge endpoint (S-R1-058) and everything after it (plan enhancement, housing explanation and paste, the concierge screen, OpenAPI, analytics events, the end-to-end journey) wait for it. Its guide is [S-R0-043](docs/human-tasks/S-R0-043.md)
+- [ ] **PostHog (S-R1-083):** analytics events (S-R1-084 to S-R1-086) wait for the project and key
+- [ ] **Emergency numbers:** the table in the domain package still says `reviewedBy: "PENDING"`; someone who knows each country should check it before launch
+- [ ] **Delete the legacy prototype (S-R1-093)** is blocked until S-R1-058, S-R1-074 and S-R1-080 are done; nothing for you to do yet
+- [ ] Try the new screens with a seeded account: copy `apps/api/.dev.vars.example` to `.dev.vars`, run `pnpm dev`, then `pnpm --filter @slj/api seed:dev` (S-R1-092) and sign in as `alex@example.test`
+- [ ] Onboarding is now three steps with city suggestions, a summary and a saved draft (S-R1-071); Places (S-R1-079) and Settings (S-R1-081) are real screens. Click through each on a phone-sized window and tell me what feels clumsy
+- [ ] The AI eval harness runs in CI (`pnpm evals`, 70 golden cases: 45 safety, 25 quality) and fails the build on any regression (S-R1-062 to S-R1-064)
 
 ### Landing page
 - [ ] Opening animation: see Decisions needed
@@ -180,6 +192,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-05 — Batches 12 to 14 (R1, PR #34): usage counters and budgets, the whole AI package (providers, guardrails, agents, orchestrator, memory), AI evals in CI with 70 golden cases, geocoding, places search and cache, essential and saved places APIs, destination autocomplete, core AI tools, the three-step onboarding wizard, the Places and Settings screens, and the dev seed script. The concierge endpoint and what follows it wait for the Worker CPU trial (S-R0-043); analytics waits for PostHog
 - 2026-12-04 — Batch 11 (R1): profile preferences API (S-R1-022), age attestation and consent (S-R1-032), legal pages (S-R1-082), animated dialog (S-R1-070), housing options API (S-R1-024), housing compare view with animated budget meters (S-R1-078); PR #31 (ideas inbox, docs) merged first
 - 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
 - 2026-12-03 — Resources groups are drifting rows (wheel scrolls a hovered row); Pause buttons removed; home city photos loop slowly; 15 animation skills added to `.claude/skills/` (no-story, PR 30)

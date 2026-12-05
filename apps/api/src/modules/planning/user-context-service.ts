@@ -1,3 +1,4 @@
+import { redactPii, type HousingOptionSummary, type TaskSummary, type UserContext } from "@slj/ai";
 import {
   type Clock,
   daysUntilArrival,
@@ -20,6 +21,8 @@ export interface UserContextData {
   openTasks: Task[];
   doneCount: number;
   preferences: Profile;
+  /** Active housing options, newest first, loaded in the same batch. */
+  housingOptions: HousingOptionSummary[];
 }
 
 export interface UserContextReader {
@@ -38,6 +41,7 @@ export interface UserSnapshot {
   lateArrival: boolean;
   openTasks: Task[];
   doneCount: number;
+  housingOptions: HousingOptionSummary[];
   /** All open tasks, ranked in memory (never ORDER BY priority … LIMIT in SQL). */
   ranked: ScoredTask<Task>[];
 }
@@ -50,7 +54,9 @@ export class UserContextService {
 
   /** One database call. Throws OnboardingRequiredError until onboarding is complete. */
   async load(user: SessionUser): Promise<UserSnapshot> {
-    const { profile, openTasks, doneCount, preferences } = await this.reader.load(user.id);
+    const { profile, openTasks, doneCount, preferences, housingOptions } = await this.reader.load(
+      user.id,
+    );
     if (profile?.onboardingCompletedAt == null) throw new OnboardingRequiredError();
     const now = this.clock.now();
     const days = daysUntilArrival(profile.arrivalDate, now, profile.destinationTz);
@@ -66,6 +72,7 @@ export class UserContextService {
       lateArrival: isLateArrival(profile.arrivalTime),
       openTasks,
       doneCount,
+      housingOptions,
       ranked: rankTasks(openTasks, {
         daysUntilArrival: days,
         housingStatus: profile.housingStatus,
@@ -73,4 +80,53 @@ export class UserContextService {
       }),
     };
   }
+}
+
+const TOP_COUNT = 5;
+const OPEN_CAP = 40;
+
+function summarise(task: Task): TaskSummary {
+  return {
+    id: task.id,
+    title: task.title,
+    reason: task.reason,
+    priority: task.priority,
+    phase: task.phase,
+    category: task.category,
+  };
+}
+
+/** Maps the snapshot to the typed context the AI layer reads. Free text is redacted here too. */
+export function toUserContext(snapshot: UserSnapshot): UserContext {
+  const r = snapshot.relocation;
+  return {
+    userId: snapshot.user.id,
+    locale: snapshot.locale,
+    currency: snapshot.currency,
+    relocation: {
+      origin: r.origin,
+      destination: r.destination,
+      destinationCountryCode: r.destinationCountryCode,
+      destinationTimeZone: r.destinationTz,
+      arrivalDate: r.arrivalDate,
+      arrivalTime: r.arrivalTime,
+      monthlyBudgetMinor: r.monthlyBudgetMinor,
+      transportPrefs: r.transportPrefs,
+    },
+    housing: {
+      status: r.housingStatus,
+      budgetMinor: r.housingBudgetMinor,
+      options: snapshot.housingOptions.map((o) => ({ ...o, label: redactPii(o.label).text })),
+    },
+    journey: {
+      phase: snapshot.journey.phase,
+      daysUntilArrival: snapshot.daysUntilArrival,
+      lateArrival: snapshot.lateArrival,
+    },
+    tasks: {
+      top: snapshot.ranked.slice(0, TOP_COUNT).map(({ task }) => summarise(task)),
+      open: snapshot.openTasks.slice(0, OPEN_CAP).map(summarise),
+      doneCount: snapshot.doneCount,
+    },
+  };
 }

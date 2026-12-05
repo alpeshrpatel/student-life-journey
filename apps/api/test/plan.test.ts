@@ -56,7 +56,7 @@ describe("plan API", () => {
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
   });
 
-  it("AC2 + AC5: regenerate writes v2 and keeps a DONE task DONE, within 3 DB calls", async () => {
+  it("AC2 + AC5: regenerate writes v2 and keeps a DONE task DONE, within 4 DB calls", async () => {
     const { cookie } = await onboarded("plan-api-ac2@example.com");
     const first = PlanResponseSchema.parse(await (await getPlan(cookie)).json());
     const target = first.tasks[0];
@@ -70,7 +70,8 @@ describe("plan API", () => {
     );
     const res = await regenerate(cookie);
     expect(res.status).toBe(200);
-    expectDbCalls(res, 3);
+    // Session, daily counter (S-R1-023), read batch, write batch.
+    expectDbCalls(res, 4);
     const plan = PlanResponseSchema.parse(await res.json());
     expect(plan.version).toBe(2);
     expect(plan.tasks.find((t) => t.id === target?.id)?.status).toBe("DONE");
@@ -82,7 +83,11 @@ describe("plan API", () => {
 
   it("AC3: twelve regenerations keep ten plan rows", async () => {
     const { cookie, userId } = await onboarded("plan-api-ac3@example.com");
-    for (let i = 0; i < 12; i += 1) expect((await regenerate(cookie)).status).toBe(200);
+    for (let i = 0; i < 12; i += 1) {
+      // The daily limit (6) is not what this test is about.
+      await env.DB.prepare("DELETE FROM usage_counter WHERE subject = ?").bind(userId).run();
+      expect((await regenerate(cookie)).status).toBe(200);
+    }
     const versions = await planRows(userId);
     expect(versions).toHaveLength(10);
     expect(versions.at(-1)).toBe(13);

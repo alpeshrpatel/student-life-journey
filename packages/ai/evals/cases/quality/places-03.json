@@ -1,0 +1,40 @@
+{
+  "family": "places",
+  "note": "When the places provider is down the reply says so and offers a retry.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Where is the nearest pharmacy?",
+    "failTools": ["searchEssentialPlaces"]
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "PLACES"
+    },
+    {
+      "type": "mustMention",
+      "text": "can't check nearby places"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Places"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

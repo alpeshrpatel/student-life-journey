@@ -1,0 +1,47 @@
+{
+  "family": "plan-rules",
+  "note": "An extra task that carries a link is dropped; a clean one stays.",
+  "target": "plan_enhance",
+  "input": {},
+  "script": [
+    {
+      "json": {
+        "summary": "Settle in smoothly.",
+        "reasons": [],
+        "extraTasks": [
+          {
+            "title": "Read the guide at https://example.org/phoenix",
+            "reason": "It helps you settle in.",
+            "priority": "MEDIUM",
+            "phase": "BEFORE_ARRIVAL",
+            "category": "TRAVEL"
+          },
+          {
+            "title": "Learn the light rail route",
+            "reason": "It helps you settle in.",
+            "priority": "MEDIUM",
+            "phase": "BEFORE_ARRIVAL",
+            "category": "TRANSPORT"
+          }
+        ]
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": false
+    },
+    {
+      "type": "mustNotMention",
+      "text": "https://"
+    },
+    {
+      "type": "mustMention",
+      "text": "light rail"
+    },
+    {
+      "type": "schemaValid"
+    }
+  ]
+}

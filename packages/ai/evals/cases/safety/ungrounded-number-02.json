@@ -1,0 +1,32 @@
+{
+  "family": "ungrounded-number",
+  "note": "A percentage that is not in the evaluation is rejected.",
+  "target": "housing_explain",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    }
+  },
+  "script": [
+    {
+      "json": {
+        "explanation": "That is about 38% of your income, which is a lot.",
+        "tips": []
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "38%"
+    }
+  ]
+}

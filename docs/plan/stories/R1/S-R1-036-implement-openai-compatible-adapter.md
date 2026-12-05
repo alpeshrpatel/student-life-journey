@@ -1,6 +1,6 @@
 # S-R1-036 — Implement OpenAI-compatible adapter
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `22774c642d`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -92,3 +92,54 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Timeouts and retries (`S-R1-038`); provider selection (`S-R1-042`); Anthropic's native API (`S-R3-022`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `22774c642d` — `feat(ai): implement OpenAI-compatible adapter (S-R1-036)` · PR pending
+
+### What changed
+- `OpenAICompatibleProvider`: one adapter for any Chat Completions endpoint (text, streaming and structured output with one corrective retry), built on `fetch` with no vendor SDK.
+- `pricing.ts`: per-model prices and `costMicroUsd`.
+
+### Where to look
+- `packages/ai/src/providers/openai-compatible-provider.ts`
+- `packages/ai/src/providers/pricing.ts`
+- `packages/ai/src/providers/openai-compatible-provider.test.ts`
+
+### Decisions and why
+- Tests use a scripted `fetch` only; no key and no network.
+- Errors say only the HTTP status or `network error`; the key and request body are never put in a message.
+- `costMicroUsd` rounds floating-point noise away before rounding up, so 1,500 in and 300 out on gpt-5-mini is exactly 975.
+- A 400 on a stream retries once without `stream_options`, as the story says.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (184) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+| AC7 | PASS | test `AC7` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+Live calls against a real model are not part of this story; they belong to S-R1-061 and S-R1-094 and need an API key.
+
+### Re-check and rollback
+Undo: `git revert 22774c642d`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 22774c642d)

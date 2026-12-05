@@ -1,6 +1,6 @@
 # S-R1-034 — Add fake provider for tests
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · in review · commit `16987f9a69` · PR https://github.com/alpeshrpatel/student-life-journey/pull/34   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,48 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Real adapters (`S-R1-036`); eval runner (`S-R1-062`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-04 · `claude/project-thread-848sv7` · `16987f9a69` — `test(ai): add fake provider for tests (S-R1-034)` · PR pending
+
+### What changed
+- A scripted `FakeProvider` for tests and evals: scripted text, JSON, errors and delays, with abort support.
+
+### Where to look
+- `packages/ai/src/providers/fake-provider.ts`
+- `packages/ai/src/providers/fake-provider.test.ts`
+
+### Decisions and why
+- Streams split text into 12-character chunks; an empty queue falls back to `ok` for text and throws INVALID_OUTPUT for structured calls, as designed.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (13) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+none
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 16987f9a69`.
+
+### History
+- 2026-12-04 — status -> IN PROGRESS
+- 2026-12-04 — status -> DONE (commit 16987f9a69)
+- 2026-12-04 — PR opened: https://github.com/alpeshrpatel/student-life-journey/pull/34

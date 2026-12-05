@@ -666,55 +666,55 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-020 | Rank dashboard priorities | 2 | S | S-R1-007, S-R1-018 | DONE | 5e9eb907dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-021 | Add relocation settings endpoint | 2 | S | S-R1-017 | DONE | adf18763b4 | https://github.com/alpeshrpatel/student-life-journey/pull/27 |
 | S-R1-022 | Add profile preferences endpoint | 2 | S | S-R1-013 | DONE | 29b36a368a | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | TODO | — | — |
+| S-R1-023 | Add usage counters and budgets | 2 | M | S-R1-013, S-R1-018, S-R1-019 | DONE | dbbd175183 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
 | S-R1-024 | Add housing option table and API | 2 | M | S-R1-003, S-R1-004, S-R1-016, S-R1-022 | DONE | 74dec225ef | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
 | S-R1-025 | Add housing evaluate endpoint | 2 | S | S-R1-003, S-R1-004, S-R1-024 | DONE | 8c297be466 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-026 | Create Geoapify API key | HUMAN | XS | — | WAITING HUMAN | — | — |
-| S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | TODO | — | — |
-| S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | TODO | — | — |
-| S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | TODO | — | — |
-| S-R1-030 | Add saved places API | 2 | S | S-R1-029 | TODO | — | — |
-| S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | TODO | — | — |
+| S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | DONE | c5402d3d92 | — |
+| S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | DONE | adb7b15625 | — |
+| S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | DONE | c1a2d6e6b9 | — |
+| S-R1-030 | Add saved places API | 2 | S | S-R1-029 | DONE | b2d9979eb0 | — |
+| S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | DONE | dbffc04415 | — |
 | S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | DONE | c9174c20ab | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | TODO | — | — |
-| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | TODO | — | — |
-| S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | TODO | — | — |
-| S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | TODO | — | — |
-| S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | TODO | — | — |
-| S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | TODO | — | — |
-| S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | TODO | — | — |
-| S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
-| S-R1-041 | Add tracing decorator and call log | 2 | M | S-R1-013, S-R1-023, S-R1-034, S-R1-036 | TODO | — | — |
-| S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | TODO | — | — |
-| S-R1-043 | Add prompt registry | 2 | S | S-R1-033 | TODO | — | — |
-| S-R1-044 | Define AI task schemas | 2 | S | S-R1-004, S-R1-005, S-R1-033 | TODO | — | — |
-| S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | TODO | — | — |
-| S-R1-046 | Implement tool registry | 2 | S | S-R1-033, S-R1-045 | TODO | — | — |
-| S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | TODO | — | — |
-| S-R1-048 | Implement input guardrails | 2 | M | S-R1-033, S-R1-044, S-R1-045 | TODO | — | — |
-| S-R1-049 | Implement output guardrails | 3 | M | S-R1-044, S-R1-048 | TODO | — | — |
-| S-R1-050 | Implement intent router chain | 2 | M | S-R1-042, S-R1-043, S-R1-044 | TODO | — | — |
-| S-R1-051 | Implement base agent template | 2 | S | S-R1-045, S-R1-046, S-R1-048, S-R1-049 | TODO | — | — |
-| S-R1-052 | Implement planning agent | 3 | M | S-R1-043, S-R1-051 | TODO | — | — |
-| S-R1-053 | Implement housing agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | TODO | — | — |
-| S-R1-054 | Implement listing extraction | 3 | M | S-R1-043, S-R1-044, S-R1-048 | TODO | — | — |
-| S-R1-055 | Implement concierge agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | TODO | — | — |
-| S-R1-056 | Implement orchestrator | 3 | M | S-R1-050, S-R1-052, S-R1-053, S-R1-055 | TODO | — | — |
-| S-R1-057 | Add conversation tables and memory | 2 | M | S-R1-013, S-R1-033, S-R1-055 | TODO | — | — |
+| S-R1-033 | Create AI package with core interfaces | 2 | S | S-R0-004, S-R0-005 | DONE | 8fe3c24ef3 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-034 | Add fake provider for tests | 1 | XS | S-R1-033 | DONE | 16987f9a69 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-035 | Implement SSE stream parser | 2 | S | S-R1-033 | DONE | 4e6100ae49 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-036 | Implement OpenAI-compatible adapter | 3 | M | S-R1-035 | DONE | 22774c642d | — |
+| S-R1-037 | Port heuristic provider | 2 | M | S-R1-009, S-R1-033, S-R1-044 | DONE | 079c14aace | — |
+| S-R1-038 | Add retry and timeout decorator | 2 | S | S-R1-034 | DONE | 40e24ae8ab | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-039 | Add circuit breaker decorator | 2 | S | S-R1-034 | DONE | ed85ef8632 | https://github.com/alpeshrpatel/student-life-journey/pull/34 |
+| S-R1-040 | Add budget decorator | 2 | S | S-R1-023, S-R1-034, S-R1-036 | DONE | 8b03c3fbc2 | — |
+| S-R1-041 | Add tracing decorator and call log | 2 | M | S-R1-013, S-R1-023, S-R1-034, S-R1-036 | DONE | 1caa15b110 | — |
+| S-R1-042 | Implement provider factory | 2 | S | S-R1-036, S-R1-037, S-R1-038, S-R1-039, S-R1-040, S-R1-041 | DONE | 9ce296b06a | — |
+| S-R1-043 | Add prompt registry | 2 | S | S-R1-033 | DONE | 2cf24aafb9 | — |
+| S-R1-044 | Define AI task schemas | 2 | S | S-R1-004, S-R1-005, S-R1-033 | DONE | 3f94daae12 | — |
+| S-R1-045 | Implement context builder with redaction | 2 | M | S-R1-012, S-R1-020, S-R1-024, S-R1-033 | DONE | 81af2e710b | — |
+| S-R1-046 | Implement tool registry | 2 | S | S-R1-033, S-R1-045 | DONE | 26b1683375 | — |
+| S-R1-047 | Register core deterministic tools | 2 | M | S-R1-020, S-R1-025, S-R1-029, S-R1-046 | DONE | 0a716ae861 | — |
+| S-R1-048 | Implement input guardrails | 2 | M | S-R1-033, S-R1-044, S-R1-045 | DONE | 5c897af597 | — |
+| S-R1-049 | Implement output guardrails | 3 | M | S-R1-044, S-R1-048 | DONE | e31323114c | — |
+| S-R1-050 | Implement intent router chain | 2 | M | S-R1-042, S-R1-043, S-R1-044 | DONE | 2f03c096fa | — |
+| S-R1-051 | Implement base agent template | 2 | S | S-R1-045, S-R1-046, S-R1-048, S-R1-049 | DONE | 73f97dc5d1 | — |
+| S-R1-052 | Implement planning agent | 3 | M | S-R1-043, S-R1-051 | DONE | 18e42a02ef | — |
+| S-R1-053 | Implement housing agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | DONE | 2543c8ceb8 | — |
+| S-R1-054 | Implement listing extraction | 3 | M | S-R1-043, S-R1-044, S-R1-048 | DONE | d9e6ae6065 | — |
+| S-R1-055 | Implement concierge agent | 2 | M | S-R1-043, S-R1-051, S-R1-052 | DONE | 2b71f4b26d | — |
+| S-R1-056 | Implement orchestrator | 3 | M | S-R1-050, S-R1-052, S-R1-053, S-R1-055 | DONE | f7e34367cf | — |
+| S-R1-057 | Add conversation tables and memory | 2 | M | S-R1-013, S-R1-033, S-R1-055 | DONE | 7a80a641b8 | — |
 | S-R1-058 | Add concierge streaming endpoint | 3 | M | S-R1-023, S-R1-047, S-R1-056, S-R1-057, S-R0-043 | TODO | — | — |
 | S-R1-059 | Wire plan enhancement handler | 2 | M | S-R1-015, S-R1-017, S-R1-052, S-R1-058 | TODO | — | — |
 | S-R1-060 | Wire housing explanation and extraction | 2 | S | S-R1-025, S-R1-053, S-R1-054, S-R1-058 | TODO | — | — |
 | S-R1-061 | Configure Workers AI provider chain | 2 | S | S-R1-042, S-R1-058 | TODO | — | — |
-| S-R1-062 | Build eval harness runner | 3 | M | S-R1-034, S-R1-054, S-R1-056 | TODO | — | — |
-| S-R1-063 | Author safety golden set | 2 | M | S-R1-062 | TODO | — | — |
-| S-R1-064 | Author quality golden set | 2 | S | S-R1-062 | TODO | — | — |
+| S-R1-062 | Build eval harness runner | 3 | M | S-R1-034, S-R1-054, S-R1-056 | DONE | 2a82ac962a | — |
+| S-R1-063 | Author safety golden set | 2 | M | S-R1-062 | DONE | 8db0cfc24b | — |
+| S-R1-064 | Author quality golden set | 2 | S | S-R1-062 | DONE | 70876dd070 | — |
 | S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-066 | Build segmented control and chips | 1 | S | S-R0-018 | DONE | ecb820bb74 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-067 | Build checkbox and task row | 1 | S | S-R0-018, S-R0-020 | DONE | e6ba533ba4 | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-068 | Build toast and banner | 2 | S | S-R0-018 | DONE | c29f1bbf56 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-069 | Build state blocks | 1 | S | S-R0-018 | DONE | 64af2d22b4 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-070 | Build dialog primitive | 2 | S | S-R0-018 | DONE | c4e16deb95 | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | TODO | — | — |
+| S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | DONE | 4c156ccb93 | — |
 | S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | DONE | b81b2ecb8d | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | b5c89ea7dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
@@ -722,9 +722,9 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
 | S-R1-078 | Build housing compare view | 2 | S | S-R1-024, S-R1-076 | DONE | 19be57b304 | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
-| S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | TODO | — | — |
+| S-R1-079 | Build places screen | 2 | M | S-R1-029, S-R1-030, S-R1-065, S-R1-066, S-R1-068, S-R1-069 | DONE | 7cde98b584 | — |
 | S-R1-080 | Build concierge screen | 3 | M | S-R1-058, S-R1-065, S-R1-068, S-R1-069 | TODO | — | — |
-| S-R1-081 | Build settings screen | 2 | M | S-R1-021, S-R1-022, S-R1-065, S-R1-066, S-R1-068, S-R1-071 | TODO | — | — |
+| S-R1-081 | Build settings screen | 2 | M | S-R1-021, S-R1-022, S-R1-065, S-R1-066, S-R1-068, S-R1-071 | DONE | 50e3aa9db9 | — |
 | S-R1-082 | Add legal pages and links | 2 | S | S-R0-023 | DONE | e6b705da6c | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
 | S-R1-083 | Create PostHog project | HUMAN | XS | — | WAITING HUMAN | — | — |
 | S-R1-084 | Add analytics event pipeline | 2 | M | S-R1-013, S-R1-032, S-R1-083 | TODO | — | — |
@@ -735,8 +735,8 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | TODO | — | — |
 | S-R1-090 | Add accessibility checks to E2E | 2 | S | S-R1-089 | TODO | — | — |
 | S-R1-091 | Add bundle size budget | 1 | S | S-R1-080 | TODO | — | — |
-| S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | TODO | — | — |
-| S-R1-093 | Delete legacy prototype | 1 | XS | S-R1-002, S-R1-008, S-R1-011, S-R1-037, S-R1-050, S-R1-052, S-R1-053, S-R1-055, S-R1-056, S-R1-081, S-R1-092 | TODO | — | — |
+| S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | DONE | 12025d8339 | — |
+| S-R1-093 | Delete legacy prototype | 1 | XS | S-R1-002, S-R1-008, S-R1-011, S-R1-037, S-R1-050, S-R1-052, S-R1-053, S-R1-055, S-R1-056, S-R1-081, S-R1-092 | BLOCKED | — | — |
 | S-R1-094 | Create LLM provider key with cap | HUMAN | XS | S-R1-061, S-R1-063 | TODO | — | — |
 | S-R1-095 | Run beta readiness review | HUMAN | S | S-R1-063, S-R1-082, S-R1-085, S-R1-086, S-R1-088, S-R1-090, S-R1-091, S-R1-093 | TODO | — | — |
 | S-R2-001 | Add web app manifest and icons | 1 | S | S-R1-095 | TODO | — | — |

@@ -1,20 +1,25 @@
-import { and, asc, count, eq } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNull } from "drizzle-orm";
 import type {
   UserContextData,
   UserContextReader,
 } from "../../../modules/planning/user-context-service.js";
 import type { Db } from "../client.js";
-import { profile as profileTable, relocationProfile, task } from "../schema/index.js";
+import {
+  housingOption,
+  profile as profileTable,
+  relocationProfile,
+  task,
+} from "../schema/index.js";
 import { toRelocationProfile } from "./relocation-repository.js";
 import { toProfile } from "./profile-repository.js";
 import { toTask } from "./task-repository.js";
 
-/** Profile, open tasks, the DONE count and preferences in one D1 batch. */
+/** Profile, open tasks, the DONE count, preferences and housing options in one D1 batch. */
 export class DrizzleUserContextReader implements UserContextReader {
   constructor(private readonly db: Db) {}
 
   async load(userId: string): Promise<UserContextData> {
-    const [profiles, open, done, prefs] = await this.db.batch([
+    const [profiles, open, done, prefs, options] = await this.db.batch([
       this.db.select().from(relocationProfile).where(eq(relocationProfile.userId, userId)).limit(1),
       this.db
         .select()
@@ -26,6 +31,18 @@ export class DrizzleUserContextReader implements UserContextReader {
         .from(task)
         .where(and(eq(task.userId, userId), eq(task.status, "DONE"))),
       this.db.select().from(profileTable).where(eq(profileTable.userId, userId)).limit(1),
+      this.db
+        .select({
+          label: housingOption.label,
+          monthlyTotalMinor: housingOption.monthlyTotalMinor,
+          moveInTotalMinor: housingOption.moveInTotalMinor,
+          verdict: housingOption.verdict,
+          riskFlags: housingOption.riskFlags,
+        })
+        .from(housingOption)
+        .where(and(eq(housingOption.userId, userId), isNull(housingOption.archivedAt)))
+        .orderBy(desc(housingOption.createdAt), desc(housingOption.id))
+        .limit(10),
     ]);
     const profile = profiles[0];
     return {
@@ -33,6 +50,13 @@ export class DrizzleUserContextReader implements UserContextReader {
       openTasks: open.map(toTask),
       doneCount: done[0]?.n ?? 0,
       preferences: toProfile(prefs[0]),
+      housingOptions: options.map((o) => ({
+        label: o.label,
+        monthlyTotalMinor: o.monthlyTotalMinor,
+        moveInTotalMinor: o.moveInTotalMinor,
+        verdict: o.verdict,
+        riskCount: o.riskFlags.length,
+      })),
     };
   }
 }

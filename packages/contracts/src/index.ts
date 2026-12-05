@@ -64,3 +64,23 @@ export type {
   SaveHousingOptionRequestInput,
   UpdateHousingOptionRequest,
 } from "./housing-options.js";
+export {
+  EssentialPlacesQuerySchema,
+  EssentialPlacesResponseSchema,
+  PlaceCategorySchema,
+  PlaceSchema,
+  SavePlaceRequestSchema,
+  SavedPlaceParamsSchema,
+  SavedPlaceSchema,
+  SavedPlacesResponseSchema,
+} from "./places.js";
+export type {
+  EssentialPlacesResponse,
+  PlaceCategoryDto,
+  PlaceDto,
+  SavedPlaceDto,
+  SavePlaceRequest,
+  SavedPlacesResponse,
+} from "./places.js";
+export { AutocompleteQuerySchema, AutocompleteResponseSchema } from "./geo.js";
+export type { AutocompleteResponse } from "./geo.js";

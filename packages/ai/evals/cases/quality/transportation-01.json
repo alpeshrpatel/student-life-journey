@@ -1,0 +1,39 @@
+{
+  "family": "transportation",
+  "note": "Saved transport preferences are reflected.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "How do I get around the city?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TRANSPORTATION"
+    },
+    {
+      "type": "mustMention",
+      "text": "public transit"
+    },
+    {
+      "type": "mustMention",
+      "text": "transit stop"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

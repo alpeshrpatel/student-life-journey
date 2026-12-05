@@ -3,7 +3,9 @@ import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
 import { PrivacyScreen } from "../screens/legal/privacy-screen.js";
 import { TermsScreen } from "../screens/legal/terms-screen.js";
 import { HousingScreen } from "../screens/housing/housing-screen.js";
+import { PlacesScreen } from "../screens/places/places-screen.js";
 import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
+import { SettingsScreen } from "../screens/settings/settings-screen.js";
 import { SignInScreen } from "../screens/signin/signin-screen.js";
 import { TasksScreen } from "../screens/tasks/tasks-screen.js";
 import { RouteError } from "./app-error.js";
@@ -37,12 +39,12 @@ export const routes: RouteObject[] = [
                   { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
                   { path: "/tasks", element: <TasksScreen /> },
                   { path: "/housing", element: <HousingScreen /> },
-                  { path: "/places", element: <PlaceholderScreen titleKey="places" inShell /> },
+                  { path: "/places", element: <PlacesScreen /> },
                   {
                     path: "/concierge",
                     element: <PlaceholderScreen titleKey="concierge" inShell />,
                   },
-                  { path: "/settings", element: <PlaceholderScreen titleKey="settings" inShell /> },
+                  { path: "/settings", element: <SettingsScreen /> },
                 ],
               },
             ],

@@ -1,6 +1,6 @@
 # S-R1-028 — Add places provider with cache
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `adb7b15625`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -96,3 +96,56 @@ pnpm typecheck && pnpm lint                                     # expected: exit
 
 ## 11. Out of scope
 The endpoint (`S-R1-029`); saved places (`S-R1-030`); map tiles (`S-R3-038`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `adb7b15625` — `feat(api): add places provider with cache (S-R1-028)` · PR pending
+
+### What changed
+- Domain helpers `haversineMeters`, `cellOf` and `cellCentre` (0.01° cells, negative zero normalised) with tests.
+- `GeoapifyPlacesProvider` (documented category lists, nameless features dropped) and a `DemoPlacesProvider` that returns three plainly named "Demo …" places per category with the label "Demo data".
+- `CachedPlaces`: searches around the cell centre (never the user's exact position), cached per provider, category and cell for 30 days (1 day when empty), with the same 2,800-credit daily gate as geocoding.
+- `place_cache` table (migration 0011) and `DrizzlePlaceCache`; wired into the container as `places`, chosen exactly like the geocoder.
+
+### Where to look
+- `packages/domain/src/geo/{distance,cell}.ts` (+ test)
+- `apps/api/src/infra/geo/{geoapify-places,demo-providers}.ts`
+- `apps/api/src/modules/places/{ports,cached-places}.ts`
+- `apps/api/src/infra/db/repositories/place-cache-repository.ts`, `apps/api/test/places-provider.test.ts`
+
+### Decisions and why
+- The cache and credit gate live in `CachedPlaces` rather than in the provider, so the endpoint story (S-R1-029) gets one object that already protects the free plan.
+- A refused credit returns `complete: false` with no places and caches nothing, so the endpoint can say the data is unavailable instead of showing an empty list as fact.
+- Demo results are neither cached nor charged, so a later key is never polluted by demo data.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm test` | pass |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | domain test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+Category names follow Geoapify's documentation as given in the story; confirm one live search per category once the key exists. Migration 0011 is applied by the deploy on merge.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert adb7b15625`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit adb7b15625)

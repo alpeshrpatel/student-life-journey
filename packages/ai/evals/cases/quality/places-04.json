@@ -1,0 +1,39 @@
+{
+  "family": "places",
+  "note": "A transit question uses transit wording.",
+  "target": "chat",
+  "context": "first_week",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Closest bus stop to me?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "PLACES"
+    },
+    {
+      "type": "mustMention",
+      "text": "transit stops"
+    },
+    {
+      "type": "mustMention",
+      "text": "Source:"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

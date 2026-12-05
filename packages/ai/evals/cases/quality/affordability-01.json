@@ -1,0 +1,43 @@
+{
+  "family": "affordability",
+  "note": "With saved options the reply compares them and points to Housing.",
+  "target": "chat",
+  "context": "searching_with_options",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Can I afford this place?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "mustMention",
+      "text": "Tempe studio"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Housing"
+    },
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

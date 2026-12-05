@@ -1,0 +1,43 @@
+{
+  "family": "today-plan",
+  "note": "Twelve days out the plan names the city and the first task.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "mustMention",
+      "text": "Phoenix"
+    },
+    {
+      "type": "mustMention",
+      "text": "Buy a SIM card"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Tasks"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

@@ -36,6 +36,11 @@ export interface RelocationRepository {
   upsert(userId: string, input: RelocationProfileInput, now: number): Promise<RelocationProfile>;
   /** Same insert-or-update as `upsert`, added to `uow` (createdAt is kept on update). */
   stageUpsert(uow: UnitOfWork, profile: RelocationProfile): void;
+  /** Stores the geocoded destination (one statement); the profile's other fields are untouched. */
+  setDestinationGeo(
+    userId: string,
+    geo: { lat: number; lng: number; countryCode: string | null; timeZone: string | null },
+  ): Promise<void>;
 }
 
 /** Everything onboarding needs before writing, read in one database call. */

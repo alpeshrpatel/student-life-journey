@@ -14,6 +14,7 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "depcruise": "depcruise apps packages --config .dependency-cruiser.cjs",
     "test": "pnpm -r --if-present test",
+    "evals": "pnpm --filter @slj/ai evals",
     "e2e": "pnpm --filter @slj/web e2e && pnpm --filter @slj/site e2e",
     "lint": "eslint .",
     "format": "prettier --write .",

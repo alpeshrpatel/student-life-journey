@@ -1,6 +1,6 @@
 # S-R1-053 — Implement housing agent
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `2543c8ceb8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,3 +83,51 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Listing extraction (`S-R1-054`); API wiring (`S-R1-060`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `2543c8ceb8` — `feat(ai): implement housing agent (S-R1-053)` · PR pending
+
+### What changed
+- `HousingAgent` for AFFORDABILITY chat: always reads saved options, and when the message holds exactly one amount and nothing is saved, also calls `estimateFromRent` in minor units.
+- `explainHousing` asks the cheap tier for an explanation plus tips, checks both with the output guardrails and falls back to a template built from the evaluation.
+- `housing-explain` prompt registered with a fingerprint row; the agent is in the default registry.
+
+### Where to look
+- `packages/ai/src/agents/housing-agent.ts` (+ test)
+- `packages/ai/src/prompts/housing-explain.ts`
+
+### Decisions and why
+- An exhausted budget, a provider error, a blocked explanation or tip, or the heuristic's own answer all give the template, so numbers shown to a person always come from the domain evaluation.
+- The fallback chat reply lists at most three saved options with plain verdict words.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (358) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+`getHousingOptions` and `estimateFromRent` tools are registered by S-R1-047; tests use stand-ins.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 2543c8ceb8`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 2543c8ceb8)

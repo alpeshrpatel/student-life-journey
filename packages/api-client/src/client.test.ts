@@ -206,6 +206,74 @@ describe("createApiClient", () => {
     await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
   });
 
+  it("essentialPlaces() sends the category and parses the response", async () => {
+    const body = {
+      category: "GROCERY",
+      status: "no_location",
+      places: [],
+      nearLabel: "Phoenix",
+      source: null,
+      demo: false,
+      fetchedAt: null,
+    };
+    let url = "";
+    const fetchImpl = ((u: string) => {
+      url = u;
+      return Promise.resolve(jsonResponse(body));
+    }) as unknown as typeof fetch;
+    await expect(clientWith(fetchImpl).essentialPlaces("GROCERY")).resolves.toEqual(body);
+    expect(url).toBe("https://api.test/api/v1/places/essential?category=GROCERY");
+  });
+
+  it("saved places: list, save and remove use the right verbs and paths", async () => {
+    const saved = {
+      id: "sp1",
+      provider: "demo",
+      externalId: "x",
+      name: "Corner Market",
+      category: "GROCERY",
+      address: "1 Way",
+      lat: 1,
+      lng: 2,
+      savedAt: "2030-01-01T00:00:00.000Z",
+    };
+    const seen: string[] = [];
+    const fetchImpl = ((u: string, init?: RequestInit) => {
+      seen.push(`${init?.method ?? "GET"} ${u}`);
+      if (init?.method === "DELETE") return Promise.resolve(new Response(null, { status: 204 }));
+      return Promise.resolve(jsonResponse(init?.method === "POST" ? saved : { places: [saved] }));
+    }) as unknown as typeof fetch;
+    const client = clientWith(fetchImpl);
+    await expect(client.listSavedPlaces()).resolves.toEqual({ places: [saved] });
+    const input = {
+      provider: "demo",
+      externalId: "x",
+      name: "Corner Market",
+      category: "GROCERY" as const,
+      address: "1 Way",
+      lat: 1,
+      lng: 2,
+    };
+    await expect(client.savePlace(input)).resolves.toEqual(saved);
+    await client.removeSavedPlace("sp1");
+    expect(seen).toEqual([
+      "GET https://api.test/api/v1/places/saved",
+      "POST https://api.test/api/v1/places/saved",
+      "DELETE https://api.test/api/v1/places/saved/sp1",
+    ]);
+  });
+
+  it("autocompleteCity() encodes the query and parses suggestions", async () => {
+    const body = { suggestions: [{ label: "Phoenix, Arizona, United States", countryCode: "US" }] };
+    let url = "";
+    const fetchImpl = ((u: string) => {
+      url = u;
+      return Promise.resolve(jsonResponse(body));
+    }) as unknown as typeof fetch;
+    await expect(clientWith(fetchImpl).autocompleteCity("São P")).resolves.toEqual(body);
+    expect(url).toBe("https://api.test/api/v1/geo/autocomplete?q=S%C3%A3o%20P");
+  });
+
   it("AC2: a 404 envelope becomes an ApiClientError with the code and requestId", async () => {
     const envelope = { error: { code: "NOT_FOUND", message: "Task not found", requestId: "b0c1" } };
     const fetchImpl = (() => Promise.resolve(jsonResponse(envelope, 404))) as typeof fetch;

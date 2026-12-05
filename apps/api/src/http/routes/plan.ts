@@ -53,6 +53,7 @@ export function registerPlanRoutes(app: OpenAPIHono<AppBindings>): void {
   });
 
   app.openapi(regenerateRoute, async (c) => {
+    await c.var.container.budget.enforce(c.var.userId, "plan_regens");
     return c.json(toResponse(await c.var.container.plans.regenerate(c.var.userId)), 200);
   });
 }
