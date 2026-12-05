@@ -1,16 +1,15 @@
 import "@fontsource-variable/archivo";
-import * as Sentry from "@sentry/react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router/dom";
-import { AppError } from "./app/app-error.js";
+import { AppErrorBoundary } from "./app/app-error.js";
 import { Providers } from "./app/providers.js";
 import { router } from "./app/router.js";
 import "./i18n/index.js";
-import { initSentry } from "./lib/sentry.js";
 import "./styles/app.css";
 
-initSentry();
+// Error tracking loads after first paint so it stays out of the first-load bundle.
+void import("./lib/sentry.js").then(({ initSentry }) => initSentry());
 
 const container = document.getElementById("root");
 if (container === null) {
@@ -19,10 +18,10 @@ if (container === null) {
 
 createRoot(container).render(
   <StrictMode>
-    <Sentry.ErrorBoundary fallback={<AppError />}>
+    <AppErrorBoundary>
       <Providers>
         <RouterProvider router={router} />
       </Providers>
-    </Sentry.ErrorBoundary>
+    </AppErrorBoundary>
   </StrictMode>,
 );

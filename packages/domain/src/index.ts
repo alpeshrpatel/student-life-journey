@@ -97,3 +97,10 @@ export type { ExistingTaskRef, ReconcileResult, TaskUpdate } from "./planning/re
 export { haversineMeters } from "./geo/distance.js";
 export type { GeoPointLike } from "./geo/distance.js";
 export { cellCentre, cellOf } from "./geo/cell.js";
+export { DEFAULT_BUFFER_PCT, MOVE_IN_MONEY_LINES, moveInMoney } from "./housing/move-in-money.js";
+export type {
+  MoveInMoney,
+  MoveInMoneyInput,
+  MoveInMoneyLine,
+  MoveInMoneyVerdict,
+} from "./housing/move-in-money.js";
