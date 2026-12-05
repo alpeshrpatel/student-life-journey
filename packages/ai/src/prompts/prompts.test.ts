@@ -82,6 +82,29 @@ describe("registry and render", () => {
 /** Each prompt story adds one row: [id, version, sample variables, fingerprint of the rendering]. */
 const SAMPLES: [id: string, version: number, vars: unknown, fingerprint: string][] = [
   ["intent-classify", 1, { message: "Where can I buy a SIM?", locale: "en" }, "e4694b62"],
+  [
+    "concierge-reply",
+    1,
+    {
+      agentName: "planning",
+      digest: "Destination: Oslo",
+      facts: { a: 1 },
+      summary: "Earlier summary",
+      message: "What now?",
+      locale: "en",
+    },
+    "71ab36aa",
+  ],
+  [
+    "plan-enhance",
+    1,
+    {
+      digest: "Destination: Oslo",
+      tasks: [{ templateKey: "before.sim", title: "Get a SIM", phase: "BEFORE_ARRIVAL" }],
+      locale: "en",
+    },
+    "c3dad069",
+  ],
 ];
 describe("prompt versions", () => {
   const registry = createDefaultPromptRegistry();

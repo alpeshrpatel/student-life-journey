@@ -1,5 +1,6 @@
 import type { Intent } from "../schemas/intent";
 import type { BaseAgent } from "./base-agent";
+import { PlanningAgent } from "./planning-agent";
 
 export class AgentRegistry {
   private readonly byIntent = new Map<Intent, BaseAgent>();
@@ -20,4 +21,11 @@ export class AgentRegistry {
   list(): string[] {
     return this.agents.map((a) => a.name);
   }
+}
+
+/** Every concierge agent, registered once. Later agent stories add their agent here. */
+export function createDefaultAgentRegistry(): AgentRegistry {
+  const registry = new AgentRegistry();
+  registry.register(new PlanningAgent());
+  return registry;
 }

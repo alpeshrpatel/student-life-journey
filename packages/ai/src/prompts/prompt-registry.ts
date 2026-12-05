@@ -1,4 +1,6 @@
+import { ConciergeReplyPrompt } from "./concierge-reply";
 import { IntentClassifyPrompt } from "./intent-classify";
+import { PlanEnhancePrompt } from "./plan-enhance";
 import type { PromptModule } from "./types";
 
 export class PromptRegistry {
@@ -24,5 +26,7 @@ export class PromptRegistry {
 export function createDefaultPromptRegistry(): PromptRegistry {
   const registry = new PromptRegistry();
   registry.register(IntentClassifyPrompt);
+  registry.register(ConciergeReplyPrompt);
+  registry.register(PlanEnhancePrompt);
   return registry;
 }
