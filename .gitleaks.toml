@@ -9,4 +9,4 @@ useDefault = true
 [allowlist]
 description = "Baseline plan template keys"
 regexTarget = "match"
-regexes = ['''(before|day0|week\.d[1-7]|ongoing)\.[a-z0-9_]+(\.[a-z0-9_]+)*''']
+regexes = ['''(before|day0|week\.d[1-7]|ongoing|settle\.d[0-9]+)\.[a-z0-9_]+(\.[a-z0-9_]+)*''']

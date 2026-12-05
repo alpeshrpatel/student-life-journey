@@ -1,16 +1,14 @@
+import type { ComponentType } from "react";
 import { createBrowserRouter, type RouteObject } from "react-router";
-import { DashboardScreen } from "../screens/dashboard/dashboard-screen.js";
-import { PrivacyScreen } from "../screens/legal/privacy-screen.js";
-import { TermsScreen } from "../screens/legal/terms-screen.js";
-import { HousingScreen } from "../screens/housing/housing-screen.js";
-import { PlacesScreen } from "../screens/places/places-screen.js";
-import { OnboardingScreen } from "../screens/onboarding/onboarding-screen.js";
-import { SettingsScreen } from "../screens/settings/settings-screen.js";
-import { TasksScreen } from "../screens/tasks/tasks-screen.js";
 import { RouteError } from "./app-error.js";
 import { AppShell } from "./app-shell.js";
 import { PlaceholderScreen } from "./placeholder-screen.js";
 import { RequireOnboarded, RequireSession, RootRedirect } from "./route-guards.js";
+
+/** Route-level code splitting: each screen is its own chunk, fetched on first visit. */
+function lazyScreen<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  return async () => ({ Component: (await load())[name] });
+}
 
 export const routes: RouteObject[] = [
   {
@@ -18,30 +16,72 @@ export const routes: RouteObject[] = [
     errorElement: <RouteError />,
     children: [
       // Public documents: readable signed out and signed in.
-      { path: "/legal/privacy", element: <PrivacyScreen /> },
-      { path: "/legal/terms", element: <TermsScreen /> },
+      {
+        path: "/legal/privacy",
+        lazy: lazyScreen(() => import("../screens/legal/privacy-screen.js"), "PrivacyScreen"),
+      },
+      {
+        path: "/legal/terms",
+        lazy: lazyScreen(() => import("../screens/legal/terms-screen.js"), "TermsScreen"),
+      },
       // Open access: the site's "Open the app" links still point here, so keep the path.
       { path: "/signin", element: <RootRedirect /> },
       {
         element: <RequireSession />,
         children: [
-          { path: "/onboarding", element: <OnboardingScreen /> },
+          {
+            path: "/onboarding",
+            lazy: lazyScreen(
+              () => import("../screens/onboarding/onboarding-screen.js"),
+              "OnboardingScreen",
+            ),
+          },
           {
             element: <RequireOnboarded />,
             children: [
               {
                 element: <AppShell />,
                 children: [
-                  { path: "/dashboard", element: <DashboardScreen /> },
+                  {
+                    path: "/dashboard",
+                    lazy: lazyScreen(
+                      () => import("../screens/dashboard/dashboard-screen.js"),
+                      "DashboardScreen",
+                    ),
+                  },
                   { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
-                  { path: "/tasks", element: <TasksScreen /> },
-                  { path: "/housing", element: <HousingScreen /> },
-                  { path: "/places", element: <PlacesScreen /> },
+                  {
+                    path: "/tasks",
+                    lazy: lazyScreen(
+                      () => import("../screens/tasks/tasks-screen.js"),
+                      "TasksScreen",
+                    ),
+                  },
+                  {
+                    path: "/housing",
+                    lazy: lazyScreen(
+                      () => import("../screens/housing/housing-screen.js"),
+                      "HousingScreen",
+                    ),
+                  },
+                  {
+                    path: "/places",
+                    lazy: lazyScreen(
+                      () => import("../screens/places/places-screen.js"),
+                      "PlacesScreen",
+                    ),
+                  },
                   {
                     path: "/concierge",
                     element: <PlaceholderScreen titleKey="concierge" inShell />,
                   },
-                  { path: "/settings", element: <SettingsScreen /> },
+                  {
+                    path: "/settings",
+                    lazy: lazyScreen(
+                      () => import("../screens/settings/settings-screen.js"),
+                      "SettingsScreen",
+                    ),
+                  },
                 ],
               },
             ],

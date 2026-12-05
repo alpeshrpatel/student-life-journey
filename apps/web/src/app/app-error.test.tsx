@@ -1,5 +1,5 @@
 import * as Sentry from "@sentry/react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -29,7 +29,7 @@ describe("RouteError", () => {
       await screen.findByRole("heading", { name: "Something went wrong on our side." }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reload" })).toBeInTheDocument();
-    expect(vi.mocked(Sentry.captureException)).toHaveBeenCalledWith(failure);
+    await waitFor(() => expect(vi.mocked(Sentry.captureException)).toHaveBeenCalledWith(failure));
   });
 
   it("is the error screen for every app route", () => {

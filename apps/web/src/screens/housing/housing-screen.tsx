@@ -23,6 +23,7 @@ import { HousingCompare } from "./housing-compare.js";
 import { HousingForm, type HousingResultPayload } from "./housing-form.js";
 import { AMOUNT_FIELDS, EMPTY_FORM, type HousingFormValues } from "./housing-form-schema.js";
 import { HousingResult } from "./housing-result.js";
+import { MoveInMoney } from "./move-in-money.js";
 
 /** Below the two-column breakpoint the result sits under the form, so bring it into view. */
 function isStacked(): boolean {
@@ -282,6 +283,13 @@ export function HousingScreen(): JSX.Element {
                   )}
                 </section>
               </div>
+            )}
+            {mode.kind === "compare" ? null : (
+              <MoveInMoney
+                currency={data.currency}
+                locale={locale}
+                housingMinor={result?.response.evaluation.moveIn.totalMinor ?? 0}
+              />
             )}
           </>
         )}

@@ -1,7 +1,7 @@
-import * as Sentry from "@sentry/react";
-import { type JSX, useEffect } from "react";
+import { Component, type JSX, type ReactNode, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useRouteError } from "react-router";
+import { reportError } from "../lib/report-error.js";
 import { Button } from "../ui/button.js";
 
 /** The whole-app failure state: what happened and one way out. */
@@ -21,7 +21,24 @@ export function AppError(): JSX.Element {
 export function RouteError(): JSX.Element {
   const error = useRouteError();
   useEffect(() => {
-    Sentry.captureException(error);
+    reportError(error);
   }, [error]);
   return <AppError />;
+}
+
+/** Catches errors above the router (providers, shell); a class because React has no hook for it. */
+export class AppErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  override componentDidCatch(error: unknown): void {
+    reportError(error);
+  }
+
+  override render(): ReactNode {
+    return this.state.failed ? <AppError /> : this.props.children;
+  }
 }

@@ -1,11 +1,15 @@
 import type { TaskDto } from "@slj/contracts";
 import { type JSX, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { cn } from "../../lib/cn.js";
+import { useScrollSpy } from "../../lib/use-scroll-spy.js";
 import { useSetTaskStatus } from "../../lib/mutations/use-set-task-status.js";
 import { useDashboard } from "../../lib/queries/use-dashboard.js";
 import { useTasks } from "../../lib/queries/use-tasks.js";
 import { Button } from "../../ui/button.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
+import { Reveal } from "../../ui/reveal.js";
+import { ScrollProgress } from "../../ui/scroll-progress.js";
 import { SegmentedControl } from "../../ui/segmented-control.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { StateBlock } from "../../ui/state-block.js";
@@ -48,6 +52,7 @@ export function TasksScreen(): JSX.Element {
 
   return (
     <div className="flex max-w-xl flex-col gap-6 p-6 text-ink">
+      <ScrollProgress />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-screen font-extrabold">{t("title")}</h1>
@@ -113,8 +118,10 @@ function TaskGroups({
     );
   }
   const focusIndex = PHASES.indexOf(focus);
+  const present = PHASES.filter((phase) => visible.some((task) => task.phase === phase));
   return (
     <div className="flex flex-col gap-6">
+      <PhaseNav phases={present} visible={visible} />
       {PHASES.map((phase, index) => {
         const items = visible.filter((task) => task.phase === phase);
         if (items.length === 0) return null;
@@ -128,6 +135,50 @@ function TaskGroups({
         );
       })}
     </div>
+  );
+}
+
+/** Sticky jump bar: the phase being read is marked (scroll spy), and a tap scrolls to a phase. */
+function PhaseNav({
+  phases,
+  visible,
+}: {
+  phases: Phase[];
+  visible: TaskDto[];
+}): JSX.Element | null {
+  const { t } = useTranslation("tasks");
+  const ids = phases.map((phase) => `tasks-phase-${phase}`);
+  const active = useScrollSpy(ids);
+  if (phases.length < 2) return null;
+  return (
+    <nav
+      aria-label={t("jump.label")}
+      className="snap-x-rail sticky top-0 z-30 -mx-6 bg-ground/90 px-6 py-2 backdrop-blur"
+    >
+      {phases.map((phase) => {
+        const id = `tasks-phase-${phase}`;
+        const current = active === id;
+        return (
+          <button
+            key={phase}
+            type="button"
+            aria-current={current ? "true" : undefined}
+            onClick={() => {
+              document.getElementById(id)?.scrollIntoView?.({ block: "start" });
+            }}
+            className={cn(
+              "min-h-11 rounded-md border px-3 text-meta font-bold transition-colors",
+              current
+                ? "border-accent bg-accent text-on-accent"
+                : "border-control text-ink-secondary hover:text-ink",
+            )}
+          >
+            {t(`phase.${phase}`)}{" "}
+            <span aria-hidden="true">{visible.filter((task) => task.phase === phase).length}</span>
+          </button>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -149,7 +200,7 @@ function PhaseGroup({
   const pendingId = setStatus.isPending ? setStatus.variables.id : null;
 
   return (
-    <section aria-labelledby={headingId}>
+    <section aria-labelledby={headingId} className="scroll-mt-16">
       <h2
         id={headingId}
         className="flex items-baseline justify-between border-b-2 border-rule pb-2 text-eyebrow font-semibold uppercase"
@@ -174,19 +225,21 @@ function PhaseGroup({
         </button>
       ) : (
         <ul id={listId}>
-          {items.map((task) => (
+          {items.map((task, index) => (
             <li key={task.id}>
-              <TaskRow
-                task={task}
-                expanded={expanded === task.id}
-                pending={pendingId === task.id}
-                onToggleReason={() => {
-                  setExpanded((current) => (current === task.id ? null : task.id));
-                }}
-                onToggleDone={(status) => {
-                  setStatus.mutate({ id: task.id, status, title: task.title });
-                }}
-              />
+              <Reveal delay={Math.min(index, 4) * 40}>
+                <TaskRow
+                  task={task}
+                  expanded={expanded === task.id}
+                  pending={pendingId === task.id}
+                  onToggleReason={() => {
+                    setExpanded((current) => (current === task.id ? null : task.id));
+                  }}
+                  onToggleDone={(status) => {
+                    setStatus.mutate({ id: task.id, status, title: task.title });
+                  }}
+                />
+              </Reveal>
             </li>
           ))}
         </ul>

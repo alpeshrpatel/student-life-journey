@@ -489,3 +489,148 @@
     }
   }
 }
+
+/* ---------- Scroll story: the journey pins to the screen and its three phases pan past. ----------
+ *
+ * Built to run on the compositor, which is what keeps a mouse wheel smooth: the pan moves by a
+ * plain percentage (no calc() or container units, which force the main thread), the cards fade by
+ * opacity and scale, and the pinned block is as tall as its own content, so there is no empty gap
+ * above the cards. The track is the pinned block plus a spacer; the spacer is the scroll distance.
+ */
+@keyframes pan {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes spot-mid {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.94;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes spot-out {
+  to {
+    opacity: 0.55;
+    scale: 0.94;
+  }
+}
+
+@keyframes spot-in {
+  from {
+    opacity: 0.55;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  @supports (animation-timeline: view()) {
+    .scene .journey .journey__phases {
+      /* Where the block sticks: a little lower on tall screens, so it sits nearer the middle. */
+      --pin-top: clamp(96px, 18vh, 200px);
+
+      view-timeline-name: --journey;
+    }
+
+    /* The spacer after the pinned block is how far the visitor scrolls while it stays put. */
+    .scene .journey .journey__phases::after {
+      content: "";
+      display: block;
+      height: 55vh;
+    }
+
+    .scene .journey .journey__pin {
+      position: sticky;
+      top: var(--pin-top);
+    }
+
+    .scene .journey .journey__stage {
+      position: relative;
+      display: block;
+      overflow: clip;
+    }
+
+    /* Parallax: a pale disc behind the cards drifts slower than they pan. */
+    .scene .journey .journey__stage::before {
+      content: "";
+      position: absolute;
+      top: -10%;
+      right: -6%;
+      width: 42%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--color-selected);
+      opacity: 0.6;
+      animation: lag 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
+    }
+
+    /* Twice the stage wide, so a 50% move shows the last card exactly. */
+    .scene .journey .journey__row {
+      position: relative;
+      display: flex;
+      gap: 24px;
+      width: 200%;
+      will-change: translate;
+      animation: pan 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
+    }
+
+    .scene .journey .journey__row .journey__phase {
+      flex: 1 1 0;
+      min-width: 0;
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --journey;
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(1) {
+      animation-name: spot-out;
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(128vh - var(--pin-top));
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(2) {
+      animation-name: spot-mid;
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(3) {
+      animation-name: spot-in;
+      animation-range: cover calc(128vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
+    }
+
+    .scene .journey .journey__row .journey__phase li,
+    .scene .journey .journey__row .journey__phase li::before {
+      animation: none;
+    }
+
+    /* A thin meter shows how far through the three phases the visitor is. */
+    .scene .journey .journey__meter {
+      position: relative;
+      display: block;
+      height: 4px;
+      margin-top: 24px;
+      background: var(--color-track);
+    }
+
+    .scene .journey .journey__meter span {
+      position: absolute;
+      inset: 0;
+      background: var(--color-accent);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: fill-bar 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - var(--pin-top)) cover calc(155vh - var(--pin-top));
+    }
+  }
+}

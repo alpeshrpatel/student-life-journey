@@ -132,6 +132,39 @@ export const en: DomainMessages = {
   "task.ongoing.recurring_bills.title": "Review your recurring bills",
   "task.ongoing.recurring_bills.reason":
     "Phone, internet and subscriptions creep up; a quick review can lower them.",
+  "task.before.docs.id_and_papers.title": "Gather your ID and the papers you were asked for",
+  "task.before.docs.id_and_papers.reason":
+    "Keep your photo ID, offer or lease letter and any forms they asked for in one folder, on paper and offline.",
+  "task.before.docs.health_records.title":
+    "Collect your health insurance card and vaccination record",
+  "task.before.docs.health_records.reason":
+    "A clinic will ask for both on your first visit, and they are hard to chase from another time zone.",
+  "task.settle.d14.local_sim.title": "Switch to a local phone plan if roaming is costing you",
+  "task.settle.d14.local_sim.reason":
+    "Roaming is for the first days. A local plan is usually far cheaper for the rest of your stay.",
+  "task.settle.d14.bank_account.title": "Open a local bank account",
+  "task.settle.d14.bank_account.reason":
+    "Rent, pay and bills are easier from a local account. Ask what the bank needs from you before you go.",
+  "task.settle.d21.health_cover.title": "Confirm your health cover and register with a clinic",
+  "task.settle.d21.health_cover.reason":
+    "Know who to call and what is covered before you are ill, not while you are.",
+  "task.settle.d30.rent_and_budget.title":
+    "Review your first month of spending against your budget",
+  "task.settle.d30.rent_and_budget.reason":
+    "Your first month shows what living here really costs. Adjust the budget while it is still easy.",
+  "task.settle.d30.transit_routine.title":
+    "Settle on a transit pass or routine that fits how you travel",
+  "task.settle.d30.transit_routine.reason":
+    "After a month you know your routes. Check whether a pass or a bike beats paying per trip.",
+  "task.settle.d60.renters_insurance.title": "Look into renters insurance for your belongings",
+  "task.settle.d60.renters_insurance.reason":
+    "It is usually inexpensive and covers a laptop or phone loss that would otherwise hurt.",
+  "task.settle.d60.join_group.title": "Join one work, hobby or neighbourhood group",
+  "task.settle.d60.join_group.reason":
+    "People you see weekly are the quickest way to feel at home.",
+  "task.settle.d90.look_back.title": "Look back on your first 90 days and set your next goals",
+  "task.settle.d90.look_back.reason":
+    "Note what worked, what is still hard, and one thing to improve next quarter.",
   "day.survive.title": "Survive",
   "day.home.title": "Home",
   "day.food.title": "Food",
