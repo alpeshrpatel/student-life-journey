@@ -129,6 +129,11 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Onboarding is now three steps with city suggestions, a summary and a saved draft (S-R1-071); Places (S-R1-079) and Settings (S-R1-081) are real screens. Click through each on a phone-sized window and tell me what feels clumsy
 - [ ] The AI eval harness runs in CI (`pnpm evals`, 70 golden cases: 45 safety, 25 quality) and fails the build on any regression (S-R1-062 to S-R1-064)
 
+- [ ] Open access (ADR-0033): merging applies migration 0013 automatically. Then open the live app in a private window and check you land on onboarding with no sign-in
+- [ ] Open access: watch new-user counts and AI spend for a week; if bots appear, add a Cloudflare rate-limiting rule on `/api/auth/sign-in/anonymous`
+- [ ] Open access: the privacy notice (`/legal/privacy`) still says people sign in with Google; add a guest-session line (S-R2-024)
+- [ ] Open access: guests lose their plan if they clear cookies or switch device; "save your plan" (link to Google or email) is the next story to write
+
 ### Landing page
 - [ ] Opening animation: see Decisions needed
 - [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
@@ -166,7 +171,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | R3 | Launch and learn: stores, go-to-market, referrals, scaling rehearsal (32 of 40 stories written) |
 | R4+ | Deferred agents (connectivity, transport, food, safety, health…). Parked; 9 stories not yet written |
 
-Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (ADR-0000 to ADR-0030).
+Counts per release are in section 1. 236 of 253 stories are on disk; 34 ADRs (ADR-0000 to ADR-0033).
 
 ### Resolved decisions
 | Decision | Outcome |
@@ -178,7 +183,9 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 | Where status lives | Here (this file), generated from the tracker; `docs/BOARD.md` merged into it (2026-12-02) |
 | Housing tasks after arrival vs pre-arrival tasks while housing is SEARCHING | Phase-aware: before arrival the +25 housing blocker goes to pre-arrival housing tasks, on and after arrival day to post-arrival ones (founder, 2026-12-03; built, PR pending) |
 | Where Housing lives in the mobile bottom tabs | A sixth tab (Home, Plan, Tasks, Housing, Places, Chat); fits at 320 px, so Places stays (founder, 2026-12-03; built, PR pending) |
-| Signed-out visitors on the app's `/` | Go to the landing page; sign-out ends there too; `/signin` unchanged (founder, 2026-12-03; built, PR pending) |
+| Signed-out visitors on the app's `/` | ~~Go to the landing page~~ Superseded 2026-12-05 by open access below |
+| Sign-in | **Open access**: nobody signs in; every visitor gets a guest session and goes straight to onboarding. Google stays configured with no screen (founder, 2026-12-05; ADR-0033) |
+| ReLoc feature decisions (D1 to D25) | Adopt, adapt or reject per `docs/research/reloc-to-landed-feature-spec.md`; D1 done as open access, the rest wait for stories (2026-12-05) |
 
 ### Repo snapshot (verified 2026-12-01)
 | Area | State |
@@ -192,6 +199,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-05 — **Open access** (ADR-0033, no-story): the sign-in screen is gone; every visitor gets a guest session (Better Auth anonymous plugin, migration 0013 adds `user.is_anonymous`) and lands on onboarding. Settings shows guests a note instead of an email and no Sign out. ReLoc feature spec added (`docs/research/reloc-to-landed-feature-spec.md`); affected R2 stories listed in `PLAN_ISSUES.md`
 - 2026-12-05 — Added the `ponytail` and `unslop` plugins at project scope (`.claude/settings.json`) and a "which skill when" table in `CLAUDE.md`; reviewed the 17 existing skills (see the PR). `hallmark` and `@lucasmarkes/hairline` were considered and not added (no-story)
 - 2026-12-05 — Batches 12 to 14 (R1, PR #34): usage counters and budgets, the whole AI package (providers, guardrails, agents, orchestrator, memory), AI evals in CI with 70 golden cases, geocoding, places search and cache, essential and saved places APIs, destination autocomplete, core AI tools, the three-step onboarding wizard, the Places and Settings screens, and the dev seed script. The concierge endpoint and what follows it wait for the Worker CPU trial (S-R0-043); analytics waits for PostHog
 - 2026-12-04 — Batch 11 (R1): profile preferences API (S-R1-022), age attestation and consent (S-R1-032), legal pages (S-R1-082), animated dialog (S-R1-070), housing options API (S-R1-024), housing compare view with animated budget meters (S-R1-078); PR #31 (ideas inbox, docs) merged first

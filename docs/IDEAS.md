@@ -39,7 +39,7 @@ One line each. Rough is fine; it gets an ID when we talk it through.
 
 From the ReLoc review ([`research/competitor-relocapp.md`](research/competitor-relocapp.md), 2026-12-03):
 
-- G1 Start without signing up: plan kept on the device, "Save your plan" signs in
+- G1 Start without signing up: plan kept on the device, "Save your plan" signs in — **built 2026-12-05 as open access** (guest session on the server, ADR-0033); "Save your plan" still to come. Decisions for G2 to G6 and more: [`research/reloc-to-landed-feature-spec.md`](research/reloc-to-landed-feature-spec.md)
 - G2 Concierge answers cite an official source and a "verified on" date
 - G3 "Before you leave home" task pack, starting with India (police clearance, apostille, NRE/NRO, forex, tax residency)
 - G4 After-landing official tasks (SSN/SIN, state ID, health enrolment) that open the nearest official office
