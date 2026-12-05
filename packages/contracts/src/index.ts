@@ -82,3 +82,5 @@ export type {
   SavePlaceRequest,
   SavedPlacesResponse,
 } from "./places.js";
+export { AutocompleteQuerySchema, AutocompleteResponseSchema } from "./geo.js";
+export type { AutocompleteResponse } from "./geo.js";

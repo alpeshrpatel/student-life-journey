@@ -11,6 +11,8 @@ export interface Geocoder {
   readonly id: "geoapify" | "demo";
   /** `null` when the place is not found. Throws `UpstreamUnavailableError` when the provider cannot answer. */
   geocode(text: string): Promise<GeocodeResult | null>;
+  /** Up to 5 cities matching the typed prefix. Throws `UpstreamUnavailableError` when the provider cannot answer. */
+  autocomplete(text: string): Promise<GeocodeResult[]>;
 }
 export interface GeocodeCache {
   /** The stored payload, or `null` when absent or expired. */

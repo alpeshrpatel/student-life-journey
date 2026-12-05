@@ -42,6 +42,16 @@ export class DemoGeocoder implements Geocoder {
     const head = words.split(",")[0]?.trim() ?? "";
     return Promise.resolve(CITIES[head] ?? null);
   }
+
+  autocomplete(text: string): Promise<GeocodeResult[]> {
+    const prefix = text.trim().toLowerCase().replace(/\s+/g, " ");
+    return Promise.resolve(
+      Object.entries(CITIES)
+        .filter(([key]) => key.startsWith(prefix))
+        .map(([, value]) => value)
+        .slice(0, 5),
+    );
+  }
 }
 
 const DEMO_WORDS: Record<PlaceCategory, string> = {

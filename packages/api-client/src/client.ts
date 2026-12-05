@@ -4,6 +4,8 @@ import {
   type DashboardResponse,
   type EssentialPlacesResponse,
   EssentialPlacesResponseSchema,
+  type AutocompleteResponse,
+  AutocompleteResponseSchema,
   type PlaceCategoryDto,
   type SavePlaceRequest,
   type SavedPlaceDto,
@@ -72,6 +74,7 @@ export interface ApiClient {
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
   essentialPlaces(category: PlaceCategoryDto): Promise<EssentialPlacesResponse>;
+  autocompleteCity(q: string): Promise<AutocompleteResponse>;
   listSavedPlaces(): Promise<SavedPlacesResponse>;
   savePlace(input: SavePlaceRequest): Promise<SavedPlaceDto>;
   removeSavedPlace(id: string): Promise<void>;
@@ -203,6 +206,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       request("PATCH", `/api/v1/housing/options/${encodeURIComponent(id)}`, HousingOptionSchema, {
         body,
       }),
+    autocompleteCity: (q) =>
+      request(
+        "GET",
+        `/api/v1/geo/autocomplete?q=${encodeURIComponent(q)}`,
+        AutocompleteResponseSchema,
+      ),
     listSavedPlaces: () => request("GET", "/api/v1/places/saved", SavedPlacesResponseSchema),
     savePlace: (input) =>
       request("POST", "/api/v1/places/saved", SavedPlaceSchema, { body: input }),
