@@ -38,7 +38,15 @@ export class CachedPlaces {
     },
   ) {}
 
-  async search(category: PlaceCategory, near: GeoPoint): Promise<CachedSearch> {
+  /**
+   * `beforeUpstream` runs only on a cache miss, before any credit is used; returning false (for example a
+   * per-user limit) refuses the live call and nothing is cached.
+   */
+  async search(
+    category: PlaceCategory,
+    near: GeoPoint,
+    beforeUpstream?: () => Promise<boolean>,
+  ): Promise<CachedSearch> {
     const { provider, cache, budget, clock, logger } = this.deps;
     const now = clock.now();
     const cell = cellOf(near);
@@ -51,6 +59,9 @@ export class CachedPlaces {
     const hit = await cache.get(provider.id, category, cell, now);
     if (hit) return { ...base, places: hit.places, fetchedAt: hit.fetchedAt, complete: true };
 
+    if (beforeUpstream && !(await beforeUpstream())) {
+      return { ...base, places: [], fetchedAt: now, complete: false };
+    }
     const credit = await budget.consume("global", "geo_credits", 1);
     if (!credit.allowed) {
       logger?.log("warn", { event: "geo_credits_exhausted" });

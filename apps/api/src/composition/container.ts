@@ -46,6 +46,7 @@ import { DrizzlePlaceCache } from "../infra/db/repositories/place-cache-reposito
 import { DemoGeocoder, DemoPlacesProvider } from "../infra/geo/demo-providers.js";
 import { GeoapifyPlacesProvider } from "../infra/geo/geoapify-places.js";
 import { CachedPlaces } from "../modules/places/cached-places.js";
+import { PlacesService } from "../modules/places/places-service.js";
 import { GeoapifyGeocoder } from "../infra/geo/geoapify-geocoder.js";
 import { GeoService } from "../modules/places/geo-service.js";
 import { consoleLogger } from "../shared/logger.js";
@@ -83,6 +84,7 @@ export interface Container {
   geo: GeoService;
   /** Place search with a grid-cell cache; demo places when no key is set. */
   places: CachedPlaces;
+  placesService: PlacesService;
   /** Daily limits and the AI cost budget, counted in D1. */
   budget: BudgetService;
   /** Better Auth for this request; built on first access. */
@@ -205,6 +207,7 @@ export function buildContainer(
     conversations: new DrizzleConversationRepository(db),
     geo,
     places,
+    placesService: new PlacesService({ relocation: relocationRepo, places, budget }),
     budget,
     housing: new HousingService({
       options: new DrizzleHousingOptionRepository(db),

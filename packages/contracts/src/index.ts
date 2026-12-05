@@ -64,3 +64,10 @@ export type {
   SaveHousingOptionRequestInput,
   UpdateHousingOptionRequest,
 } from "./housing-options.js";
+export {
+  EssentialPlacesQuerySchema,
+  EssentialPlacesResponseSchema,
+  PlaceCategorySchema,
+  PlaceSchema,
+} from "./places.js";
+export type { EssentialPlacesResponse, PlaceCategoryDto, PlaceDto } from "./places.js";

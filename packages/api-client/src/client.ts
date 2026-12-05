@@ -2,6 +2,9 @@ import {
   type ConfigResponse,
   ConfigResponseSchema,
   type DashboardResponse,
+  type EssentialPlacesResponse,
+  EssentialPlacesResponseSchema,
+  type PlaceCategoryDto,
   DashboardResponseSchema,
   ErrorEnvelopeSchema,
   type EvaluateHousingRequestInput,
@@ -63,6 +66,7 @@ export interface ApiClient {
   getRelocation(): Promise<RelocationResponse>;
   updateRelocation(body: UpdateRelocationRequest): Promise<RelocationResponse>;
   dashboard(): Promise<DashboardResponse>;
+  essentialPlaces(category: PlaceCategoryDto): Promise<EssentialPlacesResponse>;
   /** `explain: false` asks for the numbers only (query `?explain=0`). */
   evaluateHousing(
     body: EvaluateHousingRequestInput,
@@ -167,6 +171,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     updateRelocation: (body) =>
       request("PATCH", "/api/v1/relocation", RelocationResponseSchema, { body }),
     dashboard: () => request("GET", "/api/v1/dashboard", DashboardResponseSchema),
+    essentialPlaces: (category) =>
+      request(
+        "GET",
+        `/api/v1/places/essential?category=${encodeURIComponent(category)}`,
+        EssentialPlacesResponseSchema,
+      ),
     evaluateHousing: (body, opts = {}) =>
       request(
         "POST",

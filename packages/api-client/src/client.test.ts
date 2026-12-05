@@ -206,6 +206,25 @@ describe("createApiClient", () => {
     await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
   });
 
+  it("essentialPlaces() sends the category and parses the response", async () => {
+    const body = {
+      category: "GROCERY",
+      status: "no_location",
+      places: [],
+      nearLabel: "Phoenix",
+      source: null,
+      demo: false,
+      fetchedAt: null,
+    };
+    let url = "";
+    const fetchImpl = ((u: string) => {
+      url = u;
+      return Promise.resolve(jsonResponse(body));
+    }) as unknown as typeof fetch;
+    await expect(clientWith(fetchImpl).essentialPlaces("GROCERY")).resolves.toEqual(body);
+    expect(url).toBe("https://api.test/api/v1/places/essential?category=GROCERY");
+  });
+
   it("AC2: a 404 envelope becomes an ApiClientError with the code and requestId", async () => {
     const envelope = { error: { code: "NOT_FOUND", message: "Task not found", requestId: "b0c1" } };
     const fetchImpl = (() => Promise.resolve(jsonResponse(envelope, 404))) as typeof fetch;
