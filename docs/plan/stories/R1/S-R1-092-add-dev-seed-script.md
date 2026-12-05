@@ -1,6 +1,6 @@
 # S-R1-092 — Add dev seed script
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `12025d8339`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,3 +75,56 @@ pnpm --filter @slj/api seed:dev             # expected: "Seeded alex@example.tes
 
 ## 11. Out of scope
 Fixtures for tests (they use builders in `test/helpers/db.ts`); screenshots for stores (`S-R3-002`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `12025d8339` — `chore(api): add dev seed script (S-R1-092)` · PR #34
+
+### What changed
+- `pnpm --filter @slj/api seed:dev` seeds the demo mover Alex into a running dev server: Chicago to Phoenix in 12 days, the baseline plan, two finished tasks, one personal task, two housing options and one saved demo place.
+- It runs through the real services, so the data is exactly what the app would make, and a second run adds nothing.
+- The route `POST /api/test/seed-demo` exists only in dev and test; in preview and production, and with a wrong or missing token, it is a plain 404.
+- The script reads the token from `apps/api/.dev.vars` and prints no password.
+
+### Where to look
+- `apps/api/src/dev/demo-data.ts` — `seedDemoUser`
+- `apps/api/src/http/routes/test-support.ts` — the route and a shared sign-in helper
+- `apps/api/scripts/seed-dev.mjs`, `apps/api/package.json`, `README.md`
+- `apps/api/test/seed-demo.test.ts`
+
+### Decisions and why
+- A wrong token is 404 for this route (the story's AC4), while the older `/api/test/session` keeps its 403 and its own tests.
+- The sign-in code of the session route moved into one helper that both routes use.
+- The demo place is saved only when the provider is the demo one.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/api test` | pass (294) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: the demo mover gets a plan…` |
+| AC2 | PASS | test `AC2: running it twice changes no counts` |
+| AC3 | PASS | test `AC3: preview and production do not know the route (404)` |
+| AC4 | PASS | test `AC4: a wrong or missing token is 404, not 403` |
+| AC5 | PASS | test `AC5: demo-data.ts imports no repository and no Drizzle table` |
+
+### Deviations from the story
+To use it: copy `apps/api/.dev.vars.example` to `.dev.vars` (it holds the test token), run `pnpm dev`, then `pnpm --filter @slj/api seed:dev`. The live seed against `wrangler dev` was not run in this sandbox; the route is covered by the API tests.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+`git revert 12025d8339`; delete local D1 state to remove seeded rows.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 12025d8339)

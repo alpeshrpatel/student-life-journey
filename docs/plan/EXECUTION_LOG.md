@@ -193,6 +193,7 @@
 | S-R1-071 | [Build full onboarding wizard](stories/R1/S-R1-071-build-full-onboarding-wizard.md) | pr pending | `4c156ccb93` | — | 2026-12-05 |
 | S-R1-079 | [Build places screen](stories/R1/S-R1-079-build-places-screen.md) | pr pending | `7cde98b584` | — | 2026-12-05 |
 | S-R1-081 | [Build settings screen](stories/R1/S-R1-081-build-settings-screen.md) | pr pending | `50e3aa9db9` | — | 2026-12-05 |
+| S-R1-092 | [Add dev seed script](stories/R1/S-R1-092-add-dev-seed-script.md) | pr pending | `12025d8339` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 

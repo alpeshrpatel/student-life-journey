@@ -735,7 +735,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | TODO | — | — |
 | S-R1-090 | Add accessibility checks to E2E | 2 | S | S-R1-089 | TODO | — | — |
 | S-R1-091 | Add bundle size budget | 1 | S | S-R1-080 | TODO | — | — |
-| S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | TODO | — | — |
+| S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | DONE | 12025d8339 | — |
 | S-R1-093 | Delete legacy prototype | 1 | XS | S-R1-002, S-R1-008, S-R1-011, S-R1-037, S-R1-050, S-R1-052, S-R1-053, S-R1-055, S-R1-056, S-R1-081, S-R1-092 | TODO | — | — |
 | S-R1-094 | Create LLM provider key with cap | HUMAN | XS | S-R1-061, S-R1-063 | TODO | — | — |
 | S-R1-095 | Run beta readiness review | HUMAN | S | S-R1-063, S-R1-082, S-R1-085, S-R1-086, S-R1-088, S-R1-090, S-R1-091, S-R1-093 | TODO | — | — |
