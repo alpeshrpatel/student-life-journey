@@ -1,4 +1,3 @@
-import { ApiClientError } from "@slj/api-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { MeResponse } from "@slj/contracts";
 import { useQueryClient } from "@tanstack/react-query";
@@ -6,7 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { type JSX, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type FieldPath, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { useCompleteOnboarding } from "../../lib/mutations/use-complete-onboarding.js";
+import {
+  serverIssueFields,
+  useCompleteOnboarding,
+} from "../../lib/mutations/use-complete-onboarding.js";
 import { useConfig } from "../../lib/queries/use-config.js";
 import { queryKeys } from "../../lib/query-keys.js";
 import { Button } from "../../ui/button.js";
@@ -42,30 +44,6 @@ const stepFromHash = (): Step | null => {
   const match = /^#step-([123])$/.exec(window.location.hash);
   return match === null ? null : ((Number(match[1]) - 1) as Step);
 };
-
-/** Issue paths in a 422 body, mapped from the API's field names to the form's. */
-const SERVER_FIELD: Record<string, FieldPath<OnboardingForm>> = {
-  origin: "origin",
-  destination: "destination",
-  arrivalDate: "arrivalDate",
-  arrivalTime: "arrivalTime",
-  monthlyBudgetMinor: "monthlyBudget",
-  housingBudgetMinor: "housingBudget",
-  housingStatus: "housingStatus",
-  transportPrefs: "transportPrefs",
-};
-
-function serverIssueFields(error: unknown): FieldPath<OnboardingForm>[] {
-  if (!(error instanceof ApiClientError) || error.status !== 422) return [];
-  const issues = (error.details as { issues?: { path?: unknown }[] } | undefined)?.issues ?? [];
-  const fields: FieldPath<OnboardingForm>[] = [];
-  for (const issue of issues) {
-    const head = Array.isArray(issue.path) ? String(issue.path[0] ?? "") : "";
-    const field = SERVER_FIELD[head];
-    if (field !== undefined) fields.push(field);
-  }
-  return fields;
-}
 
 export function OnboardingScreen(): JSX.Element {
   const { t } = useTranslation("onboarding");

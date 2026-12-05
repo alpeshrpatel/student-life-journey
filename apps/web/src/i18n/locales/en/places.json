@@ -1,0 +1,41 @@
+{
+  "title": "Essential places",
+  "near": "Near {{label}}",
+  "demo": "Demo mode — these are labelled sample results.",
+  "categories": {
+    "label": "Place category",
+    "GROCERY": "Grocery",
+    "PHARMACY": "Pharmacy",
+    "HEALTHCARE": "Healthcare",
+    "TRANSIT": "Transit",
+    "LAUNDRY": "Laundry",
+    "SAVED": "Saved"
+  },
+  "row": {
+    "distance": "~{{distance}}",
+    "save": "Save {{name}}",
+    "remove": "Remove {{name}} from saved",
+    "maps": "Open in Maps",
+    "mapsLabel": "Open {{name}} in Maps, opens another app"
+  },
+  "toast": {
+    "saved": "Saved for offline",
+    "removed": "Removed",
+    "limit": "You can save up to 50 places.",
+    "failed": "We couldn't update your saved places. Try again."
+  },
+  "states": {
+    "noResults": "No results nearby for this category.",
+    "noResultsHint": "Try another category or update your home area in Settings.",
+    "noLocation": "We couldn't place your destination on the map.",
+    "updateDestination": "Update destination",
+    "busy": "Live search is busy — showing saved results.",
+    "loadError": "We couldn't load places.",
+    "loading": "Loading places…",
+    "savedEmpty": "No saved places yet."
+  },
+  "source": "Source: {{source}} · checked {{date}}",
+  "credit": "Powered by <geoapify>Geoapify</geoapify> · © <osm>OpenStreetMap</osm> contributors",
+  "savedHeading": "Saved places",
+  "list": "{{category}} places"
+}
