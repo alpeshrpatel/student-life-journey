@@ -114,10 +114,48 @@ import { appLink } from "../lib/links.js";
     }
   }
 
-  /* No room for a third item beside the brand and the app button; the footer has this link. */
+  /* Phones: the name wraps to two lines so Resources fits beside the app button. */
   @media (max-width: 479px) {
+    .header__inner {
+      gap: 4px;
+    }
+
+    .brand {
+      min-width: 0;
+      font-size: var(--text-small);
+      line-height: 1.1;
+    }
+
+    .brand > span:last-child {
+      max-width: 5.5rem;
+    }
+
     .header__link {
-      display: none;
+      padding: 0 8px;
+      font-size: var(--text-small);
+    }
+
+    .header__nav {
+      gap: 0;
+    }
+  }
+
+  /* The narrowest phones (320 px): a little tighter again. */
+  @media (max-width: 359px) {
+    .brand {
+      gap: 6px;
+    }
+
+    .brand > span:last-child {
+      max-width: 4.5rem;
+    }
+
+    .header__link {
+      padding: 0 6px;
+    }
+
+    .header__nav .button-outline {
+      padding-inline: 10px;
     }
   }
 

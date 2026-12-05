@@ -460,3 +460,20 @@ const css = motionCss(layouts);
     }
   }
 </style>
+
+<script>
+  // Replays when the pointer enters the stage, on devices that hover. Touch has the Replay button.
+  const stage = document.querySelector<HTMLElement>('[data-slot="opening-animation"]');
+  if (
+    stage !== null &&
+    matchMedia("(hover: hover)").matches &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    stage.addEventListener("pointerenter", () => {
+      for (const animation of stage.getAnimations({ subtree: true })) {
+        animation.cancel();
+        animation.play();
+      }
+    });
+  }
+</script>

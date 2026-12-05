@@ -13,6 +13,7 @@ import { StateBlock } from "../../ui/state-block.js";
 import { useToast } from "../../ui/toast.js";
 import { CountdownHero } from "./countdown-hero.js";
 import { NextActionCard } from "./next-action-card.js";
+import { JourneyScrubLazy } from "./journey-scrub-lazy.js";
 import { PriorityList } from "./priority-list.js";
 
 function DashboardSkeleton(): JSX.Element {
@@ -141,6 +142,7 @@ function DashboardContent({
       ) : (
         <PriorityList items={priorities} expandFirst={expandFirst} />
       )}
+      <JourneyScrubLazy origin={data.origin} destination={data.destination} />
     </div>
   );
 }

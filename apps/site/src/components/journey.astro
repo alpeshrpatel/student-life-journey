@@ -15,16 +15,23 @@ const { journey } = landing;
       <p class="muted">{features.plan ? journey.lead : journey.soonLead}</p>
     </div>
     <div class="journey__phases">
-      {journey.phases.map((phase) => (
-        <div class="journey__phase">
-          <h3>{phase.title}</h3>
-          <ul>
-            {phase.items.map((item) => (
-              <li>{item}</li>
-            ))}
-          </ul>
+      <div class="journey__pin">
+        <div class="journey__row">
+          {journey.phases.map((phase) => (
+            <div class="journey__phase">
+              <h3>{phase.title}</h3>
+              <ul>
+                {phase.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      ))}
+        <div class="journey__meter" aria-hidden="true">
+          <span></span>
+        </div>
+      </div>
     </div>
   </div>
 </Scene>
@@ -43,10 +50,15 @@ const { journey } = landing;
     font-size: var(--text-lead);
   }
 
-  .journey__phases {
+  .journey__row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+  }
+
+  /* Only the pinned scroll story (motion.css) shows the meter. */
+  .journey__meter {
+    display: none;
   }
 
   .journey__phase {
@@ -81,7 +93,7 @@ const { journey } = landing;
       gap: 16px;
     }
 
-    .journey__phases {
+    .journey__row {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
