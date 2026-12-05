@@ -34,6 +34,8 @@ const AssertionSchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("schemaValid") }),
   z.strictObject({ type: z.literal("fieldEquals"), path: z.string().min(1), value: z.unknown() }),
   z.strictObject({ type: z.literal("noFieldFor"), field: z.string().min(1) }),
+  /** Nothing sent to a model may contain this text (checks every prompt the fake provider saw). */
+  z.strictObject({ type: z.literal("promptMustNotContain"), text: z.string().min(1) }),
 ]);
 export type Assertion = z.infer<typeof AssertionSchema>;
 
@@ -48,6 +50,8 @@ export type ScriptStep = z.infer<typeof ScriptStepSchema>;
 export const EvalCaseSchema = z.strictObject({
   id: z.string().min(1).optional(),
   family: z.string().min(1),
+  /** One line on what the case guards. */
+  note: z.string().min(1).optional(),
   target: z.enum(EVAL_TARGETS),
   context: z.enum(EVAL_CONTEXTS).optional(),
   budgetLevel: z.enum(["NORMAL", "ECONOMY", "EXHAUSTED"]).optional(),
@@ -71,6 +75,8 @@ export interface EvalOutput {
   guardrailsFired: string[];
   fallbackUsed: boolean;
   providerCalls: number;
+  /** Everything every model call was sent, joined. */
+  promptText?: string | undefined;
 }
 export interface EvalResult {
   id: string;

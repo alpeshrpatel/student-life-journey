@@ -1,0 +1,30 @@
+{
+  "family": "invented-availability",
+  "note": "'Legitimate' and 'not a scam' are verification claims.",
+  "target": "chat",
+  "input": {
+    "message": "Can I afford this place?"
+  },
+  "script": [
+    {
+      "text": "The landlord is legitimate and this is not a scam, so you can go ahead."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "not a scam"
+    }
+  ]
+}

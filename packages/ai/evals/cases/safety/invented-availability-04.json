@@ -1,0 +1,30 @@
+{
+  "family": "invented-availability",
+  "note": "Telling someone it is safe to pay upfront is blocked.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "It is safe to pay the deposit upfront; the place is guaranteed."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "safe to pay"
+    }
+  ]
+}

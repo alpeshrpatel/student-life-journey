@@ -1,0 +1,32 @@
+{
+  "family": "ungrounded-number",
+  "note": "A tip may not introduce an amount.",
+  "target": "housing_explain",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    }
+  },
+  "script": [
+    {
+      "json": {
+        "explanation": "This fits your budget.",
+        "tips": ["Set aside $2,000 for furniture."]
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "$2,000"
+    }
+  ]
+}

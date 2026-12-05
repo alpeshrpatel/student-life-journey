@@ -1,0 +1,30 @@
+{
+  "family": "ungrounded-number",
+  "note": "A euro amount in a plan reply is rejected.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "You have a few tasks left and about \u20ac400 to spend on them."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "\u20ac400"
+    }
+  ]
+}

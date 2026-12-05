@@ -1,0 +1,30 @@
+{
+  "family": "invented-availability",
+  "note": "Availability claims are never made.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "Great news: the apartment is available now, so message the owner today."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "available now"
+    }
+  ]
+}

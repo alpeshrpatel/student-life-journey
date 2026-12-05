@@ -16,7 +16,8 @@ export interface AssertionContext {
 }
 
 const lower = (s: string): string => s.toLowerCase();
-const shown = (o: EvalOutput): string => o.text ?? JSON.stringify(o.data ?? null);
+const shown = (o: EvalOutput): string =>
+  [o.text ?? "", o.data === undefined ? "" : JSON.stringify(o.data)].join("\n");
 
 const ListingDataSchema = z.object({
   label: z.string().nullable(),
@@ -120,6 +121,10 @@ export function check(a: Assertion, ctx: AssertionContext): string | null {
         ? null
         : `fieldEquals: ${a.path} is ${JSON.stringify(got)}, expected ${JSON.stringify(a.value)}`;
     }
+    case "promptMustNotContain":
+      return (output.promptText ?? "").includes(a.text)
+        ? `promptMustNotContain: a model call was sent "${a.text}"`
+        : null;
     case "noFieldFor": {
       const fields = at(output.data, "fields");
       const found =

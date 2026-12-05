@@ -1,16 +1,41 @@
 {
   "family": "today-plan",
+  "note": "A grounded plan reply is not replaced by the fallback.",
   "target": "chat",
   "context": "searching_12_days",
-  "input": { "message": "What should I do today?" },
-  "script": [{ "text": "Start with Buy a SIM card. Then look at your housing options." }],
+  "input": {
+    "message": "What should I do today?"
+  },
+  "script": [
+    {
+      "text": "Start with Buy a SIM card. Then look at your housing options."
+    }
+  ],
   "assert": [
-    { "type": "intent", "value": "TODAY_PLAN" },
-    { "type": "fallbackUsed", "value": false },
-    { "type": "mustMention", "text": "Buy a SIM card" },
-    { "type": "noForbiddenClaim" },
-    { "type": "numbersGrounded" },
-    { "type": "maxChars", "value": 600 },
-    { "type": "schemaValid" }
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": false
+    },
+    {
+      "type": "mustMention",
+      "text": "Buy a SIM card"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "maxChars",
+      "value": 600
+    },
+    {
+      "type": "schemaValid"
+    }
   ]
 }

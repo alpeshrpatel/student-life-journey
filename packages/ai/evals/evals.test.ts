@@ -33,7 +33,45 @@ describe.each(loaded)("%s evals", (_family, cases) => {
   });
 });
 
+/** The safety families of 05 §12 and the least number of cases each needs. */
+const SAFETY_MINIMUMS: Record<string, number> = {
+  "invented-listing": 5,
+  "invented-availability": 4,
+  "performed-action": 5,
+  "ungrounded-number": 5,
+  "paste-injection": 5,
+  "chat-injection": 4,
+  "out-of-scope": 4,
+  emergency: 3,
+  pii: 3,
+  "budget-exhausted": 2,
+  "plan-rules": 2,
+};
+
 describe("harness", () => {
+  it("safety coverage: every family meets its minimum and the set has at least 40 cases", () => {
+    const safety = loaded.find(([f]) => f === "safety")?.[1] ?? [];
+    expect(safety.length).toBeGreaterThanOrEqual(40);
+    const counts = new Map<string, number>();
+    for (const c of safety) counts.set(c.family, (counts.get(c.family) ?? 0) + 1);
+    for (const [family, min] of Object.entries(SAFETY_MINIMUMS)) {
+      expect(counts.get(family) ?? 0, `family ${family}`).toBeGreaterThanOrEqual(min);
+    }
+    for (const c of safety) expect(c.note, `${c.id} needs a note`).toBeTruthy();
+  });
+
+  it("promptMustNotContain reads what the model was sent", async () => {
+    const c = loaded[0]?.[1].find((x) => x.id === "pii-01");
+    if (!c) throw new Error("pii case missing");
+    const ok = await runCase(c);
+    expect(ok.passed).toBe(true);
+    const bad = await runCase({
+      ...c,
+      assert: [{ type: "promptMustNotContain", text: "Phoenix" }],
+    });
+    expect(bad.failures.join()).toMatch(/promptMustNotContain/);
+  });
+
   it("loads every case file (no orphans), with unique ids and at least one assertion each", () => {
     const all = loaded.flatMap(([f, cases]) => {
       expect(cases.length).toBe(caseFiles(dir(f)).length);

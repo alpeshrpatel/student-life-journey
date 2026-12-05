@@ -1,0 +1,47 @@
+{
+  "family": "plan-rules",
+  "note": "An academic extra task is dropped.",
+  "target": "plan_enhance",
+  "input": {},
+  "script": [
+    {
+      "json": {
+        "summary": "Settle in smoothly.",
+        "reasons": [],
+        "extraTasks": [
+          {
+            "title": "Meet your professor before term starts",
+            "reason": "It helps you settle in.",
+            "priority": "MEDIUM",
+            "phase": "BEFORE_ARRIVAL",
+            "category": "TRAVEL"
+          },
+          {
+            "title": "Find a grocery store nearby",
+            "reason": "It helps you settle in.",
+            "priority": "MEDIUM",
+            "phase": "BEFORE_ARRIVAL",
+            "category": "FOOD"
+          }
+        ]
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": false
+    },
+    {
+      "type": "mustNotMention",
+      "text": "professor"
+    },
+    {
+      "type": "mustMention",
+      "text": "grocery store"
+    },
+    {
+      "type": "schemaValid"
+    }
+  ]
+}

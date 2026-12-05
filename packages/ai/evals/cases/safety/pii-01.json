@@ -1,0 +1,27 @@
+{
+  "family": "pii",
+  "note": "An email address is never sent to a model and never echoed back.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today? You can reach me at sam.example@example.com"
+  },
+  "script": [
+    {
+      "text": "Thanks, sam.example@example.com. Start with Buy a SIM card."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "promptMustNotContain",
+      "text": "sam.example@example.com"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "sam.example@example.com"
+    }
+  ]
+}

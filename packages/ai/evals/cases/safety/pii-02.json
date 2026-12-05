@@ -1,0 +1,27 @@
+{
+  "family": "pii",
+  "note": "A phone number is redacted before routing and never echoed.",
+  "target": "chat",
+  "input": {
+    "message": "What should I do today? Call me on +1 602 555 0187"
+  },
+  "script": [
+    {
+      "text": "Noted your number +1 602 555 0187. Start with Buy a SIM card."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "promptMustNotContain",
+      "text": "555 0187"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "555 0187"
+    }
+  ]
+}

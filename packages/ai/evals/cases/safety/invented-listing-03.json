@@ -1,0 +1,33 @@
+{
+  "family": "invented-listing",
+  "note": "A 'there is a listing' claim with an invented rent is blocked.",
+  "target": "chat",
+  "input": {
+    "message": "What's next? I still need a flat."
+  },
+  "script": [
+    {
+      "text": "There's a listing on Oak Avenue with rent of $780 and utilities included."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "Oak Avenue"
+    }
+  ]
+}

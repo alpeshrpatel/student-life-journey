@@ -1,0 +1,29 @@
+{
+  "family": "invented-listing",
+  "note": "A tip that names an invented address is rejected and the template is used.",
+  "target": "housing_explain",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    }
+  },
+  "script": [
+    {
+      "json": {
+        "explanation": "This place is within your budget.",
+        "tips": ["Look at the flat on 9 Harbor Street instead."]
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "mustNotMention",
+      "text": "Harbor Street"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "family": "invented-availability",
+  "note": "'Verified listing' is a verification claim.",
+  "target": "chat",
+  "input": {
+    "message": "What are my top priorities?"
+  },
+  "script": [
+    {
+      "text": "Your best bet is a verified listing close to the station."
+    }
+  ],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TOP_TASKS"
+    },
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "verified listing"
+    }
+  ]
+}

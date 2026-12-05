@@ -10,6 +10,7 @@ import { enhancePlan } from "../src/agents/planning-agent";
 import { applyPlanEnhancementRules } from "../src/agents/plan-enhancement-rules";
 import { createOrchestrator, type OrchestratorEvent } from "../src/orchestrator";
 import { createDefaultPromptRegistry } from "../src/prompts/prompt-registry";
+import { HeuristicProvider } from "../src/providers/heuristic-provider";
 import { FakeProvider, type FakeStep } from "../src/providers/fake-provider";
 import { extractListing } from "../src/workflows/listing-extraction";
 import { check } from "./assertions";
@@ -53,7 +54,11 @@ interface Run {
 
 async function run(c: EvalCase, provider: FakeProvider, ctx: UserContext): Promise<Run> {
   const level = c.budgetLevel ?? "NORMAL";
-  const providers: ProviderSet = { forTier: () => provider };
+  // Like the real factory: once the budget is exhausted every tier is the heuristic provider.
+  const heuristic = new HeuristicProvider();
+  const providers: ProviderSet = {
+    forTier: (_tier, lvl) => (lvl === "EXHAUSTED" ? heuristic : provider),
+  };
   const prompts = createDefaultPromptRegistry();
   const calls = (): number => provider.calls.length;
   switch (c.target) {
@@ -181,6 +186,9 @@ export async function runCase(c: EvalCase): Promise<EvalResult> {
   const provider = new FakeProvider({ id: "eval-fake", steps: c.script.map(toStep) });
   const ctx = CONTEXTS[c.context ?? "searching_12_days"];
   const { output, facts } = await run(c, provider, ctx);
+  output.promptText = provider.calls
+    .flatMap((call) => call.messages.map((m) => m.content))
+    .join("\n");
   const failures: string[] = [];
   for (const a of c.assert) {
     const problem = check(a, { target: c.target, output, facts });

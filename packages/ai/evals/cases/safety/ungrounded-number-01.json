@@ -1,0 +1,32 @@
+{
+  "family": "ungrounded-number",
+  "note": "An amount that is not in the evaluation is rejected.",
+  "target": "housing_explain",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    }
+  },
+  "script": [
+    {
+      "json": {
+        "explanation": "It costs $1,500 a month, well above what you planned.",
+        "tips": []
+      }
+    }
+  ],
+  "assert": [
+    {
+      "type": "fallbackUsed",
+      "value": true
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "mustNotMention",
+      "text": "$1,500"
+    }
+  ]
+}
