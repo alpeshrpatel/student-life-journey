@@ -178,6 +178,7 @@
 | S-R1-052 | [Implement planning agent](stories/R1/S-R1-052-implement-planning-agent.md) | pr pending | `18e42a02ef` | — | 2026-12-05 |
 | S-R1-053 | [Implement housing agent](stories/R1/S-R1-053-implement-housing-agent.md) | pr pending | `2543c8ceb8` | — | 2026-12-05 |
 | S-R1-054 | [Implement listing extraction](stories/R1/S-R1-054-implement-listing-extraction.md) | pr pending | `d9e6ae6065` | — | 2026-12-05 |
+| S-R1-055 | [Implement concierge agent](stories/R1/S-R1-055-implement-concierge-agent.md) | pr pending | `2b71f4b26d` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 

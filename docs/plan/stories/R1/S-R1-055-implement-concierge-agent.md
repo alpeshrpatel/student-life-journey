@@ -1,6 +1,6 @@
 # S-R1-055 — Implement concierge agent
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `2b71f4b26d`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,55 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 The orchestrator (`S-R1-056`); conversation storage (`S-R1-057`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `2b71f4b26d` — `feat(ai): implement concierge agent (S-R1-055)` · PR pending
+
+### What changed
+- `ConciergeAgent` answers SHOPPING_LIST, TRANSPORTATION, GENERAL and PLACES on the strong tier; PLACES is tool-only (no model call) and replies from a template.
+- `reply-templates.ts`: `placesReply`, `placeCategoryFromMessage`, `suggestedQuestions`, `GENERIC_SAFE_REPLY`.
+- `summariseConversation` (cheap tier, 200 tokens) returns a redacted summary cut to 600 characters, or null on any problem; `conversation-summary` prompt with fingerprint row.
+- The default agent registry now resolves every intent except OUT_OF_SCOPE and EMERGENCY.
+
+### Where to look
+- `packages/ai/src/agents/concierge-agent.ts` (+ test)
+- `packages/ai/src/reply-templates.ts`
+- `packages/ai/src/prompts/conversation-summary.ts`
+
+### Decisions and why
+- `BaseAgent.fallback` now also receives the unscrubbed tool output (`localFacts`). The context builder strips `name` and `address` keys before facts go to a vendor, which would have left the places template with no place names; templates never leave the server, so they may use the local copy.
+- `GENERIC_SAFE_LINE` in the base agent now reuses `GENERIC_SAFE_REPLY` so the wording lives in one place.
+- Demo places are recognised by a source containing "demo".
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (406) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+| AC6 | PASS | test `AC6` |
+
+### Deviations from the story
+Distances under 1,000 m are shown exactly, not rounded to 10 m: the numeric guardrail only allows numbers present in the tool facts, and a rounded figure would be blocked. `searchEssentialPlaces` is registered by S-R1-047.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 2b71f4b26d`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 2b71f4b26d)
