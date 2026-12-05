@@ -489,3 +489,128 @@
     }
   }
 }
+
+/* ---------- Scroll story: the journey pins to the screen and its three phases pan past. ---------- */
+@keyframes pan {
+  to {
+    translate: calc(-100% + 100cqw) 0;
+  }
+}
+
+@keyframes spotlight {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.94;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  @supports (animation-timeline: view()) {
+    .scene .journey .journey__phases {
+      height: 240vh;
+      view-timeline-name: --journey;
+    }
+
+    /* The pinned stage: it sticks while the track above it scrolls past. */
+    .scene .journey .journey__pin {
+      position: sticky;
+      top: 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+      height: calc(100svh - 128px);
+      overflow: clip;
+      container-type: inline-size;
+    }
+
+    /* Parallax: a pale disc behind the cards drifts slower than they pan. */
+    .scene .journey .journey__pin::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 8%;
+      right: -6%;
+      width: 46cqw;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--color-selected);
+      opacity: 0.6;
+      animation: lag 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - 104px) cover calc(240vh + 128px);
+    }
+
+    .scene .journey .journey__row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      gap: 24px;
+      width: max-content;
+      animation: pan 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - 104px) cover calc(240vh + 128px);
+    }
+
+    .scene .journey .journey__row .journey__phase {
+      flex: 0 0 min(72cqw, 560px);
+      animation: spotlight 1ms linear both;
+      animation-timeline: --journey;
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(1) {
+      animation-range: cover calc(100vh - 104px) cover calc(120vh + 64px);
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(2) {
+      animation-range: cover calc(100vh - 104px + 55vh) cover calc(180vh + 96px);
+    }
+
+    .scene .journey .journey__row .journey__phase:nth-child(3) {
+      animation-range: cover calc(100vh - 104px + 120vh) cover calc(240vh + 128px);
+    }
+
+    .scene .journey .journey__row .journey__phase li,
+    .scene .journey .journey__row .journey__phase li::before {
+      animation: none;
+    }
+
+    /* A thin meter shows how far through the three phases the visitor is. */
+    .scene .journey .journey__meter {
+      position: relative;
+      z-index: 1;
+      display: block;
+      height: 4px;
+      background: var(--color-track);
+    }
+
+    .scene .journey .journey__meter span {
+      position: absolute;
+      inset: 0;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: fill-bar 1ms linear both;
+      animation-timeline: --journey;
+      animation-range: cover calc(100vh - 104px) cover calc(240vh + 128px);
+      transform: scaleX(0);
+    }
+
+    /* Soft snapping: sections settle onto their top edge when the visitor lets go nearby. */
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    .scene {
+      scroll-snap-align: start;
+    }
+
+    .scene:has(.journey) {
+      scroll-snap-align: none;
+    }
+  }
+}
