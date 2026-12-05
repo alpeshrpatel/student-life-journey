@@ -49,6 +49,7 @@ Run from the repository root.
 | `pnpm test`                               | Unit and integration tests in every package (API tests run on the Workers runtime with a local D1)               |
 | `pnpm e2e`                                | Browser tests for the app and the landing page (once: `pnpm --filter @slj/web exec playwright install chromium`) |
 | `pnpm depcruise`                          | Dependency boundary rules                                                                                        |
+| `pnpm --filter @slj/api seed:dev`         | Seeds the demo mover "Alex" (plan, tasks, housing options) into a running `pnpm dev`; dev and test only          |
 | `pnpm --filter @slj/api db:migrate:local` | Applies D1 migrations to the local database                                                                      |
 | `pnpm --filter @slj/api db:generate`      | Generates a migration from the Drizzle schema                                                                    |
 
