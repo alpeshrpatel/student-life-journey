@@ -10,10 +10,10 @@ describe("baseline task templates", () => {
   it("AC1: unique keys and the required counts", () => {
     const keys = TASK_TEMPLATES.map((t) => t.key);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(byPhase("BEFORE_ARRIVAL")).toHaveLength(8);
+    expect(byPhase("BEFORE_ARRIVAL")).toHaveLength(10);
     expect(byPhase("FIRST_24_HOURS")).toHaveLength(12);
     expect(byPhase("FIRST_7_DAYS").length).toBeGreaterThanOrEqual(14);
-    expect(byPhase("ONGOING")).toHaveLength(5);
+    expect(byPhase("ONGOING")).toHaveLength(13);
     for (let day = 1; day <= 7; day++) {
       const always = byPhase("FIRST_7_DAYS").filter(
         (t) => t.dayIndex === day && t.when === "ALWAYS",
@@ -34,7 +34,11 @@ describe("baseline task templates", () => {
     expect(byPhase("FIRST_7_DAYS").every((t) => t.dueOffsetDays === (t.dayIndex ?? 0) - 1)).toBe(
       true,
     );
-    expect(byPhase("ONGOING").every((t) => t.dueOffsetDays === null)).toBe(true);
+    // Routines have no date; the "settle" milestones are due 14, 21, 30, 60 and 90 days after arrival.
+    const routines = byPhase("ONGOING").filter((t) => t.key.startsWith("ongoing."));
+    expect(routines.every((t) => t.dueOffsetDays === null)).toBe(true);
+    const milestones = byPhase("ONGOING").filter((t) => t.key.startsWith("settle."));
+    expect(milestones.map((t) => t.dueOffsetDays)).toEqual([14, 14, 21, 30, 30, 60, 60, 90]);
   });
 
   it("AC2: every template has a title ≤ 60 and a reason ≤ 140", () => {
