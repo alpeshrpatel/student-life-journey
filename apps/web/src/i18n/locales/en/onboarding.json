@@ -3,7 +3,8 @@
   "stepIndicator": "Step {{step}} of {{total}} · {{name}}",
   "steps": {
     "route": "Route",
-    "money": "Money and housing"
+    "money": "Money and housing",
+    "transport": "Getting around"
   },
   "route": {
     "heading": "Where are you headed?",
@@ -21,7 +22,8 @@
     "housing": "Housing",
     "searching": "Still searching",
     "secured": "Already secured",
-    "housingBudget": "Monthly housing budget"
+    "housingBudget": "Monthly housing budget",
+    "currency": "Currency"
   },
   "age": {
     "label": "I am 16 or older",
@@ -40,12 +42,40 @@
     "housingBudget": "A rough housing budget is fine.",
     "arrivalTime": "Use a time like 15:40.",
     "submit": "We couldn't save that. Your answers are still here — try again.",
-    "offline": "You're offline. Your answers stay on this screen until you reconnect."
+    "offline": "You're offline. Your answers stay on this screen until you reconnect.",
+    "submitFields": "Some answers need another look."
   },
   "actions": {
     "continue": "Continue",
     "back": "Back",
     "submit": "Show my plan"
   },
-  "submitting": "Building your plan for {{destination}}…"
+  "submitting": "Building your plan for {{destination}}…",
+  "progress": "Onboarding progress",
+  "cityField": {
+    "suggestions": "City suggestions",
+    "none": "No matches — keep typing or use what you wrote"
+  },
+  "transport": {
+    "heading": "How will you get around?",
+    "label": "Transport preferences",
+    "options": {
+      "PUBLIC_TRANSIT": "Public transit",
+      "WALKING": "Walking",
+      "BIKE": "Bike",
+      "CAR": "Car",
+      "RIDESHARE": "Rideshare"
+    }
+  },
+  "summary": {
+    "heading": "Your answers",
+    "route": "Route",
+    "routeValue": "{{origin}} to {{destination}}, arriving {{date}}",
+    "money": "Money and housing",
+    "moneyValue": "{{monthly}} a month · {{housing}}",
+    "housingSearching": "still searching, up to {{budget}}",
+    "housingSecured": "housing secured",
+    "edit": "Edit",
+    "editLabel": "Edit {{group}}"
+  }
 }
