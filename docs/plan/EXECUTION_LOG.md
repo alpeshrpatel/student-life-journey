@@ -175,6 +175,7 @@
 | S-R1-049 | [Implement output guardrails](stories/R1/S-R1-049-implement-output-guardrails.md) | pr pending | `e31323114c` | — | 2026-12-04 |
 | S-R1-050 | [Implement intent router chain](stories/R1/S-R1-050-implement-intent-router-chain.md) | pr pending | `2f03c096fa` | — | 2026-12-04 |
 | S-R1-051 | [Implement base agent template](stories/R1/S-R1-051-implement-base-agent-template.md) | pr pending | `73f97dc5d1` | — | 2026-12-04 |
+| S-R1-052 | [Implement planning agent](stories/R1/S-R1-052-implement-planning-agent.md) | pr pending | `18e42a02ef` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 

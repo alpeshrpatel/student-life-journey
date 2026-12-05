@@ -1,6 +1,6 @@
 # S-R1-052 — Implement planning agent
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `18e42a02ef`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,3 +83,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Writing enhancement results to the database (`S-R1-059`); other agents.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `18e42a02ef` — `feat(ai): implement planning agent (S-R1-052)` · PR pending
+
+### What changed
+- `PlanningAgent` for TODAY_PLAN, TOP_TASKS and FLIGHT_PREP, with the shared `concierge-reply` prompt and a deterministic fallback.
+- `enhancePlan` personalises the baseline plan in the background: only reasons and up to five extra tasks may change, and rules drop anything with a link, price, academic term, unknown key or a duplicate title.
+- `createDefaultAgentRegistry()` registers the agent.
+
+### Where to look
+- `packages/ai/src/agents/{planning-agent,plan-enhancement-rules,fallback-facts}.ts`
+- `packages/ai/src/prompts/{concierge-reply,plan-enhance}.ts` (both with fingerprint rows)
+
+### Decisions and why
+- `fallbackFacts` maps tool results (keyed `getTopPriorities` and so on) to the keys the reply templates read, so every later agent reuses it.
+- A summary that the output guardrails block (action claim, invented number) is replaced by the baseline summary and listed as `summary` in `dropped`.
+- Tasks are also dropped when their reason, not just their title, has a link or a price.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm --filter @slj/ai test` | pass (346) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1` |
+| AC2 | PASS | test `AC2` |
+| AC3 | PASS | test `AC3` |
+| AC4 | PASS | test `AC4` |
+| AC5 | PASS | test `AC5` |
+
+### Deviations from the story
+The tool names the agent selects (`getJourneyStatus`, `getTopPriorities`, `getOpenTasks`) are registered later by S-R1-047; the tests register stand-ins.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 18e42a02ef`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 18e42a02ef)

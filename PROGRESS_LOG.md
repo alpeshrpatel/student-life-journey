@@ -2,7 +2,7 @@
 
 > **The single source of truth.** Read this first, as a person or as an agent. It replaces the old `docs/BOARD.md`. Anything between `GENERATED` markers is written by `python3 docs/plan/tools/tracker.py render` from the tracker, the ledger and the human-task guides: never edit it by hand. Everything else is yours to edit.
 
-**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-04
+**Active release:** R1 · **Phase:** core promise (plan, tasks, housing math, places, concierge) · **Last rendered:** 2026-12-05
 
 ## How the pieces fit
 | Question | Where |
@@ -24,12 +24,14 @@
 | Release | Stories | Done (merged) | In review | PR pending | In progress | Blocked | Not started | Human tasks open |
 |---|---|---|---|---|---|---|---|---|
 | R0 | 43 | 40 | 0 | 0 | 0 | 3 | 0 | 1 of 4 |
-| R1 **← active** | 91 | 31 | 12 | 13 | 0 | 0 | 35 | 4 of 4 |
+| R1 **← active** | 91 | 31 | 12 | 14 | 0 | 0 | 34 | 4 of 4 |
 | R2 | 58 | 2 | 9 | 0 | 0 | 0 | 47 | 14 of 14 |
 | R3 | 27 | 0 | 0 | 0 | 0 | 0 | 27 | 13 of 13 |
 | R4 | 9 | 0 | 0 | 0 | 0 | 0 | 9 | 0 of 0 |
 
-**R1: 56 of 95 finished** `████████████░░░░░░░░` (human tasks count as finished once you mark them done).
+**R1: 57 of 95 finished** `████████████░░░░░░░░` (human tasks count as finished once you mark them done).
+
+**Next story for the executor:** S-R1-053 — Implement housing agent (tier 2, size M).
 <!-- END GENERATED:status -->
 
 ### In flight
@@ -40,14 +42,14 @@
 | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | S-R1-022, S-R1-032, S-R1-082, S-R1-070, S-R1-024, S-R1-078 | Add profile preferences endpoint; Add age attestation and consent fields; Add legal pages and links; … |
 | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | S-R1-023, S-R1-033, S-R1-034, S-R1-035, S-R1-038, S-R1-039 | Add usage counters and budgets; Create AI package with core interfaces; Add fake provider for tests; … |
 
-**Committed, PR not opened yet:** S-R1-043 (branch `claude/project-thread-848sv7`), S-R1-044 (branch `claude/project-thread-848sv7`), S-R1-037 (branch `claude/project-thread-848sv7`), S-R1-045 (branch `claude/project-thread-848sv7`), S-R1-046 (branch `claude/project-thread-848sv7`), S-R1-048 (branch `claude/project-thread-848sv7`), S-R1-036 (branch `claude/project-thread-848sv7`), S-R1-040 (branch `claude/project-thread-848sv7`), S-R1-041 (branch `claude/project-thread-848sv7`), S-R1-042 (branch `claude/project-thread-848sv7`), S-R1-049 (branch `claude/project-thread-848sv7`), S-R1-050 (branch `claude/project-thread-848sv7`), S-R1-051 (branch `claude/project-thread-848sv7`)
+**Committed, PR not opened yet:** S-R1-043 (branch `claude/project-thread-848sv7`), S-R1-044 (branch `claude/project-thread-848sv7`), S-R1-037 (branch `claude/project-thread-848sv7`), S-R1-045 (branch `claude/project-thread-848sv7`), S-R1-046 (branch `claude/project-thread-848sv7`), S-R1-048 (branch `claude/project-thread-848sv7`), S-R1-036 (branch `claude/project-thread-848sv7`), S-R1-040 (branch `claude/project-thread-848sv7`), S-R1-041 (branch `claude/project-thread-848sv7`), S-R1-042 (branch `claude/project-thread-848sv7`), S-R1-049 (branch `claude/project-thread-848sv7`), S-R1-050 (branch `claude/project-thread-848sv7`), S-R1-051 (branch `claude/project-thread-848sv7`), S-R1-052 (branch `claude/project-thread-848sv7`)
 <!-- END GENERATED:inflight -->
 
 ### Recent batches
 <!-- BEGIN GENERATED:batches -->
 | Batch | Release | Branch | PR | State | Stories |
 |---|---|---|---|---|---|
-| 12 | R1 | `claude/project-thread-848sv7` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | in review | 19 |
+| 12 | R1 | `claude/project-thread-848sv7` | [#34](https://github.com/alpeshrpatel/student-life-journey/pull/34) | in review | 20 |
 | 11 | R1 | `claude/project-thread-848sv7` | [#33](https://github.com/alpeshrpatel/student-life-journey/pull/33) | in review | 6 |
 | 10 | R2 | `feat/resources-experience` | [#30](https://github.com/alpeshrpatel/student-life-journey/pull/30) | in review | 9 |
 | 09 | R1 | `exec/batch-09-r1` | [#27](https://github.com/alpeshrpatel/student-life-journey/pull/27) | merged | 2 |
