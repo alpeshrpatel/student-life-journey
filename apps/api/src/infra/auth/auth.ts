@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { anonymous } from "better-auth/plugins/anonymous";
+import { previewTrustedOrigins } from "../../config/origins.js";
 import type { AppEnv } from "../../config/env.js";
 import type { Db } from "../db/client.js";
 import * as authSchema from "../db/schema/auth.js";
@@ -25,7 +26,7 @@ export function createAuth(env: AppEnv, db: Db) {
         : {},
     session: { expiresIn: 60 * 60 * 24 * 30, updateAge: 60 * 60 * 24 },
     account: { accountLinking: { enabled: true, trustedProviders: ["google"] } },
-    trustedOrigins: [env.APP_BASE_URL],
+    trustedOrigins: [env.APP_BASE_URL, ...previewTrustedOrigins(env.APP_BASE_URL)],
     advanced: {
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
       // Better Auth turns origin checks off when it detects a test runner; keep them on everywhere

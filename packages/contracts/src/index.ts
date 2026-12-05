@@ -49,8 +49,8 @@ export type {
   TaskListResponse,
   UpdateTaskRequest,
 } from "./tasks.js";
-export { PlanResponseSchema } from "./plan.js";
-export type { PlanResponse } from "./plan.js";
+export { PastPlansResponseSchema, PlanResponseSchema } from "./plan.js";
+export type { PastPlansResponse, PlanResponse } from "./plan.js";
 export {
   HousingOptionListResponseSchema,
   HousingOptionSchema,

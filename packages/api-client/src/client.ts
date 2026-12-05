@@ -33,6 +33,8 @@ import {
   type UpdateMeRequest,
   type UpdateRelocationRequest,
   type CreateTaskRequestInput,
+  type PastPlansResponse,
+  PastPlansResponseSchema,
   type PlanResponse,
   PlanResponseSchema,
   type TaskDto,
@@ -96,6 +98,7 @@ export interface ApiClient {
   updateTask(id: string, body: UpdateTaskRequest): Promise<TaskDto>;
   deleteTask(id: string): Promise<void>;
   getPlan(): Promise<PlanResponse>;
+  listPastPlans(): Promise<PastPlansResponse>;
   regeneratePlan(): Promise<PlanResponse>;
 }
 
@@ -238,6 +241,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       await request("DELETE", `/api/v1/tasks/${encodeURIComponent(id)}`, z.undefined());
     },
     getPlan: () => request("GET", "/api/v1/plan", PlanResponseSchema),
+    listPastPlans: () => request("GET", "/api/v1/plan/past", PastPlansResponseSchema),
     regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
   };
 }

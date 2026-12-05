@@ -16,6 +16,7 @@ import { MoneyStep } from "./money-step.js";
 import {
   clearDraft,
   DEFAULT_VALUES,
+  linkPrefill,
   loadDraft,
   type OnboardingForm,
   OnboardingFormSchema,
@@ -57,7 +58,11 @@ export function OnboardingScreen(): JSX.Element {
     queryClient.getQueryData<MeResponse>(queryKeys.me)?.profile.currency ?? "USD";
   const form = useForm<OnboardingForm>({
     resolver: zodResolver(OnboardingFormSchema),
-    defaultValues: draft.current?.values ?? { ...DEFAULT_VALUES, currency: profileCurrency },
+    defaultValues: draft.current?.values ?? {
+      ...DEFAULT_VALUES,
+      currency: profileCurrency,
+      ...linkPrefill(window.location.search),
+    },
   });
   const { setFocus, setValue, clearErrors, watch, setError } = form;
   const housingStatus = watch("housingStatus");

@@ -1,5 +1,10 @@
 import { createRoute, type OpenAPIHono } from "@hono/zod-openapi";
-import { ErrorEnvelopeSchema, type PlanResponse, PlanResponseSchema } from "@slj/contracts";
+import {
+  ErrorEnvelopeSchema,
+  PastPlansResponseSchema,
+  type PlanResponse,
+  PlanResponseSchema,
+} from "@slj/contracts";
 import type { PlanView } from "../../modules/planning/plan-service.js";
 import type { AppBindings } from "../bindings.js";
 import { requireSession } from "../middleware/session.js";
@@ -47,6 +52,22 @@ const regenerateRoute = createRoute({
   responses,
 });
 
+const pastPlansRoute = createRoute({
+  method: "get",
+  path: "/api/v1/plan/past",
+  middleware: [requireSession] as const,
+  responses: {
+    200: {
+      content: { "application/json": { schema: PastPlansResponseSchema } },
+      description: "Plans kept read-only after the destination changed, newest first",
+    },
+    401: {
+      content: { "application/json": { schema: ErrorEnvelopeSchema } },
+      description: "Signed out",
+    },
+  },
+});
+
 export function registerPlanRoutes(app: OpenAPIHono<AppBindings>): void {
   app.openapi(getPlanRoute, async (c) => {
     return c.json(toResponse(await c.var.container.plans.get(c.var.userId)), 200);
@@ -55,5 +76,22 @@ export function registerPlanRoutes(app: OpenAPIHono<AppBindings>): void {
   app.openapi(regenerateRoute, async (c) => {
     await c.var.container.budget.enforce(c.var.userId, "plan_regens");
     return c.json(toResponse(await c.var.container.plans.regenerate(c.var.userId)), 200);
+  });
+
+  app.openapi(pastPlansRoute, async (c) => {
+    const plans = await c.var.container.plans.listPast(c.var.userId);
+    return c.json(
+      {
+        plans: plans.map((p) => ({
+          id: p.id,
+          destination: p.destination,
+          arrivalDate: p.arrivalDate,
+          summary: p.summary,
+          archivedAt: new Date(p.archivedAt).toISOString(),
+          tasks: p.tasks,
+        })),
+      },
+      200,
+    );
   });
 }

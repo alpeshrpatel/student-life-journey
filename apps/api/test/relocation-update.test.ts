@@ -1,4 +1,4 @@
-import { DashboardResponseSchema } from "@slj/contracts";
+import { DashboardResponseSchema, PastPlansResponseSchema } from "@slj/contracts";
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
@@ -156,6 +156,30 @@ describe("PATCH /api/v1/relocation", () => {
       ]),
     );
     expect(await changedEvents(b.userId)).toHaveLength(0);
+  });
+
+  it("keeps the old plan read-only when the destination changes, for its owner only", async () => {
+    const a = await signInAs("reloc-past-a@example.com");
+    const b = await signInAs("reloc-past-b@example.com");
+    await onboard(a.cookie);
+    await onboard(b.cookie);
+    const past = (cookie: string) =>
+      req(
+        buildApp(consoleLogger, { clock: { now: () => NOW } }),
+        "/api/v1/plan/past",
+        authed(cookie),
+      );
+    expect(await (await past(a.cookie)).json()).toEqual({ plans: [] });
+
+    expect((await patch(a.cookie, { arrivalTime: "09:00" })).status).toBe(200);
+    expect(await (await past(a.cookie)).json()).toEqual({ plans: [] });
+
+    expect((await patch(a.cookie, { destination: "Austin" })).status).toBe(200);
+    const mine = PastPlansResponseSchema.parse(await (await past(a.cookie)).json());
+    expect(mine.plans).toHaveLength(1);
+    expect(mine.plans[0]?.destination).toBe("Phoenix");
+    expect(mine.plans[0]?.tasks.length).toBeGreaterThan(30);
+    expect(await (await past(b.cookie)).json()).toEqual({ plans: [] });
   });
 
   it("switching to SEARCHING without a budget answers 422 naming housingBudgetMinor", async () => {

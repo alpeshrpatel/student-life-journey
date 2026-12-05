@@ -10,6 +10,7 @@ export const queryKeys = {
   config: ["config"] as const,
   dashboard: ["dashboard"] as const,
   plan: ["plan"] as const,
+  pastPlans: ["plan", "past"] as const,
   tasks: (status?: "OPEN" | "DONE" | "DISMISSED") => ["tasks", status ?? "ALL"] as const,
   relocation: ["relocation"] as const,
   housingOptions: ["housing", "options"] as const,
