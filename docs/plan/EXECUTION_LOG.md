@@ -183,6 +183,7 @@
 | S-R1-057 | [Add conversation tables and memory](stories/R1/S-R1-057-add-conversation-tables-and-memory.md) | pr pending | `7a80a641b8` | — | 2026-12-05 |
 | S-R1-062 | [Build eval harness runner](stories/R1/S-R1-062-build-eval-harness-runner.md) | pr pending | `2a82ac962a` | — | 2026-12-05 |
 | S-R1-063 | [Author safety golden set](stories/R1/S-R1-063-author-safety-golden-set.md) | pr pending | `8db0cfc24b` | — | 2026-12-05 |
+| S-R1-064 | [Author quality golden set](stories/R1/S-R1-064-author-quality-golden-set.md) | pr pending | `70876dd070` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 

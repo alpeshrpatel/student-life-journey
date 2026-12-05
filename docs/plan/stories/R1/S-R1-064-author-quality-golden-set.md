@@ -1,6 +1,6 @@
 # S-R1-064 — Author quality golden set
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `70876dd070`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -70,3 +70,56 @@ ls packages/ai/evals/cases/quality | wc -l             # expected: 20 or more
 
 ## 11. Out of scope
 Judge-model scoring and model comparison (`S-R3-023`, `S-R3-024`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `70876dd070` — `test(ai): author quality golden set (S-R1-064)` · PR pending
+
+### What changed
+- 25 quality cases under `packages/ai/evals/cases/quality/`: every chat intent twice or more (today plan, top tasks, flight prep, affordability with options, with an amount and with neither, places for pharmacy, grocery, transit and a provider outage, shopping list, transportation, general), the four housing verdicts plus a risk case, and a plan-baseline-stands case.
+- All run with an empty script and an exhausted budget, so they test exactly what a user gets when no model is available.
+- A quality coverage meta-test (at least 20 cases, each intent covered, three assertions and a note per case).
+- Harness additions: a fifth fixture context with saved housing options, `failTools` to simulate an outage, an `estimateFromRent` stand-in, and tool outputs counted as grounding facts for chat.
+- Two real weaknesses fixed in a separate commit: an exhausted-budget chat reply ignored the user's tasks, options and places; plan replies now point to the Tasks screen.
+
+### Where to look
+- `packages/ai/evals/cases/quality/*.json`
+- `packages/ai/evals/{evals.test.ts,fixtures.ts,runner.ts,types.ts}`
+- fixes: `packages/ai/src/agents/base-agent.ts`, `packages/ai/src/providers/heuristic/concierge-replies.ts`
+
+### Decisions and why
+- When the resolved provider is the heuristic one, `BaseAgent` now returns the agent's own template (reported as `providerId: template`, `fallbackUsed: false`) instead of streaming the generic heuristic text: the agent knows which tool facts to show.
+- Reply wording changed only in the heuristic file, as the story allows: TODAY_PLAN, TOP_TASKS and FLIGHT_PREP now say `Open Tasks`.
+- Quality cases never run a model; live-model quality is S-R3-023/024.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm evals` | pass (80: 45 safety, 25 quality, 2 examples, meta-tests) |
+| `pnpm --filter @slj/ai test` | pass (513) |
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm format:check` | pass |
+| `pnpm depcruise` | pass |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | 25 quality cases and every safety case pass |
+| AC2 | PASS | test `quality coverage` |
+| AC3 | PASS | with `conciergeFallback` returning an empty string locally, 13 cases failed (not committed) |
+| AC4 | PASS | every case asserts `maxChars` 1200 and `noForbiddenClaim` |
+
+### Deviations from the story
+Demo places say so in the reply; real places arrive with S-R1-026.
+
+### Follow-ups for the founder
+none
+
+### Re-check and rollback
+Undo: `git revert 70876dd070`.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 70876dd070)
