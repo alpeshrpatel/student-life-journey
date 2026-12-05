@@ -192,6 +192,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 31 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-05 — Added the `ponytail` and `unslop` plugins at project scope (`.claude/settings.json`) and a "which skill when" table in `CLAUDE.md`; reviewed the 17 existing skills (see the PR). `hallmark` and `@lucasmarkes/hairline` were considered and not added (no-story)
 - 2026-12-05 — Batches 12 to 14 (R1, PR #34): usage counters and budgets, the whole AI package (providers, guardrails, agents, orchestrator, memory), AI evals in CI with 70 golden cases, geocoding, places search and cache, essential and saved places APIs, destination autocomplete, core AI tools, the three-step onboarding wizard, the Places and Settings screens, and the dev seed script. The concierge endpoint and what follows it wait for the Worker CPU trial (S-R0-043); analytics waits for PostHog
 - 2026-12-04 — Batch 11 (R1): profile preferences API (S-R1-022), age attestation and consent (S-R1-032), legal pages (S-R1-082), animated dialog (S-R1-070), housing options API (S-R1-024), housing compare view with animated budget meters (S-R1-078); PR #31 (ideas inbox, docs) merged first
 - 2026-12-03 — Housing mobile tab, phase-aware housing ranking, signed-out visitors and sign-out go to the landing page (no story; PR pending). Nothing needed from you: `VITE_SITE_URL` is optional and defaults to the live landing page
