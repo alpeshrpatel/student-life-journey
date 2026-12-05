@@ -98,6 +98,12 @@ const SAMPLES: [id: string, version: number, vars: unknown, fingerprint: string]
   ["housing-explain", 1, { facts: { a: 1 }, locale: "en" }, "b13bcdc2"],
   ["listing-extract", 1, { text: "Rent $900", locale: "en" }, "d21eb6dd"],
   [
+    "conversation-summary",
+    1,
+    { turns: [{ role: "user", content: "hi" }], previousSummary: null, locale: "en" },
+    "062312c5",
+  ],
+  [
     "plan-enhance",
     1,
     {

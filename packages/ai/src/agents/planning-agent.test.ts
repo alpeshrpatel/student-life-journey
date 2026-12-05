@@ -161,7 +161,7 @@ describe("PlanningAgent (chat)", () => {
     const r = createDefaultAgentRegistry();
     for (const i of ["TODAY_PLAN", "TOP_TASKS", "FLIGHT_PREP"] as const)
       expect(r.forIntent(i)?.name).toBe("planning");
-    expect(r.forIntent("PLACES")).toBeNull();
+    expect(r.forIntent("PLACES")?.name).toBe("concierge");
   });
 });
 

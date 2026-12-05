@@ -6,6 +6,7 @@ import type { UserContext } from "../context/user-context";
 import type { GuardrailChain } from "../guardrails/guardrail";
 import { checkSentence } from "../guardrails/output-guardrails";
 import type { PromptRegistry } from "../prompts/prompt-registry";
+import { GENERIC_SAFE_REPLY } from "../reply-templates";
 import type { Intent } from "../schemas/intent";
 import type { ToolCall, ToolContext } from "../tools/tool";
 import { toFacts, type ToolRegistry } from "../tools/tool-registry";
@@ -44,8 +45,7 @@ export type AgentEvent =
       usage: Usage;
     };
 
-export const GENERIC_SAFE_LINE =
-  "I couldn't answer that safely. Try asking in a different way, or open your plan.";
+export const GENERIC_SAFE_LINE = GENERIC_SAFE_REPLY;
 const NO_USAGE: Usage = { inputTokens: 0, outputTokens: 0 };
 
 /**
@@ -59,7 +59,11 @@ export abstract class BaseAgent {
   protected abstract selectTools(input: AgentInput): ToolCall[];
   /** Returns null for tool-only intents; the reply is then `fallback()`. */
   protected abstract buildPrompt(input: AgentInput, facts: Facts): RenderedPrompt | null;
-  protected abstract fallback(input: AgentInput, facts: Facts): string;
+  /**
+   * `facts` is what a vendor may see (scrubbed). `localFacts` is the unscrubbed tool output: it never leaves the
+   * server, so a template may show a place name from it.
+   */
+  protected abstract fallback(input: AgentInput, facts: Facts, localFacts: Facts): string;
 
   async *run(input: AgentInput, deps: AgentDeps): AsyncGenerator<AgentEvent> {
     const aborted = (): boolean => deps.signal?.aborted === true;
@@ -98,7 +102,7 @@ export abstract class BaseAgent {
       });
 
     const fallbackPath = function* (self: BaseAgent, usage: Usage): Generator<AgentEvent> {
-      const fb = self.fallback(agentInput, facts);
+      const fb = self.fallback(agentInput, facts, toolFacts);
       const r = check(fb);
       guardrailsFired.push(...r.fired);
       // A block here would be a programming error in the agent's own fallback text.
@@ -117,7 +121,7 @@ export abstract class BaseAgent {
 
     // 2. Tool-only intents.
     if (prompt === null) {
-      const r = check(this.fallback(agentInput, facts));
+      const r = check(this.fallback(agentInput, facts, toolFacts));
       const text = r.blocked ? GENERIC_SAFE_LINE : r.text;
       yield { type: "delta", text };
       yield {

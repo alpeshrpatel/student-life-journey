@@ -1,5 +1,6 @@
 import type { Intent } from "../schemas/intent";
 import type { BaseAgent } from "./base-agent";
+import { ConciergeAgent } from "./concierge-agent";
 import { HousingAgent } from "./housing-agent";
 import { PlanningAgent } from "./planning-agent";
 
@@ -29,5 +30,6 @@ export function createDefaultAgentRegistry(): AgentRegistry {
   const registry = new AgentRegistry();
   registry.register(new PlanningAgent());
   registry.register(new HousingAgent());
+  registry.register(new ConciergeAgent());
   return registry;
 }
