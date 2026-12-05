@@ -1,0 +1,75 @@
+# Website plan: pages, navigation and how to grow it
+
+Owner: founder (Amar). Decision record: [ADR-0034](../adr/ADR-0034-website-pages-and-navigation.md). Feature-by-feature detail: [FEATURES.md](FEATURES.md).
+
+The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the front door for anyone moving to a new city or country. The app (`apps/web`) is where their plan lives. The site explains, lets people browse places, and sends them into the app with one button, **My plan**.
+
+## 1. Navigation
+
+| Item | Route | What it is | Status |
+|---|---|---|---|
+| Home | `/` | Opening animation, the promise, feature grid, world map teaser, three-step teaser | Built (this change) |
+| How it works | `/how-it-works` | The old landing page, unchanged: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
+| Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
+| City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
+| Pricing | `/pricing` | Free while we build; ready vs coming features; FAQ | Built (this change) |
+| My plan | app `/signin` | Opens the app; guests go straight to onboarding (ADR-0033) | Button in the header |
+| Resources | `/resources` | Every useful site, city hubs, shortlist | Unchanged; linked from the footer and each city guide |
+
+Phones and tablets (below 1024 px) get the same links in a **Menu** disclosure next to **My plan**. No script.
+
+## 2. Page layouts and their slots
+
+Each page is built from data files, so a later thread can fill a slot without touching the layout.
+
+| Page | Slot | Data | How to fill it |
+|---|---|---|---|
+| Home | Feature cards | `src/content/feature-catalog.ts` | Add or change an entry; write its section in FEATURES.md first. Flip `status` to `live` and add `href` only when it works in production |
+| Home | Opening animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
+| Destinations | Continents, countries, cities, pins | `src/content/destinations.ts` | Add a city with `lat`/`lon`; set `guide` once its guide page exists |
+| City guide | At a glance (universities, transit, communities) | `src/content/cities.ts` | Already filled for 8 US cities |
+| City guide | Neighbourhoods, What it costs, Your first week here | `guidesPage.guide.sections` in `src/content/site.ts` (reserved, "Coming soon") | Add per-city data to `cities.ts`, render it in `[city].astro`, drop that section's "Coming soon" |
+| Pricing | Plan card, FAQ | `pricing` in `src/content/site.ts`, ready features from the catalog | Change words only with the founder |
+
+## 3. Architecture
+
+- Astro, static output, no client framework (S-R2-056). Tokens come from `apps/web/src/styles/tokens.css` (Tide Day). Fonts: Archivo, self-hosted.
+- **No script on the new pages.** The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`. Home keeps one first-party script for the hero hover replay (ADR-0031).
+- **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
+- **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
+- **Budgets:** Home HTML + CSS + JS within 80 KB (`test/build.test.mjs`); it is about 73 KB now. The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
+- **Honesty:** everything said must be true in the shipped app (`11_GO_TO_MARKET.md` §3, §13). `test/site.test.mjs` checks that "Coming soon" features link nowhere and that the catalog agrees with `landing.ts` `features`.
+
+## 4. Tests
+
+| File | Covers |
+|---|---|
+| `test/site.test.mjs` | Navigation on every page and `aria-current`, feature cards, map data (unique ids, pins inside the map, guides exist), Destinations markup, city guide pages, Pricing, forbidden claims |
+| `test/landing.test.mjs` | How it works (the old landing page) |
+| `test/build.test.mjs` | Pages exist, budgets, no script except listed pages, only first-party assets, external links only on Resources and city guide photo credits |
+| `e2e/landing.spec.ts` | Every page at five sizes: no sideways scroll, 44 px targets, no serious axe findings; motion on How it works |
+| `e2e/site.spec.ts` | Continent zoom by pointer and keyboard, guide links, phone menu, Home feature links |
+
+Run: `pnpm --filter @slj/site test` (build + unit), `pnpm --filter @slj/site e2e`. The site e2e is not in CI yet.
+
+## 5. Rollout, in threads
+
+Each row is sized for one thread and one PR. Order is a recommendation.
+
+| # | Work | Depends on | Notes |
+|---|---|---|---|
+| 1 | **This change:** navigation, Home, How it works move, Destinations, City guides layout, Pricing, docs | — | Ready-for-review PR |
+| 2 | City tiles and guides deep-link into onboarding (`/onboarding?to=<city>`) | PR 40 merged | Change `appLink("/signin")` on Destinations and city guides to the deep link; add "Plan a move here" to cities without a guide |
+| 3 | City guide: **What it costs** for the 8 US cities | Source and date for each number | Needs a "last checked" date per figure (spec D2); no invented prices |
+| 4 | City guide: **Neighbourhoods** | Research per city | Plain facts, links go on Resources |
+| 5 | City guide: **Your first week here** | Plan screen | Reuse the app's task ordering |
+| 6 | More guides (Toronto, London, Sydney first) | Photo with a free licence, `cities.ts` entry | Set `guide` in `destinations.ts` |
+| 7 | Home feature detail pages or anchors | FEATURES.md sections | Only for ready features |
+| 8 | Brand question: header says "Student Life Journey", hero says "Landed" | Founder decision | One name across site and app |
+| 9 | Run site e2e in CI | — | Two Resources e2e tests fail locally on stray favicon requests; check before wiring |
+
+## 6. What the developer needs to do
+
+1. Review the PR and the screenshots in it; merge when happy. Deploy is automatic on merge (`deploy.yml`, site job).
+2. After merge, open <https://slj-site.landed.workers.dev>, click through the five nav items on a phone and a laptop, and pick a continent on Destinations.
+3. Decide item 8 (brand name) when you are ready; nothing blocks on it.
