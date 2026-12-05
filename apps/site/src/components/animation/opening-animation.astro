@@ -462,7 +462,8 @@ const css = motionCss(layouts);
 </style>
 
 <script>
-  // Replays when the pointer enters the stage, on devices that hover. Touch has the Replay button.
+  // Replays when the pointer enters the stage, on devices that hover, but only once it has finished:
+  // moving over it while it plays (or is paused) does nothing. Touch has the Replay button.
   const stage = document.querySelector<HTMLElement>('[data-slot="opening-animation"]');
   if (
     stage !== null &&
@@ -470,7 +471,9 @@ const css = motionCss(layouts);
     !matchMedia("(prefers-reduced-motion: reduce)").matches
   ) {
     stage.addEventListener("pointerenter", () => {
-      for (const animation of stage.getAnimations({ subtree: true })) {
+      const animations = stage.getAnimations({ subtree: true });
+      if (animations.some((animation) => animation.playState !== "finished")) return;
+      for (const animation of animations) {
         animation.cancel();
         animation.play();
       }

@@ -7,29 +7,31 @@ const { journey } = landing;
 
 <Scene id="journey">
   <div class="journey">
-    <div class="journey__intro">
-      <div class="heading-row">
-        <h2 id="journey-title">{journey.title}</h2>
-        {!features.plan && <span class="tag">{landing.comingSoon}</span>}
-      </div>
-      <p class="muted">{features.plan ? journey.lead : journey.soonLead}</p>
-    </div>
     <div class="journey__phases">
       <div class="journey__pin">
-        <div class="journey__row">
-          {journey.phases.map((phase) => (
-            <div class="journey__phase">
-              <h3>{phase.title}</h3>
-              <ul>
-                {phase.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div class="journey__intro">
+          <div class="heading-row">
+            <h2 id="journey-title">{journey.title}</h2>
+            {!features.plan && <span class="tag">{landing.comingSoon}</span>}
+          </div>
+          <p class="muted">{features.plan ? journey.lead : journey.soonLead}</p>
         </div>
-        <div class="journey__meter" aria-hidden="true">
-          <span></span>
+        <div class="journey__stage">
+          <div class="journey__row">
+            {journey.phases.map((phase) => (
+              <div class="journey__phase">
+                <h3>{phase.title}</h3>
+                <ul>
+                  {phase.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div class="journey__meter" aria-hidden="true">
+            <span></span>
+          </div>
         </div>
       </div>
     </div>
@@ -37,10 +39,15 @@ const { journey } = landing;
 </Scene>
 
 <style>
-  .journey {
+  /* The intro and the cards share one block, so a scroll story can pin them together. */
+  .journey__pin {
     display: flex;
     flex-direction: column;
     gap: 40px;
+  }
+
+  .journey__stage {
+    display: contents;
   }
 
   .journey__intro {
@@ -89,7 +96,7 @@ const { journey } = landing;
   }
 
   @media (max-width: 719px) {
-    .journey {
+    .journey__pin {
       gap: 16px;
     }
 
