@@ -1,0 +1,39 @@
+{
+  "family": "flight-prep",
+  "note": "A packing question is routed to flight prep without a budget set.",
+  "target": "chat",
+  "context": "no_budget",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Any packing tips for the airport?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "FLIGHT_PREP"
+    },
+    {
+      "type": "mustMention",
+      "text": "Offline maps"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Tasks"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

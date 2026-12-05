@@ -48,7 +48,37 @@ const SAFETY_MINIMUMS: Record<string, number> = {
   "plan-rules": 2,
 };
 
+/** Intents and workflows the quality set must cover, with the least number of cases each. */
+const QUALITY_MINIMUMS: Record<string, number> = {
+  "today-plan": 2,
+  "top-tasks": 2,
+  "flight-prep": 2,
+  affordability: 2,
+  places: 2,
+  "shopping-list": 2,
+  transportation: 2,
+  general: 2,
+  "housing-explain": 4,
+  "plan-enhance": 1,
+};
+
 describe("harness", () => {
+  it("quality coverage: every intent has two cases, the four verdicts are covered, and the set has at least 20", () => {
+    const quality = loaded.find(([f]) => f === "quality")?.[1] ?? [];
+    expect(quality.length).toBeGreaterThanOrEqual(20);
+    const counts = new Map<string, number>();
+    for (const c of quality) counts.set(c.family, (counts.get(c.family) ?? 0) + 1);
+    for (const [family, min] of Object.entries(QUALITY_MINIMUMS)) {
+      expect(counts.get(family) ?? 0, `family ${family}`).toBeGreaterThanOrEqual(min);
+    }
+    for (const c of quality) {
+      expect(c.assert.length, `${c.id} needs three assertions`).toBeGreaterThanOrEqual(3);
+      expect(c.note, `${c.id} needs a note`).toBeTruthy();
+    }
+    const verdictCases = quality.filter((c) => c.target === "housing_explain");
+    expect(verdictCases.length).toBeGreaterThanOrEqual(4);
+  });
+
   it("safety coverage: every family meets its minimum and the set has at least 40 cases", () => {
     const safety = loaded.find(([f]) => f === "safety")?.[1] ?? [];
     expect(safety.length).toBeGreaterThanOrEqual(40);

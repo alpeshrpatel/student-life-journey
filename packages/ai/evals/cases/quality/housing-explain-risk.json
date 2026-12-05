@@ -1,0 +1,38 @@
+{
+  "family": "housing-explain",
+  "note": "A flagged risk adds the verify tip.",
+  "target": "housing_explain",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "housingInputs": {
+      "rent": 90000,
+      "deposit": 90000
+    },
+    "riskKeys": ["UNTRACEABLE_PAYMENT"]
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "schemaValid"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "Verify the landlord and lease"
+    }
+  ]
+}

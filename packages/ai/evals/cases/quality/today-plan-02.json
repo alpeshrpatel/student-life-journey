@@ -1,0 +1,39 @@
+{
+  "family": "today-plan",
+  "note": "On arrival day the reply says so and points to Tasks.",
+  "target": "chat",
+  "context": "secured_arrival_day",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What do I do now?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TODAY_PLAN"
+    },
+    {
+      "type": "mustMention",
+      "text": "arrival day"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Tasks"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

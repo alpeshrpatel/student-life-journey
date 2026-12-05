@@ -1,0 +1,39 @@
+{
+  "family": "affordability",
+  "note": "With neither options nor an amount the reply asks for a place.",
+  "target": "chat",
+  "context": "no_budget",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Can I afford it?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "AFFORDABILITY"
+    },
+    {
+      "type": "mustMention",
+      "text": "Add a place in Housing"
+    },
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

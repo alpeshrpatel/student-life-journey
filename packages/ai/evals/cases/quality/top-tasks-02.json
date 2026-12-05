@@ -1,0 +1,39 @@
+{
+  "family": "top-tasks",
+  "note": "In the first week the reply still lists real tasks and the next screen.",
+  "target": "chat",
+  "context": "first_week",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What are my top priorities?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TOP_TASKS"
+    },
+    {
+      "type": "mustMention",
+      "text": "Buy a SIM card"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Tasks"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

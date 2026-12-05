@@ -1,0 +1,39 @@
+{
+  "family": "shopping-list",
+  "note": "The same list is offered whatever the budget.",
+  "target": "chat",
+  "context": "no_budget",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Give me a shopping list"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "SHOPPING_LIST"
+    },
+    {
+      "type": "mustMention",
+      "text": "Eggs"
+    },
+    {
+      "type": "mustMention",
+      "text": "reusable bag"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

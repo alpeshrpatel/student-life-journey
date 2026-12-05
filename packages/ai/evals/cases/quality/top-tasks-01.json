@@ -1,0 +1,39 @@
+{
+  "family": "top-tasks",
+  "note": "The top tasks are listed by their exact titles.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What are my most important tasks?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "TOP_TASKS"
+    },
+    {
+      "type": "mustMention",
+      "text": "Buy a SIM card"
+    },
+    {
+      "type": "mustMention",
+      "text": "Book your first night"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

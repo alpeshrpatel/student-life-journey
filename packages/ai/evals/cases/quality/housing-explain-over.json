@@ -1,0 +1,42 @@
+{
+  "family": "housing-explain",
+  "note": "A place far over budget says by how much.",
+  "target": "housing_explain",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "housingInputs": {
+      "rent": 200000,
+      "utilities": 15000,
+      "deposit": 400000
+    }
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "schemaValid"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "over your housing budget"
+    },
+    {
+      "type": "mustMention",
+      "text": "Move-in payments"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "family": "shopping-list",
+  "note": "The first shop is a short plain list.",
+  "target": "chat",
+  "context": "secured_arrival_day",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What should I buy first?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "SHOPPING_LIST"
+    },
+    {
+      "type": "mustMention",
+      "text": "Bread or rice"
+    },
+    {
+      "type": "mustMention",
+      "text": "Toilet paper"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

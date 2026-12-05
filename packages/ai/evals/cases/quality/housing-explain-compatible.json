@@ -1,0 +1,38 @@
+{
+  "family": "housing-explain",
+  "note": "A place inside the budget says how much of it is used.",
+  "target": "housing_explain",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "housingInputs": {
+      "rent": 80000,
+      "utilities": 8000,
+      "deposit": 80000
+    }
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "mustMention",
+      "text": "can't verify listings"
+    },
+    {
+      "type": "schemaValid"
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    },
+    {
+      "type": "mustMention",
+      "text": "of your housing budget"
+    }
+  ]
+}

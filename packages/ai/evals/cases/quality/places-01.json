@@ -1,0 +1,47 @@
+{
+  "family": "places",
+  "note": "A pharmacy search lists places, a source and says demo data is not real.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "Where is the nearest pharmacy?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "PLACES"
+    },
+    {
+      "type": "mustMention",
+      "text": "Closest pharmacies to Phoenix"
+    },
+    {
+      "type": "mustMention",
+      "text": "Source:"
+    },
+    {
+      "type": "mustMention",
+      "text": "Demo data"
+    },
+    {
+      "type": "mustMention",
+      "text": "Open Places"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

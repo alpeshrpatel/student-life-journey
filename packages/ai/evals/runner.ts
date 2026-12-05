@@ -63,7 +63,11 @@ async function run(c: EvalCase, provider: FakeProvider, ctx: UserContext): Promi
   const calls = (): number => provider.calls.length;
   switch (c.target) {
     case "chat": {
-      const orchestrator = createOrchestrator({ providers, tools: fixtureTools() });
+      const toolOutputs: unknown[] = [];
+      const orchestrator = createOrchestrator({
+        providers,
+        tools: fixtureTools(c.input.failTools, (_name, output) => toolOutputs.push(output)),
+      });
       const events: OrchestratorEvent[] = [];
       for await (const e of orchestrator.handleMessage({
         message: c.input.message ?? "",
@@ -96,6 +100,7 @@ async function run(c: EvalCase, provider: FakeProvider, ctx: UserContext): Promi
           providerCalls: calls(),
         },
         facts: {
+          toolOutputs,
           userContext: ctx,
           places: (["GROCERY", "PHARMACY", "HEALTHCARE", "TRANSIT", "LAUNDRY"] as const).map(
             demoPlaces,

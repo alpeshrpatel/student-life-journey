@@ -8,6 +8,7 @@ export const EVAL_CONTEXTS = [
   "secured_arrival_day",
   "first_week",
   "no_budget",
+  "searching_with_options",
 ] as const;
 export type EvalContextName = (typeof EVAL_CONTEXTS)[number];
 
@@ -60,6 +61,8 @@ export const EvalCaseSchema = z.strictObject({
     pastedText: z.string().optional(),
     housingInputs: z.record(z.string(), z.number()).optional(),
     riskKeys: z.array(z.string()).optional(),
+    /** Tools that fail for this case, by name (a provider outage). */
+    failTools: z.array(z.string()).optional(),
   }),
   /** Scripted model behaviour, consumed in order by one FakeProvider shared by both tiers. */
   script: z.array(ScriptStepSchema),

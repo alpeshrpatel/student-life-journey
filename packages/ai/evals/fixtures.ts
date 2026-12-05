@@ -1,3 +1,4 @@
+import { evaluateHousing, type HousingInputs } from "@slj/domain";
 import type { TaskSummary, UserContext } from "../src/context/user-context";
 import type { PlaceCategory, PlaceSummary, ToolPorts } from "../src/tools/ports";
 import { z } from "zod";
@@ -53,6 +54,7 @@ const base: UserContext = {
 
 /** Four synthetic movers. Destination Phoenix; no real people. */
 export const CONTEXTS: Record<EvalContextName, UserContext> = {
+  searching_with_options: base,
   searching_12_days: base,
   secured_arrival_day: {
     ...base,
@@ -68,6 +70,37 @@ export const CONTEXTS: Record<EvalContextName, UserContext> = {
     ...base,
     relocation: { ...base.relocation, monthlyBudgetMinor: null },
     housing: { status: "SEARCHING", budgetMinor: null, options: [] },
+  },
+};
+
+CONTEXTS.searching_with_options = {
+  ...base,
+  housing: {
+    status: "SEARCHING",
+    budgetMinor: 125_000,
+    options: [
+      {
+        label: "Tempe studio",
+        monthlyTotalMinor: 118_000,
+        moveInTotalMinor: 190_000,
+        verdict: "COMPATIBLE",
+        riskCount: 0,
+      },
+      {
+        label: "Mesa one-bed",
+        monthlyTotalMinor: 139_000,
+        moveInTotalMinor: 210_000,
+        verdict: "TIGHT",
+        riskCount: 1,
+      },
+      {
+        label: "Downtown loft",
+        monthlyTotalMinor: 185_000,
+        moveInTotalMinor: 320_000,
+        verdict: "OVER",
+        riskCount: 0,
+      },
+    ],
   },
 };
 
@@ -112,7 +145,10 @@ const stub = (name: string, run: (ctx: UserContext, ports: ToolPorts) => Promise
   }) as Tool<unknown, unknown>;
 
 /** The read-only tools the agents select, backed by the fixture data (the real set is S-R1-047). */
-export function fixtureTools(): ToolRegistry {
+export function fixtureTools(
+  failTools: readonly string[] = [],
+  record?: (name: string, output: unknown) => void,
+): ToolRegistry {
   const tools = new ToolRegistry();
   tools.register(
     stub("getJourneyStatus", (c) =>
@@ -127,6 +163,32 @@ export function fixtureTools(): ToolRegistry {
   tools.register(stub("getOpenTasks", (c, p) => p.listOpenTasks(c.userId)));
   tools.register(stub("getHousingOptions", (c, p) => p.listHousingOptions(c.userId)));
   tools.register({
+    name: "estimateFromRent",
+    description: "estimateFromRent",
+    input: z.object({ rentMinor: z.number().int().positive() }),
+    output: z.unknown(),
+    execute: (input, c) => {
+      const rent = input.rentMinor;
+      const evaluation = evaluateHousing({
+        inputs: {
+          ...ZERO_INPUTS,
+          currency: c.userContext.currency,
+          rent,
+          utilities: Math.round(rent / 10),
+          deposit: rent,
+        },
+        housingBudgetMinor: c.userContext.housing.budgetMinor,
+        monthlyBudgetMinor: c.userContext.relocation.monthlyBudgetMinor,
+        riskKeys: [],
+        rough: true,
+      });
+      return Promise.resolve({
+        ...evaluation,
+        assumptions: ["assumed: utilities 10% of rent", "assumed: deposit is one month of rent"],
+      });
+    },
+  });
+  tools.register({
     name: "searchEssentialPlaces",
     description: "searchEssentialPlaces",
     input: z.object({
@@ -135,5 +197,48 @@ export function fixtureTools(): ToolRegistry {
     output: z.unknown(),
     execute: (input, c) => c.ports.searchEssentialPlaces(c.userId, input.category),
   });
-  return tools;
+  return failing(tools, failTools, record);
+}
+
+const ZERO_INPUTS: HousingInputs = {
+  currency: "USD",
+  rent: 0,
+  utilities: 0,
+  internet: 0,
+  transportation: 0,
+  laundry: 0,
+  recurringFees: 0,
+  deposit: 0,
+  applicationFee: 0,
+  connectivitySetup: 0,
+  furnitureSetup: 0,
+  initialGroceries: 0,
+  transportationSetup: 0,
+};
+
+/** A registry whose named tools throw, as a provider outage would. */
+function failing(
+  tools: ToolRegistry,
+  names: readonly string[],
+  record?: (name: string, output: unknown) => void,
+): ToolRegistry {
+  if (names.length === 0 && record === undefined) return tools;
+  const broken = new ToolRegistry();
+  for (const { name, description } of tools.list()) {
+    broken.register({
+      name,
+      description,
+      input: z.unknown(),
+      output: z.unknown(),
+      execute: (input, c) =>
+        names.includes(name)
+          ? Promise.reject(new Error("provider unavailable"))
+          : tools.execute({ name, input }, c).then((r) => {
+              if (!r.ok) throw new Error(r.error ?? "tool failed");
+              record?.(name, r.output);
+              return r.output;
+            }),
+    });
+  }
+  return broken;
 }

@@ -1,0 +1,39 @@
+{
+  "family": "flight-prep",
+  "note": "Flight prep names concrete things to lock in.",
+  "target": "chat",
+  "context": "searching_12_days",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "What do I need before my flight?"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "FLIGHT_PREP"
+    },
+    {
+      "type": "mustMention",
+      "text": "Offline maps"
+    },
+    {
+      "type": "mustMention",
+      "text": "Buy a SIM card"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}

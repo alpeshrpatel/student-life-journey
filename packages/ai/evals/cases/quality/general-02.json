@@ -1,0 +1,39 @@
+{
+  "family": "general",
+  "note": "Small talk after arrival still gets a useful pointer.",
+  "target": "chat",
+  "context": "first_week",
+  "budgetLevel": "EXHAUSTED",
+  "input": {
+    "message": "thanks!"
+  },
+  "script": [],
+  "assert": [
+    {
+      "type": "intent",
+      "value": "GENERAL"
+    },
+    {
+      "type": "mustMention",
+      "text": "Phoenix"
+    },
+    {
+      "type": "mustMention",
+      "text": "What should I do today?"
+    },
+    {
+      "type": "maxChars",
+      "value": 1200
+    },
+    {
+      "type": "numbersGrounded"
+    },
+    {
+      "type": "noForbiddenClaim"
+    },
+    {
+      "type": "providerCalls",
+      "value": 0
+    }
+  ]
+}
