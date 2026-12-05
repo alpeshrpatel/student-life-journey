@@ -11,7 +11,7 @@ function daysFromToday(days: number): string {
 test("new mover reaches a personalised dashboard", async ({ page }) => {
   await signIn(page, `e2e+${Date.now()}@example.com`);
   await page.goto("/");
-  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page).toHaveURL(/\/onboarding(#step-1)?$/);
 
   await page.getByLabel("Coming from").fill("Chicago");
   await page.getByLabel("Moving to").fill("Phoenix");
