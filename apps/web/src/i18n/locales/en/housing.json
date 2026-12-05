@@ -110,5 +110,26 @@
       "lowest": "{{label}} has the lowest real monthly cost at {{amount}}.",
       "allOver": "All options are over your housing budget. The closest is {{label}}."
     }
+  },
+  "moveInMoney": {
+    "title": "Cash you need before day 30",
+    "intro": "Your listing's move-in cash plus the one-off costs people forget. Type what you expect; leave a line blank if it doesn't apply. Nothing here is saved or sent anywhere.",
+    "line": {
+      "flights": "Flights",
+      "firstWeekFood": "First week of food",
+      "phoneAndSim": "Phone and SIM",
+      "transitPass": "Transit pass",
+      "bedding": "Bedding and towels",
+      "kitchenStarter": "Kitchen starter",
+      "available": "Cash you have set aside"
+    },
+    "housing": "Housing move-in cash",
+    "subtotal": "Subtotal",
+    "buffer": "Buffer ({{pct}}%)",
+    "total": "Cash needed",
+    "COMFORTABLE": "Comfortable: what you have set aside covers it.",
+    "TIGHT": "Tight: you are within 10% of what you need. Trim a line or add a little.",
+    "SHORT": "Short by {{short}}. Cut a line, pick a cheaper place, or plan how to cover the gap.",
+    "UNKNOWN": "Add what you have set aside to see if it is enough."
   }
 }

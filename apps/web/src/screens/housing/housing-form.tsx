@@ -34,7 +34,7 @@ export interface HousingFormProps {
   busy?: boolean;
 }
 
-function currencySymbol(currency: string, locale: string): string {
+export function currencySymbol(currency: string, locale: string): string {
   return (
     new Intl.NumberFormat(locale, { style: "currency", currency })
       .formatToParts(0)

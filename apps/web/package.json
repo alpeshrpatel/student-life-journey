@@ -17,6 +17,7 @@
     "@sentry/react": "^11.20.0",
     "@slj/api-client": "workspace:*",
     "@slj/contracts": "workspace:*",
+    "@slj/domain": "workspace:*",
     "@tanstack/react-query": "^5.107.1",
     "better-auth": "^1.7.23",
     "class-variance-authority": "^0.7.1",
