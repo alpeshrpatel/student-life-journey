@@ -4,7 +4,7 @@ import type { StreamChunk, StructuredRequest, TextRequest } from "../core/provid
 import { OpenAICompatibleProvider } from "./openai-compatible-provider";
 import { costMicroUsd } from "./pricing";
 
-const KEY = "sk-test-SECRET-KEY-123";
+const KEY = "fake-key";
 const req = (over: Partial<TextRequest> = {}): TextRequest => ({
   task: "CONCIERGE_REPLY",
   messages: [
