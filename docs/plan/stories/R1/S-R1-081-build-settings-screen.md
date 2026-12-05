@@ -1,6 +1,6 @@
 # S-R1-081 — Build settings screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `50e3aa9db9`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -85,3 +85,62 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Privacy controls (`S-R2-020`); theme switcher (`S-R2-013`); language switching (`S-R3-030`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-05 · `claude/project-thread-848sv7` · `50e3aa9db9` — `feat(web): build settings screen (S-R1-081)` · PR #34
+
+### What changed
+- `/settings` is a real screen with five sections: Account, Relocation, Housing, Getting around and Preferences, each with an `h2`.
+- One form saves two groups: only the fields that changed are sent, relocation first (`PATCH /relocation`), then the profile (`PATCH /me`). The toast says "Saved. Your plan is updating." when the arrival date, time, housing status, destination or transport changed, otherwise "Saved."
+- If the second save fails, the screen says what was saved and keeps the rest unsaved so a retry only sends that part.
+- Leaving with unsaved changes shows a banner with Discard and Keep editing; offline the fields are read-only; changing the currency shows the "nothing is converted" notice first.
+- Sign out clears the cache and leaves for the landing page; links to Privacy and Terms and the app version sit at the bottom.
+
+### Where to look
+- `apps/web/src/screens/settings/settings-screen.tsx` — save flow, blocker, banners
+- `settings-form.ts` — schema, patches, plan-change rule
+- `relocation-form.tsx`, `preferences-form.tsx`
+- `apps/web/src/lib/queries/use-relocation.ts`, `lib/mutations/use-update-relocation.ts`, `use-update-me.ts`
+- `apps/web/src/i18n/locales/en/settings.json`, `app/router.tsx`
+- `settings-screen.test.tsx` (17 tests)
+
+### Decisions and why
+- What changed is worked out by comparing the form with the last saved values, not with React Hook Form's dirty flags, which are unreliable for lists such as transport chips. After a partial save only the saved group's baseline moves.
+- Switching to Already secured sends the status and a null housing budget together; typing nothing new while already secured sends nothing.
+- The version line uses the existing `VITE_APP_VERSION` build variable rather than a new `__APP_VERSION__` define, so the Vite config is untouched.
+- Sign out goes to the landing page (the decision of 3 December), not `/signin` as the story's AC6 words it; the session and cache are cleared either way.
+
+### Verification
+| Command | Result |
+|---|---|
+| `pnpm typecheck` | pass |
+| `pnpm lint` | pass |
+| `pnpm depcruise` | pass |
+| `pnpm format:check` | pass |
+| `pnpm --filter @slj/web test` | pass (348) |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | PASS | test `AC1: a new arrival date sends one PATCH /relocation…` |
+| AC2 | PASS | test `AC2: changing only the units…` |
+| AC3 | PASS | test `AC3: a pristine form has Save changes disabled` |
+| AC4 | PASS | test `AC4: switching to Still searching with an empty housing budget…` |
+| AC5 | PASS | test `AC5: when the profile PATCH fails after the relocation PATCH…` |
+| AC6 | PASS | test `AC6: Sign out ends the session…` (leaves for the landing page, see decisions) |
+| AC7 | PASS | test `AC7: every section has an h2 and axe reports no violations` |
+
+### Deviations from the story
+None. The Places screen's Update destination link now lands on a working Settings screen.
+
+### Follow-ups for the founder
+S-R2-020 adds privacy controls; S-R3-030 adds language switching.
+
+### Re-check and rollback
+`git revert 50e3aa9db9` restores the placeholder.
+
+### History
+- 2026-12-05 — status -> IN PROGRESS
+- 2026-12-05 — status -> DONE (commit 50e3aa9db9)
