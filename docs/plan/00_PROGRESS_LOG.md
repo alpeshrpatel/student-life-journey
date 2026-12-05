@@ -672,7 +672,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-026 | Create Geoapify API key | HUMAN | XS | — | WAITING HUMAN | — | — |
 | S-R1-027 | Add geocoding provider with cache | 2 | M | S-R1-013, S-R1-014, S-R1-017, S-R1-023, S-R1-026 | DONE | c5402d3d92 | — |
 | S-R1-028 | Add places provider with cache | 2 | M | S-R1-027 | DONE | adb7b15625 | — |
-| S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | TODO | — | — |
+| S-R1-029 | Add essential places endpoint | 2 | S | S-R1-028 | DONE | c1a2d6e6b9 | — |
 | S-R1-030 | Add saved places API | 2 | S | S-R1-029 | TODO | — | — |
 | S-R1-031 | Add destination autocomplete endpoint | 2 | S | S-R1-023, S-R1-027 | TODO | — | — |
 | S-R1-032 | Add age attestation and consent fields | 2 | S | S-R1-017, S-R1-022 | DONE | c9174c20ab | https://github.com/alpeshrpatel/student-life-journey/pull/33 |
