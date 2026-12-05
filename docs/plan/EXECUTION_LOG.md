@@ -181,6 +181,7 @@
 | S-R1-055 | [Implement concierge agent](stories/R1/S-R1-055-implement-concierge-agent.md) | pr pending | `2b71f4b26d` | — | 2026-12-05 |
 | S-R1-056 | [Implement orchestrator](stories/R1/S-R1-056-implement-orchestrator.md) | pr pending | `f7e34367cf` | — | 2026-12-05 |
 | S-R1-057 | [Add conversation tables and memory](stories/R1/S-R1-057-add-conversation-tables-and-memory.md) | pr pending | `7a80a641b8` | — | 2026-12-05 |
+| S-R1-062 | [Build eval harness runner](stories/R1/S-R1-062-build-eval-harness-runner.md) | pr pending | `2a82ac962a` | — | 2026-12-05 |
 
 ## Direct work (outside batches)
 

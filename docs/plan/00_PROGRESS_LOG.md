@@ -705,7 +705,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-059 | Wire plan enhancement handler | 2 | M | S-R1-015, S-R1-017, S-R1-052, S-R1-058 | TODO | — | — |
 | S-R1-060 | Wire housing explanation and extraction | 2 | S | S-R1-025, S-R1-053, S-R1-054, S-R1-058 | TODO | — | — |
 | S-R1-061 | Configure Workers AI provider chain | 2 | S | S-R1-042, S-R1-058 | TODO | — | — |
-| S-R1-062 | Build eval harness runner | 3 | M | S-R1-034, S-R1-054, S-R1-056 | TODO | — | — |
+| S-R1-062 | Build eval harness runner | 3 | M | S-R1-034, S-R1-054, S-R1-056 | DONE | 2a82ac962a | — |
 | S-R1-063 | Author safety golden set | 2 | M | S-R1-062 | TODO | — | — |
 | S-R1-064 | Author quality golden set | 2 | S | S-R1-062 | TODO | — | — |
 | S-R1-065 | Add query keys and config hook | 2 | S | S-R0-022, S-R0-030 | DONE | da432c716f | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
