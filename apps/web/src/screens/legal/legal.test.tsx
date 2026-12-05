@@ -1,7 +1,6 @@
 import type { ConfigResponse } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -18,7 +17,10 @@ vi.mock("../../lib/api.js", () => ({
     me: () => Promise.reject(new ApiClientError(401, "UNAUTHENTICATED", "Sign in required")),
   },
 }));
-vi.mock("../../lib/auth-client.js", () => ({ authClient: { signIn: { social: vi.fn() } } }));
+// Open access: the app tries a guest session; legal pages must render whether or not it starts.
+vi.mock("../../lib/auth-client.js", () => ({
+  authClient: { signIn: { anonymous: () => new Promise(() => undefined) } },
+}));
 
 function open(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -65,15 +67,8 @@ describe("legal pages", () => {
     expect(screen.getByRole("heading", { name: "What we do not collect" })).toBeInTheDocument();
   });
 
-  it("AC2: the sign-in screen links to both pages", async () => {
-    const u = userEvent.setup();
-    const { router } = open("/signin");
-    await u.click(await screen.findByRole("link", { name: "Terms" }));
-    expect(router.state.location.pathname).toBe("/legal/terms");
-    await u.click(screen.getByRole("link", { name: "Back" }));
-    await u.click(await screen.findByRole("link", { name: "Privacy Notice" }));
-    expect(router.state.location.pathname).toBe("/legal/privacy");
-  });
+  // AC2 (links from the sign-in screen) moved with open access: the onboarding consent line now
+  // carries both links, covered in onboarding-screen.test.tsx.
 
   it("AC4: only the allowed placeholders remain", () => {
     const text = JSON.stringify(en);

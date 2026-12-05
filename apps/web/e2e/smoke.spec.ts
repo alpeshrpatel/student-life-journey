@@ -42,19 +42,19 @@ test("new mover reaches a personalised dashboard", async ({ page }) => {
   await expect(page).toHaveURL(/\/dashboard$/);
 });
 
-test("signed-out visitor is sent to sign-in", async ({ page }) => {
+test("open access: a first-time visitor gets straight to onboarding with no sign-in", async ({
+  page,
+}) => {
   await page.goto("/dashboard");
-  await expect(page).toHaveURL(/\/signin$/);
-  await expect(page.getByRole("button", { name: "Continue with Google" })).toBeVisible();
+  await expect(page).toHaveURL(/\/onboarding(#step-1)?$/);
+  await expect(page.getByLabel("Coming from")).toBeVisible();
 });
 
-test("signed-out visitors on / are sent to the landing page; /signin stays", async ({ page }) => {
-  // The landing page is another origin: answer it locally instead of reaching the network.
-  await page.route("https://slj-site.landed.workers.dev/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: "<title>Landing</title><h1>Landing</h1>" }),
-  );
+test("open access: the site's /signin link and / both open the app, not the landing page", async ({
+  page,
+}) => {
   await page.goto("/signin");
-  await expect(page).toHaveURL(/\/signin$/);
+  await expect(page).toHaveURL(/\/onboarding(#step-1)?$/);
   await page.goto("/");
-  await expect(page).toHaveURL("https://slj-site.landed.workers.dev/");
+  await expect(page).toHaveURL(/\/onboarding(#step-1)?$/);
 });

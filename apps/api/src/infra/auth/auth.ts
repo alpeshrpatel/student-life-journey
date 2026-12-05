@@ -1,10 +1,14 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { anonymous } from "better-auth/plugins/anonymous";
 import type { AppEnv } from "../../config/env.js";
 import type { Db } from "../db/client.js";
 import * as authSchema from "../db/schema/auth.js";
 
 export type Auth = ReturnType<typeof createAuth>;
+
+/** Reserved (RFC 2606) so a guest address can never reach a real inbox. */
+export const GUEST_EMAIL_DOMAIN = "guest.landed.invalid";
 
 /** Builds the Better Auth instance for one request (it needs the request's D1 binding). */
 export function createAuth(env: AppEnv, db: Db) {
@@ -31,5 +35,9 @@ export function createAuth(env: AppEnv, db: Db) {
       database: { joins: true },
     },
     emailAndPassword: { enabled: env.ENVIRONMENT === "dev" || env.ENVIRONMENT === "test" },
+    // Open access (2026-12-05, founder decision): every visitor gets a guest account on first
+    // visit, so the whole app works without signing in. Guest emails use a reserved domain that
+    // can never receive mail. Google stays configured so sign-in can come back without a migration.
+    plugins: [anonymous({ emailDomainName: GUEST_EMAIL_DOMAIN })],
   });
 }

@@ -15,6 +15,8 @@ export const MeResponseSchema = z.object({
     email: z.string().email(),
     name: z.string().nullable(),
     image: z.string().nullable(),
+    /** A guest account made on first visit; it has no real email and no sign-in method. */
+    isGuest: z.boolean().optional(),
   }),
   onboarded: z.boolean(),
   profile: ProfileSchema,

@@ -11,10 +11,18 @@ export class BetterAuthSessionResolver implements SessionResolver {
       return null;
     }
     const { session, user } = result;
+    const isGuest = user.isAnonymous === true;
     return {
       userId: user.id,
       sessionId: session.id,
-      user: { id: user.id, email: user.email, name: user.name || null, image: user.image ?? null },
+      user: {
+        id: user.id,
+        email: user.email,
+        // Better Auth names guests "Anonymous"; the app shows its own wording instead.
+        name: isGuest ? null : user.name || null,
+        image: user.image ?? null,
+        isGuest,
+      },
     };
   }
 }

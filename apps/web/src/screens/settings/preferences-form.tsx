@@ -18,9 +18,12 @@ const SECTION = "flex flex-col gap-4 border-t border-rule pt-5";
 export function AccountSection({
   form,
   email,
+  isGuest = false,
 }: {
   form: UseFormReturn<SettingsValues>;
   email: string;
+  /** Guests have no real email or sign-in method to show. */
+  isGuest?: boolean;
 }): JSX.Element {
   const { t } = useTranslation("settings");
   const { register, formState } = form;
@@ -42,14 +45,20 @@ export function AccountSection({
             {...register("displayName")}
           />
         </Field>
-        <div>
-          <p className="text-meta text-ink-secondary">{t("account.email")}</p>
-          <p className="text-body break-words text-ink">{email}</p>
-        </div>
-        <div>
-          <p className="text-meta text-ink-secondary">{t("account.signIn")}</p>
-          <p className="text-body text-ink">{t("account.google")}</p>
-        </div>
+        {isGuest ? (
+          <p className="text-body text-ink-secondary">{t("account.guest")}</p>
+        ) : (
+          <>
+            <div>
+              <p className="text-meta text-ink-secondary">{t("account.email")}</p>
+              <p className="text-body break-words text-ink">{email}</p>
+            </div>
+            <div>
+              <p className="text-meta text-ink-secondary">{t("account.signIn")}</p>
+              <p className="text-body text-ink">{t("account.google")}</p>
+            </div>
+          </>
+        )}
       </section>
     </>
   );
