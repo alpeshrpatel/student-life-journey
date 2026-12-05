@@ -21,6 +21,8 @@ export interface AppEnv {
   GEMINI_API_KEY?: string;
   WORKERS_AI_API_TOKEN?: string;
   CLOUDFLARE_ACCOUNT_ID?: string;
+  /** Geoapify key (ADR-0019). Without it, or with the `placesLiveEnabled` flag off, the demo geocoder is used. */
+  GEOAPIFY_API_KEY?: string;
 }
 
 const DEV_SECRET = "dev-only-secret-not-for-production-0000";
@@ -42,6 +44,7 @@ const RawEnvSchema = z.object({
   GEMINI_API_KEY: z.string().optional(),
   WORKERS_AI_API_TOKEN: z.string().optional(),
   CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
+  GEOAPIFY_API_KEY: z.string().optional(),
 });
 
 function nonEmpty(value: string | undefined): string | undefined {
@@ -113,6 +116,7 @@ export function parseEnv(raw: Record<string, unknown>): AppEnv {
     GEMINI_API_KEY: nonEmpty(env.GEMINI_API_KEY),
     WORKERS_AI_API_TOKEN: nonEmpty(env.WORKERS_AI_API_TOKEN),
     CLOUDFLARE_ACCOUNT_ID: nonEmpty(env.CLOUDFLARE_ACCOUNT_ID),
+    GEOAPIFY_API_KEY: nonEmpty(env.GEOAPIFY_API_KEY),
   };
   for (const [key, value] of Object.entries(optional)) {
     if (value !== undefined) result[key as keyof typeof optional] = value;

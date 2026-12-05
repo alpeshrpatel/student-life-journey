@@ -7,3 +7,4 @@ export * from "./profile.js";
 export * from "./housing.js";
 export * from "./usage.js";
 export * from "./concierge.js";
+export * from "./places.js";

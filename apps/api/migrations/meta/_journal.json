@@ -71,6 +71,13 @@
       "when": 1796429569200,
       "tag": "0009_conversation",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796430440498,
+      "tag": "0010_geocode_cache",
+      "breakpoints": true
     }
   ]
 }

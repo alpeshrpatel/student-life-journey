@@ -88,4 +88,19 @@ export class DrizzleRelocationRepository implements RelocationRepository {
         .onConflictDoUpdate({ target: relocationProfile.userId, set: values }),
     );
   }
+
+  async setDestinationGeo(
+    userId: string,
+    geo: { lat: number; lng: number; countryCode: string | null; timeZone: string | null },
+  ): Promise<void> {
+    await this.db
+      .update(relocationProfile)
+      .set({
+        destinationLat: geo.lat,
+        destinationLng: geo.lng,
+        destinationCountryCode: geo.countryCode,
+        destinationTz: geo.timeZone,
+      })
+      .where(eq(relocationProfile.userId, userId));
+  }
 }

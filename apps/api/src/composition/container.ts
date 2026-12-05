@@ -13,6 +13,7 @@ import { DrizzleOutboxRepository } from "../infra/db/repositories/outbox-reposit
 import { DrizzlePlanRepository } from "../infra/db/repositories/plan-repository.js";
 import { DrizzleRelocationRepository } from "../infra/db/repositories/relocation-repository.js";
 import { DrizzleTaskRepository } from "../infra/db/repositories/task-repository.js";
+import { DrizzleGeocodeCache } from "../infra/db/repositories/geocode-cache-repository.js";
 import { DrizzleConversationRepository } from "../infra/db/repositories/conversation-repository.js";
 import { DrizzleAiCallRepository } from "../infra/db/repositories/ai-call-repository.js";
 import { DrizzleUsageRepository } from "../infra/db/repositories/usage-repository.js";
@@ -41,6 +42,10 @@ import type { PlanRepository, TaskRepository } from "../modules/planning/ports.j
 import { OnboardingService } from "../modules/relocation/onboarding-service.js";
 import type { RelocationRepository } from "../modules/relocation/ports.js";
 import { RelocationService } from "../modules/relocation/relocation-service.js";
+import { DemoGeocoder } from "../infra/geo/demo-providers.js";
+import { GeoapifyGeocoder } from "../infra/geo/geoapify-geocoder.js";
+import { GeoService } from "../modules/places/geo-service.js";
+import { consoleLogger } from "../shared/logger.js";
 import { systemClock } from "../shared/clock.js";
 import { uuidGenerator } from "../shared/ids.js";
 
@@ -71,6 +76,8 @@ export interface Container {
   usageRepo: UsageRepository;
   aiCallRepo: AiCallRepository;
   conversations: ConversationRepository;
+  /** Geocoding with a cache and a daily credit gate; demo cities when no key is set. */
+  geo: GeoService;
   /** Daily limits and the AI cost budget, counted in D1. */
   budget: BudgetService;
   /** Better Auth for this request; built on first access. */
@@ -118,6 +125,21 @@ export function buildContainer(
   });
   const usageRepo = new DrizzleUsageRepository(db);
   const aiCallRepo = new DrizzleAiCallRepository(db);
+  const budget = new D1BudgetService({
+    repo: usageRepo,
+    clock,
+    monthlyBudgetUsd: env.AI_MONTHLY_BUDGET_USD,
+  });
+  const live = env.GEOAPIFY_API_KEY !== undefined && env.flags.placesLiveEnabled;
+  const geo = new GeoService({
+    geocoder: live
+      ? new GeoapifyGeocoder({ apiKey: env.GEOAPIFY_API_KEY ?? "", fetch: (...a) => fetch(...a) })
+      : new DemoGeocoder(),
+    cache: new DrizzleGeocodeCache(db),
+    budget,
+    clock,
+    logger: consoleLogger,
+  });
   const container: Container = {
     env,
     db,
@@ -164,11 +186,8 @@ export function buildContainer(
     usageRepo,
     aiCallRepo,
     conversations: new DrizzleConversationRepository(db),
-    budget: new D1BudgetService({
-      repo: usageRepo,
-      clock,
-      monthlyBudgetUsd: env.AI_MONTHLY_BUDGET_USD,
-    }),
+    geo,
+    budget,
     housing: new HousingService({
       options: new DrizzleHousingOptionRepository(db),
       uow,
