@@ -10,6 +10,7 @@ export const nav = [
   { href: "/how-it-works", label: "How it works" },
   { href: "/destinations", label: "Destinations" },
   { href: "/city-guides", label: "City guides" },
+  { href: "/resources", label: "Resources" },
   { href: "/pricing", label: "Pricing" },
 ] as const;
 
@@ -30,11 +31,59 @@ export const home = {
       "Moving to a new city or country? Pick where you're going, get an ordered plan for the move and find the sites people there use. Free, no sign-in.",
   },
   eyebrow: "Moving cities or countries?",
-  title: "Your whole move, in one place.",
-  lead: "Pick where you're going, get an ordered plan for the move and find the sites people there use.",
-  primary: "Open my plan",
+  title: ["Your whole move,", "in", "one plan."],
+  lead: "Pick where you're going and get an ordered list of what to do first, what a place really costs and the sites people there use.",
+  primary: "Begin your plan",
   secondary: "Explore destinations",
-  note: "Free. No sign-in. No ads.",
+  note: "Free · no sign-up · no ads",
+  /** The move-plan card. Made-up examples, labelled as such; they shuffle every five seconds. */
+  pass: {
+    label: "Move plan",
+    example: "Example",
+    pause: "Pause",
+    play: "Play",
+    stats: { days: "Days to go", budget: "A month", tasks: "Tasks done" },
+    checklist: [
+      "Find a place to live",
+      "Plan your trip from the airport",
+      "Set up your phone and money",
+    ],
+    routes: [
+      {
+        from: { code: "BOM", country: "India", flag: "in" },
+        to: { code: "PHX", country: "United States", flag: "us" },
+        days: 21,
+        budget: "$929",
+        tasks: "7 of 22",
+      },
+      {
+        from: { code: "YVR", country: "Canada", flag: "ca" },
+        to: { code: "SYD", country: "Australia", flag: "au" },
+        days: 45,
+        budget: "A$2,150",
+        tasks: "4 of 24",
+      },
+      {
+        from: { code: "DEL", country: "India", flag: "in" },
+        to: { code: "LHR", country: "United Kingdom", flag: "gb" },
+        days: 30,
+        budget: "£1,180",
+        tasks: "9 of 23",
+      },
+      {
+        from: { code: "SIN", country: "Singapore", flag: "sg" },
+        to: { code: "BER", country: "Germany", flag: "de" },
+        days: 60,
+        budget: "€1,050",
+        tasks: "2 of 21",
+      },
+    ],
+  },
+  popular: {
+    title: "Popular destinations · tap one to start",
+    cities: (names: readonly string[]) =>
+      names.length > 2 ? `${names.slice(0, 2).join(", ")} and more` : names.join(" and "),
+  },
   features: {
     title: "What you can do here",
     lead: "Some of it works today. The rest is on the way, and says so.",

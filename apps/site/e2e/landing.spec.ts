@@ -72,7 +72,7 @@ for (const slot of [
     page,
   }) => {
     await page.setViewportSize(slot.viewport);
-    await page.goto("/");
+    await page.goto("/how-it-works");
     const stage = page.locator('[data-slot="opening-animation"] > div');
     const box = await stage.boundingBox();
     expect(Math.round(box?.width ?? 0)).toBe(slot.width);

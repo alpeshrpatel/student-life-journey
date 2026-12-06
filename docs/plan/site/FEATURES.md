@@ -77,12 +77,14 @@ One section per feature the website shows. The `id` matches `apps/site/src/conte
 ## Page areas
 
 ### nav — Navigation
-- Home, How it works, Destinations, City guides, Pricing; **My plan** opens the app. Below 1024 px: a Menu disclosure. Current page underlined and `aria-current`.
+- Home, How it works, Destinations, City guides, Resources, Pricing; **My plan** opens the app. Below 1024 px: a Menu disclosure. Current page underlined and `aria-current`.
 - Open question: brand name in the header ("Student Life Journey") vs the hero ("Landed").
 
 ### pricing — Pricing page
 - Free while we build (ADR-0033). Lists ready features, then coming ones. FAQ in `<details>`.
 - Rule: no price other than $0 appears until the founder sets one.
 
-### home-hero — Home intro
-- Opening animation (see `apps/site/ANIMATION.md`), then "Your whole move, in one place." with **Open my plan** and **Explore destinations**.
+### home-hero — Home hero
+- "Your whole move, in one plan." with **Begin your plan** and **Explore destinations**, beside a move-plan card: departure-board codes flip between four example routes every five seconds (BOM→PHX, YVR→SYD, DEL→LHR, SIN→BER), a plane flies the arc and lands with a pulse, tasks tick off. Hover or Pause stops it; reduced motion shows the first route standing still.
+- Popular destinations under it: twelve countries with flags, each opening onboarding with the country filled in.
+- The Landed animation moved to How it works (founder, 2026-12-05).

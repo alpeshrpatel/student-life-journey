@@ -44,7 +44,12 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
         <circle class="pin__ring" r="1.1" />
         <circle class="pin__dot" r="0.8" />
         {labels && (
-          <text class="pin__label" x="1.4" y="0.55">
+          <text
+            class="pin__label"
+            x={pin.labelLeft ? -1.4 : 1.4}
+            y="0.55"
+            text-anchor={pin.labelLeft ? "end" : undefined}
+          >
             {pin.name}
           </text>
         )}

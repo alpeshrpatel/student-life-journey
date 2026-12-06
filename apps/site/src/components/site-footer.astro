@@ -1,6 +1,6 @@
 ---
 import { landing, sections } from "../content/landing.js";
-import { nav, site } from "../content/site.js";
+import { nav } from "../content/site.js";
 import { appLink } from "../lib/links.js";
 ---
 
@@ -15,11 +15,6 @@ import { appLink } from "../lib/links.js";
           </a>
         </li>
       ))}
-      <li>
-        <a class="text-link" href="/resources">
-          {site.footer.resources}
-        </a>
-      </li>
       {sections.legalLinks && (
         <>
           <li>

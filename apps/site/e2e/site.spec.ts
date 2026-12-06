@@ -43,6 +43,7 @@ test("on a phone the menu opens, lists every page and marks this one", async ({ 
     "How it works",
     "Destinations",
     "City guides",
+    "Resources",
     "Pricing",
   ]);
   await expect(menu.getByRole("link", { name: "Pricing" })).toHaveAttribute("aria-current", "page");
@@ -56,4 +57,48 @@ test("Home links each ready feature, and the map land loads from this site", asy
   expect((await svg).status()).toBe(200);
   await page.locator("#feature-destinations a").click();
   await expect(page).toHaveURL(/\/destinations\/?$/);
+});
+
+test("the move-plan card shuffles routes, flies the plane, and the Pause switch stops it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const visible = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll(".pass__route")].findIndex(
+        (route) => getComputedStyle(route).visibility === "visible",
+      ),
+    );
+  await expect.poll(visible).toBe(0);
+  // Each route has five seconds.
+  await expect.poll(visible, { timeout: 8000 }).toBe(1);
+
+  const running = () =>
+    page.evaluate(
+      () =>
+        document
+          .querySelector(".pass")!
+          .getAnimations({ subtree: true })
+          .filter((a) => a.playState === "running").length,
+    );
+  await page.mouse.move(5, 5);
+  await expect.poll(running).toBeGreaterThan(5);
+  await page.locator("label[for=pass-pause]").click();
+  await page.mouse.move(5, 5);
+  await expect.poll(running).toBe(0);
+  await expect(page.locator(".pass__when-paused")).toBeVisible();
+  await expect(page.locator(".pass__when-playing")).toBeHidden();
+});
+
+test("with reduced motion the card shows one route and the plane mid-flight, standing still", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const routes = await page.evaluate(() =>
+    [...document.querySelectorAll(".pass__route")].map((r) => getComputedStyle(r).visibility),
+  );
+  expect(routes).toEqual(["visible", "hidden", "hidden", "hidden"]);
+  await expect(page.locator(".plane")).toBeVisible();
 });

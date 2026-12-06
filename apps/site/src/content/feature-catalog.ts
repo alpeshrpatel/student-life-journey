@@ -19,6 +19,8 @@ export interface Feature {
   href?: `/${string}` | `app:/${string}`;
   /** Inline SVG path data on a 24 × 24 grid, drawn with a 2 px stroke. */
   icon: string;
+  /** A real screen of the feature, in public/features (screenshots of the app or of this site). */
+  image?: { src: `/features/${string}.webp`; width: number; height: number; alt: string };
 }
 
 const ICONS = {
@@ -43,6 +45,12 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/destinations",
     icon: ICONS.globe,
+    image: {
+      src: "/features/destinations.webp",
+      width: 800,
+      height: 495,
+      alt: "The Destinations map zoomed to North America, with a pin and name for each city",
+    },
   },
   {
     id: "city-guides",
@@ -51,6 +59,12 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/city-guides",
     icon: ICONS.book,
+    image: {
+      src: "/features/city-guides.webp",
+      width: 800,
+      height: 431,
+      alt: "City guide cards with photos of Phoenix, New York, Boston, the Bay Area and four more cities",
+    },
   },
   {
     id: "countdown-tasks",
@@ -59,6 +73,12 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "app:/signin",
     icon: ICONS.checklist,
+    image: {
+      src: "/features/countdown.webp",
+      width: 800,
+      height: 694,
+      alt: "The app's home screen: 12 days until you land in Phoenix, a housing warning and the next step",
+    },
   },
   {
     id: "housing-cost",
@@ -67,6 +87,12 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "app:/housing",
     icon: ICONS.house,
+    image: {
+      src: "/features/housing.webp",
+      width: 560,
+      height: 700,
+      alt: "A housing result: tight on budget, with rent, utilities, internet and transport adding up to a monthly total",
+    },
   },
   {
     id: "resources",
@@ -75,6 +101,12 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/resources",
     icon: ICONS.link,
+    image: {
+      src: "/features/resources.webp",
+      width: 800,
+      height: 450,
+      alt: "The Resources page: everything for your move in one place, with a Phoenix city card",
+    },
   },
   {
     id: "plan-phases",

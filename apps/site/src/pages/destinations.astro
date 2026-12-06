@@ -97,7 +97,10 @@ const cityCount = (continent: (typeof continents)[number]) =>
           <div class="dest__countries">
             {continent.countries.map((country) => (
               <div class="country">
-                <h3>{country.name}</h3>
+                <h3 class="country__name">
+                  <img src={`/flags/${country.code}.svg`} alt="" width="30" height="20" />
+                  {country.name}
+                </h3>
                 <ul class="country__cities">
                   {country.cities.map((city) => (
                     <li class:list={["city", { "city--guide": city.guide }]} data-city={city.id}>
@@ -279,6 +282,19 @@ const cityCount = (continent: (typeof continents)[number]) =>
 
   .country h3 {
     padding-top: 10px;
+  }
+
+  .country__name {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .country__name img {
+    flex-shrink: 0;
+    margin-top: 3px;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--color-rule);
   }
 
   .country__cities {

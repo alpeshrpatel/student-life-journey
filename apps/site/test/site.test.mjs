@@ -5,8 +5,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { catalog } from "../src/content/feature-catalog.ts";
 import { cities } from "../src/content/cities.ts";
-import { allPlaces, continents } from "../src/content/destinations.ts";
-import { nav, site } from "../src/content/site.ts";
+import { allCountries, allPlaces, continents, popular } from "../src/content/destinations.ts";
+import { home as homeWords, nav, site } from "../src/content/site.ts";
 import { features } from "../src/content/landing.ts";
 import { worldGrid } from "../src/content/world-dots.ts";
 
@@ -64,21 +64,69 @@ test("a city guide marks City guides as the current section", () => {
   assert.deepEqual([...new Set(current.map((link) => link.href))], ["/city-guides"]);
 });
 
-test("Home lists every feature; only ready ones link, the rest say Coming soon", () => {
+test("Home lists every feature; ready ones link and show a real screen, the rest sit under Coming soon", () => {
   const html = read("index.html");
+  const soonPanel = html.match(/<li[^>]*class="soon"[\s\S]*?<\/ul>\s*<\/li>/)?.[0] ?? "";
+  assert.match(textOf(soonPanel), /Coming soon/);
   for (const feature of catalog) {
     const card = html.match(new RegExp(`<li[^>]*id="feature-${feature.id}"[\\s\\S]*?</li>`))?.[0];
     assert.ok(card, feature.id);
-    const hasLink = /<a\b/.test(card);
-    assert.equal(hasLink, feature.status === "live", `${feature.id}: link only when ready`);
-    assert.match(textOf(card), feature.status === "live" ? /Ready/ : /Coming soon/, feature.id);
-    if (feature.status === "soon") assert.equal(feature.href, undefined, feature.id);
+    if (feature.status === "live") {
+      assert.match(card, /<a\b/, `${feature.id}: links`);
+      assert.match(textOf(card), /Ready/, feature.id);
+      assert.ok(feature.image, `${feature.id}: has a screen`);
+      assert.ok(existsSync(new URL(`../public${feature.image.src}`, import.meta.url)), feature.id);
+      assert.ok(card.includes(`src="${feature.image.src}"`), feature.id);
+    } else {
+      assert.doesNotMatch(card, /<a\b/, `${feature.id}: no link`);
+      assert.equal(feature.href, undefined, feature.id);
+      assert.ok(
+        soonPanel.includes(`id="feature-${feature.id}"`),
+        `${feature.id} is under Coming soon`,
+      );
+    }
   }
 });
 
+test("Home's move-plan card shows every example route, says Example, and can be paused", () => {
+  const html = read("index.html");
+  const pass = html.match(/<div[^>]*class="pass"[\s\S]*?<\/ul>\s*<\/div>/)?.[0] ?? "";
+  assert.match(textOf(pass), new RegExp(homeWords.pass.example));
+  for (const route of homeWords.pass.routes) {
+    for (const end of [route.from, route.to]) {
+      assert.ok(existsSync(new URL(`../public/flags/${end.flag}.svg`, import.meta.url)), end.flag);
+      assert.ok(pass.includes(`/flags/${end.flag}.svg`), end.flag);
+    }
+    assert.ok(textOf(pass).includes(route.budget), route.budget);
+  }
+  assert.match(html, /<input[^>]*id="pass-pause"/);
+  assert.match(html, /<label[^>]*for="pass-pause"/);
+});
+
+test("popular destinations open onboarding with the country filled in, each with its flag", () => {
+  const html = read("index.html");
+  for (const id of popular) {
+    const country = allCountries.find((c) => c.id === id);
+    assert.ok(country, id);
+    const href = linksOf(html).find((link) => link.label.startsWith(country.name))?.href ?? "";
+    const to = new URL(href.replace(/&amp;/g, "&")).searchParams.get("to");
+    assert.equal(to, country.name, id);
+    assert.ok(html.includes(`/flags/${country.code}.svg`), id);
+  }
+});
+
+test("every country on the map has a flag file", () => {
+  for (const country of allCountries) {
+    assert.ok(
+      existsSync(new URL(`../public/flags/${country.code}.svg`, import.meta.url)),
+      country.code,
+    );
+  }
+});
 test("Home stays light: the map's land is a separate file, not path data in the page", () => {
   const html = read("index.html");
   assert.ok(!html.includes("world-map__land"));
+  assert.ok(!html.includes('data-slot="opening-animation"'));
   assert.ok(existsSync(new URL("world-dots.svg", dist)));
   assert.match(read("world-dots.svg"), /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
 });

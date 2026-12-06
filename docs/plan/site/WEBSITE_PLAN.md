@@ -1,6 +1,6 @@
 # Website plan: pages, navigation and how to grow it
 
-Owner: founder (Amar). Decision record: [ADR-0034](../adr/ADR-0034-website-pages-and-navigation.md). Feature-by-feature detail: [FEATURES.md](FEATURES.md).
+Owner: founder (Amar). Decision record: [ADR-0035](../adr/ADR-0035-website-pages-and-navigation.md). Feature-by-feature detail: [FEATURES.md](FEATURES.md).
 
 The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the front door for anyone moving to a new city or country. The app (`apps/web`) is where their plan lives. The site explains, lets people browse places, and sends them into the app with one button, **My plan**.
 
@@ -8,13 +8,13 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 
 | Item | Route | What it is | Status |
 |---|---|---|---|
-| Home | `/` | Opening animation, the promise, feature grid, world map teaser, three-step teaser | Built (this change) |
-| How it works | `/how-it-works` | The old landing page, unchanged: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
+| Home | `/` | Move-plan card with shuffling example routes and a flying plane, popular destinations with flags, feature cards with real screens, three-step teaser | Built (this change) |
+| How it works | `/how-it-works` | The Landed animation, then the old landing page: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
 | Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
 | Pricing | `/pricing` | Free while we build; ready vs coming features; FAQ | Built (this change) |
 | My plan | app `/signin` | Opens the app; guests go straight to onboarding (ADR-0033). City links use `/onboarding?to=<place>` | Button in the header |
-| Resources | `/resources` | Every useful site, city hubs, shortlist | Unchanged; linked from the footer and each city guide |
+| Resources | `/resources` | Every useful site, city hubs, shortlist | Unchanged; in the nav since round 2 |
 
 Phones and tablets (below 1024 px) get the same links in a **Menu** disclosure next to **My plan**. No script.
 
@@ -25,7 +25,9 @@ Each page is built from data files, so a later thread can fill a slot without to
 | Page | Slot | Data | How to fill it |
 |---|---|---|---|
 | Home | Feature cards | `src/content/feature-catalog.ts` | Add or change an entry; write its section in FEATURES.md first. Flip `status` to `live` and add `href` only when it works in production |
-| Home | Opening animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
+| Home | Move-plan card routes | `home.pass.routes` in `src/content/site.ts` | Four example routes; keep "Example" and made-up numbers. Add a flag to `public/flags/` for a new country |
+| Home | Popular destinations | `popular` in `src/content/destinations.ts` | Country ids; each card opens onboarding with `?to=<Country>` |
+| How it works | Landed animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
 | Destinations | Continents, countries, cities, pins | `src/content/destinations.ts` | Add a city with `lat`/`lon`; set `guide` once its guide page exists |
 | City guide | At a glance (universities, transit, communities) | `src/content/cities.ts` | Already filled for 8 US cities |
 | City guide | Neighbourhoods, What it costs, Your first week here | `guidesPage.guide.sections` in `src/content/site.ts` (reserved, "Coming soon") | Add per-city data to `cities.ts`, render it in `[city].astro`, drop that section's "Coming soon" |
@@ -34,10 +36,10 @@ Each page is built from data files, so a later thread can fill a slot without to
 ## 3. Architecture
 
 - Astro, static output, no client framework (S-R2-056). Tokens come from `apps/web/src/styles/tokens.css` (Tide Day). Fonts: Archivo, self-hosted.
-- **No script on the new pages.** The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`. Home keeps one first-party script for the hero hover replay (ADR-0031).
+- **No script on Home or the new pages.** The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`; the hero Pause is a checkbox. How it works keeps one first-party script for the Landed animation's hover replay (ADR-0031).
 - **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
 - **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
-- **Budgets:** Home HTML + CSS + JS within 80 KB (`test/build.test.mjs`); it is about 73 KB now. The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
+- **Budgets:** Home HTML + CSS + JS within 80 KB (`test/build.test.mjs`); it is about 72 KB now. The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
 - **Honesty:** everything said must be true in the shipped app (`11_GO_TO_MARKET.md` §3, §13). `test/site.test.mjs` checks that "Coming soon" features link nowhere and that the catalog agrees with `landing.ts` `features`.
 
 ## 4. Tests

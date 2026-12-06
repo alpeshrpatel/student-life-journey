@@ -21,19 +21,19 @@ const links = [...html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)
   label: match[2].replace(/<[^>]+>/g, "").trim(),
 }));
 
-test("one h1 with the promise, and two start links (hero, closing section) into the app", () => {
+test("one h1 with the promise, and three start links (Landed animation, hero, closing section) into the app", () => {
   const h1 = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((match) => match[1].trim());
   assert.deepEqual(h1, ["Know what to do next."]);
   const starts = links.filter((link) => link.label === landing.cta);
-  assert.equal(starts.length, 2);
+  assert.equal(starts.length, 3);
   for (const link of starts) assert.match(link.href, /^https?:\/\/[^/]+\/signin$/);
 });
 
-test("the opening animation is on Home, before its headline", () => {
-  const slot = home.indexOf('data-slot="opening-animation"');
+test("the opening animation opens How it works, before its headline, and is not on Home", () => {
+  const slot = html.indexOf('data-slot="opening-animation"');
   assert.ok(slot >= 0);
-  assert.ok(slot < home.indexOf("<h1"));
-  assert.ok(!html.includes('data-slot="opening-animation"'));
+  assert.ok(slot < html.indexOf("<h1"));
+  assert.ok(!home.includes('data-slot="opening-animation"'));
 });
 
 test("the worked example adds up and is labelled as an example", () => {
