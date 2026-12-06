@@ -1,4 +1,6 @@
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, inArray, type SQL } from "drizzle-orm";
+import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
+import type { BatchItem } from "drizzle-orm/batch";
 import type {
   UserDataRepository,
   UserDataRows,
@@ -81,32 +83,43 @@ export class DrizzleUserDataRepository implements UserDataRepository {
   }
 
   stageDeleteAll(uow: UnitOfWork, userId: string): void {
-    const { db } = this;
-    const add = asDbUnitOfWork(uow).add.bind(asDbUnitOfWork(uow));
-    // Tables without a foreign key to `user`, then every owned table explicitly (so deletion
-    // does not depend on cascades being enforced), then the user row (which cascades the rest).
-    add(db.delete(usageCounter).where(eq(usageCounter.subject, userId)));
-    add(db.delete(idempotencyKey).where(eq(idempotencyKey.userId, userId)));
-    add(db.delete(outboxEvent).where(eq(outboxEvent.userId, userId)));
-    add(
-      db
-        .delete(message)
-        .where(
-          inArray(
-            message.conversationId,
-            sql`(select ${conversation.id} from ${conversation} where ${conversation.userId} = ${userId})`,
-          ),
-        ),
-    );
-    add(db.delete(conversation).where(eq(conversation.userId, userId)));
-    add(db.delete(task).where(eq(task.userId, userId)));
-    add(db.delete(plan).where(eq(plan.userId, userId)));
-    add(db.delete(pastPlan).where(eq(pastPlan.userId, userId)));
-    add(db.delete(housingOption).where(eq(housingOption.userId, userId)));
-    add(db.delete(savedPlace).where(eq(savedPlace.userId, userId)));
-    add(db.delete(aiCall).where(eq(aiCall.userId, userId)));
-    add(db.delete(relocationProfile).where(eq(relocationProfile.userId, userId)));
-    add(db.delete(profile).where(eq(profile.userId, userId)));
-    add(db.delete(user).where(eq(user.id, userId)));
+    const add = asDbUnitOfWork(uow);
+    for (const statement of ownerDeletes(this.db, (column) => eq(column, userId))) {
+      add.add(statement);
+    }
   }
+}
+
+/**
+ * Every statement that removes one or more people and what they own. `owner` says which people:
+ * `eq(column, id)` for one, `inArray(column, subquery)` for many. The `user` row goes last, so a
+ * subquery that reads `user` or `session` gives the same answer in every statement.
+ */
+export function ownerDeletes(db: Db, owner: (column: SQLiteColumn) => SQL): BatchItem<"sqlite">[] {
+  return [
+    // Tables without a foreign key to `user`.
+    db.delete(usageCounter).where(owner(usageCounter.subject)),
+    db.delete(idempotencyKey).where(owner(idempotencyKey.userId)),
+    db.delete(outboxEvent).where(owner(outboxEvent.userId)),
+    // Every owned table, explicitly, so deletion does not depend on cascades being enforced.
+    db
+      .delete(message)
+      .where(
+        inArray(
+          message.conversationId,
+          db.select({ id: conversation.id }).from(conversation).where(owner(conversation.userId)),
+        ),
+      ),
+    db.delete(conversation).where(owner(conversation.userId)),
+    db.delete(task).where(owner(task.userId)),
+    db.delete(plan).where(owner(plan.userId)),
+    db.delete(pastPlan).where(owner(pastPlan.userId)),
+    db.delete(housingOption).where(owner(housingOption.userId)),
+    db.delete(savedPlace).where(owner(savedPlace.userId)),
+    db.delete(aiCall).where(owner(aiCall.userId)),
+    db.delete(relocationProfile).where(owner(relocationProfile.userId)),
+    db.delete(profile).where(owner(profile.userId)),
+    // Sessions, accounts and anything else with a cascade go with the user.
+    db.delete(user).where(owner(user.id)),
+  ];
 }

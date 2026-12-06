@@ -15,12 +15,13 @@
       {
         "heading": "What we collect",
         "paragraphs": [
-          "From your Google account: your name, email address and profile picture.",
+          "Landed works without an account. Your browser gets a guest session: a random ID kept in a cookie that keeps you signed in as a guest while you use the app. If you choose to sign in with Google, we also receive your name, email address and profile picture.",
           "What you enter: your origin and destination cities, arrival date and time, monthly and housing budgets, whether you have housing, your transport preferences and, if you choose, a rough home area.",
+          "An email address, only if you type one to get your plan. It is stored with your details. It is not used to sign you in.",
           "What the app makes for you: your tasks and plan, the housing numbers you save and the places you save.",
           "Concierge messages, stored with email addresses, phone numbers and long runs of digits removed.",
           "Technical logs that carry a request ID, so we can fix faults. Your session records an IP address and a browser description for security.",
-          "Anonymous usage statistics, only if you tick the box at sign-up."
+          "Anonymous usage statistics, only if you allow them in Settings."
         ]
       },
       {
@@ -46,21 +47,21 @@
       {
         "heading": "Who else handles your data",
         "paragraphs": [
-          "Cloudflare hosts the app and its database. Google handles sign-in. AI model providers write answers. Geoapify answers place searches, and receives the text you type and a coarse location. Sentry receives scrubbed error reports. PostHog receives anonymous usage statistics if you allowed them.",
+          "Cloudflare hosts the app and its database. Google handles sign-in if you choose it. AI model providers write answers. Geoapify answers place searches, and receives the text you type and a coarse location. Sentry receives scrubbed error reports. PostHog receives anonymous usage statistics if you allowed them.",
           "Only the services that are switched on at the time are used. We keep this list current on this page."
         ]
       },
       {
         "heading": "How long we keep it",
         "paragraphs": [
-          "Account data stays until you delete the account. Concierge messages are kept for 90 days and AI call records for 30 days. Logs are short-lived."
+          "Your plan and details stay until you delete them. A guest session that goes unused is removed after about four months, with everything under it. Concierge messages are kept for 90 days and AI call records for 30 days. Security log entries (sign-ins, downloads, deletions and consent changes) are kept for 12 months under a code that does not name you. Logs are short-lived. Backups kept by our hosting provider age out on their own schedule."
         ]
       },
       {
         "heading": "Your choices",
         "paragraphs": [
           "You can change your details in Settings and turn usage statistics off at any time.",
-          "Deleting your account and downloading your data will be available in the app in a later release. Until then, email {{contactEmail}} and we will do it by hand."
+          "You can download everything we hold about you, or delete your account and all of it, in Settings under Privacy. Deleting removes your data from our database straight away and cannot be undone. A guest who clears this browser's cookies loses access to their plan, so download it first. You can also write to {{contactEmail}}."
         ]
       },
       {

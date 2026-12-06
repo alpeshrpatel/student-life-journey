@@ -1,4 +1,5 @@
 import { type Container, buildContainer } from "../composition/container.js";
+import { runRetention } from "./retention.js";
 import { utcDay } from "../modules/usage/budget-service.js";
 import { consoleLogger as logger } from "../shared/logger.js";
 
@@ -18,6 +19,8 @@ const dailySteps: ((c: Container) => Promise<number>)[] = [
   (c) => c.usageRepo.deleteDailyBefore(utcDay(c.clock.now() - 35 * DAY)),
   /** Model-call log rows older than 30 days (S-R1-041). */
   (c) => c.aiCallRepo.deleteBefore(c.clock.now() - 30 * DAY),
+  /** Messages, caches, audit entries, expired sessions and abandoned guests (S-R2-021). */
+  async (c) => (await runRetention(c, c.clock.now())).reduce((n, r) => n + r.deleted, 0),
 ];
 
 export async function runDailyMaintenance(container: Container): Promise<number> {
