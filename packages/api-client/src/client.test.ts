@@ -47,6 +47,7 @@ describe("createApiClient", () => {
       flags: { aiEnabled: true },
       minClientVersion: "0.0.0",
       legal: { privacyVersion: "p", termsVersion: "t" },
+      signIn: { google: false },
     };
     const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
     await expect(clientWith(fetchImpl).config()).resolves.toEqual(body);
@@ -204,9 +205,70 @@ describe("createApiClient", () => {
       openTaskCount: 0,
       doneTaskCount: 0,
       nextAction: null,
+      readiness: null,
     };
     const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
     await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
+  });
+
+  it("exportMyData() posts to the export route and parses the file", async () => {
+    const body = {
+      exportVersion: 1,
+      generatedAt: "2026-12-06T10:00:00.000Z",
+      account: { createdAt: null, isGuest: true, email: null },
+      profile: null,
+      relocation: null,
+      plans: [],
+      pastPlans: [],
+      tasks: [],
+      housingOptions: [],
+      savedPlaces: [],
+      conversation: null,
+      messages: [],
+      feedback: [],
+      notes: [],
+    };
+    const calls: { url: string; method: string | undefined }[] = [];
+    const fetchImpl = ((url: string, init?: RequestInit) => {
+      calls.push({ url, method: init?.method });
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).exportMyData()).resolves.toEqual(body);
+    expect(calls).toEqual([{ url: "https://api.test/api/v1/me/export", method: "POST" }]);
+  });
+
+  it("sendFeedback() posts the message with the idempotency key", async () => {
+    const seen: { url: string; key: string | undefined; body: unknown }[] = [];
+    const fetchImpl = ((url: string, init?: RequestInit) => {
+      seen.push({
+        url,
+        key: (init?.headers as Record<string, string>)["Idempotency-Key"],
+        body: JSON.parse(init?.body as string),
+      });
+      return Promise.resolve(jsonResponse({ id: "f1" }, 201));
+    }) as typeof fetch;
+    const out = await clientWith(fetchImpl).sendFeedback(
+      { kind: "idea", message: "More cities" },
+      { idempotencyKey: "feedback-key-0001" },
+    );
+    expect(out).toEqual({ id: "f1" });
+    expect(seen).toEqual([
+      {
+        url: "https://api.test/api/v1/feedback",
+        key: "feedback-key-0001",
+        body: { kind: "idea", message: "More cities" },
+      },
+    ]);
+  });
+
+  it("deleteMyAccount() sends the confirmation word", async () => {
+    let sent: unknown;
+    const fetchImpl = ((_url: string, init?: RequestInit) => {
+      sent = JSON.parse(init?.body as string);
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).deleteMyAccount()).resolves.toBeUndefined();
+    expect(sent).toEqual({ confirm: "DELETE" });
   });
 
   it("essentialPlaces() sends the category and parses the response", async () => {

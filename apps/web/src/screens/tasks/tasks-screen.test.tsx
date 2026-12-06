@@ -72,6 +72,7 @@ const DASHBOARD = {
   openTaskCount: 5,
   doneTaskCount: 1,
   nextAction: null,
+  readiness: null,
 } satisfies DashboardResponse;
 
 function renderTasks() {
@@ -209,5 +210,34 @@ describe("TasksScreen", () => {
     await ready();
     expect(main().getAllByRole("heading", { level: 2 }).length).toBeGreaterThanOrEqual(3);
     await expectNoAxeViolations(screen.getByRole("main"));
+  });
+
+  it("?category= narrows the groups to one category and the chip clears it", async () => {
+    listTasks.mockResolvedValue({
+      tasks: [
+        task({ title: "Find housing", category: "HOUSING" }),
+        task({ title: "Buy groceries", category: "FOOD" }),
+      ],
+    });
+    const router = createMemoryRouter(routes, { initialEntries: ["/tasks?category=HOUSING"] });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <SessionProvider>
+            <RouterProvider router={router} />
+          </SessionProvider>
+        </ToastProvider>
+      </QueryClientProvider>,
+    );
+    await screen.findByRole("main");
+    expect(await main().findByText("Showing Housing")).toBeInTheDocument();
+    expect(main().getByRole("checkbox", { name: "Complete: Find housing" })).toBeInTheDocument();
+    expect(main().queryByRole("checkbox", { name: "Complete: Buy groceries" })).toBeNull();
+    await userEvent.click(main().getByRole("button", { name: "Clear the Housing filter" }));
+    expect(
+      await main().findByRole("checkbox", { name: "Complete: Buy groceries" }),
+    ).toBeInTheDocument();
+    expect(router.state.location.search).toBe("");
   });
 });

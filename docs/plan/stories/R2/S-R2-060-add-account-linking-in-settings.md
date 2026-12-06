@@ -1,6 +1,6 @@
 # S-R2-060 — Add account linking in settings
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `37dff01`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -80,3 +80,60 @@ Set `accountLinking.enabled` to false and `git revert` the section; existing lin
 
 ## 11. Out of scope
 Merging two existing accounts; changing the primary email; passkeys (parked).
+
+## 12. Execution record
+
+- **Result:** DONE, as the open-access version: a guest saves their plan to a Google account (Apple, email link and unlinking are not built)
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 37dff01, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+Guests see a Keep your plan safe card at the top of Settings with a Save with Google button (only where Google sign-in is switched on). Signing in moves the guest's profile, move details, plan, tasks, past plans, housing options, saved places, conversation and feedback to the Google account in one batch and records account_linked. After returning, a toast says the plan is saved.
+
+### Where to look
+- apps/api/src/infra/db/repositories/guest-link-repository.ts: moveGuestData
+- apps/api/src/infra/auth/auth.ts: anonymous plugin onLinkAccount, disableDeleteAnonymousUser
+- apps/api/src/composition/container.ts: onGuestLinked hook
+- apps/api/src/http/routes/config.ts and packages/contracts/src/config.ts: signIn.google
+- apps/web/src/screens/settings/save-plan-card.tsx and settings-screen.tsx
+- apps/api/test/guest-link.test.ts
+
+### Decisions and why
+- PLAN_ISSUES.md (open access, 2026-12-05) said this story should become a guest-to-Google upgrade that keeps the guest's data; that is what was built.
+- Better Auth would delete the guest user, and so its data, right after the hook. That is switched off: if the move fails, nothing is lost, and the retention job removes the empty leftover about four months later.
+- An account that already has a plan keeps it; the guest's plan stays with the guest until the retention job removes it. Two plans are never merged.
+- The card appears only when GET /config says Google is on, so a local build without keys shows nothing broken.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 340 passed (4 new in guest-link.test.ts, 1 changed in config.test.ts) |
+| pnpm --filter @slj/web test | 391 passed (6 new) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Not run: a real Google sign-in | needs the live Google client and its redirect URIs; the server path was exercised with email sign-up, which fires the same Better Auth hook |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| Plan moves to the account | Pass | guest-link.test.ts: sign-up with the guest cookie gives the account the same task titles; the guest keeps zero tasks |
+| Move is audited | Pass | an account_linked entry with moved: true |
+| Existing plan wins | Pass | signing in to an account with a plan keeps that plan; the guest's rows stay with the guest |
+| Card only for guests, only when Google is on | Pass | save-plan-card.test.tsx |
+| Google started and failure shown | Pass | social sign-in called with callback /settings?saved=1; error text shown on failure |
+| Toast after returning | Pass | settings-screen.test.tsx |
+| Real Google round trip | Not run | needs live credentials |
+
+### Deviations from the story
+- Apple, email link, the sign-in methods list, Disconnect and the 24-hour fresh-session rule for linking are not built (their stories S-R2-032, 046, 047 are human-gated or later).
+- AC1 to AC7 of the original story are about multi-provider linking and do not apply; the checks below replace them.
+- The Google round trip itself was not run (see Verification).
+
+### Follow-ups for the founder
+- Try it once on the live app: open Settings as a guest, press Save with Google, and check the plan is there on another browser. The Google redirect URI for the live address must be on the OAuth client (docs/human-tasks/chore-google-oauth-redirect-uris.md, already marked done).
+- If the signed-in account already had a plan, the guest's plan is not shown anywhere; a message for that case is a follow-up.
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. On the live app as a guest: Settings, Save with Google. Undo by reverting the commit; the anonymous plugin returns to deleting the guest after a link.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 37dff01)

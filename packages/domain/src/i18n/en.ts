@@ -172,6 +172,53 @@ export const en: DomainMessages = {
   "day.money.title": "Money",
   "day.neighbourhood.title": "Neighbourhood",
   "day.life.title": "Life",
+  "task.intake.study.orientation.title": "Find your orientation dates and your campus address",
+  "task.intake.study.orientation.reason":
+    "Orientation is where you collect your student card, meet your department and find out what happens in week one. Dates and meeting points are usually in a welcome email or on the university's site.",
+  "task.intake.study.first_class_route.title": "Walk or ride the route to your first class once",
+  "task.intake.study.first_class_route.reason":
+    "Doing the trip before the day it counts shows you how long it really takes and where the entrance is.",
+  "task.intake.study.student_offers.title": "Ask your campus about student offers",
+  "task.intake.study.student_offers.reason":
+    "Many campuses list discounts, meal options and free services for students. A few minutes at the student desk or on the website can save money every week.",
+  "task.intake.work.first_day_details.title":
+    "Confirm your first day: where, when and who to ask for",
+  "task.intake.work.first_day_details.reason":
+    "A short message to your new team now means you arrive knowing the address, the time, the dress and the name of the person meeting you.",
+  "task.intake.work.commute_test.title": "Do your commute once before your first day",
+  "task.intake.work.commute_test.reason":
+    "Travel the route at the hour you will use it. You learn the real time, where to stand and what the backup is.",
+  "task.intake.work.refresh_profile.title": "Update your CV and online profile for {destination}",
+  "task.intake.work.refresh_profile.reason":
+    "Employers look at your city. Add {destination} and your availability so searches and recruiters can find you.",
+  "task.intake.work.quiet_workplace.title": "Find a quiet place to work on applications",
+  "task.intake.work.quiet_workplace.reason":
+    "A library or a café with steady Wi-Fi gives your job search a daily home that is not your bed.",
+  "task.intake.work.local_network.title": "Go to one local meetup or professional group",
+  "task.intake.work.local_network.reason":
+    "Many roles are found through people. One evening with a group near you opens more doors than another hour of applications.",
+  "task.intake.work.workspace.title": "Decide where you will work from in your first month",
+  "task.intake.work.workspace.reason":
+    "Home, a shared space or a café: choose one, check the Wi-Fi and the noise, and note the cost so it does not surprise you.",
+  "task.intake.together.share_plan.title":
+    "Share your arrival plan and key addresses with your people",
+  "task.intake.together.share_plan.reason":
+    "Send the address, the flight or train details and the first-day plan to the person or people moving with you, so everyone knows the same things.",
+  "task.intake.together.split_week.title": "Agree who does what in the first week",
+  "task.intake.together.split_week.reason":
+    "Groceries, keys, bills, phone plans: a two-minute split now avoids doing the same job twice, or none.",
+  "task.intake.solo.keep_in_touch.title": "Set a time to check in with someone back home",
+  "task.intake.solo.keep_in_touch.reason":
+    "Moving alone is easier with a rhythm. Pick a day and a time for a call, and tell them how your week went.",
+  "task.intake.money.fixed_costs.title": "Write down your fixed costs for month one",
+  "task.intake.money.fixed_costs.reason":
+    "List rent, phone, transport and food, then see what is left. A short, honest number makes every other money decision easier.",
+  "task.intake.money.cheap_groceries.title": "Find the least expensive grocery store near you",
+  "task.intake.money.cheap_groceries.reason":
+    "Compare two or three stores on the same five items. The cheapest basket is often a short walk from the nearest one.",
+  "task.intake.rush.top_three.title": "Pick the three things that must happen before you fly",
+  "task.intake.rush.top_three.reason":
+    "With less than a month to go, you cannot do everything. Choose three, do them first, and let the rest wait for the first week.",
   "plan.summary.searching":
     "Your plan for {destination}: {count} steps. Housing comes first — it blocks most of the rest.",
   "plan.summary.secured":

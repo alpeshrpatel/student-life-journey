@@ -6,7 +6,8 @@
     "housing": "Housing",
     "transport": "Getting around",
     "preferences": "Preferences",
-    "pastPlans": "Past plans"
+    "pastPlans": "Past plans",
+    "privacy": "Privacy"
   },
   "account": {
     "name": "Name",
@@ -96,5 +97,78 @@
     "done": "Done",
     "open": "Open",
     "error": "We couldn't load your past plans."
+  },
+  "privacy": {
+    "title": "Privacy and your data",
+    "intro": "Your plan belongs to you. Take a copy any time, or remove it all.",
+    "needsConnection": "Needs a connection",
+    "export": {
+      "title": "Download my data",
+      "hint": "A JSON file with everything you entered.",
+      "action": "Download my data",
+      "working": "Preparing…",
+      "done": "Your data file is ready.",
+      "limit": "You've downloaded your data a few times today. Try again tomorrow.",
+      "failed": "We couldn't prepare your data. Try again."
+    },
+    "again": {
+      "title": "For your security, sign in again to continue.",
+      "action": "Sign in again"
+    },
+    "signOutAll": {
+      "title": "Sign out everywhere",
+      "hint": "Ends your session on every device.",
+      "action": "Sign out everywhere",
+      "confirm": "Yes, sign out everywhere",
+      "failed": "We couldn't sign you out everywhere. Try again."
+    },
+    "delete": {
+      "title": "Delete my account",
+      "hint": "Removes your plan, tasks, housing numbers, saved places and conversation.",
+      "action": "Delete my account"
+    },
+    "dialog": {
+      "title": "Delete your account and all your data?",
+      "body": "This removes your plan, tasks, housing numbers, saved places and conversation. This can't be undone.",
+      "what": "What happens: your account and data are deleted from our database now. Analytics records linked to your anonymous ID are deleted within 24 hours. Backups rotate out within 8 weeks.",
+      "label": "Type DELETE to confirm",
+      "confirmWord": "DELETE",
+      "confirm": "Delete everything",
+      "deleting": "Deleting…",
+      "keep": "Keep my account",
+      "failed": "We couldn't delete your account. Nothing was removed. Try again.",
+      "doneTitle": "Your account has been deleted.",
+      "doneBody": "Everything you entered is gone from our database.",
+      "restart": "Start again"
+    }
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "section": "Help us improve",
+    "intro": "Tell us what is wrong, what would help, or what worked. We read every message.",
+    "open": "Send feedback",
+    "kind": "What kind?",
+    "kinds": {
+      "problem": "Problem",
+      "idea": "Idea",
+      "praise": "Something good"
+    },
+    "label": "What happened, or what would help?",
+    "hint": "Please don't include passwords, card numbers or documents.",
+    "count": "{{count}} / {{max}}",
+    "send": "Send",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "thanks": "Thanks. We read every message.",
+    "failed": "That didn't send. Try again.",
+    "card": "Please remove card numbers before sending."
+  },
+  "save": {
+    "title": "Keep your plan safe",
+    "body": "You're using Landed as a guest, so your plan lives in this browser. Save it with Google to open it on any device. Your plan moves to your account as it is.",
+    "action": "Save with Google",
+    "working": "Opening Google…",
+    "failed": "We couldn't start Google sign-in. Try again.",
+    "done": "Your plan is saved to your account."
   }
 }

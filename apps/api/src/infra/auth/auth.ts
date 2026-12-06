@@ -12,7 +12,14 @@ export type Auth = ReturnType<typeof createAuth>;
 export const GUEST_EMAIL_DOMAIN = "guest.landed.invalid";
 
 /** Builds the Better Auth instance for one request (it needs the request's D1 binding). */
-export function createAuth(env: AppEnv, db: Db) {
+export interface AuthHooks {
+  /** Called after a session is created (sign-in or guest start). Must not throw. */
+  onSessionCreated?: (userId: string) => Promise<void>;
+  /** A guest signed in to a real account. Move the guest's data; must not throw. */
+  onGuestLinked?: (guestId: string, accountId: string) => Promise<void>;
+}
+
+export function createAuth(env: AppEnv, db: Db, hooks: AuthHooks = {}) {
   return betterAuth({
     baseURL: env.APP_BASE_URL,
     basePath: "/api/auth",
@@ -36,9 +43,28 @@ export function createAuth(env: AppEnv, db: Db) {
       database: { joins: true },
     },
     emailAndPassword: { enabled: env.ENVIRONMENT === "dev" || env.ENVIRONMENT === "test" },
+    databaseHooks: {
+      session: {
+        create: {
+          after: async (session) => {
+            await hooks.onSessionCreated?.(session.userId);
+          },
+        },
+      },
+    },
     // Open access (2026-12-05, founder decision): every visitor gets a guest account on first
     // visit, so the whole app works without signing in. Guest emails use a reserved domain that
     // can never receive mail. Google stays configured so sign-in can come back without a migration.
-    plugins: [anonymous({ emailDomainName: GUEST_EMAIL_DOMAIN })],
+    plugins: [
+      anonymous({
+        emailDomainName: GUEST_EMAIL_DOMAIN,
+        // Better Auth would delete the guest (and its data) right after this hook. Keep it: if the
+        // move failed, nothing is lost, and the retention job removes the empty leftover later.
+        disableDeleteAnonymousUser: true,
+        onLinkAccount: async ({ anonymousUser, newUser }) => {
+          await hooks.onGuestLinked?.(anonymousUser.user.id, newUser.user.id);
+        },
+      }),
+    ],
   });
 }

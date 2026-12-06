@@ -42,6 +42,7 @@ describe("legal pages", () => {
       flags: {},
       minClientVersion: "0.0.0",
       legal: { privacyVersion: "2026-11-beta", termsVersion: "2026-11-beta" },
+      signIn: { google: false },
     });
   });
 

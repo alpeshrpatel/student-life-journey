@@ -21,8 +21,8 @@ export type {
   RelocationResponse,
   UpdateRelocationRequest,
 } from "./relocation.js";
-export { DashboardPrioritySchema, DashboardResponseSchema } from "./dashboard.js";
-export type { DashboardPriority, DashboardResponse } from "./dashboard.js";
+export { DashboardPrioritySchema, DashboardResponseSchema, ReadinessSchema } from "./dashboard.js";
+export type { DashboardPriority, DashboardReadiness, DashboardResponse } from "./dashboard.js";
 export {
   EvaluateHousingRequestSchema,
   EvaluateHousingResponseSchema,
@@ -86,3 +86,12 @@ export type {
 } from "./places.js";
 export { AutocompleteQuerySchema, AutocompleteResponseSchema } from "./geo.js";
 export type { AutocompleteResponse } from "./geo.js";
+export { DataExportSchema, DeleteAccountRequestSchema } from "./privacy.js";
+export type { DataExport, DeleteAccountRequest } from "./privacy.js";
+export {
+  FEEDBACK_MAX,
+  FeedbackKindSchema,
+  FeedbackRequestSchema,
+  FeedbackResponseSchema,
+} from "./feedback.js";
+export type { FeedbackKind, FeedbackRequest, FeedbackResponse } from "./feedback.js";

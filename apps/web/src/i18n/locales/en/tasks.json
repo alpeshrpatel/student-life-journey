@@ -60,5 +60,10 @@
   },
   "jump": {
     "label": "Jump to a phase"
+  },
+  "categoryFilter": {
+    "showing": "Showing {{category}}",
+    "clear": "Clear",
+    "clearLabel": "Clear the {{category}} filter"
   }
 }

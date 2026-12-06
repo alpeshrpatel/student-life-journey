@@ -180,6 +180,7 @@ export function QuestionStep(props: {
             />
           </Field>
           <Button
+            type="button"
             onClick={props.onNext}
             disabled={!/^\d{4}-\d{2}-\d{2}$/.test(props.state.arrivalDate)}
           >
@@ -188,7 +189,7 @@ export function QuestionStep(props: {
         </div>
       ) : null}
       <div>
-        <Button variant="secondary" onClick={props.onBack}>
+        <Button type="button" variant="secondary" onClick={props.onBack}>
           {t("actions.back")}
         </Button>
       </div>

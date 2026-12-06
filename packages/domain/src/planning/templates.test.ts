@@ -54,7 +54,13 @@ describe("baseline task templates", () => {
   });
 
   it("AC3: no academic words, currency symbols or links", () => {
-    const text = Object.values(en).join("\n").toLowerCase();
+    // The baseline plan serves students and workers alike. Steps written for one group on purpose
+    // live under `task.intake.` and are checked in intake-templates.test.ts.
+    const text = Object.entries(en)
+      .filter(([key]) => !key.startsWith("task.intake."))
+      .map(([, value]) => value)
+      .join("\n")
+      .toLowerCase();
     for (const word of ["course", "class", "tuition", "visa", "campus", "professor", "enrol"]) {
       expect(text, word).not.toContain(word);
     }

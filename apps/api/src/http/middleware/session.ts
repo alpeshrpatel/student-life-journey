@@ -10,5 +10,7 @@ export const requireSession: MiddlewareHandler<AppBindings> = async (c, next) =>
   }
   c.set("userId", session.userId);
   c.set("sessionUser", session.user);
+  c.set("sessionCreatedAt", session.sessionCreatedAt);
+  c.set("userCreatedAt", session.userCreatedAt);
   await next();
 };

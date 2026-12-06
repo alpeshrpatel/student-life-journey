@@ -7,28 +7,11 @@ import { firstName, formatDate } from "../../lib/format.js";
 import { useDashboard } from "../../lib/queries/use-dashboard.js";
 import { useMe } from "../../lib/queries/use-me.js";
 import { useRelocation } from "../../lib/queries/use-relocation.js";
-import { destinationByCode, photoSrc } from "../onboarding/destinations.js";
+import { photoSrc } from "../onboarding/destinations.js";
 import { Flag } from "../onboarding/flag.js";
-import { matchPlace } from "../onboarding/onboarding-form.js";
+import { placeInfo } from "../onboarding/place-info.js";
 
 const INTAKE_KEYS = ["purpose", "work", "companions", "takeoff", "fund"] as const;
-
-/** Three letters for a place: its city's airport, its country's main one, or its first letters. */
-function codeOf(place: string): { code: string; flag: ReturnType<typeof matchPlace> } {
-  const match = matchPlace(place);
-  const country = destinationByCode(match?.code);
-  if (country !== undefined) {
-    const iata = country.cities.find((c) => c.name === match?.city)?.iata ?? country.hub;
-    return { code: iata, flag: match };
-  }
-  return {
-    code: place
-      .replace(/[^\p{L}]/gu, "")
-      .slice(0, 3)
-      .toUpperCase(),
-    flag: null,
-  };
-}
 
 /**
  * "Your plan is ready": the moment between the start flow and the dashboard. The destination
@@ -50,8 +33,8 @@ export function WelcomeScreen(): JSX.Element {
     );
   }
 
-  const from = codeOf(dashboard.origin);
-  const to = codeOf(dashboard.destination);
+  const from = placeInfo(dashboard.origin);
+  const to = placeInfo(dashboard.destination);
   const name = firstName(dashboard.greetingName ?? me?.profile.displayName ?? null);
   const first = dashboard.nextAction?.title ?? dashboard.topPriorities[0]?.title ?? null;
   const estimated = intake?.arrivalEstimated === true;
@@ -61,10 +44,10 @@ export function WelcomeScreen(): JSX.Element {
   return (
     <main className="min-h-screen bg-surface text-ink">
       <section className="relative isolate overflow-hidden bg-ink text-ground">
-        {to.flag === null ? null : (
+        {to.country === null ? null : (
           <img
-            src={photoSrc(to.flag.code, 1280)}
-            srcSet={`${photoSrc(to.flag.code, 640)} 640w, ${photoSrc(to.flag.code, 1280)} 1280w`}
+            src={photoSrc(to.country, 1280)}
+            srcSet={`${photoSrc(to.country, 640)} 640w, ${photoSrc(to.country, 1280)} 1280w`}
             sizes="100vw"
             alt=""
             className="pass-photo-in absolute inset-0 -z-10 size-full object-cover"
@@ -82,7 +65,7 @@ export function WelcomeScreen(): JSX.Element {
             </h1>
           </div>
           <div aria-hidden="true" className="flex items-end gap-4">
-            <RouteEnd code={from.code} flag={from.flag?.code} />
+            <RouteEnd code={from.code} flag={from.country ?? undefined} />
             <div className="relative h-14 w-44 shrink-0 [--arc-width:152px] sm:w-72 sm:[--arc-width:264px]">
               <span className="arc-trail absolute inset-x-0 bottom-2 border-t-2 border-dashed border-ground/60" />
               <span className="arc-x absolute bottom-0 left-0">
@@ -91,7 +74,7 @@ export function WelcomeScreen(): JSX.Element {
                 </span>
               </span>
             </div>
-            <RouteEnd code={to.code} flag={to.flag?.code} />
+            <RouteEnd code={to.code} flag={to.country ?? undefined} />
           </div>
         </div>
       </section>

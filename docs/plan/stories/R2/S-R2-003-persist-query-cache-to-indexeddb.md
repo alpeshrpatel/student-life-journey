@@ -1,6 +1,6 @@
 # S-R2-003 — Persist query cache to IndexedDB
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `918bfd8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -82,3 +82,55 @@ pnpm typecheck && pnpm lint                 # expected: exit 0
 
 ## 11. Out of scope
 Queued mutations (`S-R2-004`); offline UI (`S-R2-005`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 918bfd8, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+The main screens' data (me, dashboard, plan, tasks, move details, housing options, saved and essential places) is saved on the device, per account, for 7 days, so the app opens with data offline. Chat, config and geocoding are never saved, and nothing in an error state.
+
+### Where to look
+- apps/web/src/lib/offline/persist.ts
+- apps/web/src/app/providers.tsx (PersistQueryClientProvider, gcTime 7 days, buster = build version)
+- apps/web/src/app/session.tsx (sign-out clears the account's copy)
+- apps/web/src/lib/mutations/use-delete-account.ts (account deletion clears everything)
+- apps/web/src/lib/offline/persist.test.ts
+
+### Decisions and why
+- The copy is keyed by account ID and nothing is written until /me is in the cache. The device remembers the last account's ID in localStorage (not a secret) to know which copy to open before /me answers.
+- Queries keep TanStack's default network mode instead of offlineFirst: offline they pause and show their saved data, with no error flash and no failed request.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 421 passed (30 new: manifest 5, persist 8, offline bar 4, update bar 3, install bar 7, query boundary 3) |
+| pnpm --filter @slj/api test | 340 passed (CSP test updated for worker-src and manifest-src) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| pnpm --filter @slj/web build | sw.js and 67 precache entries (1.1 MB); first-load JS 84 kB gzip for the entry chunk |
+| playwright e2e/offline.spec.ts against the built app on the local Worker | 1 passed: dashboard reopens offline with its photo, offline bar shows, a never-opened screen shows the offline block, bar clears when back online |
+| Not run: a real phone install, iOS Add to Home Screen, Lighthouse PWA audit | need a device or a deployed HTTPS URL |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 dashboard renders offline after reload | met | Playwright check and e2e/offline.spec.ts |
+| AC2 another account never reads this copy; sign-out removes it | met | persist.test.ts |
+| AC3 no chat, error or token in what is written | met | persist.test.ts searches the written payload for a marker |
+| AC4 new build discards the old copy | met by configuration | buster is the build version; behaviour is the library's |
+| AC5 blocked storage does not throw | met | persist.test.ts |
+
+### Deviations from the story
+- networkMode stays online (see decisions).
+- useDataAge is exported but only the offline bar's last-synced time is shown; per-screen Updated lines are not built.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+DevTools > Application > IndexedDB > slj-cache. Roll back: revert; old copies are harmless and expire.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 918bfd8)
