@@ -798,7 +798,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-057 | Build landing page | 2 | M | S-R2-056 | DONE* | acbfb0d9ca | https://github.com/alpeshrpatel/student-life-journey/pull/13 |
 | S-R2-058 | Add waitlist endpoint and form | 2 | S | S-R2-056 | TODO | — | — |
 | S-R2-059 | Add in-app feedback form | 2 | S | S-R1-081 | DONE | c3397a8 | — |
-| S-R2-060 | Add account linking in settings | 2 | S | S-R2-032, S-R2-047 | TODO | — | — |
+| S-R2-060 | Add account linking in settings | 2 | S | S-R2-032, S-R2-047 | DONE | 37dff01 | — |
 | S-R2-061 | Set up beta programme | HUMAN | S | S-R2-057, S-R2-058, S-R2-059 | TODO | — | — |
 | S-R2-062 | Run release readiness review | HUMAN | S | S-R2-008, S-R2-014, S-R2-020, S-R2-027, S-R2-039, S-R2-054, S-R2-055, S-R2-060, S-R2-061 | TODO | — | — |
 | S-R2-063 | Allow first-party scripts on the Resources page only | 2 | S | S-R2-056 | DONE | 8105343025 | https://github.com/alpeshrpatel/student-life-journey/pull/30 |

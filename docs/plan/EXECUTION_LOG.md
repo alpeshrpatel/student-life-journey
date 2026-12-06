@@ -204,6 +204,7 @@
 | S-R2-022 | [Add audit log](stories/R2/S-R2-022-add-audit-log.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
 | S-R2-021 | [Add retention purge job](stories/R2/S-R2-021-add-retention-purge-job.md) | pr pending | `627af02` | — | 2026-12-06 |
 | S-R2-059 | [Add in-app feedback form](stories/R2/S-R2-059-add-in-app-feedback-form.md) | pr pending | `c3397a8` | — | 2026-12-06 |
+| S-R2-060 | [Add account linking in settings](stories/R2/S-R2-060-add-account-linking-in-settings.md) | pr pending | `37dff01` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
