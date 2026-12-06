@@ -1,6 +1,6 @@
 # S-R2-019 — Add account deletion endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `5c8a15a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,3 +79,57 @@ pnpm typecheck && pnpm lint                   # expected: exit 0
 
 ## 11. Out of scope
 UI and confirmation dialog (`S-R2-020`); inactive-account deletion after 24 months (`S-R2-021`); backups — deleted users disappear from weekly exports as those rotate (state in the privacy notice, S-R2-024).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 5c8a15a, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+DELETE /api/v1/me with { confirm: "DELETE" } removes the person and everything they own in one atomic batch, writes a hashed audit entry, clears the session cookies and answers 204.
+
+### Where to look
+- apps/api/src/modules/identity/data-rights-service.ts: deleteAccount
+- apps/api/src/infra/db/repositories/user-data-repository.ts: stageDeleteAll
+- apps/api/src/http/routes/privacy.ts: the route
+- apps/api/test/data-rights.test.ts
+
+### Decisions and why
+- Every owned table is deleted explicitly before the user row, so deletion does not depend on foreign-key cascades being enforced. The cascades stay as a second net.
+- Tables with no foreign key (usage counters, idempotency keys, outbox events) are deleted by the same batch.
+- The audit reference is HMAC(BETTER_AUTH_SECRET, user id): there is no ANALYTICS_SALT yet, and a keyed hash cannot be reversed to the id.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 318 passed (12 new in data-rights.test.ts) |
+| pnpm --filter @slj/web test | 380 passed (10 new in privacy-section.test.tsx) |
+| pnpm --filter @slj/api-client test; pnpm --filter @slj/contracts test | 22 passed; 7 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, desktop and phone, as a guest): Settings, Privacy, download, delete dialog, delete, Start again | File downloaded as landed-data-2026-12-06.json with 50 tasks; the account was deleted; the app started over at the first onboarding screen |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | every user-linked table has zero rows for the deleted person; the cookie is cleared |
+| AC2 | Pass | one account_deleted entry keyed by the hash, with no id or email in it |
+| AC3 | Deferred | needs PostHog (S-R1-083) |
+| AC4 | Pass | wrong or missing confirm gives 422; a 25-hour-old account session gives 403; other people's data untouched |
+| AC5 | Pass | the old cookie gets 401 on /me and /me/export |
+| AC6 | Pass | the same coverage test as the export |
+| AC7 | Partial | at most 4 calls (see deviations) |
+
+### Deviations from the story
+- AC3 and the PostHog person-delete handler, the AccountDeleted outbox event and the confirmation email are not built: the API has no analytics or email yet. They come with S-R1-083 and S-R2-031.
+- AC7 asked for 3 calls; the route makes up to 4 (session, the batch, plus Better Auth's session lookup).
+
+### Follow-ups for the founder
+- When PostHog is turned on, add the person delete (distinct ID is not stored yet, so nothing to delete until then).
+- Privacy text must say deletion is immediate in the database (S-R2-024).
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. Undo is impossible by design (that is the feature); revert the commit only to remove the route.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 5c8a15a)
