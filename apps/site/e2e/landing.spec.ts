@@ -131,9 +131,10 @@ for (const size of [
     await expect
       .poll(async () =>
         (await page.evaluate(animationProgress)).filter(
-          // The opening animation (`l…` keyframes) and the site marks (`marquee`) loop on their own
-          // clock; the opening animation has a Pause control, the marks stop under the pointer.
-          (a) => a.progress < 0.999 && !/^(l\d+|marquee) /.test(a.name),
+          // The opening animation (`l…` keyframes), the site marks (`marquee`) and the Wayfarer candle
+          // glow (`candle`, ADR-0036) loop on their own clock; the opening animation has a Pause
+          // control, the marks stop under the pointer, the glow is decoration and stops under reduced motion.
+          (a) => a.progress < 0.999 && !/^(l\d+|marquee|candle) /.test(a.name),
         ),
       )
       .toEqual([]);
@@ -158,7 +159,9 @@ async function pixel(page: Page, x: number, y: number): Promise<string> {
 }
 
 for (const motion of ["no-preference", "reduce"] as const) {
-  test(`the route is teal all the way to the destination (motion: ${motion})`, async ({ page }) => {
+  test(`the route is the accent colour (Wayfarer oxblood) all the way to the destination (motion: ${motion})`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: motion });
     await page.goto("/how-it-works");
@@ -169,7 +172,7 @@ for (const motion of ["no-preference", "reduce"] as const) {
     // Just above the marker (last scene), and in the scene before it.
     for (const above of [60, 160, 320]) {
       const y = Math.floor(action.y + action.height / 2 - above);
-      await expect.poll(() => pixel(page, x, y), `${above} px above`).toBe("34,106,102");
+      await expect.poll(() => pixel(page, x, y), `${above} px above`).toBe("123,30,30");
     }
   });
 }

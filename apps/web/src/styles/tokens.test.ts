@@ -35,7 +35,7 @@ function block(start: string): string {
   return css.slice(open, end);
 }
 
-describe("Tide tokens", () => {
+describe("Wayfarer tokens", () => {
   const theme = block("@theme {");
   const dark = block('[data-theme="dark"] {');
 
@@ -54,8 +54,8 @@ describe("Tide tokens", () => {
   });
 
   it("uses the reference light values for ground and ink", () => {
-    expect(theme).toContain("--color-ground: #f2f5f4;");
-    expect(theme).toContain("--color-ink: #1d2b2a;");
+    expect(theme).toContain("--color-ground: #f1e4c6;");
+    expect(theme).toContain("--color-ink: #2a1a10;");
   });
 
   it("has no Tailwind default palette entry", () => {

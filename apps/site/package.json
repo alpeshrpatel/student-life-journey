@@ -14,11 +14,14 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
-    "@fontsource-variable/archivo": "^5.3.0",
     "@playwright/test": "^1.65.1",
     "astro": "^7.4.13",
     "sharp": "^0.35.5",
     "simple-icons": "16.39.0",
     "wrangler": "^4.162.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/crimson-pro": "^5.3.0",
+    "@fontsource-variable/grenze-gotisch": "^5.3.0"
   }
 }

@@ -9,11 +9,11 @@ const size = (path) => statSync(new URL(path, dist)).size;
 const referenced = (extension) =>
   [...html.matchAll(new RegExp(`(?:href|src)="/([^"]+\\.${extension})"`, "g"))].map((m) => m[1]);
 
-test("HTML, CSS and JavaScript stay within 130 KB (founder: 90 → 120 → 130, 2026-12-03)", () => {
+test("HTML, CSS and JavaScript stay within 135 KB (founder: 90 → 120 → 130, 2026-12-03; 135 for the Wayfarer theme fonts and ornaments, 2026-12-06, ADR-0036)", () => {
   const assets = ["resources/index.html", ...referenced("css"), ...referenced("js")];
   const total = assets.reduce((sum, name) => sum + size(name), 0);
   assert.ok(
-    total <= 130 * 1024,
+    total <= 135 * 1024,
     `${total} bytes: ${assets.map((n) => `${n} ${size(n)}`).join(", ")}`,
   );
 });

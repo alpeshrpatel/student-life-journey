@@ -122,7 +122,6 @@
 
 .hub__title h3 {
   font-size: clamp(1.875rem, 4vw, 3rem);
-  font-stretch: 112%;
 }
 
 .hub__credit {
