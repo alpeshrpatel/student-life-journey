@@ -1,6 +1,6 @@
 # S-R2-002 — Add service worker for app shell
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `918bfd8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -80,3 +80,55 @@ pnpm e2e                                              # expected: offline spec p
 
 ## 11. Out of scope
 Data offline (`S-R2-003`, `S-R2-004`); push handlers (`S-R2-038`); background sync API (not used — replay happens when the app is open).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 918bfd8, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+A service worker keeps the app shell (code, styles, fonts, icons) so the app opens without a connection. A new version waits until the person taps Reload in a bar above the tabs. It looks for a new version on load and every hour. Destination photos are kept after the first view.
+
+### Where to look
+- apps/web/vite.config.ts (VitePWA, generateSW)
+- apps/web/src/lib/offline/service-worker.ts
+- apps/web/src/ui/update-bar.tsx
+- apps/web/src/main.tsx (registers after window load, production web only)
+- apps/web/public/_headers (sw.js no-cache) and apps/api/src/http/middleware/security.ts (worker-src, manifest-src)
+- apps/web/e2e/offline.spec.ts
+
+### Decisions and why
+- No runtime caching of /api/*: offline data comes only from the saved copy (S-R2-003), so sign-out can clear it and no answer is served to the wrong person.
+- One runtime rule: public destination photos, cache-first, 30 entries, 30 days, so the dashboard hero still has its picture offline. They are not precached (1.4 MB).
+- workbox-window is added as a dependency because the plugin's register module needs it.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 421 passed (30 new: manifest 5, persist 8, offline bar 4, update bar 3, install bar 7, query boundary 3) |
+| pnpm --filter @slj/api test | 340 passed (CSP test updated for worker-src and manifest-src) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| pnpm --filter @slj/web build | sw.js and 67 precache entries (1.1 MB); first-load JS 84 kB gzip for the entry chunk |
+| playwright e2e/offline.spec.ts against the built app on the local Worker | 1 passed: dashboard reopens offline with its photo, offline bar shows, a never-opened screen shows the offline block, bar clears when back online |
+| Not run: a real phone install, iOS Add to Home Screen, Lighthouse PWA audit | need a device or a deployed HTTPS URL |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| Offline reload shows the shell | met | e2e/offline.spec.ts |
+| Update bar appears when a new version waits and Reload applies it | met | update-bar.test.tsx |
+| Hourly check while visible | met | update-bar.test.tsx |
+| API requests never cached | met | runtimeCaching lists only /destinations/ |
+
+### Deviations from the story
+The e2e test runs against the existing Playwright setup (build plus the local Worker) as the story suggested.
+
+### Follow-ups for the founder
+- The first deploy after merge is the first time real users get a worker. If something odd shows (stale screens), clearing site data fixes a device; reverting the commit and deploying removes the worker for others after their next visit.
+
+### Re-check and rollback
+Chrome DevTools > Application > Service Workers on the deployed URL. Roll back: revert, deploy; a worker already installed updates itself on the next visit.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 918bfd8)

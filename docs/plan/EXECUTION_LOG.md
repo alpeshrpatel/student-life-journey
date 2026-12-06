@@ -205,6 +205,11 @@
 | S-R2-021 | [Add retention purge job](stories/R2/S-R2-021-add-retention-purge-job.md) | pr pending | `627af02` | — | 2026-12-06 |
 | S-R2-059 | [Add in-app feedback form](stories/R2/S-R2-059-add-in-app-feedback-form.md) | pr pending | `c3397a8` | — | 2026-12-06 |
 | S-R2-060 | [Add account linking in settings](stories/R2/S-R2-060-add-account-linking-in-settings.md) | pr pending | `37dff01` | — | 2026-12-06 |
+| S-R2-001 | [Add web app manifest and icons](stories/R2/S-R2-001-add-web-app-manifest-and-icons.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-002 | [Add service worker for app shell](stories/R2/S-R2-002-add-service-worker-for-app-shell.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-003 | [Persist query cache to IndexedDB](stories/R2/S-R2-003-persist-query-cache-to-indexeddb.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-005 | [Add offline indicator and states](stories/R2/S-R2-005-add-offline-indicator-and-states.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-006 | [Add install prompt](stories/R2/S-R2-006-add-install-prompt.md) | pr pending | `918bfd8` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
@@ -228,7 +233,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
 | S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
 | S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
-| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
+| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-004, S-R2-007 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
 | S-R2-028 | Buy domain and move DNS | human task · ready | [S-R2-028.md](../human-tasks/S-R2-028.md) |

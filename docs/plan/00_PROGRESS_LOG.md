@@ -739,12 +739,12 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-093 | Delete legacy prototype | 1 | XS | S-R1-002, S-R1-008, S-R1-011, S-R1-037, S-R1-050, S-R1-052, S-R1-053, S-R1-055, S-R1-056, S-R1-081, S-R1-092 | BLOCKED | — | — |
 | S-R1-094 | Create LLM provider key with cap | HUMAN | XS | S-R1-061, S-R1-063 | TODO | — | — |
 | S-R1-095 | Run beta readiness review | HUMAN | S | S-R1-063, S-R1-082, S-R1-085, S-R1-086, S-R1-088, S-R1-090, S-R1-091, S-R1-093 | TODO | — | — |
-| S-R2-001 | Add web app manifest and icons | 1 | S | S-R1-095 | TODO | — | — |
-| S-R2-002 | Add service worker for app shell | 2 | M | S-R2-001 | TODO | — | — |
-| S-R2-003 | Persist query cache to IndexedDB | 2 | S | S-R1-065, S-R1-095 | TODO | — | — |
+| S-R2-001 | Add web app manifest and icons | 1 | S | S-R1-095 | DONE | 918bfd8 | — |
+| S-R2-002 | Add service worker for app shell | 2 | M | S-R2-001 | DONE | 918bfd8 | — |
+| S-R2-003 | Persist query cache to IndexedDB | 2 | S | S-R1-065, S-R1-095 | DONE | 918bfd8 | — |
 | S-R2-004 | Add offline mutation outbox | 3 | M | S-R2-003, S-R1-016 | TODO | — | — |
-| S-R2-005 | Add offline indicator and states | 1 | S | S-R2-003, S-R2-004 | TODO | — | — |
-| S-R2-006 | Add install prompt | 2 | S | S-R2-001, S-R2-002 | TODO | — | — |
+| S-R2-005 | Add offline indicator and states | 1 | S | S-R2-003, S-R2-004 | DONE | 918bfd8 | — |
+| S-R2-006 | Add install prompt | 2 | S | S-R2-001, S-R2-002 | DONE | 918bfd8 | — |
 | S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | TODO | — | — |
 | S-R2-008 | Verify desktop PWA install | HUMAN | S | S-R2-002, S-R2-004, S-R2-005, S-R2-006, S-R2-007 | TODO | — | — |
 | S-R2-009 | Implement readiness score in domain | 2 | S | S-R1-005, S-R1-095 | DONE | c1fcbec | — |

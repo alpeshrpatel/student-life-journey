@@ -90,7 +90,7 @@ Merging two existing accounts; changing the primary email; passkeys (parked).
 Guests see a Keep your plan safe card at the top of Settings with a Save with Google button (only where Google sign-in is switched on). Signing in moves the guest's profile, move details, plan, tasks, past plans, housing options, saved places, conversation and feedback to the Google account in one batch and records account_linked. After returning, a toast says the plan is saved.
 
 ### Where to look
-- apps/api/src/modules/identity/guest-link.ts: moveGuestData
+- apps/api/src/infra/db/repositories/guest-link-repository.ts: moveGuestData
 - apps/api/src/infra/auth/auth.ts: anonymous plugin onLinkAccount, disableDeleteAnonymousUser
 - apps/api/src/composition/container.ts: onGuestLinked hook
 - apps/api/src/http/routes/config.ts and packages/contracts/src/config.ts: signIn.google
