@@ -717,7 +717,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | DONE | 4c156ccb93 | — |
 | S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | DONE | b81b2ecb8d | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | b5c89ea7dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
-| S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
+| S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | 9560dfd | — |
 | S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
