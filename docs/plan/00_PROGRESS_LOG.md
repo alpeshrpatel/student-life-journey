@@ -771,10 +771,10 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-030 | Create Resend account and verify domain | HUMAN | XS | S-R2-028 | TODO | — | — |
 | S-R2-031 | Add email sender adapter | 2 | S | S-R2-030 | TODO | — | — |
 | S-R2-032 | Add magic link sign-in | 3 | M | S-R2-029, S-R2-031 | TODO | — | — |
-| S-R2-033 | Add notification table and API | 2 | M | S-R1-013, S-R1-095 | TODO | — | — |
-| S-R2-034 | Build notification centre | 2 | S | S-R2-033 | TODO | — | — |
-| S-R2-035 | Add reminder rules in domain | 2 | S | S-R1-006, S-R1-010, S-R1-095 | TODO | — | — |
-| S-R2-036 | Add reminder scheduler job | 2 | M | S-R2-033, S-R2-035 | TODO | — | — |
+| S-R2-033 | Add notification table and API | 2 | M | S-R1-013, S-R1-095 | DONE | e9effc4 | — |
+| S-R2-034 | Build notification centre | 2 | S | S-R2-033 | DONE | e9effc4 | — |
+| S-R2-035 | Add reminder rules in domain | 2 | S | S-R1-006, S-R1-010, S-R1-095 | DONE | e9effc4 | — |
+| S-R2-036 | Add reminder scheduler job | 2 | M | S-R2-033, S-R2-035 | DONE | e9effc4 | — |
 | S-R2-037 | Add email digest delivery | 2 | S | S-R2-031, S-R2-036 | TODO | — | — |
 | S-R2-038 | Add web push subscription and delivery | 3 | M | S-R2-002, S-R2-036, S-R0-047 | TODO | — | — |
 | S-R2-039 | Add notification preferences | 2 | S | S-R2-033, S-R2-037 | TODO | — | — |

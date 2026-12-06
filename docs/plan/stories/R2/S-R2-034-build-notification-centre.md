@@ -1,6 +1,6 @@
 # S-R2-034 — Build notification centre
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `e9effc4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -74,3 +74,54 @@ pnpm typecheck && pnpm lint                              # expected: exit 0
 
 ## 11. Out of scope
 Preferences (`S-R2-039`); push permission prompts (`S-R2-038`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit e9effc4, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+A bell in the top bar (phone) and the sidebar (desktop) shows the unread count in its name and a small square marker. It opens a Reminders panel listing each reminder with its age and a New tag; opening one marks it read, closes the panel and goes to its page. Mark all read clears everything. The list refreshes every five minutes while the tab is visible and is kept for offline.
+
+### Where to look
+- apps/web/src/app/notification-bell.tsx
+- apps/web/src/lib/queries/use-notifications.ts and lib/mutations/use-mark-notifications-read.ts
+- apps/web/src/app/app-shell.tsx
+- apps/web/src/i18n/locales/en/common.json
+- apps/web/src/app/notification-bell.test.tsx
+
+### Decisions and why
+- The panel uses the existing Dialog (a sheet on phones, a centred card from 480 px) instead of adding a popover library: no new dependency, and focus handling is already tested.
+- Only paths that start with a single slash are followed.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 442 passed (7 new in notification-bell.test.tsx; one dashboard test made to wait instead of racing) |
+| pnpm --filter @slj/api test | 354 passed (8 new in notifications.test.ts, 6 new in reminders.test.ts) |
+| pnpm --filter @slj/domain test | 165 passed (9 new in reminder-rules.test.ts) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Real browser against the local Worker with one seeded reminder | bell reads Notifications, 1 unread; the panel lists the reminder with New and 2 hours ago; opening it marks it read and goes to its page |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 name with unread count and marker | met | notification-bell.test.tsx |
+| AC2 item opens, marks read, closes, navigates | met | notification-bell.test.tsx |
+| AC3 Mark all read | met | notification-bell.test.tsx |
+| AC4 empty text | met | notification-bell.test.tsx |
+| AC5 a // link is not followed | met | notification-bell.test.tsx |
+| AC6 axe clean and Escape returns focus | met | notification-bell.test.tsx |
+
+### Deviations from the story
+Dialog instead of Radix Popover on desktop (see decisions).
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+Seed a row in notification for a test account and open the bell. Roll back: revert.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit e9effc4)

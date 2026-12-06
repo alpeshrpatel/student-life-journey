@@ -211,6 +211,10 @@
 | S-R2-005 | [Add offline indicator and states](stories/R2/S-R2-005-add-offline-indicator-and-states.md) | pr pending | `918bfd8` | — | 2026-12-06 |
 | S-R2-006 | [Add install prompt](stories/R2/S-R2-006-add-install-prompt.md) | pr pending | `918bfd8` | — | 2026-12-06 |
 | S-R1-074 | [Build plan screen](stories/R1/S-R1-074-build-plan-screen.md) | pr pending | `9560dfd` | — | 2026-12-06 |
+| S-R2-033 | [Add notification table and API](stories/R2/S-R2-033-add-notification-table-and-api.md) | pr pending | `e9effc4` | — | 2026-12-06 |
+| S-R2-034 | [Build notification centre](stories/R2/S-R2-034-build-notification-centre.md) | pr pending | `e9effc4` | — | 2026-12-06 |
+| S-R2-035 | [Add reminder rules in domain](stories/R2/S-R2-035-add-reminder-rules-in-domain.md) | pr pending | `e9effc4` | — | 2026-12-06 |
+| S-R2-036 | [Add reminder scheduler job](stories/R2/S-R2-036-add-reminder-scheduler-job.md) | pr pending | `e9effc4` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
