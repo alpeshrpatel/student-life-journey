@@ -133,17 +133,31 @@ jobs:
             echo "No URL to check for slj-site" >&2
             exit 1
           fi
-          for attempt in 1 2 3 4 5 6; do
-            # Read the whole page first: `curl | grep -q` fails under pipefail (curl error 23) once grep
-            # finds the text and stops reading before the page has finished downloading.
-            if body="$(curl -fsS --max-time 10 "$url/")" && grep -q 'Know what to do next' <<<"$body"; then
-              echo "Healthy after attempt $attempt"
-              exit 0
+          # One page and a text it must contain per line. apps/site/test/build.test.mjs checks that each
+          # text is on its page in the build, so moving copy fails CI instead of rolling back a deploy.
+          checks=(
+            "/|href=\"/how-it-works\""
+            "/how-it-works/|Know what to do next"
+          )
+          for check in "${checks[@]}"; do
+            path="${check%%|*}"
+            text="${check#*|}"
+            ok=""
+            for attempt in 1 2 3 4 5 6; do
+              # Read the whole page first: `curl | grep -q` fails under pipefail (curl error 23) once grep
+              # finds the text and stops reading before the page has finished downloading.
+              if body="$(curl -fsSL --max-time 10 "$url$path")" && grep -qF "$text" <<<"$body"; then
+                echo "$path healthy after attempt $attempt"
+                ok=1
+                break
+              fi
+              [ "$attempt" -lt 6 ] && sleep 5
+            done
+            if [ -z "$ok" ]; then
+              echo "Page check failed: $url$path does not contain: $text" >&2
+              exit 1
             fi
-            [ "$attempt" -lt 6 ] && sleep 5
           done
-          echo "Page check failed: $url/" >&2
-          exit 1
       - name: Roll back
         if: failure() && steps.smoke.outcome == 'failure'
         env:
