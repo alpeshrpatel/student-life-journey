@@ -11,9 +11,12 @@ import { SessionProvider } from "./session.js";
 import { ToastProvider } from "../ui/toast.js";
 import { aLegal, aProfile } from "../test/profile.js";
 
-const { me } = vi.hoisted(() => ({ me: vi.fn<() => Promise<MeResponse>>() }));
+const { me, config } = vi.hoisted(() => ({
+  me: vi.fn<() => Promise<MeResponse>>(),
+  config: vi.fn(),
+}));
 
-vi.mock("../lib/api.js", () => ({ api: { me } }));
+vi.mock("../lib/api.js", () => ({ api: { me, config } }));
 vi.mock("../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
 
 async function renderAt(path: string) {
@@ -45,6 +48,8 @@ function linkNames(nav: HTMLElement | null): string[] {
 describe("AppShell", () => {
   beforeEach(() => {
     me.mockReset();
+    config.mockReset();
+    config.mockRejectedValue(new Error("offline"));
     me.mockResolvedValue({
       user: { id: "u_1", email: "alex@example.com", name: "Alex Rivera", image: null },
       onboarded: true,
@@ -53,9 +58,23 @@ describe("AppShell", () => {
     });
   });
 
-  it("AC1: six tabs and six sidebar links, in NAV_ITEMS order", async () => {
+  it("AC1: five tabs and five sidebar links while the concierge is off", async () => {
     await renderAt("/dashboard");
-    expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places", "Chat"]);
+    expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places"]);
+    expect(linkNames(sidebar())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places"]);
+  });
+
+  it("shows Chat and Concierge once the concierge flag is on, in NAV_ITEMS order", async () => {
+    config.mockResolvedValue({
+      flags: { conciergeEnabled: true },
+      legal: { privacyVersion: "1", termsVersion: "1" },
+      minClientVersion: "0.0.0",
+      signIn: { google: false },
+    });
+    await renderAt("/dashboard");
+    await vi.waitFor(() =>
+      expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places", "Chat"]),
+    );
     expect(linkNames(sidebar())).toEqual([
       "Home",
       "Plan",
@@ -72,6 +91,11 @@ describe("AppShell", () => {
       "places",
       "concierge",
     ]);
+  });
+
+  it("puts the screen name in the tab title", async () => {
+    await renderAt("/tasks");
+    expect(document.title).toBe("Tasks · Student Life Journey");
   });
 
   it("both navs are labelled and responsive (tabs below lg, sidebar from lg)", async () => {
@@ -103,7 +127,7 @@ describe("AppShell", () => {
     expect(screen.getByRole("main")).toHaveFocus();
   });
 
-  it("AC4: Housing has a mobile tab, active on /housing, with the six-column grid", async () => {
+  it("AC4: Housing has a mobile tab, active on /housing, with an even grid", async () => {
     await renderAt("/housing");
     const nav = tabs();
     if (nav === null) throw new Error("nav missing");
@@ -111,7 +135,7 @@ describe("AppShell", () => {
       "aria-current",
       "page",
     );
-    expect(nav.querySelector("ul")?.className).toContain("grid-cols-6");
+    expect(nav.querySelector("ul")?.className).toContain("auto-cols-fr");
   });
 
   it("shows the user block linking to Settings and moves focus to main on navigation", async () => {

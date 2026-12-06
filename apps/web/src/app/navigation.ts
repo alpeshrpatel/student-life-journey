@@ -7,6 +7,7 @@ import {
   Map,
   MessageCircleHeart,
 } from "lucide-react";
+import type { FlagKey } from "../lib/queries/use-config.js";
 
 export interface NavItem {
   id: string;
@@ -16,6 +17,8 @@ export interface NavItem {
   icon: LucideIcon;
   mobile: boolean;
   desktop: boolean;
+  /** Shown only while this feature flag is on (GET /config). */
+  flag?: FlagKey;
 }
 
 /** Single source of truth for the app's navigation (07_UX_DESIGN_SYSTEM.md §1). */
@@ -61,5 +64,6 @@ export const NAV_ITEMS: readonly NavItem[] = [
     icon: MessageCircleHeart,
     mobile: true,
     desktop: true,
+    flag: "conciergeEnabled",
   },
 ];
