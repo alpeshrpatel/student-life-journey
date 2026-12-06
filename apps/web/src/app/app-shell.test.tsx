@@ -93,6 +93,26 @@ describe("AppShell", () => {
     ]);
   });
 
+  it("shows a guest as Guest, never the placeholder address", async () => {
+    me.mockResolvedValue({
+      user: {
+        id: "u_2",
+        email: "temp-abc@guest.landed.invalid",
+        name: null,
+        image: null,
+        isGuest: true,
+      },
+      onboarded: true,
+      profile: aProfile,
+      legal: aLegal,
+    });
+    await renderAt("/dashboard");
+    const block = within(screen.getByRole("complementary")).getByRole("link", { name: "Settings" });
+    expect(block).toHaveTextContent("Guest");
+    expect(block).toHaveTextContent("Your plan is saved in this browser");
+    expect(block).not.toHaveTextContent("guest.landed.invalid");
+  });
+
   it("puts the screen name in the tab title", async () => {
     await renderAt("/tasks");
     expect(document.title).toBe("Tasks · Student Life Journey");
@@ -141,8 +161,10 @@ describe("AppShell", () => {
   it("shows the user block linking to Settings and moves focus to main on navigation", async () => {
     const user = userEvent.setup();
     await renderAt("/dashboard");
-    const block = screen.getByRole("link", { name: /alex@example\.com/ });
+    const aside = screen.getByRole("complementary");
+    const block = within(aside).getByRole("link", { name: "Settings" });
     expect(block).toHaveAttribute("href", "/settings");
+    expect(block).toHaveTextContent("alex@example.com");
     const nav = sidebar();
     if (nav === null) throw new Error("nav missing");
     await user.click(within(nav).getByRole("link", { name: "Tasks" }));

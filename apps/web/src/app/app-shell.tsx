@@ -176,10 +176,20 @@ export function AppShell({
           {user !== null && (
             <Link
               to="/settings"
+              aria-label={t("shell.settings")}
               className="block border-t border-rule px-5 py-4 text-small hover:bg-surface"
             >
-              <span className="block font-semibold text-ink">{user.name ?? user.email}</span>
-              <span className="block break-all text-ink-tertiary">{user.email}</span>
+              {user.isGuest === true ? (
+                <>
+                  <span className="block font-semibold text-ink">{t("shell.guest")}</span>
+                  <span className="block text-ink-tertiary">{t("shell.guestNote")}</span>
+                </>
+              ) : (
+                <>
+                  <span className="block font-semibold text-ink">{user.name ?? user.email}</span>
+                  <span className="block break-all text-ink-tertiary">{user.email}</span>
+                </>
+              )}
             </Link>
           )}
         </div>

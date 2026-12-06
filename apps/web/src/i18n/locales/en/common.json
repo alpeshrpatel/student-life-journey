@@ -50,6 +50,8 @@
   },
   "shell": {
     "skip": "Skip to content",
+    "guest": "Guest",
+    "guestNote": "Your plan is saved in this browser",
     "daysTag_one": "{{count}} day",
     "daysTag_other": "{{count}} days",
     "arrival": "Arrival",
