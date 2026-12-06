@@ -16,6 +16,7 @@ import { registerGeoRoutes } from "./http/routes/geo.js";
 import { registerPlacesRoutes } from "./http/routes/places.js";
 import { registerMeRoutes } from "./http/routes/me.js";
 import { registerFeedbackRoutes } from "./http/routes/feedback.js";
+import { registerNotificationRoutes } from "./http/routes/notifications.js";
 import { registerPrivacyRoutes } from "./http/routes/privacy.js";
 import { registerRelocationRoutes } from "./http/routes/relocation.js";
 import { registerPlanRoutes } from "./http/routes/plan.js";
@@ -69,6 +70,7 @@ export function buildApp(
   registerMeRoutes(app);
   registerPrivacyRoutes(app);
   registerFeedbackRoutes(app);
+  registerNotificationRoutes(app);
   registerRelocationRoutes(app);
   registerDashboardRoutes(app);
   registerHousingRoutes(app);

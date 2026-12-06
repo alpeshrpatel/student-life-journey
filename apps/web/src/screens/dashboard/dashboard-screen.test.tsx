@@ -275,8 +275,9 @@ describe("DashboardScreen", () => {
   it("first-time toast shows once and the first reason is open", async () => {
     const router = renderDashboard({ justOnboarded: true });
     expect(await screen.findByText("Your plan is ready.")).toBeInTheDocument();
+    // The dashboard answer arrives after the toast; wait for it instead of racing it.
     expect(
-      main().getByText("You arrive in Phoenix in 12 days without secured housing."),
+      await main().findByText("You arrive in Phoenix in 12 days without secured housing."),
     ).toBeInTheDocument();
     await waitFor(() => {
       expect(router.state.location.state).toBeNull();

@@ -11,6 +11,7 @@ import { InstallBar } from "../ui/install-bar.js";
 import { OfflineBar } from "../ui/offline-bar.js";
 import { ToastViewport } from "../ui/toast.js";
 import { UpdateBar } from "../ui/update-bar.js";
+import { NotificationBell } from "./notification-bell.js";
 import { NAV_ITEMS } from "./navigation.js";
 import { useSession } from "./session.js";
 
@@ -128,6 +129,7 @@ export function AppShell({
         </Link>
         <div className="ms-auto flex items-center gap-2">
           {topBarEnd}
+          <NotificationBell />
           <Link
             to="/settings"
             aria-label={t("shell.settings")}
@@ -168,6 +170,9 @@ export function AppShell({
         </nav>
         <div className="mt-auto">
           {sidebarFooter}
+          <div className="border-t border-rule px-5 py-2">
+            <NotificationBell />
+          </div>
           {user !== null && (
             <Link
               to="/settings"

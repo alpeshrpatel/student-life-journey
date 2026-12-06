@@ -38,6 +38,8 @@ import {
   type UpdateMeRequest,
   type UpdateRelocationRequest,
   type CreateTaskRequestInput,
+  type NotificationListResponse,
+  NotificationListResponseSchema,
   type PastPlansResponse,
   PastPlansResponseSchema,
   type PlanResponse,
@@ -105,6 +107,10 @@ export interface ApiClient {
   getPlan(): Promise<PlanResponse>;
   listPastPlans(): Promise<PastPlansResponse>;
   regeneratePlan(): Promise<PlanResponse>;
+  /** The caller's reminders, newest first, with the unread count. */
+  listNotifications(): Promise<NotificationListResponse>;
+  markNotificationRead(id: string): Promise<void>;
+  markAllNotificationsRead(): Promise<void>;
   /** Send a fresh `idempotencyKey` per dialog so a retried request stores one message. */
   sendFeedback(
     body: FeedbackRequest,
@@ -266,5 +272,13 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
       await request("DELETE", "/api/v1/me", z.undefined(), { body: { confirm: "DELETE" } });
     },
     regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
+    listNotifications: () =>
+      request("GET", "/api/v1/notifications", NotificationListResponseSchema),
+    markNotificationRead: async (id) => {
+      await request("POST", `/api/v1/notifications/${encodeURIComponent(id)}/read`, z.undefined());
+    },
+    markAllNotificationsRead: async () => {
+      await request("POST", "/api/v1/notifications/read-all", z.undefined());
+    },
   };
 }

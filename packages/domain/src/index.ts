@@ -1,6 +1,8 @@
 export type { IdGenerator } from "./ids.js";
 export type { Clock } from "./time/clock.js";
-export { daysBetween, daysUntilArrival, todayInTimeZone } from "./time/dates.js";
+export { daysBetween, daysUntilArrival, localHour, todayInTimeZone } from "./time/dates.js";
+export { REMINDER_KEYS, dueReminder, insideSendingWindow } from "./notifications/reminder-rules.js";
+export type { DueReminder, ReminderInput, ReminderKey } from "./notifications/reminder-rules.js";
 export {
   HousingStatusSchema,
   IsoDateSchema,

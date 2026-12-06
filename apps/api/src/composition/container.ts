@@ -8,6 +8,11 @@ import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
 import { DrizzleFeedbackRepository } from "../infra/db/repositories/feedback-repository.js";
 import { FeedbackService } from "../modules/feedback/feedback-service.js";
+import {
+  type NotificationRepository,
+  NotificationService,
+} from "../modules/notifications/notification-service.js";
+import { DrizzleNotificationRepository } from "../infra/db/repositories/notification-repository.js";
 import { DrizzleAuditRepository } from "../infra/db/repositories/audit-repository.js";
 import { DrizzleUserDataRepository } from "../infra/db/repositories/user-data-repository.js";
 import { DrizzleSavedPlaceRepository } from "../infra/db/repositories/saved-place-repository.js";
@@ -76,6 +81,9 @@ export interface Container {
   audit: AuditService;
   /** Messages people send from inside the app. */
   feedback: FeedbackService;
+  /** Reminders shown in the bell. */
+  notifications: NotificationService;
+  notificationRepo: NotificationRepository;
   /** Download and delete everything about one person. */
   dataRights: DataRightsService;
   taskRepo: TaskRepository;
@@ -127,6 +135,7 @@ export function buildContainer(
   const db = createDb(counting.d1);
   let auth: Auth | undefined;
   const relocationRepo = new DrizzleRelocationRepository(db);
+  const notificationRepo = new DrizzleNotificationRepository(db);
   const clock = overrides.clock ?? systemClock;
   const outboxRepo = new DrizzleOutboxRepository(db);
   const dispatcher = createOutboxDispatcher<Container>(outboxRepo, clock, () => container);
@@ -201,6 +210,12 @@ export function buildContainer(
     feedback: new FeedbackService({
       repo: new DrizzleFeedbackRepository(db),
       budget,
+      clock,
+      ids: uuidGenerator,
+    }),
+    notificationRepo,
+    notifications: new NotificationService({
+      repo: notificationRepo,
       clock,
       ids: uuidGenerator,
     }),

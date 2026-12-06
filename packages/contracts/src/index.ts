@@ -95,3 +95,9 @@ export {
   FeedbackResponseSchema,
 } from "./feedback.js";
 export type { FeedbackKind, FeedbackRequest, FeedbackResponse } from "./feedback.js";
+export {
+  ActionUrlSchema,
+  NotificationListResponseSchema,
+  NotificationSchema,
+} from "./notifications.js";
+export type { NotificationDto, NotificationListResponse } from "./notifications.js";

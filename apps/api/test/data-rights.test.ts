@@ -193,6 +193,7 @@ describe("download my data (S-R2-018)", () => {
       "saved_place",
       "conversation",
       "feedback",
+      "notification",
     ]);
     const NOT_EXPORTED = new Map([
       ["session", "sign-in record, holds no content the person entered"],

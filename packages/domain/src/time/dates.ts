@@ -49,3 +49,20 @@ export function daysUntilArrival(
 export function addDays(date: IsoDate, days: number): IsoDate {
   return new Date(toUtcMs(date) + days * MS_PER_DAY).toISOString().slice(0, 10);
 }
+
+/** The hour of day (0 to 23) at `nowMs` in `timeZone`. `null` or an unknown zone means UTC. */
+export function localHour(nowMs: number, timeZone: string | null): number {
+  const read = (zone: string): number =>
+    Number(
+      new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" })
+        .formatToParts(new Date(nowMs))
+        .find((part) => part.type === "hour")?.value,
+    );
+  if (timeZone === null) return read("UTC");
+  try {
+    return read(timeZone);
+  } catch (error) {
+    if (error instanceof RangeError) return read("UTC");
+    throw error;
+  }
+}
