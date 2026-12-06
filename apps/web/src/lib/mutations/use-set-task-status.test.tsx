@@ -1,6 +1,6 @@
 import { ApiClientError } from "@slj/api-client";
 import type { DashboardResponse, TaskDto, TaskListResponse } from "@slj/contracts";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { act, renderHook, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -9,10 +9,11 @@ import { ToastProvider, ToastViewport } from "../../ui/toast.js";
 import { queryKeys } from "../query-keys.js";
 import { useSetTaskStatus } from "./use-set-task-status.js";
 
-const { updateTask } = vi.hoisted(() => ({
+const { updateTask, dashboardFetch } = vi.hoisted(() => ({
   updateTask: vi.fn<(id: string, body: { status?: string }) => Promise<TaskDto>>(),
+  dashboardFetch: vi.fn<() => Promise<DashboardResponse>>(),
 }));
-vi.mock("../api.js", () => ({ api: { updateTask } }));
+vi.mock("../api.js", () => ({ api: { updateTask, dashboard: dashboardFetch } }));
 
 const task = (id: string, status: TaskDto["status"] = "OPEN"): TaskDto => ({
   id,
@@ -71,13 +72,22 @@ function setup() {
       </ToastProvider>
     </QueryClientProvider>
   );
-  const hook = renderHook(() => useSetTaskStatus(), { wrapper });
+  // An observer like the Dashboard's keeps the query active, so it is refetched after a change.
+  const hook = renderHook(
+    () => {
+      useQuery({ queryKey: queryKeys.dashboard, queryFn: () => dashboardFetch() });
+      return useSetTaskStatus();
+    },
+    { wrapper },
+  );
   return { client, hook, invalidateSpy };
 }
 
 describe("useSetTaskStatus", () => {
   beforeEach(() => {
     updateTask.mockReset();
+    dashboardFetch.mockReset();
+    dashboardFetch.mockResolvedValue(DASHBOARD);
   });
 
   it("updates the caches optimistically before the server answers", async () => {
@@ -120,5 +130,28 @@ describe("useSetTaskStatus", () => {
       const keys = invalidateSpy.mock.calls.map(([filters]) => filters?.queryKey);
       expect(keys).toEqual(expect.arrayContaining([["tasks"], ["dashboard"], ["plan"]]));
     });
+  });
+
+  it("AC3: when the refetched dashboard has a readiness score, the toast says it", async () => {
+    updateTask.mockResolvedValue(task("a", "DONE"));
+    dashboardFetch.mockResolvedValue({
+      ...DASHBOARD,
+      readiness: { score: 38, stage: "SURVIVE", categories: [] },
+    });
+    const { hook } = setup();
+    act(() => {
+      hook.result.current.mutate({ id: "a", status: "DONE", title: "Task a" });
+    });
+    expect(await screen.findByText("Done · Life readiness 38")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Undo" })).toBeInTheDocument();
+  });
+
+  it("without readiness the toast stays plain Done", async () => {
+    updateTask.mockResolvedValue(task("a", "DONE"));
+    const { hook } = setup();
+    act(() => {
+      hook.result.current.mutate({ id: "a", status: "DONE", title: "Task a" });
+    });
+    expect(await screen.findByText("Done")).toBeInTheDocument();
   });
 });

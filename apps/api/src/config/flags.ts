@@ -6,7 +6,8 @@ export const FLAG_DEFAULTS = {
   listingPasteEnabled: true,
   placesLiveEnabled: true,
   signupsOpen: true,
-  readinessEnabled: false,
+  // On with the readiness block (S-R2-011); set `{"readinessEnabled":false}` in FLAGS to hide it.
+  readinessEnabled: true,
   pushEnabled: false,
 } as const;
 

@@ -63,7 +63,8 @@
   "taskStatus": {
     "done": "Done",
     "undo": "Undo",
-    "failed": "That didn't save. Try again."
+    "failed": "That didn't save. Try again.",
+    "doneReadiness": "Done · Life readiness {{score}}"
   },
   "dialog": {
     "close": "Close"

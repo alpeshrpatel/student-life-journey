@@ -21,8 +21,8 @@ export type {
   RelocationResponse,
   UpdateRelocationRequest,
 } from "./relocation.js";
-export { DashboardPrioritySchema, DashboardResponseSchema } from "./dashboard.js";
-export type { DashboardPriority, DashboardResponse } from "./dashboard.js";
+export { DashboardPrioritySchema, DashboardResponseSchema, ReadinessSchema } from "./dashboard.js";
+export type { DashboardPriority, DashboardReadiness, DashboardResponse } from "./dashboard.js";
 export {
   EvaluateHousingRequestSchema,
   EvaluateHousingResponseSchema,

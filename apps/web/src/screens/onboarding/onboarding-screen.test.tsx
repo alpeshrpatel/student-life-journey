@@ -40,6 +40,7 @@ const DASHBOARD: DashboardResponse = {
   openTaskCount: 14,
   doneTaskCount: 0,
   nextAction: { taskId: "t_1", title: "Check your passport dates", reason: null, screen: "tasks" },
+  readiness: null,
 };
 
 vi.mock("../../lib/api.js", () => ({

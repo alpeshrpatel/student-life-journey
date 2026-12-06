@@ -1,6 +1,7 @@
 import type { Clock, IdGenerator } from "@slj/domain";
 import type { ExecutionContext } from "hono";
 import { type AppEnv, parseEnv } from "../config/env.js";
+import type { Flags } from "../config/flags.js";
 import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
@@ -97,6 +98,8 @@ export interface Container {
 /** Replacements for tests (for example a fixed clock). */
 export interface ContainerOverrides {
   clock?: Clock;
+  /** Feature flags to force on top of the `FLAGS` variable. */
+  flags?: Partial<Flags>;
 }
 
 /** Composition root: wires the validated config and infrastructure for one request. */
@@ -202,7 +205,7 @@ export function buildContainer(
       uow,
       clock,
     }),
-    dashboard: new DashboardService(userContext),
+    dashboard: new DashboardService(userContext, { ...env.flags, ...overrides.flags }),
     usageRepo,
     aiCallRepo,
     conversations: new DrizzleConversationRepository(db),

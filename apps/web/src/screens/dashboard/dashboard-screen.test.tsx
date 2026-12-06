@@ -69,6 +69,7 @@ const DATA: DashboardResponse = {
     reason: "You arrive in Phoenix in 12 days without secured housing.",
     screen: "housing",
   },
+  readiness: null,
 };
 
 const taskDto = (id: string, status: TaskDto["status"]): TaskDto => ({
