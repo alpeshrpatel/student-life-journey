@@ -12,3 +12,11 @@ export function appLink(path: `/${string}`): string {
   const base = configured === "" ? fallback : configured;
   return `${base.replace(/\/+$/, "")}${path}`;
 }
+
+/**
+ * Onboarding with the destination filled in (`/onboarding?to=…`, apps/web `linkPrefill`). The app
+ * accepts plain place names only, such as "Phoenix, AZ" or "São Paulo, Brazil".
+ */
+export function planFor(place: string): string {
+  return appLink(`/onboarding?to=${encodeURIComponent(place)}`);
+}

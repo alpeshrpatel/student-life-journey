@@ -1,0 +1,226 @@
+// Checks the site's frame and its pages: navigation, Home, Destinations, City guides and Pricing.
+// See docs/plan/site/WEBSITE_PLAN.md. Run after `astro build`.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { catalog } from "../src/content/feature-catalog.ts";
+import { cities } from "../src/content/cities.ts";
+import { allCountries, allPlaces, continents, popular } from "../src/content/destinations.ts";
+import { home as homeWords, nav, site } from "../src/content/site.ts";
+import { features } from "../src/content/landing.ts";
+import { worldGrid } from "../src/content/world-dots.ts";
+
+const dist = new URL("../dist/", import.meta.url);
+const read = (name) => readFileSync(new URL(name, dist), "utf8");
+
+const PAGES = {
+  "/": "index.html",
+  "/how-it-works": "how-it-works/index.html",
+  "/destinations": "destinations/index.html",
+  "/city-guides": "city-guides/index.html",
+  "/pricing": "pricing/index.html",
+  "/resources": "resources/index.html",
+};
+
+/** Visible text: no head, styles, scripts, SVG or tags. */
+const textOf = (html) =>
+  html
+    .replace(/<head>[\s\S]*<\/head>/, "")
+    .replace(/<(style|svg|script)[\s\S]*?<\/\1>/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/\s+/g, " ");
+
+const linksOf = (html) =>
+  [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].map((match) => ({
+    attrs: match[1],
+    href: match[1].match(/href="([^"]*)"/)?.[1] ?? "",
+    label: match[2].replace(/<[^>]+>/g, "").trim(),
+  }));
+
+test("every page has the navigation in order, marks its own link, and has the My plan button", () => {
+  for (const [path, file] of Object.entries(PAGES)) {
+    const html = read(file);
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] ?? "";
+    const links = linksOf(header);
+    // Two copies: the bar on wide screens and the menu on narrow ones.
+    const labels = links
+      .map((link) => link.label)
+      .filter((label) => nav.some((n) => n.label === label));
+    assert.deepEqual(labels, [...nav.map((n) => n.label), ...nav.map((n) => n.label)], path);
+    const current = links.filter((link) => link.attrs.includes('aria-current="page"'));
+    const expected = nav.some((n) => n.href === path) ? 2 : 0;
+    assert.equal(current.length, expected, `${path}: links marked as current`);
+    for (const link of current) assert.equal(link.href, path, path);
+    const plan = links.find((link) => link.label === site.myPlan);
+    assert.match(plan?.href ?? "", /^https?:\/\/[^/]+\/signin$/, path);
+    assert.equal(html.match(/<h1[\s>]/g)?.length, 1, `${path}: one h1`);
+  }
+});
+
+test("a city guide marks City guides as the current section", () => {
+  const header = read("city-guides/boston/index.html").match(/<header[\s\S]*?<\/header>/)[0];
+  const current = linksOf(header).filter((link) => link.attrs.includes('aria-current="page"'));
+  assert.deepEqual([...new Set(current.map((link) => link.href))], ["/city-guides"]);
+});
+
+test("Home lists every feature; ready ones link and show a real screen, the rest sit under Coming soon", () => {
+  const html = read("index.html");
+  const soonPanel = html.match(/<li[^>]*class="soon"[\s\S]*?<\/ul>\s*<\/li>/)?.[0] ?? "";
+  assert.match(textOf(soonPanel), /Coming soon/);
+  for (const feature of catalog) {
+    const card = html.match(new RegExp(`<li[^>]*id="feature-${feature.id}"[\\s\\S]*?</li>`))?.[0];
+    assert.ok(card, feature.id);
+    if (feature.status === "live") {
+      assert.match(card, /<a\b/, `${feature.id}: links`);
+      assert.match(textOf(card), /Ready/, feature.id);
+      assert.ok(feature.image, `${feature.id}: has a screen`);
+      assert.ok(existsSync(new URL(`../public${feature.image.src}`, import.meta.url)), feature.id);
+      assert.ok(card.includes(`src="${feature.image.src}"`), feature.id);
+    } else {
+      assert.doesNotMatch(card, /<a\b/, `${feature.id}: no link`);
+      assert.equal(feature.href, undefined, feature.id);
+      assert.ok(
+        soonPanel.includes(`id="feature-${feature.id}"`),
+        `${feature.id} is under Coming soon`,
+      );
+    }
+  }
+});
+
+test("Home's move-plan card shows every example route, says Example, and can be paused", () => {
+  const html = read("index.html");
+  const pass = html.match(/<div[^>]*class="pass"[\s\S]*?<\/ul>\s*<\/div>/)?.[0] ?? "";
+  assert.match(textOf(pass), new RegExp(homeWords.pass.example));
+  for (const route of homeWords.pass.routes) {
+    for (const end of [route.from, route.to]) {
+      assert.ok(existsSync(new URL(`../public/flags/${end.flag}.svg`, import.meta.url)), end.flag);
+      assert.ok(pass.includes(`/flags/${end.flag}.svg`), end.flag);
+    }
+    assert.ok(textOf(pass).includes(route.budget), route.budget);
+  }
+  assert.match(html, /<input[^>]*id="pass-pause"/);
+  assert.match(html, /<label[^>]*for="pass-pause"/);
+});
+
+test("popular destinations open onboarding with the country filled in, each with its flag", () => {
+  const html = read("index.html");
+  for (const id of popular) {
+    const country = allCountries.find((c) => c.id === id);
+    assert.ok(country, id);
+    const href = linksOf(html).find((link) => link.label.startsWith(country.name))?.href ?? "";
+    const to = new URL(href.replace(/&amp;/g, "&")).searchParams.get("to");
+    assert.equal(to, country.name, id);
+    assert.ok(html.includes(`/flags/${country.code}.svg`), id);
+  }
+});
+
+test("every country on the map has a flag file", () => {
+  for (const country of allCountries) {
+    assert.ok(
+      existsSync(new URL(`../public/flags/${country.code}.svg`, import.meta.url)),
+      country.code,
+    );
+  }
+});
+test("Home stays light: the map's land is a separate file, not path data in the page", () => {
+  const html = read("index.html");
+  assert.ok(!html.includes("world-map__land"));
+  assert.ok(!html.includes('data-slot="opening-animation"'));
+  assert.ok(existsSync(new URL("world-dots.svg", dist)));
+  assert.match(read("world-dots.svg"), /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg"/);
+});
+
+test("destinations: ids are unique, guides point at real guide pages, every guide city is on the map", () => {
+  const ids = allPlaces.map((place) => place.id);
+  assert.equal(new Set(ids).size, ids.length, "city ids are unique");
+  assert.equal(new Set(continents.map((c) => c.id)).size, continents.length);
+  const guideIds = new Set(cities.map((city) => city.id));
+  for (const place of allPlaces.filter((p) => p.guide)) {
+    assert.ok(guideIds.has(place.guide), `${place.id}: no city ${place.guide}`);
+    assert.ok(existsSync(new URL(`city-guides/${place.guide}/index.html`, dist)), place.guide);
+  }
+  for (const city of cities) {
+    assert.ok(
+      allPlaces.some((place) => place.guide === city.id),
+      `${city.id} is not on the map`,
+    );
+  }
+});
+
+test("the catalog agrees with the feature flags How it works uses", () => {
+  const status = (id) => catalog.find((feature) => feature.id === id)?.status;
+  assert.equal(status("housing-cost"), features.housing ? "live" : "soon");
+  assert.equal(status("plan-phases"), features.plan ? "live" : "soon");
+});
+
+test("every pin lands inside the map", () => {
+  for (const place of allPlaces) {
+    // Same sum as src/lib/map.ts toGrid.
+    const x = (place.lon + 180) / worldGrid.step - 0.5;
+    const y = (worldGrid.north - place.lat) / worldGrid.step;
+    assert.ok(x >= 0 && x <= worldGrid.width, `${place.id} x ${x}`);
+    assert.ok(y >= 0 && y <= worldGrid.height, `${place.id} y ${y}`);
+  }
+});
+
+test("the Destinations page lists each continent once, with a switch and a pin for every city", () => {
+  const html = read("destinations/index.html");
+  for (const continent of continents) {
+    assert.equal(html.split(`id="show-${continent.id}"`).length - 1, 1, continent.id);
+    assert.equal(html.split(`id="${continent.id}"`).length - 1, 1, continent.id);
+  }
+  for (const place of allPlaces) {
+    assert.ok(html.includes(`data-place="${place.id}"`), `pin for ${place.id}`);
+    assert.ok(html.includes(`data-city="${place.id}"`), `list entry for ${place.id}`);
+  }
+  // A city with a guide opens it; one without opens onboarding with the city filled in.
+  for (const place of allPlaces) {
+    const entry = html.match(new RegExp(`<li[^>]*data-city="${place.id}"[\\s\\S]*?</li>`))[0];
+    const href = (entry.match(/href="([^"]*)"/)?.[1] ?? "").replace(/&amp;/g, "&");
+    if (place.guide) {
+      assert.equal(href, `/city-guides/${place.guide}`, place.id);
+    } else {
+      assert.match(href, /^https?:\/\/[^/]+\/onboarding\?to=/, place.id);
+      assert.equal(new URL(href).searchParams.get("to"), `${place.name}, ${place.country}`);
+    }
+  }
+});
+
+test("each city guide names its transit and links to its city on the Resources page", () => {
+  for (const city of cities) {
+    const html = read(`city-guides/${city.id}/index.html`);
+    const text = textOf(html);
+    assert.ok(text.includes(city.transit.name), city.id);
+    assert.ok(html.includes(`href="/resources?city=${city.id}#cities-title"`), city.id);
+    const plan = linksOf(html).find((link) => link.label === "Plan my move here");
+    const to = new URL(plan.href.replace(/&amp;/g, "&")).searchParams.get("to");
+    assert.equal(to, city.place, city.id);
+    assert.equal(text.split("Coming soon").length - 1, 3, `${city.id}: three reserved sections`);
+  }
+});
+
+test("Pricing says free and lists the ready features apart from those still coming", () => {
+  const text = textOf(read("pricing/index.html"));
+  assert.match(text, /\$0/);
+  for (const feature of catalog) assert.ok(text.includes(feature.title), feature.id);
+  assert.doesNotMatch(text, /\$\d*[1-9]/, "no other price");
+});
+
+test("no page makes a forbidden claim", () => {
+  const pages = Object.values(PAGES).filter((file) => !file.startsWith("resources"));
+  for (const file of [...pages, "city-guides/boston/index.html"]) {
+    const text = textOf(read(file));
+    for (const phrase of [
+      /guaranteed/i,
+      /verified listings/i,
+      /find you an apartment/i,
+      /AI knows best/i,
+      /testimonial/i,
+      /\d[\d,]*\+? (students|users|movers)/i,
+      /offline/i,
+    ]) {
+      assert.doesNotMatch(text, phrase, file);
+    }
+  }
+});

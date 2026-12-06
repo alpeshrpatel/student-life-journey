@@ -1,6 +1,6 @@
 # Opening animation: brief and rules
 
-For whoever builds the animation at the top of the landing page. The page structure is done; this
+For whoever builds the animation at the top of the home page (until 2026-12-05 the landing page, now at `/how-it-works`). The page structure is done; this
 space is reserved for you.
 
 ## What to build

@@ -19,7 +19,7 @@ pnpm dev
 
 Open <http://localhost:5173>. The web app (Vite) proxies `/api` to the API Worker on <http://localhost:8787>.
 
-**Landing page.** `pnpm dev:site` serves it on <http://localhost:4321>; its buttons lead to the local web app. It needs no database or secrets. The animation space has its own brief: [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md).
+**Website.** `pnpm dev:site` serves it on <http://localhost:4321>; its buttons lead to the local web app. It needs no database or secrets. Pages: Home, How it works, Destinations, City guides, Pricing and Resources; the plan for growing them is [`docs/plan/site/WEBSITE_PLAN.md`](docs/plan/site/WEBSITE_PLAN.md). The opening animation has its own brief: [`apps/site/ANIMATION.md`](apps/site/ANIMATION.md).
 
 **Signing in locally.** With a Google OAuth client in `apps/api/.dev.vars`, use **Continue with Google**. Without one, use the development-only session endpoint: open the browser console on <http://localhost:5173> and run
 

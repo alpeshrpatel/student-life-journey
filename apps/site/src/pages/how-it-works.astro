@@ -1,0 +1,29 @@
+---
+// How it works: the storyboard that used to be the home page, route line and all (S-R2-057),
+// opened by the Landed animation.
+import OpeningAnimation from "../components/animation/opening-animation.astro";
+import Boundaries from "../components/boundaries.astro";
+import Explore from "../components/explore.astro";
+import Hero from "../components/hero.astro";
+import Journey from "../components/journey.astro";
+import StartCta from "../components/start-cta.astro";
+import Steps from "../components/steps.astro";
+import WorkedExample from "../components/worked-example.astro";
+import { landing, sections } from "../content/landing.js";
+import Base from "../layouts/base.astro";
+---
+
+<Base
+  title="How it works — Student Life Journey"
+  description={landing.meta.description}
+  canonicalPath="/how-it-works"
+>
+  {sections.openingAnimation && <OpeningAnimation />}
+  <Hero />
+  <Steps />
+  <Explore />
+  <Journey />
+  <WorkedExample />
+  <Boundaries />
+  <StartCta />
+</Base>
