@@ -1,22 +1,27 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { MeResponse, RelocationResponse } from "@slj/contracts";
-import { type JSX, useState, useSyncExternalStore } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Link, useBlocker } from "react-router";
+import { Link, useBlocker, useSearchParams } from "react-router";
 import { useSignOut } from "../../app/session.js";
 import { issueHeads, useUpdateRelocation } from "../../lib/mutations/use-update-relocation.js";
 import { useUpdateMe } from "../../lib/mutations/use-update-me.js";
 import { useMe } from "../../lib/queries/use-me.js";
 import { useRelocation } from "../../lib/queries/use-relocation.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { Banner } from "../../ui/banner.js";
 import { Button } from "../../ui/button.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { useToast } from "../../ui/toast.js";
+import { InstallSection } from "./install-section.js";
+import { FeedbackSection } from "./feedback-section.js";
 import { PastPlans } from "./past-plans.js";
+import { PrivacySection } from "./privacy-section.js";
 import { AccountSection, PreferencesSection } from "./preferences-form.js";
 import { RelocationForm } from "./relocation-form.js";
+import { SavePlanCard } from "./save-plan-card.js";
 import {
   initialValues,
   PROFILE_KEYS,
@@ -29,15 +34,6 @@ import {
   type SettingsValues,
 } from "./settings-form.js";
 
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-};
-
 function SettingsBody({
   relocation,
   me,
@@ -48,7 +44,7 @@ function SettingsBody({
   const { t } = useTranslation("settings");
   const toast = useToast();
   const signOut = useSignOut();
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
+  const online = useOnline();
   const updateRelocation = useUpdateRelocation();
   const updateMe = useUpdateMe();
   const [baseline, setBaseline] = useState(() => initialValues(relocation, me));
@@ -63,6 +59,14 @@ function SettingsBody({
   const profPatch = profilePatch(values, baseline);
   const dirty = relPatch !== null || profPatch !== null;
   const blocker = useBlocker(dirty && !saving);
+  const [params, setParams] = useSearchParams();
+  const justSaved = params.get("saved") === "1" && me.user.isGuest !== true;
+  useEffect(() => {
+    // Back from Google with a real account: say so once, and tidy the address.
+    if (!justSaved) return;
+    toast.show(t("save.done"));
+    setParams({}, { replace: true });
+  }, [justSaved, setParams, t, toast]);
 
   const onSubmit = form.handleSubmit(async (v) => {
     const rel = relocationPatch(v, baseline);
@@ -134,6 +138,7 @@ function SettingsBody({
           )}
         />
       ) : null}
+      <SavePlanCard isGuest={me.user.isGuest === true} />
       <fieldset disabled={!online || saving} className="flex flex-col gap-5">
         <AccountSection form={form} email={me.user.email} isGuest={me.user.isGuest === true} />
         <RelocationForm form={form} />
@@ -158,6 +163,9 @@ function SettingsBody({
         )}
       </div>
       <PastPlans />
+      <InstallSection />
+      <FeedbackSection />
+      <PrivacySection isGuest={me.user.isGuest === true} />
       <footer className="flex flex-wrap items-center gap-x-4 text-meta text-ink-secondary">
         <Link
           to="/legal/privacy"

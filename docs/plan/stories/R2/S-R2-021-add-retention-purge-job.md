@@ -1,6 +1,6 @@
 # S-R2-021 — Add retention purge job
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `627af02`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -91,3 +91,57 @@ pnpm typecheck && pnpm lint    # expected: exit 0
 
 ## 11. Out of scope
 Inactive-account deletion (recorded as a dated follow-up); PostHog and Sentry retention (project settings).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 627af02, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+A daily retention job that deletes messages after 90 days, failed outbox events after 30 days, expired place and geocode caches, audit entries after 12 months, expired sessions, and guests whose last session ended over 90 days ago together with everything they own. The Privacy Notice was updated so it states what the app now does.
+
+### Where to look
+- apps/api/src/cron/retention.ts: rule table and runRetention
+- apps/api/src/cron/scheduled.ts: runs it as a daily step
+- apps/api/src/infra/db/repositories/user-data-repository.ts: ownerDeletes, shared with account deletion
+- apps/api/test/retention.test.ts
+- docs/runbooks/retention.md
+- apps/web/src/i18n/locales/en/legal.json
+
+### Decisions and why
+- Rules already cleaned by earlier steps (outbox DONE, AI call log, usage counters) stay where they are in scheduled.ts instead of moving; the runbook lists where each lives.
+- Guests are the new rule the open-access decision needs (PLAN_ISSUES.md): a guest has no password, so after the session is gone the plan is unreachable. They get 90 days past session expiry, so about four months after the last visit.
+- Session rows are kept 90 days past expiry for that reason, not purged the moment they expire as the story said.
+- Guest purge is capped at 100 guests a run and uses a stable order; the user row is deleted last so every statement sees the same guests.
+- Notification and waitlist rules wait for their tables (S-R2-033, S-R2-058).
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 325 passed (7 new in retention.test.ts) |
+| pnpm --filter @slj/web test | 380 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | a message 90 days and 1 second old is deleted; one a minute inside is kept |
+| AC2 | Pass | table-driven check for outbox, place cache, geocode cache, audit log and guests (just outside goes, just inside stays) |
+| AC3 | Pass | 1,200 expired cache rows: 500 per run |
+| AC4 | Pass | one database call for all rules; one result per rule |
+| AC5 | Pass | housing option, saved place and user row of a live person survive |
+
+### Deviations from the story
+- Idempotency keys (24 hours) are not in this file; the earlier step still handles them where it was.
+- Inactive real accounts (24 months) are documented in the runbook, not built, as the story allows.
+
+### Follow-ups for the founder
+- S-R2-024 (HUMAN): reviewer needed for the privacy and terms text; guide updated in docs/human-tasks/S-R2-024.md.
+- Put the date launch + 23 months on the Later list when the launch date is set.
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. Check the Worker logs for event retention after 03:00 UTC. Undo by reverting the commit.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 627af02)

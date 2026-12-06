@@ -35,3 +35,7 @@
 - The plan does not use the five answers yet; they are saved for the next stories (tasks by purpose and work situation, family tasks, money tips by band).
 - The privacy notice must mention the optional contact email before public launch (with the guest-session line from ADR-0033).
 - `docs/human-tasks/chore-choose-email-provider.md` covers sending the plan by email.
+
+## Follow-up (2026-12-06): the answers now shape the plan
+
+The five answers change which steps a plan holds. `packages/domain/src/planning/intake-templates.ts` holds 15 steps with conditions (`PURPOSE_STUDY`, `WORK_OFFER`, `WORK_HUNTING`, `WORK_BUSINESS`, `WITH_OTHERS`, `SOLO`, `FUNDS_TIGHT`, `SHORT_NOTICE`). They are kept apart from the baseline templates so the baseline counts and keys do not move, and someone with no answers gets exactly the baseline plan (the context hash is unchanged for them). The steps are things to find out, ask for or write down; none is visa, legal, tax or investment advice, and a test scans the copy for those words. Changing the answers later (Settings does not edit them yet) re-runs the same reconcile, so untouched steps appear or are dismissed.

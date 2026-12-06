@@ -7,6 +7,7 @@ import {
   type JourneyPhaseState,
   journeyPhaseFor,
   rankTasks,
+  type ReadinessTask,
   type ScoredTask,
   type Task,
   todayInTimeZone,
@@ -19,7 +20,8 @@ import type { RelocationProfile } from "../relocation/ports.js";
 export interface UserContextData {
   profile: RelocationProfile | null;
   openTasks: Task[];
-  doneCount: number;
+  /** Category, priority and status of every OPEN and DONE task (for the readiness score). */
+  taskRows: ReadinessTask[];
   preferences: Profile;
   /** Active housing options, newest first, loaded in the same batch. */
   housingOptions: HousingOptionSummary[];
@@ -43,6 +45,8 @@ export interface UserSnapshot {
   lateArrival: boolean;
   openTasks: Task[];
   doneCount: number;
+  /** Category, priority and status of every OPEN and DONE task. */
+  taskRows: ReadinessTask[];
   housingOptions: HousingOptionSummary[];
   /** All open tasks, ranked in memory (never ORDER BY priority … LIMIT in SQL). */
   ranked: ScoredTask<Task>[];
@@ -56,9 +60,10 @@ export class UserContextService {
 
   /** One database call. Throws OnboardingRequiredError until onboarding is complete. */
   async load(user: SessionUser): Promise<UserSnapshot> {
-    const { profile, openTasks, doneCount, preferences, housingOptions } = await this.reader.load(
+    const { profile, openTasks, taskRows, preferences, housingOptions } = await this.reader.load(
       user.id,
     );
+    const doneCount = taskRows.filter((row) => row.status === "DONE").length;
     if (profile?.onboardingCompletedAt == null) throw new OnboardingRequiredError();
     const now = this.clock.now();
     const days = daysUntilArrival(profile.arrivalDate, now, profile.destinationTz);
@@ -75,6 +80,7 @@ export class UserContextService {
       lateArrival: isLateArrival(profile.arrivalTime),
       openTasks,
       doneCount,
+      taskRows,
       housingOptions,
       ranked: rankTasks(openTasks, {
         daysUntilArrival: days,

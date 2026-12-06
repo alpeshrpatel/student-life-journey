@@ -13,6 +13,7 @@ import {
 } from "react";
 import { api } from "../lib/api.js";
 import { authClient } from "../lib/auth-client.js";
+import { clearPersistedCache } from "../lib/offline/persist.js";
 import { queryKeys } from "../lib/query-keys.js";
 import { goToLandingPage } from "../lib/site-url.js";
 
@@ -96,6 +97,8 @@ export function useSignOut(): () => Promise<void> {
   const queryClient = useQueryClient();
   return useCallback(async () => {
     await authClient.signOut();
+    // Forget the saved copy first, so the next person on this device starts empty.
+    await clearPersistedCache(queryClient.getQueryData<MeResponse>(queryKeys.me)?.user.id);
     queryClient.clear();
     goToLandingPage();
   }, [queryClient]);

@@ -8,3 +8,5 @@ export * from "./housing.js";
 export * from "./usage.js";
 export * from "./concierge.js";
 export * from "./places.js";
+export * from "./audit.js";
+export * from "./feedback.js";

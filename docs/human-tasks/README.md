@@ -17,9 +17,9 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | chore-roll-cloudflare-token | Put the rolled Cloudflare token into GitHub and prove a deploy | 10 minutes | the next deploy and pull request previews | [chore-roll-cloudflare-token.md](chore-roll-cloudflare-token.md) |
 | S-R1-026 | Create Geoapify API key | 15 minutes | S-R1-027 (place search, geocoding, autocomplete) | [S-R1-026.md](S-R1-026.md) |
 | S-R1-083 | Create PostHog project | 20 minutes | S-R1-084 (analytics events) and later product decisions | [S-R1-083.md](S-R1-083.md) |
-| S-R2-028 | Buy domain and move DNS | 1 to 2 hours | 40 stories | [S-R2-028.md](S-R2-028.md) |
-| S-R2-040 | Enrol in Apple Developer Program | 1 to 2 hours | 31 stories | [S-R2-040.md](S-R2-040.md) |
-| S-R2-041 | Register Google Play developer account | 1 to 2 hours | 31 stories | [S-R2-041.md](S-R2-041.md) |
+| S-R2-028 | Buy domain and move DNS | 1 to 2 hours | 39 stories | [S-R2-028.md](S-R2-028.md) |
+| S-R2-040 | Enrol in Apple Developer Program | 1 to 2 hours | 30 stories | [S-R2-040.md](S-R2-040.md) |
+| S-R2-041 | Register Google Play developer account | 1 to 2 hours | 30 stories | [S-R2-041.md](S-R2-041.md) |
 | S-R0-045 | Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [S-R0-045.md](S-R0-045.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [chore-protect-main-branch.md](chore-protect-main-branch.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [chore-set-sentry-dsn.md](chore-set-sentry-dsn.md) |
@@ -31,12 +31,12 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
 | S-R1-094 | Create LLM provider key with cap | 30 minutes (optional) | better concierge reply quality (optional) | [S-R1-094.md](S-R1-094.md) |
-| S-R1-095 | Run beta readiness review | 1 to 2 hours | 62 stories | [S-R1-095.md](S-R1-095.md) |
+| S-R1-095 | Run beta readiness review | 1 to 2 hours | 49 stories | [S-R1-095.md](S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | 1 to 2 hours | 20 stories | [S-R2-008.md](S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | 1 to 2 hours | 13 stories | [S-R2-024.md](S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | 1 to 2 hours | — | [S-R2-026.md](S-R2-026.md) |
-| S-R2-030 | Create Resend account and verify domain | under 30 min | 28 stories | [S-R2-030.md](S-R2-030.md) |
-| S-R2-042 | Create native OAuth clients | 1 to 2 hours | 27 stories | [S-R2-042.md](S-R2-042.md) |
+| S-R2-030 | Create Resend account and verify domain | under 30 min | 27 stories | [S-R2-030.md](S-R2-030.md) |
+| S-R2-042 | Create native OAuth clients | 1 to 2 hours | 26 stories | [S-R2-042.md](S-R2-042.md) |
 | S-R2-050 | Create Firebase project for FCM | under 30 min | 2 stories | [S-R2-050.md](S-R2-050.md) |
 | S-R2-054 | Ship Android internal test build | 1 to 2 hours | 22 stories | [S-R2-054.md](S-R2-054.md) |
 | S-R2-055 | Ship iOS TestFlight build | 1 to 2 hours | 20 stories | [S-R2-055.md](S-R2-055.md) |
@@ -60,7 +60,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
-| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 94 stories | [S-R0-011.md](S-R0-011.md) |
-| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 100 stories | [S-R0-036.md](S-R0-036.md) |
+| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 79 stories | [S-R0-011.md](S-R0-011.md) |
+| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 86 stories | [S-R0-036.md](S-R0-036.md) |
 | S-R0-039 | Create Sentry project | under 30 min | 1 stories | [S-R0-039.md](S-R0-039.md) |
 | chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [chore-google-oauth-redirect-uris.md](chore-google-oauth-redirect-uris.md) |

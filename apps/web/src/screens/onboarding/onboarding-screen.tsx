@@ -1,13 +1,5 @@
 import { Plane } from "lucide-react";
-import {
-  type FormEvent,
-  type JSX,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type FormEvent, type JSX, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { cn } from "../../lib/cn.js";
@@ -18,6 +10,7 @@ import {
 import { useConfig } from "../../lib/queries/use-config.js";
 import { useMe } from "../../lib/queries/use-me.js";
 import { formatDate } from "../../lib/format.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { Button } from "../../ui/button.js";
 import { AnswersPanel } from "./answers-panel.js";
 import { MovePass, type PassFact } from "./move-pass.js";
@@ -44,15 +37,6 @@ import { YouStep } from "./you-step.js";
 
 const STAGES: readonly Stage[] = ["route", "questions", "you"];
 
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-};
-
 /** `#route`, `#q-1`…`#q-5` or `#you`, so the browser's back button walks the flow. */
 const hashFor = (stage: Stage, question: number) =>
   stage === "questions" ? `#q-${String(question + 1)}` : `#${stage}`;
@@ -76,7 +60,7 @@ export function OnboardingScreen(): JSX.Element {
   const { search } = useLocation();
   const [state, setState] = useState<StartState>(() => loadDraft() ?? stateFromLink(search));
   const [showErrors, setShowErrors] = useState(false);
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
+  const online = useOnline();
   const complete = useCompleteOnboarding();
   const { legal } = useConfig();
   const me = useMe().data;
@@ -152,21 +136,32 @@ export function OnboardingScreen(): JSX.Element {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (state.stage !== "you") return;
-    if (emailIssue(state.email) !== null || (askAge && !state.ageConfirmed)) {
+    if (state.stage === "you") send(state);
+  };
+
+  /** Sends the plan, or shows what is missing and moves focus to it. */
+  function send(s: StartState) {
+    const ageMissing = askAge && !s.ageConfirmed;
+    if (emailIssue(s.email) !== null || ageMissing) {
       setShowErrors(true);
+      window.requestAnimationFrame(() => {
+        // Bring what is missing into view (the checkbox input is visually hidden, so focus alone
+        // does not scroll to it), then focus it for keyboard and screen reader users.
+        const missing = document.getElementById(ageMissing ? "ageConfirmed" : "you-email");
+        const target = missing?.closest("label") ?? missing;
+        if (typeof target?.scrollIntoView === "function") {
+          target.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        missing?.focus({ preventScroll: true });
+      });
       return;
     }
     complete.mutate(
       {
-        body: toRequest(
-          { ...state, ageConfirmed: state.ageConfirmed || !askAge },
-          legal,
-          localToday(),
-        ),
-        currency: currencyFor(state, me?.profile.currency ?? "USD"),
-        name: state.name,
-        email: state.email,
+        body: toRequest({ ...s, ageConfirmed: s.ageConfirmed || !askAge }, legal, localToday()),
+        currency: currencyFor(s, me?.profile.currency ?? "USD"),
+        name: s.name,
+        email: s.email,
       },
       {
         onSuccess: clearDraft,
@@ -176,6 +171,12 @@ export function OnboardingScreen(): JSX.Element {
         },
       },
     );
+  }
+
+  const skipEmail = () => {
+    const next = { ...state, email: "" };
+    setState(next);
+    send(next);
   };
 
   if (complete.isPending) {
@@ -267,7 +268,7 @@ export function OnboardingScreen(): JSX.Element {
               {t("errors.offline")}
             </p>
           )}
-          {complete.isError && (
+          {complete.isError && state.stage !== "you" && (
             <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
               {serverRejected ? t("errors.submitFields") : t("errors.submit")}
             </p>
@@ -278,6 +279,7 @@ export function OnboardingScreen(): JSX.Element {
                 <RouteStep state={state} update={update} />
                 <div className="sticky bottom-0 -mx-4 border-t border-rule bg-surface/95 px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
                   <Button
+                    type="button"
                     size="lg"
                     className="w-full"
                     disabled={!routeComplete(state)}
@@ -307,6 +309,12 @@ export function OnboardingScreen(): JSX.Element {
                 showErrors={showErrors}
                 submitting={complete.isPending}
                 online={online}
+                sendError={
+                  complete.isError
+                    ? t(serverRejected ? "errors.submitFields" : "errors.submit")
+                    : ""
+                }
+                onSkipEmail={skipEmail}
                 onBack={() => go("questions", QUESTIONS.length - 1)}
               />
             )}

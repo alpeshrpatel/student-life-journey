@@ -195,6 +195,21 @@
 | S-R1-081 | [Build settings screen](stories/R1/S-R1-081-build-settings-screen.md) | pr pending | `50e3aa9db9` | — | 2026-12-05 |
 | S-R1-092 | [Add dev seed script](stories/R1/S-R1-092-add-dev-seed-script.md) | pr pending | `12025d8339` | — | 2026-12-05 |
 | S-R1-093 | [Delete legacy prototype](stories/R1/S-R1-093-delete-legacy-prototype.md) | blocked | — | — | 2026-12-05 |
+| S-R2-009 | [Implement readiness score in domain](stories/R2/S-R2-009-implement-readiness-score-in-domain.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
+| S-R2-010 | [Add readiness to dashboard endpoint](stories/R2/S-R2-010-add-readiness-to-dashboard-endpoint.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
+| S-R2-011 | [Build readiness block and My Life grid](stories/R2/S-R2-011-build-readiness-block-and-my-life-grid.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
+| S-R2-018 | [Add data export endpoint](stories/R2/S-R2-018-add-data-export-endpoint.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
+| S-R2-019 | [Add account deletion endpoint](stories/R2/S-R2-019-add-account-deletion-endpoint.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
+| S-R2-020 | [Build privacy controls in settings](stories/R2/S-R2-020-build-privacy-controls-in-settings.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
+| S-R2-022 | [Add audit log](stories/R2/S-R2-022-add-audit-log.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
+| S-R2-021 | [Add retention purge job](stories/R2/S-R2-021-add-retention-purge-job.md) | pr pending | `627af02` | — | 2026-12-06 |
+| S-R2-059 | [Add in-app feedback form](stories/R2/S-R2-059-add-in-app-feedback-form.md) | pr pending | `c3397a8` | — | 2026-12-06 |
+| S-R2-060 | [Add account linking in settings](stories/R2/S-R2-060-add-account-linking-in-settings.md) | pr pending | `37dff01` | — | 2026-12-06 |
+| S-R2-001 | [Add web app manifest and icons](stories/R2/S-R2-001-add-web-app-manifest-and-icons.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-002 | [Add service worker for app shell](stories/R2/S-R2-002-add-service-worker-for-app-shell.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-003 | [Persist query cache to IndexedDB](stories/R2/S-R2-003-persist-query-cache-to-indexeddb.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-005 | [Add offline indicator and states](stories/R2/S-R2-005-add-offline-indicator-and-states.md) | pr pending | `918bfd8` | — | 2026-12-06 |
+| S-R2-006 | [Add install prompt](stories/R2/S-R2-006-add-install-prompt.md) | pr pending | `918bfd8` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
@@ -218,8 +233,8 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
 | S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
 | S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
-| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
-| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-019, S-R2-021, S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
+| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-004, S-R2-007 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
+| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
 | S-R2-028 | Buy domain and move DNS | human task · ready | [S-R2-028.md](../human-tasks/S-R2-028.md) |
 | S-R2-030 | Create Resend account and verify domain | human task · waiting on S-R2-028 | [S-R2-030.md](../human-tasks/S-R2-030.md) |
@@ -229,8 +244,8 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R2-050 | Create Firebase project for FCM | human task · waiting on S-R2-040, S-R2-041 | [S-R2-050.md](../human-tasks/S-R2-050.md) |
 | S-R2-054 | Ship Android internal test build | human task · waiting on S-R2-041, S-R2-046, S-R2-049 | [S-R2-054.md](../human-tasks/S-R2-054.md) |
 | S-R2-055 | Ship iOS TestFlight build | human task · waiting on S-R2-040, S-R2-047, S-R2-049 | [S-R2-055.md](../human-tasks/S-R2-055.md) |
-| S-R2-061 | Set up beta programme | human task · waiting on S-R2-058, S-R2-059 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
-| S-R2-062 | Run release readiness review | human task · waiting on S-R2-008, S-R2-014, S-R2-020 | [S-R2-062.md](../human-tasks/S-R2-062.md) |
+| S-R2-061 | Set up beta programme | human task · waiting on S-R2-058 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
+| S-R2-062 | Run release readiness review | human task · waiting on S-R2-008, S-R2-014, S-R2-027 | [S-R2-062.md](../human-tasks/S-R2-062.md) |
 | S-R2-064 | Decide how to source and show other companies' logos | human task · ready | [S-R2-064.md](../human-tasks/S-R2-064.md) |
 | S-R3-003 | Complete store privacy declarations | human task · waiting on S-R2-024 | [S-R3-003.md](../human-tasks/S-R3-003.md) |
 | S-R3-005 | Run Play closed test | human task · waiting on S-R2-054 | [S-R3-005.md](../human-tasks/S-R3-005.md) |

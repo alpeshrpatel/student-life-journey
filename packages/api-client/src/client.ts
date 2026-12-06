@@ -1,4 +1,9 @@
 import {
+  type FeedbackRequest,
+  type FeedbackResponse,
+  FeedbackResponseSchema,
+  type DataExport,
+  DataExportSchema,
   type ConfigResponse,
   ConfigResponseSchema,
   type DashboardResponse,
@@ -100,6 +105,15 @@ export interface ApiClient {
   getPlan(): Promise<PlanResponse>;
   listPastPlans(): Promise<PastPlansResponse>;
   regeneratePlan(): Promise<PlanResponse>;
+  /** Send a fresh `idempotencyKey` per dialog so a retried request stores one message. */
+  sendFeedback(
+    body: FeedbackRequest,
+    opts?: { idempotencyKey?: string },
+  ): Promise<FeedbackResponse>;
+  /** Everything stored about the caller (three a day). */
+  exportMyData(): Promise<DataExport>;
+  /** Removes the account and all its data. The session ends with it. */
+  deleteMyAccount(): Promise<void>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -242,6 +256,15 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     },
     getPlan: () => request("GET", "/api/v1/plan", PlanResponseSchema),
     listPastPlans: () => request("GET", "/api/v1/plan/past", PastPlansResponseSchema),
+    sendFeedback: (body, opts) =>
+      request("POST", "/api/v1/feedback", FeedbackResponseSchema, {
+        body,
+        ...(opts?.idempotencyKey === undefined ? {} : { idempotencyKey: opts.idempotencyKey }),
+      }),
+    exportMyData: () => request("POST", "/api/v1/me/export", DataExportSchema),
+    deleteMyAccount: async () => {
+      await request("DELETE", "/api/v1/me", z.undefined(), { body: { confirm: "DELETE" } });
+    },
     regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
   };
 }

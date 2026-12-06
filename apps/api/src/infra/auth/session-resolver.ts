@@ -15,6 +15,8 @@ export class BetterAuthSessionResolver implements SessionResolver {
     return {
       userId: user.id,
       sessionId: session.id,
+      sessionCreatedAt: new Date(session.createdAt).getTime(),
+      userCreatedAt: new Date(user.createdAt).getTime(),
       user: {
         id: user.id,
         email: user.email,

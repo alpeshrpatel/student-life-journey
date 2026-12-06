@@ -1,6 +1,6 @@
 # S-R2-059 — Add in-app feedback form
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c3397a8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,3 +75,60 @@ pnpm typecheck && pnpm lint                                            # expecte
 
 ## 11. Out of scope
 Store review prompts (parked); support inbox tooling (PL-35).
+
+## 12. Execution record
+
+- **Result:** DONE (the how-did-you-hear card is deferred)
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit c3397a8, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+Settings has a Help us improve section with Send feedback. The dialog takes a kind (Problem, Idea, Something good) and a message of 3 to 1,000 characters, and posts it with the route the person was on. Messages are stored in a new feedback table (migration 0017), counted ten a day, and removed with the account; they are in the data download.
+
+### Where to look
+- apps/api/src/http/routes/feedback.ts, modules/feedback/feedback-service.ts, infra/db/repositories/feedback-repository.ts, infra/db/schema/feedback.ts
+- apps/api/src/shared/card-number.ts: digit-run plus Luhn check
+- packages/contracts/src/feedback.ts
+- apps/web/src/screens/settings/feedback-dialog.tsx, feedback-section.tsx
+- apps/web/src/lib/mutations/use-send-feedback.ts
+
+### Decisions and why
+- Idempotency-Key is made once per open dialog, so a double tap stores one message.
+- Card numbers are found with a local digit-run plus Luhn check instead of importing the AI guardrail, so a phone number or order id is not refused.
+- The source kind exists in the contract and table for the later card; the dialog offers only the three user-facing kinds.
+- Platform and app version come from the headers the client already sends.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 336 passed (8 new in feedback.test.ts) |
+| pnpm --filter @slj/web test | 385 passed (5 new in feedback-dialog.test.tsx) |
+| pnpm --filter @slj/api-client test | 23 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | feedback.test.ts: 201, one row with the person, kind, screen; dialog test shows the thanks toast |
+| AC2 | Deferred | source card not built (see deviations) |
+| AC3 | Pass | feedback is in the export and deleted with the account |
+| AC4 | Pass | the eleventh message in a day gets 429 and the dialog shows That didn't send |
+| AC5 | Pass | two or 1,001 characters gives 422; the Send button is disabled below three characters |
+| AC6 | Pass | a Luhn-valid card number gives 422 with the removal message and nothing is stored |
+| AC7 | Pass | no analytics is sent at all, so no message text can leak |
+
+### Deviations from the story
+- AC2 (the dismissible How did you hear about us card on the dashboard) is not built. It needs a server-side check that an answer exists and a second-day rule; it is a small follow-up.
+- No analytics event: the API has no analytics service yet (S-R1-083).
+- No Send feedback link on the generic error state yet.
+- The runbook query for reading feedback is below.
+
+### Follow-ups for the founder
+- Read last week's messages: wrangler d1 execute slj-prod --remote --command "select kind, message, screen, platform, datetime(created_at/1000,'unixepoch') as at from feedback order by created_at desc limit 50".
+- Build the source card and the error-state link when you want channel attribution.
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. In the app: Settings, Help us improve, Send feedback. Undo by reverting the commit and dropping the feedback table in a new migration.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit c3397a8)

@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
 import type {
   UserContextData,
   UserContextReader,
@@ -14,22 +14,23 @@ import { toRelocationProfile } from "./relocation-repository.js";
 import { toProfile } from "./profile-repository.js";
 import { toTask } from "./task-repository.js";
 
-/** Profile, open tasks, the DONE count, preferences and housing options in one D1 batch. */
+/** Profile, open tasks, task rows for readiness and the DONE count, preferences and housing options in one D1 batch. */
 export class DrizzleUserContextReader implements UserContextReader {
   constructor(private readonly db: Db) {}
 
   async load(userId: string): Promise<UserContextData> {
-    const [profiles, open, done, prefs, options] = await this.db.batch([
+    const [profiles, open, rows, prefs, options] = await this.db.batch([
       this.db.select().from(relocationProfile).where(eq(relocationProfile.userId, userId)).limit(1),
       this.db
         .select()
         .from(task)
         .where(and(eq(task.userId, userId), eq(task.status, "OPEN")))
         .orderBy(asc(task.sortOrder), asc(task.createdAt)),
+      // Three small columns for the readiness score; the DONE count comes from the same rows.
       this.db
-        .select({ n: count() })
+        .select({ category: task.category, priority: task.priority, status: task.status })
         .from(task)
-        .where(and(eq(task.userId, userId), eq(task.status, "DONE"))),
+        .where(and(eq(task.userId, userId), inArray(task.status, ["OPEN", "DONE"]))),
       this.db.select().from(profileTable).where(eq(profileTable.userId, userId)).limit(1),
       this.db
         .select({
@@ -48,7 +49,7 @@ export class DrizzleUserContextReader implements UserContextReader {
     return {
       profile: profile === undefined ? null : toRelocationProfile(profile),
       openTasks: open.map(toTask),
-      doneCount: done[0]?.n ?? 0,
+      taskRows: rows,
       preferences: toProfile(prefs[0]),
       housingOptions: options.map((o) => ({
         label: o.label,

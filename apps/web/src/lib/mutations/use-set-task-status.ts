@@ -32,6 +32,18 @@ export function useSetTaskStatus() {
   const toast = useToast();
   const { t } = useTranslation();
 
+  const showDone = (vars: SetTaskStatusVars, message: string) => {
+    toast.show({
+      message,
+      action: {
+        label: t("taskStatus.undo"),
+        onClick: () => {
+          mutation.mutate({ ...vars, status: "OPEN" });
+        },
+      },
+    });
+  };
+
   const mutation = useMutation<TaskDto, ApiClientError, SetTaskStatusVars, Snapshot>({
     mutationFn: ({ id, status }) => api.updateTask(id, { status }),
     onMutate: async ({ id, status }) => {
@@ -67,18 +79,19 @@ export function useSetTaskStatus() {
       toast.show(t("taskStatus.failed"));
     },
     onSuccess: (_task, vars) => {
-      if (vars.status !== "DONE") return;
-      toast.show({
-        message: t("taskStatus.done"),
-        action: {
-          label: t("taskStatus.undo"),
-          onClick: () => {
-            mutation.mutate({ ...vars, status: "OPEN" });
-          },
-        },
-      });
+      if (vars.status === "DONE") showDone(vars, t("taskStatus.done"));
     },
-    onSettled: () => invalidate(client, "taskChanged"),
+    onSettled: async (_task, error, vars) => {
+      // Refetch; when the new readiness score arrives within 3 seconds, say it in the toast.
+      const refreshed = invalidate(client, "taskChanged");
+      if (error !== null || vars.status !== "DONE") return refreshed;
+      await Promise.race([refreshed, new Promise((resolve) => setTimeout(resolve, 3_000))]);
+      // Only a refetched dashboard has the new score; a stale cached one would show an old number.
+      const fresh = client.getQueryState(queryKeys.dashboard)?.isInvalidated === false;
+      const score = client.getQueryData<DashboardResponse>(queryKeys.dashboard)?.readiness?.score;
+      if (fresh && score !== undefined) showDone(vars, t("taskStatus.doneReadiness", { score }));
+      return refreshed;
+    },
   });
   return mutation;
 }

@@ -1,6 +1,6 @@
 # S-R2-018 — Add data export endpoint
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `5c8a15a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -93,3 +93,59 @@ pnpm typecheck && pnpm lint                   # expected: exit 0
 
 ## 11. Out of scope
 UI (`S-R2-020`); PDF or CSV formats (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 5c8a15a, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+POST /api/v1/me/export returns a JSON file with the caller's profile, move details, plans, past plans, tasks, housing options, saved places and conversation, plus plain-language notes. Three exports a day; the file is never cached.
+
+### Where to look
+- apps/api/src/http/routes/privacy.ts: the route and its headers
+- apps/api/src/modules/identity/data-rights-service.ts: builds the file, writes the audit entry
+- apps/api/src/infra/db/repositories/user-data-repository.ts: one batched read of every table
+- apps/api/src/http/middleware/fresh-session.ts
+- packages/contracts/src/privacy.ts: DataExportSchema
+- apps/api/test/data-rights.test.ts
+
+### Decisions and why
+- The file holds the stored rows (own id removed), not the screen DTOs. It stays complete when a column is added, and a coverage test fails when a table that points at a person is neither exported nor explained.
+- Guests are exempt from the 24-hour fresh sign-in rule: a guest session is the only proof they hold and there is no sign-in screen to repeat (ADR-0033). Accounts that did sign in still need it.
+- Session cookies, tokens and passwords are never selected, so they cannot leak into the file.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 318 passed (12 new in data-rights.test.ts) |
+| pnpm --filter @slj/web test | 380 passed (10 new in privacy-section.test.tsx) |
+| pnpm --filter @slj/api-client test; pnpm --filter @slj/contracts test | 22 passed; 7 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, desktop and phone, as a guest): Settings, Privacy, download, delete dialog, delete, Start again | File downloaded as landed-data-2026-12-06.json with 50 tasks; the account was deleted; the app started over at the first onboarding screen |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | data-rights.test.ts: parses with DataExportSchema and holds tasks, housing option, saved place, message |
+| AC2 | Pass | user B's file has none of user A's marker text or id |
+| AC3 | Pass | a 25-hour-old account session gets 403 FRESH_SESSION_REQUIRED |
+| AC4 | Pass | file holds no session token, accessToken, refreshToken or password |
+| AC5 | Pass | the fourth export in a day gets 429 |
+| AC6 | Pass | coverage test over every table in the schema |
+| AC7 | Partial | at most 5 calls, not 3 (see deviations) |
+
+### Deviations from the story
+- AC7 asked for 3 database calls; the route makes up to 5 (session, limit counter, one batched read, audit entry). Tests assert at most 5.
+- No analytics event: the API has no analytics service yet (waits on S-R1-083).
+- Row shapes are loose (record) in the contract instead of the DTO schemas, for the reason above.
+
+### Follow-ups for the founder
+Add each new table with a user column to the export (the coverage test will fail until you do).
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. Sign in, Settings, Privacy, Download my data. Undo by reverting the commit; the route is read-only.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 5c8a15a)

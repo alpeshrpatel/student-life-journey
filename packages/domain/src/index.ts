@@ -87,6 +87,8 @@ export {
   templateApplies,
 } from "./planning/build-baseline-plan.js";
 export type { BaselinePlanInput } from "./planning/build-baseline-plan.js";
+export type { PlanIntake } from "./planning/plan-input.js";
+export { INTAKE_TEMPLATES } from "./planning/intake-templates.js";
 export {
   LATE_ARRIVAL_TONIGHT_KEYS,
   applyLateArrival,
@@ -106,3 +108,16 @@ export type {
 } from "./housing/move-in-money.js";
 export { COUNTRY_LINKS, countryForDestination, linkFreshness } from "./content/official-links.js";
 export type { CountryLinks, Freshness, OfficialLink } from "./content/official-links.js";
+export {
+  CATEGORY_WEIGHT,
+  LifecycleStageSchema,
+  PRIORITY_WEIGHT,
+  computeReadiness,
+  stageFor,
+} from "./readiness/readiness.js";
+export type {
+  CategoryReadiness,
+  LifecycleStage,
+  Readiness,
+  ReadinessTask,
+} from "./readiness/readiness.js";

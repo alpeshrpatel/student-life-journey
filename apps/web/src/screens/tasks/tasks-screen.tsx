@@ -1,6 +1,8 @@
+import { TaskCategorySchema } from "@slj/domain";
 import type { TaskDto } from "@slj/contracts";
 import { type JSX, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { cn } from "../../lib/cn.js";
 import { useScrollSpy } from "../../lib/use-scroll-spy.js";
 import { useSetTaskStatus } from "../../lib/mutations/use-set-task-status.js";
@@ -40,12 +42,19 @@ function TasksSkeleton(): JSX.Element {
 
 export function TasksScreen(): JSX.Element {
   const { t } = useTranslation("tasks");
+  const { t: tDashboard } = useTranslation("dashboard");
   const query = useTasks();
   const dashboard = useDashboard();
   const [filter, setFilter] = useState<Filter>("OPEN");
+  // `?category=HOUSING` (the Dashboard's "My life" cells) narrows the groups to one category.
+  const [params, setParams] = useSearchParams();
+  const parsedCategory = TaskCategorySchema.safeParse(params.get("category"));
+  const category = parsedCategory.success ? parsedCategory.data : null;
   const [adding, setAdding] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
-  const tasks = query.data?.tasks ?? [];
+  const tasks = (query.data?.tasks ?? []).filter(
+    (task) => category === null || task.category === category,
+  );
   const open = tasks.filter((task) => task.status === "OPEN").length;
   const done = tasks.filter((task) => task.status === "DONE").length;
   const focus = FOCUS[dashboard.data?.journeyPhase ?? "PRE_ARRIVAL"] ?? "BEFORE_ARRIVAL";
@@ -71,6 +80,25 @@ export function TasksScreen(): JSX.Element {
           {t("add.open")}
         </Button>
       </header>
+      {category === null ? null : (
+        <p className="flex items-center gap-2 text-small">
+          <span className="rounded-full bg-selected px-3 py-1 font-semibold text-on-selected">
+            {t("categoryFilter.showing", { category: tDashboard(`category.${category}`) })}
+          </span>
+          <button
+            type="button"
+            aria-label={t("categoryFilter.clearLabel", {
+              category: tDashboard(`category.${category}`),
+            })}
+            onClick={() => {
+              setParams({}, { replace: true });
+            }}
+            className="min-h-11 px-2 font-semibold text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {t("categoryFilter.clear")}
+          </button>
+        </p>
+      )}
       {adding ? (
         <AddTaskForm
           onClose={() => {
@@ -95,7 +123,13 @@ export function TasksScreen(): JSX.Element {
         errorMessage={t("error.body")}
         loadingLabel={t("loading")}
       >
-        {(data) => <TaskGroups tasks={data.tasks} filter={filter} focus={focus} />}
+        {(data) => (
+          <TaskGroups
+            tasks={data.tasks.filter((task) => category === null || task.category === category)}
+            filter={filter}
+            focus={focus}
+          />
+        )}
       </QueryBoundary>
     </div>
   );

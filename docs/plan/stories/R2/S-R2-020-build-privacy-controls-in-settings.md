@@ -1,6 +1,6 @@
 # S-R2-020 — Build privacy controls in settings
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `5c8a15a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -76,3 +76,56 @@ pnpm typecheck && pnpm lint               # expected: exit 0
 
 ## 11. Out of scope
 Notification preferences (`S-R2-039`); linking accounts (`S-R2-060`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 5c8a15a, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+Settings has a Privacy section: Download my data, Sign out everywhere (accounts only) and Delete my account, which opens a confirmation dialog.
+
+### Where to look
+- apps/web/src/screens/settings/privacy-section.tsx
+- apps/web/src/screens/settings/delete-account-dialog.tsx
+- apps/web/src/lib/download.ts, lib/mutations/use-export-data.ts, use-delete-account.ts
+- apps/web/src/i18n/locales/en/settings.json (privacy.*)
+
+### Decisions and why
+- After deleting, the dialog shows "Your account has been deleted" and a Start again button that reloads the app. The story sent people to /signin, which no longer exists under open access.
+- Sign out everywhere is hidden for guests: it would end the only session that holds their plan.
+- Focus starts on Keep my account (set after Radix places focus) and Enter in the text field never deletes.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 318 passed (12 new in data-rights.test.ts) |
+| pnpm --filter @slj/web test | 380 passed (10 new in privacy-section.test.tsx) |
+| pnpm --filter @slj/api-client test; pnpm --filter @slj/contracts test | 22 passed; 7 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, desktop and phone, as a guest): Settings, Privacy, download, delete dialog, delete, Start again | File downloaded as landed-data-2026-12-06.json with 50 tasks; the account was deleted; the app started over at the first onboarding screen |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | privacy-section.test.tsx: one POST, file name landed-data-<date>.json |
+| AC2 | Pass | button disabled until DELETE; focus on Keep; Enter does nothing |
+| AC3 | Pass | one DELETE, caches and slj.* keys cleared, finished state shown |
+| AC4 | Pass | 403 fresh-session shows the sign-in-again banner and the dialog closes |
+| AC5 | Pass | a 500 keeps the dialog open with the failure text |
+| AC6 | Pass | second click confirms, revokeSessions called, then signed out |
+| AC7 | Pass | axe clean with the section and the dialog open |
+
+### Deviations from the story
+- No push-subscription step on deletion (push does not exist yet).
+- The offline rule shows "Needs a connection" in place of each row's hint and disables the button.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+Run pnpm --filter @slj/web test. In the app: Settings, scroll to Privacy.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 5c8a15a)

@@ -1,5 +1,5 @@
 import type { DashboardResponse } from "@slj/contracts";
-import type { Task } from "@slj/domain";
+import { computeReadiness, type Task } from "@slj/domain";
 import type { SessionUser } from "../identity/ports.js";
 import type { UserContextService, UserSnapshot } from "./user-context-service.js";
 
@@ -24,7 +24,10 @@ export function screenFor(task: Task, snapshot: UserSnapshot): NextScreen {
 
 /** The home screen: where and when the move is, and the ranked things to do next. */
 export class DashboardService {
-  constructor(private readonly context: UserContextService) {}
+  constructor(
+    private readonly context: UserContextService,
+    private readonly flags: { readinessEnabled: boolean },
+  ) {}
 
   async get(user: SessionUser): Promise<DashboardResponse> {
     const snapshot = await this.context.load(user);
@@ -54,6 +57,10 @@ export class DashboardService {
       lateArrival: snapshot.lateArrival,
       openTaskCount: snapshot.openTasks.length,
       doneTaskCount: snapshot.doneCount,
+      readiness:
+        this.flags.readinessEnabled && snapshot.taskRows.length > 0
+          ? computeReadiness(snapshot.taskRows)
+          : null,
       nextAction:
         next === undefined
           ? null

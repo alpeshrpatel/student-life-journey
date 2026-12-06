@@ -1,6 +1,7 @@
 import type { UpdateMeRequest } from "@slj/contracts";
 import type { Clock } from "@slj/domain";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
+import type { AuditService } from "./audit-service.js";
 import type { Profile, ProfileRepository } from "./ports.js";
 
 export class ProfileService {
@@ -9,6 +10,7 @@ export class ProfileService {
       repo: ProfileRepository;
       uow: () => UnitOfWork;
       clock: Clock;
+      audit: AuditService;
     },
   ) {}
 
@@ -33,6 +35,13 @@ export class ProfileService {
     };
     const uow = this.deps.uow();
     this.deps.repo.stageUpsert(uow, userId, next, this.deps.clock.now());
+    if (next.analyticsConsent !== current.analyticsConsent) {
+      await this.deps.audit.stage(uow, {
+        userId,
+        action: "consent_changed",
+        meta: { analyticsConsent: next.analyticsConsent },
+      });
+    }
     await uow.commit();
     return { profile: next, onboarded };
   }

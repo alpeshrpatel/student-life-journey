@@ -12,6 +12,10 @@ export interface SessionUser {
 export interface ResolvedSession {
   userId: string;
   sessionId: string;
+  /** When this sign-in session began (ms); used to ask for a fresh sign-in before sensitive actions. */
+  sessionCreatedAt: number;
+  /** When the account was made (ms). */
+  userCreatedAt: number;
   user: SessionUser;
 }
 

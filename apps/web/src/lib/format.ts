@@ -64,3 +64,13 @@ export function firstName(name: string | null): string {
   }
   return name.trim().split(/\s+/)[0] ?? "";
 }
+
+/** "3 hours ago", "yesterday": a past moment in the reader's language. */
+export function formatAgo(timestampMs: number, locale: string, nowMs = Date.now()): string {
+  const minutes = Math.max(0, Math.round((nowMs - timestampMs) / 60_000));
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  if (minutes < 1) return rtf.format(0, "minute");
+  if (minutes < 60) return rtf.format(-minutes, "minute");
+  if (minutes < 60 * 24) return rtf.format(-Math.round(minutes / 60), "hour");
+  return rtf.format(-Math.round(minutes / (60 * 24)), "day");
+}

@@ -10,5 +10,7 @@ export interface AppBindings {
     /** Set by `requireSession`. */
     userId: string;
     sessionUser: SessionUser;
+    sessionCreatedAt: number;
+    userCreatedAt: number;
   };
 }

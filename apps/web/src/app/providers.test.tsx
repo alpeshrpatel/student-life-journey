@@ -1,3 +1,4 @@
+import { PERSIST_MAX_AGE_MS } from "../lib/offline/persist.js";
 import { ApiClientError } from "@slj/api-client";
 import { describe, expect, it, vi } from "vitest";
 import { createQueryClient, shouldRetry } from "./providers.js";
@@ -31,7 +32,7 @@ describe("query client defaults", () => {
   it("uses the shared stale and gc times", () => {
     const queries = createQueryClient().getDefaultOptions().queries;
     expect(queries?.staleTime).toBe(30_000);
-    expect(queries?.gcTime).toBe(300_000);
+    expect(queries?.gcTime).toBe(PERSIST_MAX_AGE_MS);
     expect(queries?.refetchOnWindowFocus).toBe(true);
   });
 });

@@ -15,7 +15,9 @@ import { CountdownHero } from "./countdown-hero.js";
 import { OfficialLinksCard } from "./official-links-card.js";
 import { NextActionCard } from "./next-action-card.js";
 import { JourneyScrubLazy } from "./journey-scrub-lazy.js";
+import { MyLifeGrid } from "./my-life-grid.js";
 import { PriorityList } from "./priority-list.js";
+import { ReadinessBlock } from "./readiness-block.js";
 
 function DashboardSkeleton(): JSX.Element {
   return (
@@ -101,8 +103,10 @@ function DashboardContent({
   const { t } = useTranslation("dashboard");
   const noPlan = data.openTaskCount === 0 && data.doneTaskCount === 0;
   const priorities = data.topPriorities.filter((p) => p.id !== null);
+  // A response cached before readiness existed has no field: treat it as "not available".
+  const readiness = data.readiness ?? null;
   return (
-    <div className="flex max-w-xl flex-col gap-8 p-6 text-ink">
+    <div className="flex flex-col gap-6 p-4 text-ink sm:p-6">
       <CountdownHero
         greetingName={data.greetingName}
         daysUntilArrival={data.daysUntilArrival}
@@ -112,38 +116,50 @@ function DashboardContent({
         arrivalDate={data.arrivalDate}
         arrivalTime={data.arrivalTime}
       />
-      {data.housingStatus === "SEARCHING" ? (
-        <Banner
-          tone="urgent"
-          title={t("housingBanner.title")}
-          action={
-            <Link to="/housing" className="font-extrabold text-on-urgent-strong underline">
-              {t("housingBanner.action")}
-            </Link>
-          }
-        />
-      ) : null}
-      {data.nextAction === null ? null : <NextActionCard action={data.nextAction} />}
-      {noPlan ? (
-        <BuildPlan />
-      ) : priorities.length === 0 ? (
-        <section aria-labelledby="priorities-title">
-          <h2
-            id="priorities-title"
-            className="border-b-2 border-rule pb-2 text-eyebrow font-semibold uppercase"
-          >
-            {t("priorities.title")}
-          </h2>
-          <StateBlock
-            kind="empty"
-            title={t("priorities.emptyTitle")}
-            message={t("priorities.emptyBody")}
-          />
-        </section>
-      ) : (
-        <PriorityList items={priorities} expandFirst={expandFirst} />
-      )}
-      <OfficialLinksCard destination={data.destination} />
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-10">
+        <div className="flex min-w-0 flex-col gap-8">
+          {data.housingStatus === "SEARCHING" ? (
+            <Banner
+              tone="urgent"
+              title={t("housingBanner.title")}
+              action={
+                <Link to="/housing" className="font-extrabold text-on-urgent-strong underline">
+                  {t("housingBanner.action")}
+                </Link>
+              }
+            />
+          ) : null}
+          {data.nextAction === null ? null : <NextActionCard action={data.nextAction} />}
+          {noPlan ? (
+            <BuildPlan />
+          ) : priorities.length === 0 ? (
+            <section aria-labelledby="priorities-title">
+              <h2
+                id="priorities-title"
+                className="border-b-2 border-rule pb-2 text-eyebrow font-semibold uppercase"
+              >
+                {t("priorities.title")}
+              </h2>
+              <StateBlock
+                kind="empty"
+                title={t("priorities.emptyTitle")}
+                message={t("priorities.emptyBody")}
+              />
+            </section>
+          ) : (
+            <PriorityList items={priorities} expandFirst={expandFirst} />
+          )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-8">
+          {readiness === null ? null : (
+            <>
+              <ReadinessBlock readiness={readiness} />
+              <MyLifeGrid readiness={readiness} />
+            </>
+          )}
+          <OfficialLinksCard destination={data.destination} />
+        </div>
+      </div>
       <JourneyScrubLazy origin={data.origin} destination={data.destination} />
     </div>
   );

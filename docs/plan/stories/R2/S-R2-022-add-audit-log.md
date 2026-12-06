@@ -1,6 +1,6 @@
 # S-R2-022 — Add audit log
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `5c8a15a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -90,3 +90,55 @@ pnpm typecheck && pnpm lint                                              # expec
 
 ## 11. Out of scope
 An "account activity" screen for users (parked); admin tooling.
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 5c8a15a, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+A new audit_log table (migration 0016) and an append-only audit service. Entries are written for sign-in, data export, account deletion and consent changes.
+
+### Where to look
+- apps/api/src/infra/db/schema/audit.ts and migrations/0016_audit_log.sql
+- apps/api/src/modules/identity/audit-service.ts, audit-ports.ts
+- apps/api/src/infra/db/repositories/audit-repository.ts
+- apps/api/src/infra/auth/auth.ts: session-created hook
+- apps/api/src/modules/identity/profile-service.ts: consent_changed
+
+### Decisions and why
+- user_ref is HMAC-SHA256 keyed by BETTER_AUTH_SECRET over the user id; there is no ANALYTICS_SALT yet.
+- No foreign key to user, so entries outlive the account.
+- sign_in is also written when a guest session starts; the entry holds only { platform: web }.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/api test | 318 passed (12 new in data-rights.test.ts) |
+| pnpm --filter @slj/web test | 380 passed (10 new in privacy-section.test.tsx) |
+| pnpm --filter @slj/api-client test; pnpm --filter @slj/contracts test | 22 passed; 7 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, desktop and phone, as a guest): Settings, Privacy, download, delete dialog, delete, Start again | File downloaded as landed-data-2026-12-06.json with 50 tasks; the account was deleted; the app started over at the first onboarding screen |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | a test sign-in writes one entry whose user_ref is not the user id |
+| AC2 | Pass | granting consent writes one entry with meta.analyticsConsent; units-only change and repeated grant write none |
+| AC3 | Pass | no email, no user id in the rows |
+| AC4 | Pass | the repository class has no update or delete method |
+| AC5 | Pass | same user gives the same ref, another user a different one |
+
+### Deviations from the story
+- The shared HMAC helper was added to the existing shared/hash.ts; the analytics service it was meant to be shared with does not exist yet.
+- account_linked, account_unlinked and sign_out_everywhere are defined but not written yet (their features come later).
+
+### Follow-ups for the founder
+S-R2-021 should purge audit entries older than 12 months.
+
+### Re-check and rollback
+Run pnpm --filter @slj/api test. Revert the commit and add a migration that drops audit_log to remove it.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 5c8a15a)

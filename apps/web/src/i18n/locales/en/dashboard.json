@@ -46,5 +46,41 @@
     "body": "Start here for rules about your stay. Landed does not give visa or legal advice: check the official site.",
     "emergency": "Emergency number: {{number}}",
     "open": ", opens in a new tab"
+  },
+  "readiness": {
+    "title": "Life readiness",
+    "outOf": "/ 100",
+    "stageLabel": "Stage",
+    "meta": "Based on your completed tasks. It is a planning aid, not a grade.",
+    "barLabel": "Life readiness"
+  },
+  "stage": {
+    "SURVIVE": "Survive",
+    "SETTLE": "Settle",
+    "DISCOVER": "Discover",
+    "THRIVE": "Thrive",
+    "SURVIVE_meaning": "the essentials first.",
+    "SETTLE_meaning": "home, food and money are taking shape.",
+    "DISCOVER_meaning": "the basics are in place; explore your area.",
+    "THRIVE_meaning": "your routines are working."
+  },
+  "myLife": {
+    "title": "My life",
+    "noTasks": "No tasks yet",
+    "progress": "{{done}} of {{total}}",
+    "cellLabel": "{{label}}: {{done}} of {{total}} tasks done",
+    "cellLabelEmpty": "{{label}}: no tasks yet",
+    "barLabel": "{{label}} progress"
+  },
+  "category": {
+    "TRAVEL": "Travel",
+    "HOUSING": "Housing",
+    "CONNECTIVITY": "Connectivity",
+    "FOOD": "Food",
+    "TRANSPORT": "Transportation",
+    "MONEY": "Money",
+    "SAFETY": "Safety",
+    "HEALTH": "Health",
+    "DAILY_LIVING": "Daily living"
   }
 }

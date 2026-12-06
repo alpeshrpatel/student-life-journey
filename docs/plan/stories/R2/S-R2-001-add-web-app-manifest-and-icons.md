@@ -1,6 +1,6 @@
 # S-R2-001 — Add web app manifest and icons
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `918bfd8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -71,3 +71,54 @@ curl -sI http://localhost:8787/manifest.webmanifest | grep -i content-type   # e
 
 ## 11. Out of scope
 Service worker (`S-R2-002`); install prompt (`S-R2-006`); store icons and splash screens (`S-R2-049`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 918bfd8, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+The app has a web app manifest, icons (192, 512, maskable 512, Apple touch 180) and head tags, so browsers can install it.
+
+### Where to look
+- apps/web/public/manifest.webmanifest
+- apps/web/public/icons/ (two SVG sources, generated PNGs)
+- apps/web/scripts/make-icons.mjs (pnpm --filter @slj/web icons)
+- apps/web/index.html
+- apps/web/src/test/manifest.test.ts
+
+### Decisions and why
+- The icon is the map-pin mark already used in the app and on the site, not the letters sl: letters need the Archivo font at render time and the pin is the brand tile everywhere else.
+- Colours are today's Tide values (ground f2f5f4, accent 226a66). When the Wayfarer theme (PR 45) lands, change them in the manifest, the two SVG sources and index.html, then run the icons script.
+- sharp is a devDependency only; the PNGs are committed.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 421 passed (30 new: manifest 5, persist 8, offline bar 4, update bar 3, install bar 7, query boundary 3) |
+| pnpm --filter @slj/api test | 340 passed (CSP test updated for worker-src and manifest-src) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| pnpm --filter @slj/web build | sw.js and 67 precache entries (1.1 MB); first-load JS 84 kB gzip for the entry chunk |
+| playwright e2e/offline.spec.ts against the built app on the local Worker | 1 passed: dashboard reopens offline with its photo, offline bar shows, a never-opened screen shows the offline block, bar clears when back online |
+| Not run: a real phone install, iOS Add to Home Screen, Lighthouse PWA audit | need a device or a deployed HTTPS URL |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 manifest has the exact keys | met | manifest.test.ts |
+| AC2 icons exist | met | manifest.test.ts checks every file |
+| No maximum-scale (D-17) | met | manifest.test.ts |
+| Chrome DevTools Application tab shows no warnings | not checked | needs a browser with DevTools on a deployed URL |
+
+### Deviations from the story
+The Worker already serves .webmanifest correctly, but a header rule is added so the type is explicit.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+Open /manifest.webmanifest and the icons on the preview URL. Roll back by reverting the commit; nothing else depends on the files.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 918bfd8)

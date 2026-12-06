@@ -1,6 +1,6 @@
 # S-R2-005 — Add offline indicator and states
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `918bfd8`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,53 @@ pnpm typecheck && pnpm lint               # expected: exit 0
 
 ## 11. Out of scope
 On-device housing math (`S-R2-007`); native network detection (`S-R2-049`).
+
+## 12. Execution record
+
+- **Result:** DONE for the screens that exist; per-screen rules for screens the app does not have yet are not built
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 918bfd8, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+While offline for more than a second a status bar under the top bar says Offline and how old the saved data is. A screen never opened while connected says You're offline instead of loading forever. Settings, Your data and onboarding use the shared online hook.
+
+### Where to look
+- apps/web/src/ui/offline-bar.tsx
+- apps/web/src/lib/offline/use-online.ts (useOnline, useSettledOffline, useLastSyncedAt, useDataAge)
+- apps/web/src/ui/query-boundary.tsx (offline state)
+- apps/web/src/app/app-shell.tsx
+
+### Decisions and why
+- useOnline reads navigator.online plus the browser events and tells TanStack's onlineManager at start, because TanStack assumes online until it sees an event.
+- The bar's time is the newest fetch of any saved query, not one screen's.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 421 passed (30 new: manifest 5, persist 8, offline bar 4, update bar 3, install bar 7, query boundary 3) |
+| pnpm --filter @slj/api test | 340 passed (CSP test updated for worker-src and manifest-src) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| pnpm --filter @slj/web build | sw.js and 67 precache entries (1.1 MB); first-load JS 84 kB gzip for the entry chunk |
+| playwright e2e/offline.spec.ts against the built app on the local Worker | 1 passed: dashboard reopens offline with its photo, offline bar shows, a never-opened screen shows the offline block, bar clears when back online |
+| Not run: a real phone install, iOS Add to Home Screen, Lighthouse PWA audit | need a device or a deployed HTTPS URL |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 bar announced after about a second | met | offline-bar.test.tsx |
+| AC4 syncing N changes | not built | needs the offline outbox (S-R2-004) |
+| AC5 never-loaded screen shows the offline block | met | query-boundary.test.tsx |
+| AC6 axe clean offline | met | offline-bar.test.tsx and query-boundary.test.tsx |
+| AC2 Plan regenerate, AC3 Chat composer | not built | there is no Plan screen regenerate in the app, and the Concierge is deferred |
+
+### Deviations from the story
+Back-online syncing text, Updated N minutes meta lines and the per-screen hints (Housing, Places) are not built.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+DevTools > Network > Offline on /dashboard, then /tasks.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 918bfd8)
