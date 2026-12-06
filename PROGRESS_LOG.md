@@ -86,6 +86,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 | --- | --- | --- |
 | Streamed or non-streamed concierge replies (S-R1-058; R1 entry criteria want this recorded) | Streamed on Workers Free / Workers Paid ($5 a month) / non-streamed | Run [S-R0-043](docs/human-tasks/S-R0-043.md) first; it measures whether streaming fits the free plan |
 | Paid LLM model (S-R1-094) | Yes with a monthly cap / no | Default no: stay on Workers AI plus heuristic |
+| Wayfarer theme follow-ups (ADR-0036, PR pending) | Keep the Resources budget at 135 KB / cut back to 130 KB (drop the candle glow and the Crimson Pro Latin Extended face) | Keep 135 KB: the cut removes accented-letter coverage for names like Łódź |
 | Opening animation ([PR #14](https://github.com/alpeshrpatel/student-life-journey/pull/14)) | Accept its colours, 6 s length and wording / keep `ANIMATION.md` | Check the wording against the claims rules (`11_GO_TO_MARKET.md` §3 and §13) before merging |
 
 ---
@@ -146,6 +147,12 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [ ] Open access: watch new-user counts and AI spend for a week; if bots appear, add a Cloudflare rate-limiting rule on `/api/auth/sign-in/anonymous`
 - [ ] Open access: the privacy notice (`/legal/privacy`) still says people sign in with Google; add a guest-session line (S-R2-024)
 - [ ] Open access: guests lose their plan if they clear cookies or switch device; "save your plan" (link to Google or email) is the next story to write
+
+### Visual theme: Wayfarer (ADR-0036, founder 2026-12-06)
+- [x] App and website moved from Tide Day to an RPG look: parchment and leather, oxblood and gilt, Grenze Gotisch headings over Crimson Pro text (Google Fonts, self-hosted), gilt frames and flourishes, leather chrome, staggered page load, candlelight. Token names unchanged; every text pair passes AA. Reference: `docs/plan/07_UX_DESIGN_SYSTEM.md` §5
+- [ ] **You:** open the PR's preview on a phone and a laptop (light and dark) and say what to push further or pull back
+- [ ] App icons and the social image still use the old teal tile (S-R2-001); redraw as the wax seal when next touched
+- [ ] Other threads: build on the Wayfarer tokens, not Tide; blackletter is for headings only
 
 ### Landing page
 - [ ] Opening animation: see Decisions needed
@@ -216,6 +223,7 @@ Counts per release are in section 1. 236 of 253 stories are on disk; 34 ADRs (AD
 ---
 
 ## 6. Changelog (newest first)
+- 2026-12-06 — **Wayfarer theme** (ADR-0036, no-story, PR pending): Amar asked to upgrade the style, theme, font, look and feel, with an RPG brief. The app and the website now share a parchment-and-leather look: Grenze Gotisch headings and Crimson Pro text (Archivo removed), oxblood actions, gilt urgency and ornament, leather top bar, tabs, sidebar, header and footer, gilt-framed cards, a flourish under titles, wax-seal buttons with a glint, a breathing candle glow and pages whose blocks arrive one after another (all stopped under reduced motion). The How it works animation takes the theme. Docs: design system §5, CLAUDE.md, glossary, ADR-0036. Resources budget 130 → 135 KB (see Decisions needed). What you need to do: review the screenshots in the PR, try the preview, merge
 - 2026-12-05 — **New start flow** (ADR-0034, no-story, PR pending): onboarding rebuilt from Amar's ReLoc screenshots. Route on 12 flag-and-photo tiles with cities and "Somewhere else"; a boarding-pass panel that fills in (airport codes, a plane crossing); five one-tap questions with "Your answers" and Edit; optional name and email (no account); a "Your plan is ready" screen with the destination photo, a plane arc, days to landing, task count and the first step. Budgets left the start (Housing asks; the API no longer needs a housing budget while searching). The dashboard greets by the name typed. Migration 0015. Design reference and photo credits in `docs/design/start-flow/`
 - 2026-12-05 — Website round 2 from Amar (PR #41): Resources joins the nav; the Landed animation moves to How it works; Home gets a move-plan card whose example routes shuffle on flipping departure-board tiles while a plane flies the arc (Pause switch, still under reduced motion), twelve popular destinations with flags that open onboarding, and feature cards with real screens of the app. ADR renumbered to 0035 (the start flow took 0034)
 - 2026-12-05 — **Website pages and navigation** (ADR-0035, no-story, PR #41): the site gets a nav bar (Home, How it works, Destinations, City guides, Pricing, My plan; a Menu on phones). Home is new (opening animation, "Your whole move, in one place", nine feature cards marked Ready or Coming soon, world map teaser). The old landing page is now `/how-it-works`. Destinations is a dotted world map that zooms to a continent, with 31 cities in 6 continents; the 8 US cities have guide pages with reserved Neighbourhoods, Costs and First week sections. Pricing says free. Cities open onboarding with the city filled in. All CSS, no new script. What you need to do: review and merge the PR, then click through on a phone
