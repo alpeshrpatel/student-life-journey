@@ -196,7 +196,11 @@ test("each city guide names its transit and links to its city on the Resources p
     const plan = linksOf(html).find((link) => link.label === "Plan my move here");
     const to = new URL(plan.href.replace(/&amp;/g, "&")).searchParams.get("to");
     assert.equal(to, city.place, city.id);
-    assert.equal(text.split("Coming soon").length - 1, 3, `${city.id}: three reserved sections`);
+    assert.equal(
+      text.split("Coming soon").length - 1,
+      1,
+      `${city.id}: one reserved section (costs)`,
+    );
   }
 });
 

@@ -1,0 +1,83 @@
+/**
+ * One typed data file per city (`guides/<city id>.ts`) feeds the interactive city guide. To add a
+ * city: add it to `cities.ts`, copy a guide file, fill it in, register it in `guides/index.ts`.
+ *
+ * Rules for content (docs/plan/site/CITY_GUIDES.md):
+ * - Every `url` is a public page we opened or found through the publisher's own search listing.
+ *   Never invent a link, and never add a WhatsApp or Telegram invite we cannot check: leave the
+ *   "submit a group" slot instead.
+ * - `checked` is the day the links and facts were last looked at (ISO date). Re-check, then bump it.
+ * - No prices or rents unless a source and its date go beside the number.
+ * This file imports nothing so Node tests can load the data files directly.
+ */
+export interface GuideLink {
+  label: string;
+  url: string;
+  note?: string;
+}
+
+export interface LineGroup {
+  name: string;
+  color?: string;
+}
+
+export interface TransitMode {
+  name: string;
+  kind: "Metro" | "Light rail" | "Commuter rail" | "Bus" | "Streetcar" | "Ferry";
+  blurb: string;
+  lines?: readonly LineGroup[];
+  url: string;
+}
+
+export interface TransitPass {
+  name: string;
+  who: string;
+  blurb: string;
+  url: string;
+}
+
+export type Budget = "cheap" | "mid" | "special";
+
+export interface FoodArea {
+  name: string;
+  budget: Budget;
+  blurb: string;
+}
+
+export interface Michelin {
+  /** Official Michelin Guide page for the city, or the US hub when the city has no selection. */
+  url: string;
+  starredUrl?: string;
+  bibUrl?: string;
+  covered: boolean;
+  note: string;
+}
+
+export type HoodTag = "cheap" | "walkable" | "quiet" | "lively";
+
+export interface Hood {
+  name: string;
+  campuses: string;
+  tags: readonly HoodTag[];
+  blurb: string;
+  getting: string;
+}
+
+export interface CityGuide {
+  id: string;
+  /** ISO date (YYYY-MM-DD) the links and facts below were last checked. */
+  checked: string;
+  intro: string;
+  transit: {
+    modes: readonly TransitMode[];
+    passes: readonly TransitPass[];
+    apps: readonly GuideLink[];
+  };
+  food: { areas: readonly FoodArea[]; michelin: Michelin };
+  community: {
+    offices: readonly GuideLink[];
+    meetupUrl: string;
+  };
+  hoods: readonly Hood[];
+  essentials: readonly GuideLink[];
+}

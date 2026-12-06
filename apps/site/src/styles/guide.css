@@ -1,0 +1,397 @@
+/* Interactive city guide (components/guide/city-guide.astro). Tokens only; no script.
+   Tabs and filters are radios read through :has(). Motion is opacity and transform, and stops
+   under prefers-reduced-motion. */
+
+.guide {
+  padding-block: 40px 56px;
+}
+
+.guide__head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+
+.guide__intro {
+  font-size: var(--text-lead);
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.guide__tabs,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide__tabs {
+  position: sticky;
+  top: 76px;
+  z-index: 5;
+  padding-block: 10px;
+  background: var(--color-ground);
+  border-bottom: 2px solid var(--color-rule);
+}
+
+.guide__tab,
+.filter {
+  position: relative;
+  display: inline-flex;
+}
+
+.guide__tab input,
+.filter input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.guide__tab span,
+.filter span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 2px solid var(--color-control);
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-ground);
+  transition:
+    transform var(--duration-base, 200ms) var(--ease-standard),
+    background-color var(--duration-base, 200ms) var(--ease-standard);
+}
+
+.filter span {
+  min-height: 40px;
+  padding-inline: 14px;
+  font-size: var(--text-small);
+}
+
+.guide__tab input:checked + span,
+.filter input:checked + span {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.guide__tab input:focus-visible + span,
+.filter input:focus-visible + span {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.guide__tab:hover span,
+.filter:hover span {
+  transform: translateY(-2px);
+}
+
+.guide__panels {
+  padding-top: 24px;
+}
+
+.panel {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel h4 {
+  margin-top: 12px;
+  font-size: var(--text-title);
+}
+
+.panel__lead {
+  max-width: 62ch;
+}
+
+.guide:has([name="guide-tab"][value="transit"]:checked) [data-panel="transit"],
+.guide:has([name="guide-tab"][value="food"]:checked) [data-panel="food"],
+.guide:has([name="guide-tab"][value="community"]:checked) [data-panel="community"],
+.guide:has([name="guide-tab"][value="hoods"]:checked) [data-panel="hoods"],
+.guide:has([name="guide-tab"][value="essentials"]:checked) [data-panel="essentials"] {
+  display: flex;
+}
+
+/* A browser without :has() shows every section and hides the controls that cannot work. */
+@supports not selector(:has(*)) {
+  .panel {
+    display: flex;
+    margin-bottom: 40px;
+  }
+  .guide__tabs,
+  .filters {
+    display: none;
+  }
+}
+
+/* Filters hide cards whose tags do not match. */
+.filterable:has([value="cheap"]:checked) [data-tags]:not([data-tags~="cheap"]),
+.filterable:has([value="mid"]:checked) [data-tags]:not([data-tags~="mid"]),
+.filterable:has([value="special"]:checked) [data-tags]:not([data-tags~="special"]),
+.filterable:has([value="walkable"]:checked) [data-tags]:not([data-tags~="walkable"]),
+.filterable:has([value="lively"]:checked) [data-tags]:not([data-tags~="lively"]),
+.filterable:has([value="quiet"]:checked) [data-tags]:not([data-tags~="quiet"]) {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition:
+    transform var(--duration-base, 200ms) var(--ease-standard),
+    box-shadow var(--duration-base, 200ms) var(--ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.card__kind {
+  font-size: var(--text-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+
+.card__name {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+details.card summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+  padding-right: 28px;
+  position: relative;
+  cursor: pointer;
+  list-style: none;
+}
+
+details.card summary::-webkit-details-marker {
+  display: none;
+}
+
+details.card summary::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid var(--color-accent);
+  border-bottom: 3px solid var(--color-accent);
+  transform: rotate(45deg);
+  transition: transform var(--duration-base, 200ms) var(--ease-standard);
+}
+
+details.card[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.line {
+  --line: var(--color-accent);
+  padding: 4px 10px 4px 8px;
+  border-left: 8px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--color-ground);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li a,
+.chips li {
+  font-weight: 700;
+}
+
+.chips li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border: 2px solid var(--color-accent);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform var(--duration-base, 200ms) var(--ease-standard);
+}
+
+.chips li a:hover {
+  transform: translateY(-2px);
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.source a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.stamp {
+  font-size: var(--text-small);
+  color: var(--color-ink-secondary);
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: var(--text-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.michelin,
+.submit,
+.slot-soon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+}
+
+.michelin {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.michelin .muted,
+.michelin .stamp {
+  color: inherit;
+}
+
+.submit,
+.slot-soon {
+  border: 2px dashed var(--color-rule);
+}
+
+.submit__cta {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border: 2px dashed var(--color-control);
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-ink-secondary);
+}
+
+.guide__updated {
+  margin-top: 32px;
+  font-size: var(--text-small);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: guide-fade 320ms var(--ease-standard) backwards;
+  }
+
+  .panel .cards > li,
+  .panel .chips > li {
+    animation: guide-rise 480ms var(--ease-standard) backwards;
+    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+  }
+
+  .line {
+    animation: guide-pop 400ms var(--ease-standard) backwards;
+  }
+
+  details.card[open] .card__body {
+    animation: guide-rise 360ms var(--ease-standard) backwards;
+  }
+
+  .michelin,
+  .submit {
+    animation: guide-rise 520ms var(--ease-standard) 200ms backwards;
+  }
+}
+
+@keyframes guide-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes guide-pop {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@media (max-width: 640px) {
+  .guide__tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    top: 68px;
+  }
+  .guide__tab span {
+    white-space: nowrap;
+  }
+}
