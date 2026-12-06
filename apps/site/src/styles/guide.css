@@ -52,7 +52,9 @@ fieldset {
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
   cursor: pointer;
 }
 
