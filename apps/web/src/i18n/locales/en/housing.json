@@ -35,8 +35,7 @@
   "errors": {
     "rentRequired": "Rent is required to run the numbers.",
     "amount": "Enter an amount",
-    "label": "Keep the name under 80 characters",
-    "requestTitle": "We couldn't run that just now. Your numbers are still here."
+    "label": "Keep the name under 80 characters"
   },
   "empty": "Enter a rent to see the real monthly cost.",
   "result": {
@@ -83,7 +82,8 @@
     "updated": "Option updated",
     "removed": "Option removed",
     "limit": "You have 10 saved options. Remove one to add another.",
-    "failed": "We couldn't save that just now. Your numbers are still here."
+    "failed": "We couldn't save that just now. Your numbers are still here.",
+    "offline": "Offline — the numbers above are exact, but saving needs a connection."
   },
   "compare": {
     "title": "Compare saved options",

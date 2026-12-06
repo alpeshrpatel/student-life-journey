@@ -3,8 +3,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { evaluateLocally } from "../../lib/local-housing.js";
 import { expectNoAxeViolations } from "../../test/axe.js";
 import { HousingForm, type HousingResultPayload } from "./housing-form.js";
+
+const online = vi.hoisted(() => ({ value: true }));
+vi.mock("../../lib/offline/use-online.js", () => ({ useOnline: () => online.value }));
+const BUDGETS = { housingBudgetMinor: 125000, monthlyBudgetMinor: 300000 };
 
 const { evaluateHousing } = vi.hoisted(() => ({
   evaluateHousing:
@@ -38,7 +43,7 @@ function setup() {
   const client = new QueryClient({ defaultOptions: { mutations: { retry: false } } });
   const view = render(
     <QueryClientProvider client={client}>
-      <HousingForm currency="USD" onResult={onResult} />
+      <HousingForm currency="USD" budgets={BUDGETS} onResult={onResult} />
     </QueryClientProvider>,
   );
   return { onResult, ...view };
@@ -50,7 +55,11 @@ const run = () => userEvent.click(screen.getByRole("button", { name: "Run the nu
 describe("HousingForm", () => {
   beforeEach(() => {
     evaluateHousing.mockReset();
-    evaluateHousing.mockResolvedValue(RESPONSE);
+    // The server agrees with the device unless a test says otherwise.
+    evaluateHousing.mockImplementation((body) =>
+      Promise.resolve({ evaluation: evaluateLocally(body, BUDGETS), explanation: null }),
+    );
+    online.value = true;
   });
 
   it("AC1: maps typed text to minor units and assumes a one-month deposit", async () => {
@@ -59,6 +68,7 @@ describe("HousingForm", () => {
     await userEvent.type(input("Utilities"), "90");
     await run();
     await waitFor(() => expect(onResult).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(evaluateHousing).toHaveBeenCalledTimes(1));
     const [body, opts] = evaluateHousing.mock.calls[0] ?? [];
     expect(opts).toEqual({ explain: false });
     expect(body?.inputs).toEqual({
@@ -77,6 +87,7 @@ describe("HousingForm", () => {
       transportationSetup: 0,
     });
     expect(onResult.mock.calls[0]?.[0].assumed).toContain("deposit");
+    expect(onResult.mock.calls[0]?.[0].response.evaluation.monthly.totalMinor).toBe(119000);
   });
 
   it("AC2: ticked safety boxes become exactly those risk keys", async () => {
@@ -115,18 +126,36 @@ describe("HousingForm", () => {
     expect(evaluateHousing).not.toHaveBeenCalled();
   });
 
-  it("AC5: a failed request shows the banner and keeps the typed values", async () => {
-    evaluateHousing.mockRejectedValue(new Error("offline"));
-    setup();
+  it("S-R2-007 AC1: offline, the numbers still appear and no request is attempted", async () => {
+    online.value = false;
+    const { onResult } = setup();
     await userEvent.type(input(/^Rent/), "1,100");
     await run();
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "We couldn't run that just now. Your numbers are still here.",
-    );
+    await waitFor(() => expect(onResult).toHaveBeenCalledTimes(1));
+    expect(onResult.mock.calls[0]?.[0].response.evaluation.verdict).toBe("COMPATIBLE");
+    expect(evaluateHousing).not.toHaveBeenCalled();
+  });
+
+  it("S-R2-007 AC2: online, the device answer comes first and a different server answer replaces it", async () => {
+    const stale = { ...RESPONSE.evaluation, verdict: "OVER" as const };
+    evaluateHousing.mockResolvedValue({ evaluation: stale, explanation: null });
+    const { onResult } = setup();
+    await userEvent.type(input(/^Rent/), "1,100");
+    await run();
+    await waitFor(() => expect(onResult).toHaveBeenCalledTimes(2));
+    expect(onResult.mock.calls[0]?.[0].response.evaluation.verdict).toBe("COMPATIBLE");
+    expect(onResult.mock.calls[1]?.[0].response.evaluation.verdict).toBe("OVER");
+  });
+
+  it("S-R2-007: a failing server check keeps the device answer and shows no error", async () => {
+    evaluateHousing.mockRejectedValue(new Error("offline"));
+    const { onResult } = setup();
+    await userEvent.type(input(/^Rent/), "1,100");
+    await run();
+    await waitFor(() => expect(evaluateHousing).toHaveBeenCalledTimes(1));
+    expect(onResult).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("alert")).toBeNull();
     expect(input(/^Rent/)).toHaveValue("1,100");
-    evaluateHousing.mockResolvedValue(RESPONSE);
-    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
-    await waitFor(() => expect(evaluateHousing).toHaveBeenCalledTimes(2));
   });
 
   it("AC6: no axe violations and every input has a visible label", async () => {

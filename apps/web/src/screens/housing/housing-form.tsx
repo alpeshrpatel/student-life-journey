@@ -1,10 +1,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { EvaluateHousingRequest, EvaluateHousingResponse } from "@slj/contracts";
-import { type JSX, useMemo } from "react";
+import { type JSX, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { evaluateLocally, type HousingBudgets, sameJson } from "../../lib/local-housing.js";
 import { useEvaluateHousing } from "../../lib/mutations/use-evaluate-housing.js";
-import { Banner } from "../../ui/banner.js";
+import { useOnline } from "../../lib/offline/use-online.js";
+import { reportWarning } from "../../lib/report-error.js";
 import { Button } from "../../ui/button.js";
 import { Field, fieldDescribedBy } from "../../ui/field.js";
 import { Input } from "../../ui/input.js";
@@ -28,10 +30,11 @@ export interface HousingResultPayload {
 
 export interface HousingFormProps {
   currency: string;
+  /** The budgets from the cached dashboard and relocation answers. */
+  budgets: HousingBudgets;
   defaultValues?: Partial<HousingFormValues>;
   onResult: (result: HousingResultPayload) => void;
   onPasteClick?: () => void;
-  busy?: boolean;
 }
 
 export function currencySymbol(currency: string, locale: string): string {
@@ -42,13 +45,16 @@ export function currencySymbol(currency: string, locale: string): string {
   );
 }
 
-/** The input side of "can I afford this place?". Numbers are computed by the server. */
+/**
+ * The input side of "can I afford this place?". The numbers are computed on the device, so they
+ * appear at once and offline; when online the server double-checks them in the background.
+ */
 export function HousingForm({
   currency,
+  budgets,
   defaultValues,
   onResult,
   onPasteClick,
-  busy = false,
 }: HousingFormProps): JSX.Element {
   const { t, i18n } = useTranslation("housing");
   const locale = i18n.language;
@@ -59,15 +65,28 @@ export function HousingForm({
     mode: "onSubmit",
     reValidateMode: "onChange",
   });
-  const evaluate = useEvaluateHousing();
+  const verify = useEvaluateHousing();
+  const online = useOnline();
+  const latestRun = useRef(0);
   const { register, formState, handleSubmit } = form;
   const { errors } = formState;
   const symbol = currencySymbol(currency, locale);
 
   const onSubmit = handleSubmit((values) => {
     const { request, assumed } = toEvaluateRequest(values, currency, locale);
-    evaluate.mutate(request, {
-      onSuccess: (response) => onResult({ request, response, assumed, label: values.label.trim() }),
+    const label = values.label.trim();
+    const local = evaluateLocally(request, budgets);
+    onResult({ request, response: { evaluation: local, explanation: null }, assumed, label });
+    if (!online) return;
+    latestRun.current += 1;
+    const run = latestRun.current;
+    verify.mutate(request, {
+      onSuccess: (response) => {
+        if (run !== latestRun.current || sameJson(local, response.evaluation)) return;
+        // The cached budgets were stale (or the two sides drifted): the server's answer wins.
+        reportWarning("Housing result differed from the server", "housing_parity_mismatch");
+        onResult({ request, response, assumed, label });
+      },
     });
   });
 
@@ -156,25 +175,7 @@ export function HousingForm({
         ))}
       </fieldset>
 
-      {evaluate.isError ? (
-        <Banner
-          tone="urgent"
-          role="alert"
-          title={t("errors.requestTitle")}
-          action={
-            <Button variant="secondary" onClick={() => void onSubmit()}>
-              {t("state.retry", { ns: "common" })}
-            </Button>
-          }
-        />
-      ) : null}
-
-      <Button
-        type="submit"
-        size="lg"
-        loading={busy || evaluate.isPending}
-        loadingLabel={t("running")}
-      >
+      <Button type="submit" size="lg">
         {t("run")}
       </Button>
     </form>
