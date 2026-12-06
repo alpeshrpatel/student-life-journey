@@ -13,7 +13,7 @@ test("hovering the hero does not restart it while it plays, and replays it once 
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/how-it-works");
   await page.waitForTimeout(1500);
   const before = await playedFor(page);
 

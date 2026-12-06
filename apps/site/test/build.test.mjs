@@ -34,6 +34,12 @@ function referenced(extension) {
 test("the build produces the pages and headers", () => {
   for (const name of [
     "index.html",
+    "how-it-works/index.html",
+    "destinations/index.html",
+    "city-guides/index.html",
+    "city-guides/boston/index.html",
+    "pricing/index.html",
+    "world-dots.svg",
     "resources/index.html",
     "404.html",
     "_headers",
@@ -108,7 +114,7 @@ test("what a page loads comes only from this site or the app", () => {
   }
 });
 
-test("links to other sites appear only on the Resources page", () => {
+test("links to other sites appear only on the Resources page, and as photo credits on city guides", () => {
   for (const name of files.filter((file) => file.endsWith(".html"))) {
     const urls = [...read(name).matchAll(/<a\b[^>]*href="((?:https?:)?\/\/[^"]+)"/g)].map(
       (match) => match[1],
@@ -116,6 +122,8 @@ test("links to other sites appear only on the Resources page", () => {
     for (const url of urls) {
       const { host } = new URL(url, "https://relative.invalid");
       if (name === join("resources", "index.html")) continue;
+      // CC BY-SA photos are credited with a link to their Wikimedia Commons page.
+      if (name.startsWith(join("city-guides", "")) && host === "commons.wikimedia.org") continue;
       assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} links to ${host}`);
     }
   }

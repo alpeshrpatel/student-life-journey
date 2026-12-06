@@ -1,5 +1,6 @@
 ---
 import { landing, sections } from "../content/landing.js";
+import { nav } from "../content/site.js";
 import { appLink } from "../lib/links.js";
 ---
 
@@ -7,11 +8,13 @@ import { appLink } from "../lib/links.js";
   <div class="wrap footer__inner muted">
     <p>{landing.footer.disclaimer}</p>
     <ul class="footer__links">
-      <li>
-        <a class="text-link" href="/resources">
-          {landing.header.resources}
-        </a>
-      </li>
+      {nav.slice(1).map((item) => (
+        <li>
+          <a class="text-link" href={item.href}>
+            {item.label}
+          </a>
+        </li>
+      ))}
       {sections.legalLinks && (
         <>
           <li>
@@ -49,7 +52,8 @@ import { appLink } from "../lib/links.js";
 
   .footer__links {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 0 24px;
   }
 
   @media (max-width: 719px) {

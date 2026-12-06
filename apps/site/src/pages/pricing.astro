@@ -1,0 +1,231 @@
+---
+// Pricing: free while the product is being built (founder's decision, 2026-12-05; ADR-0033).
+// The list of what is included is the ready features in `feature-catalog.ts`.
+import { catalog } from "../content/feature-catalog.js";
+import { pricing } from "../content/site.js";
+import Base from "../layouts/base.astro";
+import { appLink } from "../lib/links.js";
+
+const ready = catalog.filter((feature) => feature.status === "live");
+const soon = catalog.filter((feature) => feature.status === "soon");
+---
+
+<Base title={pricing.meta.title} description={pricing.meta.description} canonicalPath="/pricing">
+  <section class="pricing" aria-labelledby="pricing-title">
+    <div class="wrap pricing__inner">
+      <div class="pricing__head">
+        <p class="pricing__eyebrow">{pricing.eyebrow}</p>
+        <h1 id="pricing-title">{pricing.title}</h1>
+        <p class="muted pricing__lead">{pricing.lead}</p>
+      </div>
+
+      <div class="plan">
+        <div class="plan__price">
+          <h2>{pricing.plan.name}</h2>
+          <p class="plan__amount">{pricing.plan.price}</p>
+          <p class="muted">{pricing.plan.period}</p>
+          <a class="button" href={appLink("/signin")}>
+            {pricing.plan.cta}
+          </a>
+        </div>
+        <div class="plan__lists">
+          <h3>{pricing.plan.includes}</h3>
+          <ul class="plan__list">
+            {ready.map((feature) => (
+              <li>{feature.title}</li>
+            ))}
+          </ul>
+          <h3 class="plan__soon-title">
+            <span class="tag">Coming soon</span>
+          </h3>
+          <ul class="plan__list plan__list--soon">
+            {soon.map((feature) => (
+              <li class="muted">{feature.title}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{pricing.faq.title}</h2>
+        <div class="faq__items">
+          {pricing.faq.items.map((item) => (
+            <details class="faq__item">
+              <summary>{item.q}</summary>
+              <p class="muted">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pricing {
+    padding-block: clamp(40px, 6vw, 80px);
+  }
+
+  .pricing__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .pricing__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pricing__eyebrow {
+    font-size: var(--text-lead, 1.125rem);
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .pricing__lead {
+    max-width: 36rem;
+    font-size: var(--text-lead, 1.25rem);
+  }
+
+  .plan {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    overflow: hidden;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-lg);
+  }
+
+  .plan__price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 32px;
+    background: var(--color-surface);
+  }
+
+  .plan__amount {
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1;
+    color: var(--color-accent);
+  }
+
+  .plan__price .button {
+    margin-top: auto;
+  }
+
+  .plan__lists {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+  }
+
+  .plan__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+  }
+
+  .plan__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 600;
+  }
+
+  .plan__list li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--color-accent);
+  }
+
+  .plan__list--soon li::before {
+    background: transparent;
+    outline: 2px solid var(--color-marker-muted);
+    outline-offset: -2px;
+  }
+
+  .plan__soon-title {
+    margin-top: 8px;
+  }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 48rem;
+  }
+
+  .faq__items {
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    font-size: var(--text-title, 1.25rem);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus. */
+  .faq__item summary::after {
+    content: "";
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat;
+    transition: transform var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  .faq__item[open] summary::after {
+    transform: rotate(135deg);
+  }
+
+  .faq__item p {
+    max-width: 40rem;
+    padding-bottom: 20px;
+  }
+
+  .faq__item[open] p {
+    animation: faq-open var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  @keyframes faq-open {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+
+  @media (max-width: 859px) {
+    .plan {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .plan__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
