@@ -745,7 +745,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-004 | Add offline mutation outbox | 3 | M | S-R2-003, S-R1-016 | TODO | — | — |
 | S-R2-005 | Add offline indicator and states | 1 | S | S-R2-003, S-R2-004 | DONE | 918bfd8 | — |
 | S-R2-006 | Add install prompt | 2 | S | S-R2-001, S-R2-002 | DONE | 918bfd8 | — |
-| S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | TODO | — | — |
+| S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | DONE | d1beba6 | — |
 | S-R2-008 | Verify desktop PWA install | HUMAN | S | S-R2-002, S-R2-004, S-R2-005, S-R2-006, S-R2-007 | TODO | — | — |
 | S-R2-009 | Implement readiness score in domain | 2 | S | S-R1-005, S-R1-095 | DONE | c1fcbec | — |
 | S-R2-010 | Add readiness to dashboard endpoint | 2 | S | S-R2-009 | DONE | c1fcbec | — |

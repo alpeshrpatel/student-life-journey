@@ -215,6 +215,7 @@
 | S-R2-034 | [Build notification centre](stories/R2/S-R2-034-build-notification-centre.md) | pr pending | `e9effc4` | — | 2026-12-06 |
 | S-R2-035 | [Add reminder rules in domain](stories/R2/S-R2-035-add-reminder-rules-in-domain.md) | pr pending | `e9effc4` | — | 2026-12-06 |
 | S-R2-036 | [Add reminder scheduler job](stories/R2/S-R2-036-add-reminder-scheduler-job.md) | pr pending | `e9effc4` | — | 2026-12-06 |
+| S-R2-007 | [Run housing math offline](stories/R2/S-R2-007-run-housing-math-offline.md) | pr pending | `d1beba6` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
@@ -238,7 +239,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R1-083 | Create PostHog project | human task · ready | [S-R1-083.md](../human-tasks/S-R1-083.md) |
 | S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
 | S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
-| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-004, S-R2-007 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
+| S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-004 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
 | S-R2-028 | Buy domain and move DNS | human task · ready | [S-R2-028.md](../human-tasks/S-R2-028.md) |
