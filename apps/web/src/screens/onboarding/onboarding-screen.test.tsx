@@ -6,7 +6,7 @@ import type {
   RelocationResponse,
 } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import userEvent, { type UserEvent } from "@testing-library/user-event";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
@@ -140,6 +140,8 @@ describe("Start flow", () => {
     getRelocation.mockResolvedValue(RELOCATION);
   });
   afterEach(() => {
+    // Unmount first so a flow still running cannot write its draft into the next test.
+    cleanup();
     vi.restoreAllMocks();
   });
 
@@ -289,6 +291,12 @@ describe("Start flow", () => {
       screen.getByText("That email doesn't look right. Check it or leave it empty."),
     ).toBeInTheDocument();
     expect(screen.getByText("Confirm that you are 16 or older to continue.")).toBeInTheDocument();
+    // One alert next to the button, and focus moves to the box that is missing.
+    expect(screen.getByText('Tick "I am 16 or older" above to build your plan.')).toHaveAttribute(
+      "role",
+      "alert",
+    );
+    await vi.waitFor(() => expect(screen.getByLabelText("I am 16 or older")).toHaveFocus());
     expect(completeOnboarding).not.toHaveBeenCalled();
   });
 
@@ -297,9 +305,31 @@ describe("Start flow", () => {
     await renderFlow();
     await pickRoute(u);
     await answerAll(u);
-    completeOnboarding.mockResolvedValue(RELOCATION);
+    completeOnboarding.mockImplementation(() => {
+      me.mockResolvedValue({ user, onboarded: true, profile: aProfile, legal: aLegal });
+      return Promise.resolve(RELOCATION);
+    });
     await u.click(screen.getByRole("button", { name: "Build my plan" }));
-    await vi.waitFor(() => expect(updateMe).toHaveBeenCalledWith({ currency: "CAD" }));
+    expect(await screen.findByRole("heading", { name: /your plan is ready/ })).toBeInTheDocument();
+    expect(updateMe).toHaveBeenCalledWith({ currency: "CAD" });
+  });
+
+  it("Continue without email drops a typed email and sends the plan", async () => {
+    const u = userEvent.setup();
+    await renderFlow();
+    await pickRoute(u);
+    await answerAll(u);
+    await u.type(screen.getByLabelText("Your first name (optional)"), "Amar");
+    await u.type(screen.getByLabelText("Email (optional)"), "amar@");
+    completeOnboarding.mockImplementation(() => {
+      me.mockResolvedValue({ user, onboarded: true, profile: aProfile, legal: aLegal });
+      return Promise.resolve(RELOCATION);
+    });
+    await u.click(screen.getByRole("button", { name: "Continue without email" }));
+    await vi.waitFor(() =>
+      expect(updateMe).toHaveBeenCalledWith({ currency: "CAD", displayName: "Amar" }),
+    );
+    expect(completeOnboarding).toHaveBeenCalledTimes(1);
   });
 
   it("a link from the website prefills the route", async () => {
@@ -337,6 +367,18 @@ describe("Start flow", () => {
     expect(
       await screen.findByRole("heading", { name: "What's driving your move?" }),
     ).toBeInTheDocument();
+  });
+
+  it("Back on the last step goes back without sending the plan", async () => {
+    const u = userEvent.setup();
+    await renderFlow();
+    await pickRoute(u);
+    await answerAll(u);
+    await u.click(screen.getByRole("button", { name: "Back" }));
+    expect(
+      await screen.findByRole("heading", { name: "How much have you set aside for the move?" }),
+    ).toBeInTheDocument();
+    expect(completeOnboarding).not.toHaveBeenCalled();
   });
 
   it("an API failure shows the banner and keeps every answer", async () => {

@@ -116,6 +116,9 @@
     "housingSearching": "Still looking",
     "housingSecured": "Yes, it's sorted",
     "submit": "Build my plan",
+    "skipEmail": "Continue without email",
+    "fixAge": "Tick \"I am 16 or older\" above to build your plan.",
+    "fixEmail": "Check the email above, or use \"Continue without email\".",
     "building": "Building your plan"
   },
   "age": {

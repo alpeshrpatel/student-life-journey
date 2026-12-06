@@ -152,21 +152,32 @@ export function OnboardingScreen(): JSX.Element {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (state.stage !== "you") return;
-    if (emailIssue(state.email) !== null || (askAge && !state.ageConfirmed)) {
+    if (state.stage === "you") send(state);
+  };
+
+  /** Sends the plan, or shows what is missing and moves focus to it. */
+  function send(s: StartState) {
+    const ageMissing = askAge && !s.ageConfirmed;
+    if (emailIssue(s.email) !== null || ageMissing) {
       setShowErrors(true);
+      window.requestAnimationFrame(() => {
+        // Bring what is missing into view (the checkbox input is visually hidden, so focus alone
+        // does not scroll to it), then focus it for keyboard and screen reader users.
+        const missing = document.getElementById(ageMissing ? "ageConfirmed" : "you-email");
+        const target = missing?.closest("label") ?? missing;
+        if (typeof target?.scrollIntoView === "function") {
+          target.scrollIntoView({ block: "center", behavior: "smooth" });
+        }
+        missing?.focus({ preventScroll: true });
+      });
       return;
     }
     complete.mutate(
       {
-        body: toRequest(
-          { ...state, ageConfirmed: state.ageConfirmed || !askAge },
-          legal,
-          localToday(),
-        ),
-        currency: currencyFor(state, me?.profile.currency ?? "USD"),
-        name: state.name,
-        email: state.email,
+        body: toRequest({ ...s, ageConfirmed: s.ageConfirmed || !askAge }, legal, localToday()),
+        currency: currencyFor(s, me?.profile.currency ?? "USD"),
+        name: s.name,
+        email: s.email,
       },
       {
         onSuccess: clearDraft,
@@ -176,6 +187,12 @@ export function OnboardingScreen(): JSX.Element {
         },
       },
     );
+  }
+
+  const skipEmail = () => {
+    const next = { ...state, email: "" };
+    setState(next);
+    send(next);
   };
 
   if (complete.isPending) {
@@ -267,7 +284,7 @@ export function OnboardingScreen(): JSX.Element {
               {t("errors.offline")}
             </p>
           )}
-          {complete.isError && (
+          {complete.isError && state.stage !== "you" && (
             <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
               {serverRejected ? t("errors.submitFields") : t("errors.submit")}
             </p>
@@ -278,6 +295,7 @@ export function OnboardingScreen(): JSX.Element {
                 <RouteStep state={state} update={update} />
                 <div className="sticky bottom-0 -mx-4 border-t border-rule bg-surface/95 px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
                   <Button
+                    type="button"
                     size="lg"
                     className="w-full"
                     disabled={!routeComplete(state)}
@@ -307,6 +325,12 @@ export function OnboardingScreen(): JSX.Element {
                 showErrors={showErrors}
                 submitting={complete.isPending}
                 online={online}
+                sendError={
+                  complete.isError
+                    ? t(serverRejected ? "errors.submitFields" : "errors.submit")
+                    : ""
+                }
+                onSkipEmail={skipEmail}
                 onBack={() => go("questions", QUESTIONS.length - 1)}
               />
             )}

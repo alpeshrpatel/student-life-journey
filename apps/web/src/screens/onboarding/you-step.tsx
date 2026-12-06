@@ -16,6 +16,9 @@ export function YouStep(props: {
   showErrors: boolean;
   submitting: boolean;
   online: boolean;
+  /** Why the last send failed, shown next to the button so it is seen on a phone. */
+  sendError: string;
+  onSkipEmail: () => void;
   onBack: () => void;
 }): JSX.Element {
   const { t } = useTranslation("onboarding");
@@ -88,11 +91,7 @@ export function YouStep(props: {
                 onChange={(checked) => update({ ageConfirmed: checked })}
                 label={t("age.label")}
               />
-              {ageError ? (
-                <p role="alert" className="text-small text-on-urgent">
-                  {t("age.error")}
-                </p>
-              ) : null}
+              {ageError ? <p className="text-small text-on-urgent">{t("age.error")}</p> : null}
             </>
           ) : null}
           <Checkbox
@@ -114,18 +113,37 @@ export function YouStep(props: {
             />
           </p>
         </div>
-        <Button
-          type="submit"
-          size="lg"
-          loading={props.submitting}
-          loadingLabel={t("you.building")}
-          disabled={!props.online}
-        >
-          {t("you.submit")}
-        </Button>
+        {ageError || emailError !== "" || props.sendError !== "" ? (
+          <p role="alert" className="rounded-md bg-urgent-tint p-3 text-small text-on-urgent">
+            {props.sendError !== ""
+              ? props.sendError
+              : ageError
+                ? t("you.fixAge")
+                : t("you.fixEmail")}
+          </p>
+        ) : null}
+        <div className="flex flex-col gap-2">
+          <Button
+            type="submit"
+            size="lg"
+            loading={props.submitting}
+            loadingLabel={t("you.building")}
+            disabled={!props.online}
+          >
+            {t("you.submit")}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={!props.online || props.submitting}
+            onClick={props.onSkipEmail}
+          >
+            {t("you.skipEmail")}
+          </Button>
+        </div>
       </div>
       <div>
-        <Button variant="secondary" onClick={props.onBack}>
+        <Button type="button" variant="secondary" onClick={props.onBack}>
           {t("actions.back")}
         </Button>
       </div>
