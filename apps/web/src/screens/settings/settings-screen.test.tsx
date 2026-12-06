@@ -259,10 +259,12 @@ describe("SettingsScreen (S-R1-081)", () => {
   it("AC6: Sign out ends the session, empties the cache and leaves the app", async () => {
     const u = userEvent.setup();
     const { client } = await renderScreen();
+    // Mounted screens start fetching again the moment the cache is emptied, so watch the call.
+    const clear = vi.spyOn(client, "clear");
     await u.click(screen.getByRole("button", { name: "Sign out" }));
     await vi.waitFor(() => expect(goToLandingPage).toHaveBeenCalledTimes(1));
     expect(signOut).toHaveBeenCalledTimes(1);
-    expect(client.getQueryCache().getAll()).toHaveLength(0);
+    expect(clear).toHaveBeenCalledTimes(1);
   });
 
   it("AC7: every section has an h2 and axe reports no violations", async () => {
