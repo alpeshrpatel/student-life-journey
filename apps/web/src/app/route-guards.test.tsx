@@ -84,7 +84,7 @@ describe("route guards", () => {
       legal: aLegal,
     });
     const router = renderAt("/dashboard");
-    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(await heading("Where's your next chapter?")).toBeInTheDocument();
     expect(anonymous).toHaveBeenCalledTimes(1);
     expect(router.state.location.pathname).toBe("/onboarding");
     expect(goToLandingPage).not.toHaveBeenCalled();
@@ -116,7 +116,7 @@ describe("route guards", () => {
   it("AC2: signed in but not onboarded, /dashboard shows /onboarding", async () => {
     me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/dashboard");
-    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(await heading("Where's your next chapter?")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
@@ -130,7 +130,7 @@ describe("route guards", () => {
   it("signed in but not onboarded, /signin goes to /onboarding", async () => {
     me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/signin");
-    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(await heading("Where's your next chapter?")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 
@@ -142,7 +142,7 @@ describe("route guards", () => {
       legal: aLegal,
     });
     const router = renderAt("/");
-    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(await heading("Where's your next chapter?")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
     expect(goToLandingPage).not.toHaveBeenCalled();
   });
@@ -150,7 +150,7 @@ describe("route guards", () => {
   it("signed in but not onboarded, / goes to /onboarding", async () => {
     me.mockResolvedValue({ user, onboarded: false, profile: aProfile, legal: aLegal });
     const router = renderAt("/");
-    expect(await heading("Set up your move")).toBeInTheDocument();
+    expect(await heading("Where's your next chapter?")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
     expect(goToLandingPage).not.toHaveBeenCalled();
   });

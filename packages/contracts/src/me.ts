@@ -6,6 +6,8 @@ export const ProfileSchema = z.object({
   currency: z.string().regex(/^[A-Z]{3}$/),
   units: z.enum(["metric", "imperial"]),
   analyticsConsent: z.enum(["unset", "granted", "denied"]),
+  /** Optional address for "Email me my plan"; never used to sign in. */
+  contactEmail: z.string().trim().email().max(254).nullable(),
 });
 export type ProfileDto = z.infer<typeof ProfileSchema>;
 

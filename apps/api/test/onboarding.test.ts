@@ -63,14 +63,43 @@ describe("PUT /api/v1/onboarding", () => {
     expect(row?.housing_budget_minor).toBeNull();
   });
 
-  it("AC3: SEARCHING without a housing budget is 422 naming housingBudgetMinor", async () => {
+  // Start flow (2026-12-05): the housing budget is asked on the Housing screen, not at onboarding.
+  it("SEARCHING without a housing budget is accepted and saves the five answers", async () => {
     const { cookie } = await signInAs("onb-ac3@example.com");
-    const res = await put(cookie, { ...EXAMPLE, housingBudgetMinor: null });
+    const intake = {
+      purpose: "STUDY",
+      work: "STUDENT",
+      companions: "SOLO",
+      takeoff: "3_6_MONTHS",
+      fund: "NOT_SURE",
+      arrivalEstimated: true,
+    };
+    const res = await put(cookie, {
+      ...EXAMPLE,
+      monthlyBudgetMinor: null,
+      housingBudgetMinor: null,
+      intake,
+    });
+    expect(res.status).toBe(200);
+    const body: { housingBudgetMinor: number | null; intake: unknown } = await res.json();
+    expect(body.housingBudgetMinor).toBeNull();
+    expect(body.intake).toEqual(intake);
+  });
+
+  it("rejects an answer that is not one of the options", async () => {
+    const { cookie } = await signInAs("onb-intake-bad@example.com");
+    const res = await put(cookie, {
+      ...EXAMPLE,
+      intake: {
+        purpose: "VISA",
+        work: "STUDENT",
+        companions: "SOLO",
+        takeoff: "3_6_MONTHS",
+        fund: "NOT_SURE",
+        arrivalEstimated: true,
+      },
+    });
     expect(res.status).toBe(422);
-    const body: { error: { code: string; details: { issues: { path: string }[] } } } =
-      await res.json();
-    expect(body.error.code).toBe("VALIDATION_FAILED");
-    expect(body.error.details.issues[0]?.path).toBe("housingBudgetMinor");
   });
 
   it("rejects whitespace-only cities", async () => {

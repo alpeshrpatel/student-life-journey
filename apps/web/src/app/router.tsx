@@ -40,6 +40,13 @@ export const routes: RouteObject[] = [
             element: <RequireOnboarded />,
             children: [
               {
+                path: "/welcome",
+                lazy: lazyScreen(
+                  () => import("../screens/welcome/welcome-screen.js"),
+                  "WelcomeScreen",
+                ),
+              },
+              {
                 element: <AppShell />,
                 children: [
                   {

@@ -1,3 +1,4 @@
+import type { Intake } from "@slj/contracts";
 import type { Clock, HousingStatus, IsoDate, TransportPref } from "@slj/domain";
 import { LEGAL_VERSIONS } from "../../config/legal.js";
 import { ValidationError } from "../../shared/errors.js";
@@ -25,6 +26,7 @@ export interface OnboardingInput {
   analyticsConsent?: "granted" | "denied" | undefined;
   acceptedTermsVersion?: string | undefined;
   acceptedPrivacyVersion?: string | undefined;
+  intake?: Intake | null | undefined;
 }
 
 export interface OnboardingDeps {
@@ -64,6 +66,7 @@ export class OnboardingService {
       housingStatus: input.housingStatus,
       housingBudgetMinor: input.housingStatus === "SECURED" ? null : input.housingBudgetMinor,
       transportPrefs: [...new Set(input.transportPrefs)],
+      intake: input.intake ?? null,
       homeLabel: null,
       homeLat: null,
       homeLng: null,

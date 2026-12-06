@@ -1,3 +1,4 @@
+import type { Intake } from "@slj/contracts";
 import type { HousingStatus, IsoDate, Task, TransportPref } from "@slj/domain";
 import type { Profile } from "../identity/ports.js";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
@@ -17,6 +18,8 @@ export interface RelocationProfile {
   housingStatus: HousingStatus;
   housingBudgetMinor: number | null;
   transportPrefs: TransportPref[];
+  /** Start-flow answers; null for profiles made before the 2026-12-05 start flow. */
+  intake: Intake | null;
   homeLabel: string | null;
   homeLat: number | null;
   homeLng: number | null;

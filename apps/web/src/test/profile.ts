@@ -7,6 +7,7 @@ export const aProfile: MeResponse["profile"] = {
   currency: "USD",
   units: "metric",
   analyticsConsent: "unset",
+  contactEmail: null,
 };
 
 export const aLegal: MeResponse["legal"] = { ageConfirmed: true, needsAcceptance: false };

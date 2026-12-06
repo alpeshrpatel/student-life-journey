@@ -1,6 +1,6 @@
 import type { Clock } from "@slj/domain";
 import type { UnitOfWork } from "../../shared/unit-of-work.js";
-import { OnboardingRequiredError, ValidationError } from "../../shared/errors.js";
+import { OnboardingRequiredError } from "../../shared/errors.js";
 import type { EventBus } from "../events/event-bus.js";
 import type { PlanTrigger } from "../planning/ports.js";
 import { PLAN_LOCALE, type PlanService } from "../planning/plan-service.js";
@@ -74,11 +74,6 @@ export class RelocationService {
     }
     merged.transportPrefs = [...new Set(merged.transportPrefs)];
     if (merged.housingStatus === "SECURED") merged.housingBudgetMinor = null;
-    if (merged.housingStatus === "SEARCHING" && merged.housingBudgetMinor === null) {
-      throw new ValidationError("Invalid request", {
-        issues: [{ path: ["housingBudgetMinor"], message: "Required while searching" }],
-      });
-    }
 
     const changed = FIELDS.filter((f) => JSON.stringify(merged[f]) !== JSON.stringify(current[f]));
     if (changed.length === 0) return { profile: current, preferences: snapshot.preferences };

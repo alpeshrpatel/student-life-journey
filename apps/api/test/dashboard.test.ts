@@ -102,6 +102,22 @@ describe("GET /api/v1/dashboard", () => {
     expect(body.greetingName).toBeNull();
   });
 
+  it("the name typed in the start flow wins over the sign-in name", async () => {
+    const { cookie } = await signInAs("dash-display@example.com", "Alex Rivera");
+    await onboard(cookie, EXAMPLE_PROFILE);
+    const patch = await exports.default.fetch(
+      "http://example.com/api/v1/me",
+      authed(cookie, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ displayName: "Amar" }),
+      }),
+    );
+    expect(patch.status).toBe(200);
+    const res = await req(appAt(TWELVE_DAYS_BEFORE), "/api/v1/dashboard", authed(cookie));
+    expect(DashboardResponseSchema.parse(await res.json()).greetingName).toBe("Amar");
+  });
+
   it("AC3: a signed-in user without a profile gets 409 ONBOARDING_REQUIRED", async () => {
     const { cookie } = await signInAs("dash-none@example.com");
     const res = await exports.default.fetch("http://example.com/api/v1/dashboard", authed(cookie));

@@ -15,6 +15,7 @@ export function toProfile(row: Row | undefined): Profile {
   if (row === undefined) return { ...DEFAULT_PROFILE };
   return {
     displayName: row.displayName,
+    contactEmail: row.contactEmail,
     locale: row.locale === "es" || row.locale === "zh-Hans" ? row.locale : "en",
     currency: row.currency,
     units: row.units,
@@ -51,6 +52,7 @@ export class DrizzleProfileRepository implements ProfileRepository {
   stageUpsert(uow: UnitOfWork, userId: string, next: Profile, now: number): void {
     const values = {
       displayName: next.displayName,
+      contactEmail: next.contactEmail,
       locale: next.locale,
       currency: next.currency,
       units: next.units,

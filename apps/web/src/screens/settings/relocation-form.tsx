@@ -6,8 +6,7 @@ import { Field, fieldDescribedBy } from "../../ui/field.js";
 import { Input } from "../../ui/input.js";
 import { SegmentedControl } from "../../ui/segmented-control.js";
 import { CityField } from "../onboarding/city-field.js";
-import { TRANSPORT_PREFS } from "../onboarding/onboarding-form.js";
-import type { SettingsValues } from "./settings-form.js";
+import { type SettingsValues, TRANSPORT_PREFS } from "./settings-form.js";
 
 function symbolOf(currency: string): string {
   const part = new Intl.NumberFormat("en", {

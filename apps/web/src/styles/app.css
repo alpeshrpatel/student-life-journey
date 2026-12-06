@@ -207,3 +207,126 @@
   flex: none;
   scroll-snap-align: start;
 }
+
+/* Start flow (screens/onboarding): the move pass fills in, the plane crosses once, tiles zoom on hover.
+   Only opacity and transforms; all of it stops under reduced motion. */
+@keyframes pass-photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pass-code-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pass-plane-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-260%, -50%) rotate(45deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+@keyframes pass-dot {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.pass-photo-in {
+  animation: pass-photo-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.pass-code-in {
+  animation: pass-code-in var(--duration-slow, 400ms) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.pass-plane {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.pass-plane-fly {
+  animation: pass-plane-fly 900ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+.pass-dot {
+  animation: pass-dot 1.2s ease-in-out infinite;
+}
+.tile-photo {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group:hover .tile-photo,
+.group:focus-visible .tile-photo {
+  transform: scale(1.06);
+}
+
+/* Plan ready: the plane flies an arc (outer element moves across, inner one rises and falls). */
+@keyframes arc-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--arc-width, 240px));
+  }
+}
+@keyframes arc-y {
+  0% {
+    transform: translateY(0) rotate(20deg);
+  }
+  50% {
+    transform: translateY(-42px) rotate(45deg);
+  }
+  100% {
+    transform: translateY(0) rotate(70deg);
+  }
+}
+.arc-x {
+  animation: arc-x 1.6s cubic-bezier(0.45, 0, 0.55, 1) 300ms both;
+}
+.arc-y {
+  animation: arc-y 1.6s cubic-bezier(0.45, 0, 0.55, 1) 300ms both;
+}
+.arc-trail {
+  transform-origin: left center;
+  animation: meter-grow 1.6s cubic-bezier(0.45, 0, 0.55, 1) 300ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-photo-in,
+  .pass-code-in,
+  .pass-plane-fly,
+  .pass-dot,
+  .arc-x,
+  .arc-y,
+  .arc-trail {
+    animation: none;
+  }
+  .arc-x {
+    transform: translateX(var(--arc-width, 240px));
+  }
+  .arc-y {
+    transform: rotate(70deg);
+  }
+  .tile-photo,
+  .group:hover .tile-photo,
+  .group:focus-visible .tile-photo {
+    transition: none;
+    transform: none;
+  }
+}

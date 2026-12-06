@@ -23,6 +23,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | S-R0-045 | Verify production walking skeleton | 30 to 45 minutes | the R0 release gate | [S-R0-045.md](S-R0-045.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [chore-protect-main-branch.md](chore-protect-main-branch.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [chore-set-sentry-dsn.md](chore-set-sentry-dsn.md) |
+| chore-choose-email-provider | Choose an email provider so Landed can send people their plan | 30 minutes | "Email me my plan" (the start flow already saves the address) | [chore-choose-email-provider.md](chore-choose-email-provider.md) |
 | chore-delete-old-preview-resources | Remove the leftover GitHub preview environment and PRODUCTION_URL variable | 5 minutes | nothing (clean-up; stops confusion and stray cost) | [chore-delete-old-preview-resources.md](chore-delete-old-preview-resources.md) |
 
 ## Open, waiting on earlier stories

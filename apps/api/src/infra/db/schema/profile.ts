@@ -6,6 +6,7 @@ export const profile = sqliteTable("profile", {
     .primaryKey()
     .references(() => user.id, { onDelete: "cascade" }),
   displayName: text("display_name"),
+  contactEmail: text("contact_email"), // optional, for "Email me my plan"; not a sign-in
   locale: text("locale").notNull(), // default "en" set in code
   currency: text("currency").notNull(), // ISO 4217, default "USD"
   units: text("units", { enum: ["metric", "imperial"] }).notNull(),

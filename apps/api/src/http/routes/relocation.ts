@@ -22,6 +22,7 @@ function toResponse(profile: RelocationProfile, currency: string): RelocationRes
     housingBudgetMinor: profile.housingBudgetMinor,
     transportPrefs: profile.transportPrefs,
     homeLabel: profile.homeLabel,
+    intake: profile.intake,
     currency,
     onboardingCompletedAt:
       profile.onboardingCompletedAt === null

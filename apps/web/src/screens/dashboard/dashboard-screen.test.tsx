@@ -202,7 +202,7 @@ describe("DashboardScreen", () => {
   it("goes to onboarding when the API says it is required", async () => {
     dashboard.mockRejectedValue(new ApiClientError(409, "ONBOARDING_REQUIRED", "Onboard first"));
     const router = renderDashboard();
-    expect(await h1("Set up your move")).toBeInTheDocument();
+    expect(await h1("Where's your next chapter?")).toBeInTheDocument();
     expect(router.state.location.pathname).toBe("/onboarding");
   });
 

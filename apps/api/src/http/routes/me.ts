@@ -9,6 +9,7 @@ import { requireSession } from "../middleware/session.js";
 function toProfileDto(profile: Profile): MeResponse["profile"] {
   return {
     displayName: profile.displayName,
+    contactEmail: profile.contactEmail,
     locale: profile.locale,
     currency: profile.currency,
     units: profile.units,

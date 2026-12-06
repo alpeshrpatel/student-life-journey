@@ -5,8 +5,19 @@ import type {
   UpdateRelocationRequest,
 } from "@slj/contracts";
 import { z } from "zod";
-import { minorToInputText } from "../../lib/money-input.js";
-import { budgetMinor, TRANSPORT_PREFS } from "../onboarding/onboarding-form.js";
+import { currencyDigits, minorToInputText, parseMoneyInput } from "../../lib/money-input.js";
+
+export const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "INR", "JPY", "CNY", "MXN"] as const;
+export const TRANSPORT_PREFS = ["PUBLIC_TRANSIT", "WALKING", "BIKE", "CAR", "RIDESHARE"] as const;
+
+const MAX_MAJOR = 1_000_000;
+
+/** Minor units for what was typed, or null when it is empty, invalid, zero or over one million. */
+export function budgetMinor(text: string, currency: string): number | null {
+  const minor = parseMoneyInput(text, currency, "en");
+  if (minor === null || minor <= 0) return null;
+  return minor <= MAX_MAJOR * 10 ** currencyDigits(currency) ? minor : null;
+}
 
 const city = z.string().trim().min(2, "errors.cities").max(120, "errors.cities");
 
@@ -32,7 +43,12 @@ export const SettingsFormSchema = BaseSchema.superRefine((v, ctx) => {
   if (v.monthlyBudget.trim() !== "" && budgetMinor(v.monthlyBudget, v.currency) === null) {
     ctx.addIssue({ code: "custom", path: ["monthlyBudget"], message: "errors.monthlyBudget" });
   }
-  if (v.housingStatus === "SEARCHING" && budgetMinor(v.housingBudget, v.currency) === null) {
+  // Optional since the start flow stopped asking for it; the Housing screen asks instead.
+  if (
+    v.housingStatus === "SEARCHING" &&
+    v.housingBudget.trim() !== "" &&
+    budgetMinor(v.housingBudget, v.currency) === null
+  ) {
     ctx.addIssue({ code: "custom", path: ["housingBudget"], message: "errors.housingBudget" });
   }
 });

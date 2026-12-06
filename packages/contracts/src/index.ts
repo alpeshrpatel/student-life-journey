@@ -9,11 +9,13 @@ export type { HealthResponse } from "./health.js";
 export { MeResponseSchema, ProfileSchema, UpdateMeRequestSchema } from "./me.js";
 export type { MeResponse, ProfileDto, UpdateMeRequest } from "./me.js";
 export {
+  IntakeSchema,
   OnboardingRequestSchema,
   RelocationResponseSchema,
   UpdateRelocationRequestSchema,
 } from "./relocation.js";
 export type {
+  Intake,
   OnboardingRequest,
   OnboardingRequestInput,
   RelocationResponse,
