@@ -732,7 +732,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-086 | Add client event endpoint and tracker | 2 | S | S-R1-065, S-R1-080, S-R1-084 | TODO | — | — |
 | S-R1-087 | Publish OpenAPI document | 2 | S | S-R1-018, S-R1-019, S-R1-024, S-R1-029, S-R1-058 | TODO | — | — |
 | S-R1-088 | Add API contract tests | 2 | M | S-R1-087 | TODO | — | — |
-| S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | TODO | — | — |
+| S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | DONE | 662e712 | — |
 | S-R1-090 | Add accessibility checks to E2E | 2 | S | S-R1-089 | TODO | — | — |
 | S-R1-091 | Add bundle size budget | 1 | S | S-R1-080 | TODO | — | — |
 | S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | DONE | 12025d8339 | — |
