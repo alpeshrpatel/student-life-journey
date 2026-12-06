@@ -1,6 +1,6 @@
 # S-R2-009 — Implement readiness score in domain
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c1fcbec`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -84,3 +84,52 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 API and UI (`S-R2-010`, `S-R2-011`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit c1fcbec, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+A pure readiness calculator in the domain package: weighted percent per category and a weighted overall score, plus the lifecycle stage from the score (Survive, Settle, Discover, Thrive).
+
+### Where to look
+- packages/domain/src/readiness/readiness.ts: PRIORITY_WEIGHT, CATEGORY_WEIGHT, stageFor, computeReadiness
+- packages/domain/src/readiness/readiness.test.ts: table, boundary and seeded property tests
+
+### Decisions and why
+- Stage cut-offs are below 50, 75 and 90, taken from the story's design notes.
+- DISMISSED tasks are ignored, so dismissing never lowers the score.
+- Categories with no tasks report null and drop out of the weighted average, so a new user is not penalised for categories that do not apply.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/domain test | 148 passed |
+| pnpm --filter @slj/api test | 306 passed (incl. dashboard-readiness) |
+| pnpm --filter @slj/web test | 370 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, system chromium): desktop and phone dashboard, tick a task, open a category | Hero, readiness block, My life grid, filtered Tasks list and the readiness toast all render |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | readiness.test.ts: 3 of 7 gives 43, SURVIVE |
+| AC2 | Pass | HOUSING 100 + FOOD 0 gives 67, SETTLE |
+| AC3 | Pass | no tasks: score 0, all percents null |
+| AC4 | Pass | 200-round seeded property test, score never drops when a task is done |
+| AC5 | Pass | DISMISSED only equals the empty case |
+| AC6 | Pass | CATEGORY_WEIGHT sums to 100 |
+
+### Deviations from the story
+None.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+Run pnpm --filter @slj/domain test. Undo by reverting the feature commit; nothing is stored.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit c1fcbec)

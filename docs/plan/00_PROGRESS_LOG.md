@@ -747,9 +747,9 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-006 | Add install prompt | 2 | S | S-R2-001, S-R2-002 | TODO | — | — |
 | S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | TODO | — | — |
 | S-R2-008 | Verify desktop PWA install | HUMAN | S | S-R2-002, S-R2-004, S-R2-005, S-R2-006, S-R2-007 | TODO | — | — |
-| S-R2-009 | Implement readiness score in domain | 2 | S | S-R1-005, S-R1-095 | TODO | — | — |
-| S-R2-010 | Add readiness to dashboard endpoint | 2 | S | S-R2-009 | TODO | — | — |
-| S-R2-011 | Build readiness block and My Life grid | 2 | M | S-R2-010 | TODO | — | — |
+| S-R2-009 | Implement readiness score in domain | 2 | S | S-R1-005, S-R1-095 | DONE | c1fcbec | — |
+| S-R2-010 | Add readiness to dashboard endpoint | 2 | S | S-R2-009 | DONE | c1fcbec | — |
+| S-R2-011 | Build readiness block and My Life grid | 2 | M | S-R2-010 | DONE | c1fcbec | — |
 | S-R2-012 | Add dark theme tokens | 2 | S | S-R0-017, S-R1-095 | TODO | — | — |
 | S-R2-013 | Add theme switcher | 1 | XS | S-R2-012 | TODO | — | — |
 | S-R2-014 | Run accessibility audit and fixes | 3 | M | S-R1-090 | TODO | — | — |

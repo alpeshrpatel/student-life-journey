@@ -195,6 +195,9 @@
 | S-R1-081 | [Build settings screen](stories/R1/S-R1-081-build-settings-screen.md) | pr pending | `50e3aa9db9` | — | 2026-12-05 |
 | S-R1-092 | [Add dev seed script](stories/R1/S-R1-092-add-dev-seed-script.md) | pr pending | `12025d8339` | — | 2026-12-05 |
 | S-R1-093 | [Delete legacy prototype](stories/R1/S-R1-093-delete-legacy-prototype.md) | blocked | — | — | 2026-12-05 |
+| S-R2-009 | [Implement readiness score in domain](stories/R2/S-R2-009-implement-readiness-score-in-domain.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
+| S-R2-010 | [Add readiness to dashboard endpoint](stories/R2/S-R2-010-add-readiness-to-dashboard-endpoint.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
+| S-R2-011 | [Build readiness block and My Life grid](stories/R2/S-R2-011-build-readiness-block-and-my-life-grid.md) | pr pending | `c1fcbec` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 

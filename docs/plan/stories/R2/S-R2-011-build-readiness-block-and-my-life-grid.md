@@ -1,6 +1,6 @@
 # S-R2-011 — Build readiness block and My Life grid
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `c1fcbec`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -75,3 +75,56 @@ Flag off, or `git revert`.
 
 ## 11. Out of scope
 Readiness trend chart; category detail pages (R4 agents own those domains).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit c1fcbec, PR: the R2 release PR (see PROGRESS_LOG.md).
+
+### What changed
+The dashboard was redesigned: destination-photo hero with the big day count, a readiness block with a progress bar and stage, a nine-cell My life grid linking to the Tasks list filtered by category, and a toast after completing a task that shows the new score.
+
+### Where to look
+- apps/web/src/ui/progress-bar.tsx
+- apps/web/src/screens/dashboard/{readiness-block,my-life-grid,countdown-hero,dashboard-screen}.tsx
+- apps/web/src/screens/tasks/tasks-screen.tsx: category filter chip
+- apps/web/src/lib/mutations/use-set-task-status.ts: readiness toast
+- apps/web/src/screens/onboarding/place-info.ts: shared airport code and country lookup
+
+### Decisions and why
+- Neutral colours only, no urgent token and nothing keyed to the score, so a low score never feels like a failing grade.
+- The toast waits (max 3 s) for the refetch and shows the plain Done message if the score is stale, so it never shows a wrong number.
+- Motion reuses the existing rise-in and page-in classes (opacity and transform, off under reduced motion).
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/domain test | 148 passed |
+| pnpm --filter @slj/api test | 306 passed (incl. dashboard-readiness) |
+| pnpm --filter @slj/web test | 370 passed |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Browser check (Playwright, system chromium): desktop and phone dashboard, tick a task, open a category | Hero, readiness block, My life grid, filtered Tasks list and the readiness toast all render |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 | Pass | readiness.test.tsx: 34, Survive, aria-valuenow 34 |
+| AC2 | Pass | nine cells in order with links to /tasks?category= |
+| AC3 | Pass | use-set-task-status.test.tsx: toast reads Done · Life readiness 38 |
+| AC4 | Pass | null readiness renders neither block |
+| AC5 | Pass | no urgent token or score-keyed colour in the components |
+| AC6 | Partial | Structure uses roles and labels and the full test suite is green; an axe run is part of S-R2-014 (accessibility audit) |
+
+### Deviations from the story
+None.
+
+### Follow-ups for the founder
+- The sidebar shows a guest email as the name; a friendly guest label is a small follow-up.
+- Production flag is already on by default; no manual step.
+
+### Re-check and rollback
+Run pnpm --filter @slj/web test, then open the dashboard and tick a task. Undo by reverting the feature commit.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit c1fcbec)

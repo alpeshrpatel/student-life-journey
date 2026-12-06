@@ -31,7 +31,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
 | S-R1-094 | Create LLM provider key with cap | 30 minutes (optional) | better concierge reply quality (optional) | [S-R1-094.md](S-R1-094.md) |
-| S-R1-095 | Run beta readiness review | 1 to 2 hours | 62 stories | [S-R1-095.md](S-R1-095.md) |
+| S-R1-095 | Run beta readiness review | 1 to 2 hours | 59 stories | [S-R1-095.md](S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | 1 to 2 hours | 20 stories | [S-R2-008.md](S-R2-008.md) |
 | S-R2-024 | Finalise privacy policy and terms | 1 to 2 hours | 13 stories | [S-R2-024.md](S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | 1 to 2 hours | — | [S-R2-026.md](S-R2-026.md) |
@@ -60,7 +60,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 
 | Task | What | Time | Holds back | Guide |
 |---|---|---|---|---|
-| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 94 stories | [S-R0-011.md](S-R0-011.md) |
-| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 100 stories | [S-R0-036.md](S-R0-036.md) |
+| S-R0-011 | Create Google OAuth web client | 1 to 2 hours | 91 stories | [S-R0-011.md](S-R0-011.md) |
+| S-R0-036 | Create Cloudflare account and databases | 1 to 2 hours | 97 stories | [S-R0-036.md](S-R0-036.md) |
 | S-R0-039 | Create Sentry project | under 30 min | 1 stories | [S-R0-039.md](S-R0-039.md) |
 | chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | 10 minutes | Google sign-in on the live app, and S-R0-045 | [chore-google-oauth-redirect-uris.md](chore-google-oauth-redirect-uris.md) |
