@@ -4,6 +4,7 @@ import { addDays } from "../time/dates.js";
 import { applyLateArrival } from "./late-arrival.js";
 import type { BaselinePlanInput } from "./plan-input.js";
 import type { TemplateCondition } from "./template-types.js";
+import { INTAKE_TEMPLATES } from "./intake-templates.js";
 import { TASK_TEMPLATES } from "./templates.js";
 
 export type { BaselinePlanInput } from "./plan-input.js";
@@ -22,6 +23,22 @@ export function templateApplies(when: TemplateCondition, input: BaselinePlanInpu
       return input.transportPrefs.includes("BIKE");
     case "USES_CAR":
       return input.transportPrefs.includes("CAR");
+    case "PURPOSE_STUDY":
+      return input.intake?.purpose === "STUDY" || input.intake?.work === "STUDENT";
+    case "WORK_OFFER":
+      return input.intake?.work === "OFFER";
+    case "WORK_HUNTING":
+      return input.intake?.work === "JOB_HUNTING";
+    case "WORK_BUSINESS":
+      return input.intake?.work === "STARTING_BUSINESS" || input.intake?.purpose === "BUSINESS";
+    case "WITH_OTHERS":
+      return input.intake?.companions === "PARTNER" || input.intake?.companions === "FAMILY";
+    case "SOLO":
+      return input.intake?.companions === "SOLO";
+    case "FUNDS_TIGHT":
+      return input.intake?.fund === "UNDER_5K";
+    case "SHORT_NOTICE":
+      return input.intake?.takeoff === "UNDER_1_MONTH";
   }
 }
 
@@ -30,7 +47,8 @@ const PHASE_INDEX = Object.fromEntries(PlanPhaseSchema.options.map((phase, i) =>
 /** Pure, deterministic baseline plan: the plan that stands when AI is unavailable. */
 export function buildBaselinePlan(input: BaselinePlanInput): PlanDraft {
   const vars = { destination: input.destination };
-  const tasks: PlanTaskDraft[] = TASK_TEMPLATES.filter((t) => templateApplies(t.when, input))
+  const tasks: PlanTaskDraft[] = [...TASK_TEMPLATES, ...INTAKE_TEMPLATES]
+    .filter((t) => templateApplies(t.when, input))
     .map((t) => ({
       templateKey: t.key,
       title: domainMessage(input.locale, `task.${t.key}.title`, vars),
@@ -55,12 +73,19 @@ export function buildBaselinePlan(input: BaselinePlanInput): PlanDraft {
 
 /** Canonical string of the fields that change the plan. The API hashes it (SHA-256) into plan.contextHash. */
 export function planContextKey(input: BaselinePlanInput): string {
-  return JSON.stringify([
+  const base = [
     input.destination.trim().toLowerCase(),
     input.arrivalDate,
     input.arrivalTime,
     input.housingStatus,
     [...input.transportPrefs].sort(),
     input.locale,
-  ]);
+  ];
+  // Answers are appended only when present, so plans made without them keep their old hash.
+  const { intake } = input;
+  return JSON.stringify(
+    intake == null
+      ? base
+      : [...base, [intake.purpose, intake.work, intake.companions, intake.takeoff, intake.fund]],
+  );
 }

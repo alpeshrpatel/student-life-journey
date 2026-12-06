@@ -96,6 +96,7 @@ export class PlanService {
       housingStatus: profile.housingStatus,
       transportPrefs: profile.transportPrefs,
       locale: args.locale,
+      intake: profile.intake,
     };
     const contextHash = await sha256Hex(planContextKey(input));
     const draft = buildBaselinePlan(input);
