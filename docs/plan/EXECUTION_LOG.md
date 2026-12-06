@@ -203,6 +203,7 @@
 | S-R2-020 | [Build privacy controls in settings](stories/R2/S-R2-020-build-privacy-controls-in-settings.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
 | S-R2-022 | [Add audit log](stories/R2/S-R2-022-add-audit-log.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
 | S-R2-021 | [Add retention purge job](stories/R2/S-R2-021-add-retention-purge-job.md) | pr pending | `627af02` | — | 2026-12-06 |
+| S-R2-059 | [Add in-app feedback form](stories/R2/S-R2-059-add-in-app-feedback-form.md) | pr pending | `c3397a8` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
@@ -237,7 +238,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R2-050 | Create Firebase project for FCM | human task · waiting on S-R2-040, S-R2-041 | [S-R2-050.md](../human-tasks/S-R2-050.md) |
 | S-R2-054 | Ship Android internal test build | human task · waiting on S-R2-041, S-R2-046, S-R2-049 | [S-R2-054.md](../human-tasks/S-R2-054.md) |
 | S-R2-055 | Ship iOS TestFlight build | human task · waiting on S-R2-040, S-R2-047, S-R2-049 | [S-R2-055.md](../human-tasks/S-R2-055.md) |
-| S-R2-061 | Set up beta programme | human task · waiting on S-R2-058, S-R2-059 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
+| S-R2-061 | Set up beta programme | human task · waiting on S-R2-058 | [S-R2-061.md](../human-tasks/S-R2-061.md) |
 | S-R2-062 | Run release readiness review | human task · waiting on S-R2-008, S-R2-014, S-R2-027 | [S-R2-062.md](../human-tasks/S-R2-062.md) |
 | S-R2-064 | Decide how to source and show other companies' logos | human task · ready | [S-R2-064.md](../human-tasks/S-R2-064.md) |
 | S-R3-003 | Complete store privacy declarations | human task · waiting on S-R2-024 | [S-R3-003.md](../human-tasks/S-R3-003.md) |
