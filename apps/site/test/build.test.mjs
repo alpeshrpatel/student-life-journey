@@ -157,3 +157,22 @@ test("the Latin font is preloaded and never swaps in late", () => {
   assert.match(css, /font-display:optional/);
   assert.doesNotMatch(css, /font-display:swap/);
 });
+
+test("each page and text the deploy smoke check looks for is in the build", () => {
+  // A deploy that fails this check rolls itself back, so copy that moves must move the check too.
+  const workflow = readFileSync(
+    fileURLToPath(new URL("../../../.github/workflows/deploy.yml", import.meta.url)),
+    "utf8",
+  );
+  const block = workflow.match(/checks=\(\n([\s\S]*?)\n\s*\)/);
+  assert.ok(block, "deploy.yml has a checks=( ... ) list in the site smoke check");
+  const checks = [...block[1].matchAll(/^\s*"(.*)"\s*$/gm)].map(([, line]) => {
+    const [path, ...rest] = line.replace(/\\"/g, '"').split("|");
+    return { path, text: rest.join("|") };
+  });
+  assert.ok(checks.length >= 2);
+  for (const { path, text } of checks) {
+    const page = path.endsWith("/") ? `${path.slice(1)}index.html` : path.slice(1);
+    assert.ok(read(page).includes(text), `${path} contains ${text}`);
+  }
+});
