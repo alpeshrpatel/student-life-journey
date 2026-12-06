@@ -1,0 +1,53 @@
+{
+  "title": "Your relocation plan",
+  "loading": "Loading your plan…",
+  "error": {
+    "title": "We couldn't load your plan.",
+    "body": "Check your connection and try again."
+  },
+  "regenerate": {
+    "action": "Regenerate",
+    "pending": "Regenerating…",
+    "needsConnection": "Needs a connection",
+    "done": "Plan updated from your latest details.",
+    "limit": "You've refreshed the plan a few times today. It will be available again tomorrow.",
+    "failed": "We couldn't refresh the plan. Try again."
+  },
+  "summary": {
+    "label": "Summary · v{{version}}",
+    "basis": "Based on your saved details",
+    "enhanced": "Written with AI from your details"
+  },
+  "tabs": {
+    "label": "Plan phase",
+    "before": "Before",
+    "day": "24 hours",
+    "week": "7 days",
+    "ongoing": "Ongoing"
+  },
+  "before": {
+    "progress": "{{done}} of {{total}} done · tap a task to see why it matters"
+  },
+  "day": {
+    "late": "You land late ({{time}}). We've added a first-night plan.",
+    "daylight": "Daylight arrival ({{time}}). Save your home address offline before you fly.",
+    "unknown": "Save your home address offline before you fly.",
+    "progress": "{{done}} of {{total}} checked"
+  },
+  "week": {
+    "dayHeading": "Day {{n}} · {{theme}}",
+    "today": "Today",
+    "anyDay": "Any day"
+  },
+  "days": {
+    "1": "Survive",
+    "2": "Home",
+    "3": "Food",
+    "4": "Mobility",
+    "5": "Money",
+    "6": "Neighbourhood",
+    "7": "Life"
+  },
+  "empty": "Nothing here yet.",
+  "footer": "Your plan updates when your arrival date or housing status changes."
+}

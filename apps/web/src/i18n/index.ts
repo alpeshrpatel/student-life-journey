@@ -6,6 +6,7 @@ import errors from "./locales/en/errors.json";
 import housing from "./locales/en/housing.json";
 import legal from "./locales/en/legal.json";
 import onboarding from "./locales/en/onboarding.json";
+import plan from "./locales/en/plan.json";
 import places from "./locales/en/places.json";
 import settings from "./locales/en/settings.json";
 import tasks from "./locales/en/tasks.json";
@@ -16,9 +17,19 @@ void i18next.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   defaultNS: "common",
-  ns: ["common", "dashboard", "errors", "housing", "legal", "onboarding", "places", "tasks"],
+  ns: [
+    "common",
+    "dashboard",
+    "errors",
+    "housing",
+    "legal",
+    "onboarding",
+    "plan",
+    "places",
+    "tasks",
+  ],
   resources: {
-    en: { common, dashboard, errors, housing, legal, onboarding, places, settings, tasks },
+    en: { common, dashboard, errors, housing, legal, onboarding, plan, places, settings, tasks },
   },
   interpolation: { escapeValue: false },
 });
