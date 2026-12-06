@@ -34,7 +34,7 @@ import {
 import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { ProfileRepository, SessionResolver } from "../modules/identity/ports.js";
-import { moveGuestData } from "../modules/identity/guest-link.js";
+import { moveGuestData } from "../infra/db/repositories/guest-link-repository.js";
 import { AuditService } from "../modules/identity/audit-service.js";
 import { DataRightsService } from "../modules/identity/data-rights-service.js";
 import { ProfileService } from "../modules/identity/profile-service.js";

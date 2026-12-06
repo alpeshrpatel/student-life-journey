@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import type { Db } from "../../infra/db/client.js";
+import type { Db } from "../client.js";
 import {
   aiCall,
   conversation,
@@ -11,7 +11,7 @@ import {
   relocationProfile,
   savedPlace,
   task,
-} from "../../infra/db/schema/index.js";
+} from "../schema/index.js";
 
 /**
  * A guest signed in to a real account ("Save my plan"): hand the guest's plan to that account.
