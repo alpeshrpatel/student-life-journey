@@ -1,13 +1,13 @@
 # 07 — UX and Design System (Design Lead hat)
 
 **TL;DR**
-1. The supplied Tide design (Modernist system: Archivo, teal for action, amber for urgency, no red, 2 px rules, 2–4 px radius) is the visual source of truth.
+1. The visual language is **Wayfarer** (ADR-0036, 2026-12-06): an RPG look of parchment and leather, Grenze Gotisch headings over Crimson Pro text, oxblood for action, gilt for urgency and ornament. It replaced the Tide design (Archivo, teal and amber), whose screens and states below still hold.
 2. One navigation definition drives bottom tabs below 1024 px and a sidebar from 1024 px.
 3. Every screen below lists its purpose, one primary action, and all states with the exact copy for empty, error and offline.
 4. Tokens are a ready-to-paste CSS block (section 5) with measured contrast ratios for light and dark.
 5. Design for anxiety: calm copy, one primary action, nothing that needs a network to read, touch targets of at least 44 px.
 
-Design reference: the artifact "Student Life Journey mobile app design" — frame 2a (mobile 390), frame 2b (desktop 1280), component `SLJ App`, system files `styles.css` and `readme.md`.
+Design reference: this document and `apps/web/src/styles/tokens.css`. The Claude Design artifacts (backed up in `back_up_claude_design/`) shaped the layout and states but are no longer the visual reference (founder, 2026-12-06).
 
 ---
 
@@ -267,7 +267,7 @@ Each screen: **Purpose · Primary action · Hierarchy · States · Accessibility
 ### Landing page (`apps/site`, its own Worker)
 
 - **Purpose:** say what the product does before asking anyone to sign in. **Primary action:** "Start my plan — free" (opens `/signin` in the app).
-- **Design:** "Tide Day" (chosen 2026-12-01): the light tokens, Archivo with wider headlines, light theme only. A route line runs down the left of the page and ends at an amber destination marker beside the last button.
+- **Design:** Wayfarer since 2026-12-06 (ADR-0036; "Tide Day" before): the light tokens, Grenze Gotisch headlines over Crimson Pro, leather header and footer, light theme only. A route line runs down the left of the page and ends at an amber destination marker beside the last button.
 - **Order:** header ("Open the app", stays on screen) → opening animation (reserved space, `apps/site/ANIMATION.md`) → promise with a labelled example → "Three answers, then your first step" → journey phases → real cost example → "What this is not" → "Start before you pack" → footer. Journey and real cost are labelled "Coming soon" until their screens ship.
 - **Motion (this page only):** CSS, linked to scrolling: the route fills with a traveller riding its end, stops light up, tinted scenes open out, headings uncover, items fan in and build in order, the hero's halves part at different speeds (wide screens), the destination marker arrives. Buttons lift on hover. No bounce, no looping. Under reduced motion, or without scroll-linked animation, the page is complete and still.
 - **Rules:** one `<h1>`; no script; targets at least 44 px; no sideways scroll at 320 px; copy lives in `apps/site/src/content/landing.ts`.
@@ -316,94 +316,134 @@ Screens not in the design (sign-in, onboarding, settings, legal, notification ce
 
 Automated checks: `eslint-plugin-jsx-a11y`, axe in Playwright on the seven core screens (S-R1-090). Manual audit with VoiceOver and TalkBack in S-R2-014.
 
-## 5. Design tokens
+## 5. Design tokens — "Wayfarer" (ADR-0036, 2026-12-06)
 
-Contrast ratios below were computed with the WCAG relative-luminance formula.
+Wayfarer replaced Tide Day on 2026-12-06 at the founder's request: an RPG look of parchment, iron-gall ink, leather, oxblood and gilt. Token **names** did not change, only their values, so components keep their classes. Contrast ratios below were computed with the WCAG relative-luminance formula.
 
-| Pair (light) | Ratio | Use |
+| Pair (light, "parchment") | Ratio | Use |
 |---|---|---|
-| `ink` #1d2b2a on `ground` #f2f5f4 | 13.38 | Body text |
-| `ink` on `surface` #e6ecea | 12.26 | Text on tinted blocks |
-| `neutral-700` #485754 on ground / surface | 6.92 / 6.34 | Secondary text |
-| `neutral-600` #5f6f6c on ground | 4.81 | Tertiary text on ground only |
-| `accent` #226a66 on ground / surface | 5.76 / 5.28 | Links, icons |
-| ground on `accent` (primary button label) | 5.76 | Primary button |
-| ground on `accent-600` #1c5a56 (hover) | 7.23 | Hover |
-| `accent-800` #10373a on `accent-100` #e3f0ee | 11.02 | Selected tab, tags |
-| `urgent-800` #6a4503 on `urgent-100` #fbf0d9 | 7.53 | Urgent banner text |
-| `urgent-900` #472d02 on `urgent-200` #f6e0b0 | 9.86 | "Over budget" banner |
-| `urgent-700` #8f5f06 on ground | 5.03 | Urgent text and marker border on ground |
-| `control` edge (58% ink) on ground / surface | 3.71 / 3.60 | Input and button borders |
+| `ink` #2a1a10 on `ground` #f1e4c6 | 13.28 | Body text |
+| `ink` on `surface` #e6d3ab | 11.38 | Text on cards |
+| `ink-secondary` #5a3e2b on ground / surface | 7.71 / 6.61 | Secondary text |
+| `ink-tertiary` #6b4c35 on ground | 6.14 | Tertiary text |
+| `accent` #7b1e1e (oxblood) on ground / surface | 8.14 / 6.97 | Links, icons |
+| `on-accent` #f7ecd3 on accent / on hover #661818 | 8.74 / 10.47 | Primary button (every stop of `--gradient-brand` is ≥ 7:1) |
+| `on-selected` #4a1010 on `selected` #f0d6c4 | 11.01 | Selected tab, tags |
+| `on-urgent` #5a3b05 on `urgent-tint` #f3dfa6 | 7.72 | Urgent banner text |
+| `on-urgent-strong` #3d2803 on `urgent-tint-strong` #e9c979 | 8.71 | "Over budget" banner |
+| `urgent-edge` #7a4f08 on ground | 5.65 | Urgent text and marker border on ground |
+| `control` edge (58% ink) on ground / surface | 3.86 / 3.65 | Input and button borders |
+| `on-leather` #f1e4c6 / `on-leather-muted` #cdb48c / `leather-accent` #d9aa52 on `leather` #3b2416 | 11.49 / 7.24 / 6.77 | Top bar, tabs, sidebar, site header and footer |
+| `gilt` #b0832b | — | Ornament only (frames, flourishes, studs); never text |
 
-| Pair (dark) | Ratio | Use |
+| Pair (dark, "tavern night") | Ratio | Use |
 |---|---|---|
-| `ink` #e6ecea on `ground` #0f1817 | 15.09 | Body text |
-| `ink` on `surface` #182422 | 13.35 | Text on tinted blocks |
-| secondary #b4c0bd on ground / surface | 9.64 / 8.53 | Secondary text |
-| tertiary #869693 on ground / surface | 5.84 / 5.17 | Tertiary text |
-| `accent` #6fb0a9 on ground / surface | 7.27 / 6.44 | Links, icons, focus ring |
-| #0b2527 on `accent` #6fb0a9 (primary button label) | 6.47 | Primary button |
-| #c9e2de on #10373a (selected) | 9.46 | Selected tab, tags |
-| #efca7e on ground | 11.54 | Urgent text |
-| #f6e0b0 on #472d02 | 9.86 | Urgent banner |
-| `control` edge (58% ink) on ground / surface | 5.76 / 5.40 | Borders |
+| `ink` #f1e4c6 on `ground` #17110c / `surface` #241a11 | 14.84 / 13.53 | Body text |
+| secondary #cdb994 on ground / surface | 9.77 / 8.91 | Secondary text |
+| tertiary #a8916b on ground / surface | 6.17 / 5.63 | Tertiary text |
+| `accent` #e0b04a (candle-gold) on ground / surface | 9.34 / 8.51 | Links, icons, focus ring |
+| #241605 on `accent` | 8.79 | Primary button |
+| #f3dfa6 on #3b2a14 (selected) | 10.42 | Selected tab, tags |
+| #e0a53a on ground | 8.57 | Urgent text |
+| #f6e0b0 on #4a3005 | 9.44 | Urgent banner |
+| `control` edge (58% ink) on ground / surface | 5.56 / 5.37 | Borders |
 
-Ready-to-paste files.
+The tokens file as it stands (the app imports it; the site copies its `@theme` block into `:root`):
 
 ```css
 /* apps/web/src/styles/tokens.css — the only place design values are defined.
-   Values come from the Tide design's styles.css. Names are semantic so components work in both themes:
-   design --color-bg → ground, --color-text → ink, --color-accent-2-* → urgent-*, --color-divider → rule,
-   --color-border → control. The design's 100–900 ramps are intentionally NOT exposed as utilities. */
+   Theme: "Wayfarer" (ADR-0036, 2026-12-06), the founder's RPG direction: parchment and iron-gall ink by day,
+   leather and candle-gold by night, oxblood for action, gilt for urgency and ornament.
+   Names stay semantic (ground, ink, accent, urgent …) so every component and the site keep working; the
+   site copies the @theme block into :root (apps/site/src/lib/tokens.ts). Contrast ratios are in
+   docs/plan/07_UX_DESIGN_SYSTEM.md §5; every text pair passes WCAG AA, most pass AAA. */
 @theme {
-  /* Remove Tailwind's default palette, radii and shadows so only Tide tokens exist. */
+  /* Remove Tailwind's default palette, radii and shadows so only Wayfarer tokens exist. */
   --color-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
 
-  --color-ground: #f2f5f4;            /* design --color-bg */
-  --color-surface: #e6ecea;
-  --color-ink: #1d2b2a;               /* design --color-text */
-  --color-ink-secondary: #485754;     /* neutral-700 */
-  --color-ink-tertiary: #5f6f6c;      /* neutral-600; on ground only */
-  --color-accent: #226a66;
-  --color-accent-hover: #1c5a56;      /* accent-600 */
-  --color-accent-pressed: #164845;    /* accent-700 */
-  --color-on-accent: #f2f5f4;
-  --color-selected: #e3f0ee;          /* accent-100 */
-  --color-on-selected: #10373a;       /* accent-800 */
-  --color-urgent: #e0a53a;            /* accent-2-500: marker fill */
-  --color-urgent-tint: #fbf0d9;       /* accent-2-100 */
-  --color-urgent-tint-strong: #f6e0b0;/* accent-2-200 */
-  --color-on-urgent: #6a4503;         /* accent-2-800 */
-  --color-on-urgent-strong: #472d02;  /* accent-2-900 */
-  --color-urgent-edge: #8f5f06;       /* accent-2-700: bars, marker border, urgent text on ground */
-  --color-track: #d4dddb;             /* neutral-300: progress tracks */
-  --color-marker-muted: #869693;      /* neutral-500: MEDIUM / LOW markers */
-  --color-rule: color-mix(in srgb, #1d2b2a 30%, transparent);     /* design --color-divider */
-  --color-control: color-mix(in srgb, #1d2b2a 58%, transparent);  /* design --color-border */
+  --color-ground: #f1e4c6; /* parchment */
+  --color-surface: #e6d3ab; /* aged parchment */
+  --color-ink: #2a1a10; /* iron-gall ink, 13.3:1 on ground */
+  --color-ink-secondary: #5a3e2b; /* 7.7:1 on ground, 6.6:1 on surface */
+  --color-ink-tertiary: #6b4c35; /* 6.1:1 on ground */
+  --color-accent: #7b1e1e; /* oxblood, 8.1:1 on ground */
+  --color-accent-hover: #661818;
+  --color-accent-pressed: #511313;
+  --color-on-accent: #f7ecd3; /* 8.7:1 on accent */
+  --color-selected: #f0d6c4; /* rose-wax tint */
+  --color-on-selected: #4a1010;
+  --color-urgent: #c8952c; /* gilt: marker fill */
+  --color-urgent-tint: #f3dfa6;
+  --color-urgent-tint-strong: #e9c979;
+  --color-on-urgent: #5a3b05;
+  --color-on-urgent-strong: #3d2803;
+  --color-urgent-edge: #7a4f08; /* bars, marker border, urgent text on ground (5.7:1) */
+  --color-track: #d6c296;
+  --color-marker-muted: #9a8462;
+  --color-rule: color-mix(in srgb, #2a1a10 28%, transparent);
+  --color-control: color-mix(in srgb, #2a1a10 58%, transparent);
+  /* Ornament only (frames, flourishes, seals): never text. */
+  --color-gilt: #b0832b;
+  --color-gilt-light: #e6c27a;
+  /* Leather chrome (top bar, tabs, sidebar): `.leather` re-points ground/ink/accent to these. */
+  --color-leather: #3b2416;
+  --color-leather-raised: #4a2e1c;
+  --color-on-leather: #f1e4c6; /* 11.5:1 */
+  --color-on-leather-muted: #cdb48c; /* 7.2:1 */
+  --color-leather-accent: #d9aa52; /* 6.8:1 */
 
-  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  /* Google's sign-in button colours: fixed by Google's branding rules, the same in both themes. */
+  --color-google-surface: #ffffff;
+  --color-google-hover: #f2f2f2;
+  --color-google-edge: #747775;
+  --color-google-ink: #1f1f1f;
 
-  --text-eyebrow: 0.6875rem;   /* 11px, uppercase, 600, tracking 0.1em */
-  --text-meta: 0.75rem;        /* 12px */
-  --text-small: 0.8125rem;     /* 13px */
-  --text-control: 0.875rem;    /* 14px */
-  --text-body: 0.9375rem;      /* 15px, line-height 1.5 */
-  --text-lead: 1.0625rem;      /* 17px */
-  --text-title: 1.25rem;       /* 20px */
-  --text-figure: 1.625rem;     /* 26px, totals */
-  --text-screen: 1.875rem;     /* 30px, screen titles */
-  --text-hero: 4rem;           /* 64px, countdown on mobile */
-  --text-hero-lg: 5.5rem;      /* 88px, countdown on desktop */
+  /* Google Fonts families, self-hosted through Fontsource: both CSPs allow fonts from 'self' only. */
+  --font-sans: "Crimson Pro Variable", "Crimson Pro", Georgia, serif; /* body and controls */
+  --font-display: "Grenze Gotisch Variable", "Grenze Gotisch", "Crimson Pro Variable", serif; /* headings */
 
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
+  /* Decorative only: text on these keeps the on-accent pair (≥ 7:1 on every stop). */
+  --gradient-brand: linear-gradient(135deg, #511313 0%, #7b1e1e 55%, #8f2a1c 100%);
+  --gradient-gilt: linear-gradient(120deg, #8a6420 0%, #e6c27a 45%, #b0832b 100%);
+  --gradient-sheen: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgb(255 236 190 / 0.35) 50%,
+    transparent 70%
+  );
+  /* Parchment fibre: static fractal noise, tinted brown, tiled. No animation inside. */
+  --texture-parchment: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .11 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
 
-  --shadow-sm: 0 1px 2px color-mix(in srgb, #232e2c 14%, transparent);
-  --shadow-md: 0 3px 10px color-mix(in srgb, #232e2c 16%, transparent);
-  --shadow-lg: 0 12px 32px color-mix(in srgb, #232e2c 22%, transparent);
+  /* Gilt flourish drawn under screen titles: a lozenge, a stud and a rule that fades out. */
+  --ornament-rule: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='224' height='12'><linearGradient id='g'><stop stop-color='%23b0832b'/><stop offset='1' stop-color='%23b0832b' stop-opacity='0'/></linearGradient><path d='M6 0l6 6-6 6-6-6z' fill='%23b0832b'/><path d='M6 3.5L8.5 6 6 8.5 3.5 6z' fill='%23f1e4c6'/><circle cx='17' cy='6' r='1.6' fill='%23b0832b'/><path d='M22 5.5h202v1H22z' fill='url(%23g)'/></svg>");
+
+  --text-eyebrow: 0.75rem; /* 12px, small caps, 700, tracking 0.14em */
+  --text-meta: 0.8125rem; /* 13px */
+  --text-small: 0.875rem; /* 14px */
+  --text-control: 0.9375rem; /* 15px */
+  --text-body: 1.0625rem; /* 17px, line-height 1.5: Crimson Pro runs small */
+  --text-lead: 1.1875rem; /* 19px */
+  --text-title: 1.375rem; /* 22px */
+  --text-figure: 1.75rem; /* 28px, totals */
+  --text-screen: 2.25rem; /* 36px, screen titles */
+  --text-hero: 4.5rem; /* 72px, countdown on mobile */
+  --text-hero-lg: 6.5rem; /* 104px, countdown on desktop */
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 18px;
+
+  /* Warm, low, candle-lit shadows: a close one for contact, a wide one for lift. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #2a1a10 18%, transparent);
+  --shadow-md:
+    0 2px 4px color-mix(in srgb, #2a1a10 12%, transparent),
+    0 10px 24px color-mix(in srgb, #2a1a10 18%, transparent);
+  --shadow-lg:
+    0 4px 8px color-mix(in srgb, #2a1a10 12%, transparent),
+    0 24px 56px color-mix(in srgb, #2a1a10 28%, transparent);
 }
 
 :root {
@@ -411,63 +451,67 @@ Ready-to-paste files.
   --duration-base: 200ms;
   --duration-slow: 400ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Dark theme (S-R2-012): the same variable names are overridden at runtime. */
+/* Dark theme, "tavern night" (S-R2-012): the same variable names are overridden at runtime. */
 [data-theme="dark"] {
-  --color-ground: #0f1817;
-  --color-surface: #182422;
-  --color-ink: #e6ecea;
-  --color-ink-secondary: #b4c0bd;
-  --color-ink-tertiary: #869693;
-  --color-accent: #6fb0a9;
-  --color-accent-hover: #a3cdc8;
-  --color-accent-pressed: #c9e2de;
-  --color-on-accent: #0b2527;
-  --color-selected: #10373a;
-  --color-on-selected: #c9e2de;
+  --color-ground: #17110c;
+  --color-surface: #241a11;
+  --color-ink: #f1e4c6;
+  --color-ink-secondary: #cdb994;
+  --color-ink-tertiary: #a8916b;
+  --color-accent: #e0b04a; /* candle-gold, 9.3:1 */
+  --color-accent-hover: #ecc46e;
+  --color-accent-pressed: #f3d792;
+  --color-on-accent: #241605;
+  --color-selected: #3b2a14;
+  --color-on-selected: #f3dfa6;
   --color-urgent: #e0a53a;
-  --color-urgent-tint: #472d02;
+  --color-urgent-tint: #4a3005;
   --color-urgent-tint-strong: #6a4503;
   --color-on-urgent: #f6e0b0;
   --color-on-urgent-strong: #fbf0d9;
   --color-urgent-edge: #e0a53a;
-  --color-track: #34413f;
-  --color-marker-muted: #869693;
-  --color-rule: color-mix(in srgb, #e6ecea 30%, transparent);
-  --color-control: color-mix(in srgb, #e6ecea 58%, transparent);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 3px 10px rgb(0 0 0 / 0.45);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.55);
+  --color-track: #3a2c1e;
+  --color-marker-muted: #a8916b;
+  --color-rule: color-mix(in srgb, #f1e4c6 26%, transparent);
+  --color-control: color-mix(in srgb, #f1e4c6 58%, transparent);
+  --color-leather: #0f0a06;
+  --color-leather-raised: #1f150d;
+  --gradient-brand: linear-gradient(135deg, #b0832b 0%, #e0b04a 55%, #ecc46e 100%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-md: 0 3px 10px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
 }
 ```
 
 ```css
-/* apps/web/src/styles/app.css */
+/* apps/web/src/styles/app.css (start; the Wayfarer materials and motion are at its end) */
 @import "tailwindcss";
 @import "./tokens.css";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
-/* The theme itself lives in tokens.css (@theme). Utilities available as a result:
-   bg-ground, bg-surface, text-ink, text-ink-secondary, text-ink-tertiary, bg-accent, text-accent,
-   text-on-accent, bg-selected, text-on-selected, bg-urgent, bg-urgent-tint, bg-urgent-tint-strong,
-   text-on-urgent, text-on-urgent-strong, border-urgent-edge, bg-track, bg-marker-muted,
-   border-rule, border-control, rounded-sm|md|lg, shadow-sm|md|lg, text-eyebrow … text-hero-lg. */
-
-@layer base {
-  html { font-family: var(--font-sans); background: var(--color-ground); color: var(--color-ink); }
-  body { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
-  h1, h2, h3 { font-weight: 800; letter-spacing: -0.015em; line-height: 1.12; }
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
-}
 ```
+
+**Materials** (CSS on existing elements, no extra markup; app in `app.css`, site in `site.css`):
+
+| Material | Where | How |
+|---|---|---|
+| Parchment | Page ground, cards, the How it works stage | `--texture-parchment` (static fractal-noise SVG) over the ground colour, a warm vignette at the edges |
+| Leather | App top bar, bottom tabs, sidebar; site header and footer | `.leather` re-points `ground`, `ink`, `accent`, `rule` … for its subtree; `.leather-stitch` adds a dashed gilt stitch inside the sidebar |
+| Gilt frame | App cards (`.bg-surface.rounded-lg`) | 1 px gilt border, a parchment inset line, a second gilt line, four corner studs |
+| Flourish | App `main h1`, site `h2` | `--ornament-rule`: lozenge, stud and a rule that fades out; draws in from the left |
+| Double rule | Section headers (`.border-b-2.border-rule`) | 3 px double gilt rule |
+| Wax seal | Primary buttons, solid accent blocks, the brand mark | `--gradient-brand` with a gilt inner line; the brand mark is round |
 
 Token usage rules:
 
@@ -478,11 +522,11 @@ Token usage rules:
 | `rule` | 2 px section rules, 1 px row rules | As the edge of a control |
 | `control` | Borders of inputs, secondary buttons, chips, segmented controls, checkboxes | Decoration |
 | Spacing | 4, 8, 12, 16, 24, 32, 40, 48 px | Arbitrary values |
-| Radius | 2, 3, 4 px; checkboxes, markers and the brand mark are square (0) | Pills, circles (except the spinner) |
-| Elevation | `shadow-lg` for toast and dialog only | Shadows on rows, blocks or buttons |
-| Motion | 120 ms hover, 200 ms expand, 400 ms progress; no bounce, no confetti | Motion that carries meaning alone |
+| Radius | 3, 6, 10, 18 px (`sm`, `md`, `lg`, `xl`); onboarding choice chips are pills; the brand mark is a round seal | Mixed radii inside one card |
+| Elevation | Warm, low shadows: `shadow-sm` on cards and buttons, `shadow-lg` for toast and dialog | Shadows on rows |
+| Motion | 120 ms hover, 200 ms expand, 400 ms progress; page blocks arrive in a 70 ms stagger; flourishes draw in (900 ms); the candle glow breathes (7 s); a glint crosses primary buttons on hover; checkboxes stamp in with a small overshoot. Opacity and transform only, all stopped under reduced motion | Motion that carries meaning alone; animating layout properties; confetti |
 
-Typography: Archivo 400 (body), 600 (labels, meta emphasis), 800 (headings, numerals, button labels). Section headers are 13 px, uppercase, tracking 0.08em, over a 2 px rule. Eyebrows are 11 px, uppercase, tracking 0.1em, weight 600, colour `ink-secondary`.
+Typography: **Grenze Gotisch** (Google Fonts, variable 100–900) for h1–h3 only, weight 700, 800 for h1; never for controls, labels, table numbers or long text. **Crimson Pro** (Google Fonts, variable 200–900) for everything else: 400 body at 17 px (it runs small), 700 labels and button labels, old-style numerals in running text. Use the extremes: 800 titles against 400 body, hero numerals at 4–6× body size. Eyebrows are 12 px, uppercase, tracking 0.14em, weight 700, colour `ink-secondary`, over a double gilt rule when they head a section. Both fonts are self-hosted through Fontsource (`@fontsource-variable/*`): the CSPs allow fonts from `'self'` only. Never use Inter, Roboto, Open Sans, Lato, Arial or system fonts as a design choice (they are fallbacks only).
 
 ## 6. Component inventory
 
@@ -632,7 +676,7 @@ Desktop (≥ 1024 px): the sidebar replaces the top bar and tabs; Home, Housing 
 
 ## 10. Icons and imagery
 
-Lucide icons at 16, 18 and 20 px, stroke 2, `currentColor`. No illustrations, no stock photos in the app. The brand mark is the `MapPin` icon in a square accent tile. App icons and the social image (S-R2-001) use the same tile on the ground colour.
+Lucide icons at 16, 18 and 20 px, stroke 2, `currentColor`. No illustrations, no stock photos in the app. The brand mark is the `MapPin` icon in a round wax seal (`--gradient-brand`, gilt inner ring). App icons and the social image (S-R2-001) still use the old square teal tile; redraw them as the seal on parchment when they are next touched. Ornament is drawn with CSS (frames, flourishes, studs, stitching), never with images or extra markup.
 
 ## 11. Internationalisation and long-string layout rules
 

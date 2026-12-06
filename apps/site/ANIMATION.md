@@ -7,7 +7,8 @@ space is reserved for you.
 
 A short, eye-catching opening animation about the product's idea: a student moving to a new city
 finds out what to do next. It plays above the headline "Know what to do next." The design is
-"Tide Day": light, calm, teal for the route, amber only for the destination.
+Wayfarer (ADR-0036, since 2026-12-06): a lighter parchment leaf in a gilt frame, oxblood for the
+route and the button, gilt for the destination. The stage's `--landed-*` colours point at the tokens.
 
 ## Where it goes
 

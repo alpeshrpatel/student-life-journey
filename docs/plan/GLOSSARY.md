@@ -92,7 +92,7 @@
 | **Chore** | A task only a person can do (accounts, payments, store submissions). |
 | **Spec** | `docs/student_life_relocation_agent_focused_mvp.md`. |
 | **Vision** | `docs/student_life_relocation_agent_mvp.md`. |
-| **Design** | The supplied Tide design artifact (Modernist system, mobile and desktop frames). |
+| **Design** | The Wayfarer visual language (ADR-0036, 2026-12-06): parchment, leather, oxblood and gilt, Grenze Gotisch over Crimson Pro. Replaced the Tide design artifact (Modernist system), whose frames still define the screens. |
 | **Legacy prototype** | The original Next.js code after S-R0-001 moves it to `legacy/prototype/`. |
 | **Trigger** | A numeric condition that reopens a decision or unparks an idea. |
 | **Flip trigger** | The trigger named in an ADR that would change its decision. |

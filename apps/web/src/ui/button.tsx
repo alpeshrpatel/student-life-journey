@@ -4,11 +4,12 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn.js";
 
 const buttonStyles = cva(
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-extrabold text-control transition-colors duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-extrabold text-control btn transition-[color,background-color,transform] duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
   {
     variants: {
       variant: {
-        primary: "bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-pressed",
+        primary:
+          "btn-primary bg-accent text-on-accent hover:bg-accent-hover active:bg-accent-pressed",
         secondary: "border border-control text-ink",
         ghost: "text-accent",
         icon: "min-w-11 border border-control px-0 text-ink",

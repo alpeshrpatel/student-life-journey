@@ -20,7 +20,7 @@ export interface AppShellProps {
 function BrandTile(): JSX.Element {
   return (
     <span
-      className="inline-flex size-8 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent"
+      className="inline-flex size-8 shrink-0 items-center justify-center brand-seal bg-accent text-on-accent"
       aria-hidden="true"
     >
       <MapPin size={18} strokeWidth={2} />
@@ -90,7 +90,7 @@ export function AppShell({
   const desktopItems = NAV_ITEMS.filter((item) => item.desktop);
 
   return (
-    <div className="min-h-screen bg-ground text-ink lg:flex">
+    <div className="min-h-screen text-ink lg:flex">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
@@ -103,7 +103,7 @@ export function AppShell({
       </a>
 
       {/* Mobile top bar (< 1024 px) */}
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-rule bg-ground px-4 py-3 lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center gap-3 leather glass border-b border-rule px-4 py-3 lg:hidden">
         <Link to="/dashboard" className="flex min-w-0 items-center gap-2 font-extrabold">
           <BrandTile />
           <span className="truncate">{t("app.name")}</span>
@@ -121,7 +121,7 @@ export function AppShell({
       </header>
 
       {/* Desktop sidebar (≥ 1024 px) */}
-      <aside className="hidden w-61 shrink-0 flex-col border-e border-rule bg-ground lg:sticky lg:top-0 lg:flex lg:h-screen">
+      <aside className="hidden w-61 shrink-0 flex-col leather leather-stitch border-e border-rule lg:sticky lg:top-0 lg:flex lg:h-screen">
         <Link to="/dashboard" className="flex items-center gap-2 px-5 py-5 font-extrabold">
           <BrandTile />
           <span>{t("app.name")}</span>
@@ -179,7 +179,7 @@ export function AppShell({
       <nav
         aria-label={t("shell.primaryNav")}
         data-nav="tabs"
-        className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 leather glass border-t border-rule pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <ul className="grid grid-cols-6">
           {mobileItems.map((item) => (

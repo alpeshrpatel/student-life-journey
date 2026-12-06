@@ -137,15 +137,16 @@ const css = motionCss(layouts);
 
   /*
    * 1072 × 432 at full width, 350 × 320 on a 390 px phone. The ratio prevents layout shift.
-   * Landed brand colours live here, scoped to the stage, until the rest of the page is rebranded.
+   * The stage takes the Wayfarer theme (ADR-0036): a lighter parchment leaf in a gilt frame, oxblood
+   * for the plane and the button. The names stay so the motion code is untouched.
    */
   .opening__stage {
-    --landed-paper: #faf9f6;
-    --landed-ink: #18181b;
-    --landed-ink-soft: #52525b;
-    --landed-accent: #2e6f40;
-    --landed-accent-hover: #255a34;
-    --landed-card: #ffffff;
+    --landed-paper: color-mix(in srgb, var(--color-ground) 72%, #fff);
+    --landed-ink: var(--color-ink);
+    --landed-ink-soft: var(--color-ink-secondary);
+    --landed-accent: var(--color-accent);
+    --landed-accent-hover: var(--color-accent-hover);
+    --landed-card: color-mix(in srgb, var(--color-ground) 40%, #fff);
     --u: calc(100cqw / 1072);
 
     position: relative;
@@ -154,7 +155,12 @@ const css = motionCss(layouts);
     overflow: hidden;
     container-type: inline-size;
     border-radius: var(--radius-lg);
-    background: var(--landed-paper);
+    border: 1px solid var(--color-gilt);
+    background: var(--texture-parchment), var(--landed-paper);
+    box-shadow:
+      inset 0 0 0 4px var(--landed-paper),
+      inset 0 0 0 5px color-mix(in srgb, var(--color-gilt) 45%, transparent),
+      var(--shadow-md);
     color: var(--landed-ink);
   }
 
@@ -339,7 +345,7 @@ const css = motionCss(layouts);
     padding-inline: max(16px, calc(24 * var(--u)));
     border-radius: 6px;
     background: var(--landed-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
     font-size: max(14px, calc(16 * var(--u)));
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -350,7 +356,7 @@ const css = motionCss(layouts);
   .landed__cta:hover,
   .landed__cta:focus-visible {
     background: var(--landed-accent-hover);
-    color: #ffffff;
+    color: var(--color-on-accent);
   }
 
   /* --- Pause (a checkbox) and Replay (a button, see :active below): no script needed. --- */

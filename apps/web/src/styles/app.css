@@ -330,3 +330,307 @@
     transform: none;
   }
 }
+
+/* ---- Wayfarer theme (ADR-0036): parchment, leather, gilt and candlelight. ----
+   Colours, fonts, radii and shadows live in tokens.css; this block adds the materials (texture, frames,
+   flourishes) and the motion. Everything that moves uses only opacity and transform, and stops under
+   prefers-reduced-motion. Ornament is drawn with CSS on existing elements, never added to the markup,
+   so screens and their tests do not change. */
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    background-image:
+      var(--texture-parchment),
+      radial-gradient(
+        ellipse at 50% 0%,
+        transparent 55%,
+        color-mix(in srgb, #7a4f08 16%, transparent) 100%
+      ),
+      radial-gradient(
+        48rem 30rem at 85% -6%,
+        color-mix(in srgb, var(--color-urgent) 22%, transparent),
+        transparent 70%
+      );
+    background-attachment: fixed;
+    font-feature-settings: "kern", "liga", "onum";
+  }
+  body {
+    font-size: var(--text-body);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+  h1 {
+    font-weight: 800;
+  }
+  /* Wide tracking makes the uppercase label read as an engraving. */
+  .text-eyebrow {
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-urgent) 45%, transparent);
+  }
+}
+
+/* Screen titles get a gilt flourish under them: a rule that fades out from a diamond at its start. */
+main h1::after {
+  content: "";
+  display: block;
+  width: min(14rem, 70%);
+  height: 12px;
+  margin-top: 0.4rem;
+  background: var(--ornament-rule) left center / auto 100% no-repeat;
+  transform-origin: left center;
+  animation: flourish-draw 900ms var(--ease-standard) 200ms both;
+}
+@keyframes flourish-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Solid accent blocks (the Next card, active markers) are pressed in wax rather than painted flat. */
+.bg-accent {
+  background-image: var(--gradient-brand);
+}
+
+/* Section headers (thick rule under an engraved label) become a double gilt rule. */
+.border-b-2.border-rule {
+  border-bottom: 3px double color-mix(in srgb, var(--color-gilt) 75%, transparent);
+}
+
+/* Leather chrome: the top bar, the tabs and the sidebar are bound in leather. Re-pointing the semantic
+   colours here means every child (links, active bars, tags) adapts with no change to its classes. */
+.leather {
+  --color-ground: var(--color-leather);
+  --color-surface: var(--color-leather-raised);
+  --color-ink: var(--color-on-leather);
+  --color-ink-secondary: var(--color-on-leather-muted);
+  --color-ink-tertiary: var(--color-on-leather-muted);
+  --color-accent: var(--color-leather-accent);
+  --color-accent-hover: var(--color-gilt-light);
+  --color-accent-pressed: var(--color-gilt-light);
+  --color-on-accent: #241605;
+  --color-selected: color-mix(in srgb, var(--color-leather-accent) 22%, var(--color-leather));
+  --color-on-selected: var(--color-on-leather);
+  --color-rule: color-mix(in srgb, var(--color-gilt) 45%, transparent);
+  --color-control: color-mix(in srgb, var(--color-on-leather) 58%, transparent);
+  --gradient-brand: var(--gradient-gilt);
+  color: var(--color-ink);
+  background-color: var(--color-ground);
+  background-image:
+    var(--texture-parchment),
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(0 0 0 / 0.18));
+}
+/* Stitching along the inner edge of the leather. */
+.leather-stitch {
+  position: relative;
+}
+.leather-stitch::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed color-mix(in srgb, var(--color-gilt-light) 45%, transparent);
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+/* Parchment cards: a deeper leaf with a thin gilt frame and four corner studs. */
+.bg-surface.rounded-lg {
+  position: relative;
+  background-image: var(--texture-parchment);
+  border: 1px solid color-mix(in srgb, var(--color-gilt) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--color-surface),
+    inset 0 0 0 4px color-mix(in srgb, var(--color-gilt) 35%, transparent),
+    inset 0 0 36px color-mix(in srgb, #7a4f08 14%, transparent),
+    var(--shadow-sm);
+}
+.bg-surface.rounded-lg::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, var(--color-gilt) 3px, transparent 3.5px) 0 0 / 9px 9px no-repeat,
+    radial-gradient(circle, var(--color-gilt) 3px, transparent 3.5px) 100% 0 / 9px 9px no-repeat,
+    radial-gradient(circle, var(--color-gilt) 3px, transparent 3.5px) 0 100% / 9px 9px no-repeat,
+    radial-gradient(circle, var(--color-gilt) 3px, transparent 3.5px) 100% 100% / 9px 9px no-repeat;
+}
+
+/* Buttons: an oxblood wax-seal gradient with a gilt inner line, a glint that sweeps across on hover, and
+   a springy press. */
+.btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+.btn-primary {
+  background-image: var(--gradient-brand);
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-gilt-light) 55%, transparent),
+    inset 0 -2px 0 rgb(0 0 0 / 0.2),
+    var(--shadow-sm);
+  letter-spacing: 0.02em;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-sheen);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled)::after {
+  transform: translateX(130%);
+  transition: transform 800ms var(--ease-standard);
+}
+
+/* The brand mark is a wax seal that glows like it was just pressed. */
+.brand-seal {
+  background-image: var(--gradient-brand);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--color-gilt-light) 60%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--color-gilt) 40%, transparent);
+}
+
+/* Sticky bars keep a light blur behind the leather where supported. */
+@supports (backdrop-filter: blur(1px)) {
+  .leather.glass {
+    background-color: color-mix(in srgb, var(--color-leather) 92%, transparent);
+    backdrop-filter: saturate(1.2) blur(10px);
+  }
+}
+
+/* Page load: the screen's blocks arrive one after another, like pages being turned. */
+@keyframes leaf-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-0.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-in > * > * {
+  animation: leaf-in 560ms var(--ease-standard) both;
+}
+.page-in > * > :nth-child(2) {
+  animation-delay: 70ms;
+}
+.page-in > * > :nth-child(3) {
+  animation-delay: 140ms;
+}
+.page-in > * > :nth-child(4) {
+  animation-delay: 210ms;
+}
+.page-in > * > :nth-child(5) {
+  animation-delay: 280ms;
+}
+.page-in > * > :nth-child(n + 6) {
+  animation-delay: 350ms;
+}
+
+/* Candlelight: a warm glow at the top of the page breathes slowly. */
+@keyframes candle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  40% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.62;
+  }
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10vh -10vw auto;
+  height: 60vh;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-gilt-light) 30%, transparent),
+    transparent
+  );
+  animation: candle 7s ease-in-out infinite;
+}
+
+/* Checkbox tick is stamped in; skeleton bars shimmer like light over vellum. */
+@keyframes check-pop {
+  0% {
+    transform: scale(0.6) rotate(-12deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(3deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.check-pop {
+  animation: check-pop 340ms var(--ease-spring) both;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+.skeleton > * {
+  position: relative;
+  overflow: hidden;
+}
+.skeleton > *::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-gilt-light) 45%, transparent),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Cards that are links lift a little when pointed at. */
+@media (hover: hover) {
+  a.group {
+    transition: transform var(--duration-base) var(--ease-standard);
+  }
+  a.group:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:not(:disabled):active,
+  a.group:hover {
+    transform: none;
+  }
+  .btn-primary::after,
+  .skeleton > *::after {
+    display: none;
+  }
+  main h1::after,
+  .page-in > * > *,
+  .check-pop,
+  body::before {
+    animation: none;
+  }
+}

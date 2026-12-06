@@ -61,10 +61,15 @@ test("HTML, CSS and JavaScript for the home page stay within 80 KB (raised from 
   assert.ok(total <= 80 * 1024, `${total} bytes`);
 });
 
-test("the Latin font file stays within 100 KB", () => {
-  const latin = files.filter((name) => /archivo-latin-wdth-normal.*\.woff2$/.test(name));
-  assert.equal(latin.length, 1);
-  assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
+test("each Latin font file (body and display) stays within 100 KB", () => {
+  for (const pattern of [
+    /crimson-pro-latin-wght-normal.*\.woff2$/,
+    /grenze-gotisch-latin-wght-normal.*\.woff2$/,
+  ]) {
+    const latin = files.filter((name) => pattern.test(name));
+    assert.equal(latin.length, 1, String(pattern));
+    assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
+  }
 });
 
 test("only listed pages ship a script, and only a file from this site (ADR-0031)", () => {
@@ -139,17 +144,21 @@ test("the design tokens reach the page as plain custom properties", () => {
   const source = readFileSync(new URL("../../web/src/styles/tokens.css", import.meta.url), "utf8");
   const css = lightTokens(source);
   assert.match(css, /^:root \{/);
-  assert.match(css, /--color-ground: #f2f5f4;/);
+  assert.match(css, /--color-ground: #f1e4c6;/);
   assert.doesNotMatch(css, /initial|@theme|data-theme/);
-  assert.match(index, /--color-accent: #226a66;/);
+  assert.match(index, /--color-accent: #7b1e1e;/);
 });
 
-test("the Latin font is preloaded and never swaps in late", () => {
+test("the Latin fonts are preloaded and never swap in late", () => {
   const html = read("index.html");
-  assert.match(
-    html,
-    /<link rel="preload" href="\/_astro\/archivo-latin-wdth-normal[^"]*\.woff2" as="font"/,
-  );
+  for (const family of ["crimson-pro", "grenze-gotisch"]) {
+    assert.match(
+      html,
+      new RegExp(
+        `<link rel="preload" href="/_astro/${family}-latin-wght-normal[^"]*\\.woff2" as="font"`,
+      ),
+    );
+  }
   const css = files
     .filter((name) => name.endsWith(".css"))
     .map(read)

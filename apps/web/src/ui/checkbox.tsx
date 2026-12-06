@@ -43,8 +43,8 @@ export function Checkbox({
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex size-[22px] shrink-0 items-center justify-center rounded-[2px] border-2 transition-colors duration-(--duration-fast) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
-          checked ? "border-ink bg-ink text-ground" : "border-control bg-ground",
+          "inline-flex size-[22px] shrink-0 items-center justify-center rounded-sm border-2 transition-colors duration-(--duration-fast) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+          checked ? "check-pop border-ink bg-ink text-ground" : "border-control bg-ground",
         )}
       >
         {checked ? <Check size={16} strokeWidth={3} /> : null}

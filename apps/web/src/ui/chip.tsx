@@ -27,7 +27,7 @@ export function Chip({
       disabled={disabled}
       onClick={onToggle}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 rounded-[2px] border px-3 py-1.5 text-start text-control font-bold transition-colors duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
+        "inline-flex min-h-11 items-center gap-2 rounded-sm border px-3 py-1.5 text-start text-control font-bold transition-colors duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
         selected ? "border-accent bg-selected text-on-selected" : "border-control text-ink",
       )}
     >

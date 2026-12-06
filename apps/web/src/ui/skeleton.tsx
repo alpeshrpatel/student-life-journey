@@ -14,18 +14,15 @@ export function Skeleton({
   className?: string;
 }): JSX.Element {
   return (
-    <div
-      aria-hidden="true"
-      className={cn("flex flex-col gap-2 motion-safe:animate-pulse", className)}
-    >
+    <div aria-hidden="true" className={cn("flex flex-col gap-2 skeleton", className)}>
       {block ? (
-        <div data-skeleton="block" className="h-24 w-full bg-track" />
+        <div data-skeleton="block" className="h-24 w-full rounded-lg bg-track" />
       ) : (
         Array.from({ length: lines }, (_, index) => (
           <div
             key={index}
             data-skeleton="line"
-            className={cn("h-3.5 bg-track", WIDTHS[index % WIDTHS.length])}
+            className={cn("h-3.5 rounded-sm bg-track", WIDTHS[index % WIDTHS.length])}
           />
         ))
       )}

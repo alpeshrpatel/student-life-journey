@@ -11,8 +11,12 @@ export function lightTokens(css: string): string {
   }
   const declarations = css
     .slice(start + "@theme {".length, end)
+    // Comments are for people reading tokens.css; every page inlines this block, so they are dropped.
+    .replace(/\/\*[\s\S]*?\*\//g, "")
     .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line !== "")
     .filter((line) => !/:\s*initial;/.test(line))
-    .join("\n");
+    .join(" ");
   return `:root {${declarations}\n}`;
 }

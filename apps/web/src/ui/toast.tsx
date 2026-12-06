@@ -130,7 +130,7 @@ function ToastCard({
   return (
     <div
       ref={ref}
-      className="pointer-events-auto flex items-center gap-4 rounded-[2px] bg-ink px-4 py-3 text-small text-ground"
+      className="pointer-events-auto flex items-center gap-4 rounded-sm bg-ink px-4 py-3 text-small text-ground"
     >
       <span className="min-w-0 break-words">{toast.message}</span>
       {toast.action === undefined ? null : (
