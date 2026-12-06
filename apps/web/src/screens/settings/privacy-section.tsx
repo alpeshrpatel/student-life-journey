@@ -1,29 +1,21 @@
-import { type JSX, useState, useSyncExternalStore } from "react";
+import { type JSX, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSignOut } from "../../app/session.js";
 import { authClient } from "../../lib/auth-client.js";
 import { downloadJson } from "../../lib/download.js";
 import { privacyProblem, useExportData } from "../../lib/mutations/use-export-data.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { Banner } from "../../ui/banner.js";
 import { Button } from "../../ui/button.js";
 import { useToast } from "../../ui/toast.js";
 import { DeleteAccountDialog } from "./delete-account-dialog.js";
-
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-};
 
 /** Settings: copy my data, sign out everywhere, delete my account. */
 export function PrivacySection({ isGuest }: { isGuest: boolean }): JSX.Element {
   const { t } = useTranslation("settings");
   const toast = useToast();
   const signOut = useSignOut();
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
+  const online = useOnline();
   const exportData = useExportData();
   const [dialog, setDialog] = useState(false);
   const [message, setMessage] = useState<"again" | "limit" | "failed" | "signOut" | null>(null);

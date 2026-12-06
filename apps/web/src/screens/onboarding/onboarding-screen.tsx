@@ -1,13 +1,5 @@
 import { Plane } from "lucide-react";
-import {
-  type FormEvent,
-  type JSX,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type FormEvent, type JSX, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { cn } from "../../lib/cn.js";
@@ -18,6 +10,7 @@ import {
 import { useConfig } from "../../lib/queries/use-config.js";
 import { useMe } from "../../lib/queries/use-me.js";
 import { formatDate } from "../../lib/format.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { Button } from "../../ui/button.js";
 import { AnswersPanel } from "./answers-panel.js";
 import { MovePass, type PassFact } from "./move-pass.js";
@@ -44,15 +37,6 @@ import { YouStep } from "./you-step.js";
 
 const STAGES: readonly Stage[] = ["route", "questions", "you"];
 
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-};
-
 /** `#route`, `#q-1`…`#q-5` or `#you`, so the browser's back button walks the flow. */
 const hashFor = (stage: Stage, question: number) =>
   stage === "questions" ? `#q-${String(question + 1)}` : `#${stage}`;
@@ -76,7 +60,7 @@ export function OnboardingScreen(): JSX.Element {
   const { search } = useLocation();
   const [state, setState] = useState<StartState>(() => loadDraft() ?? stateFromLink(search));
   const [showErrors, setShowErrors] = useState(false);
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
+  const online = useOnline();
   const complete = useCompleteOnboarding();
   const { legal } = useConfig();
   const me = useMe().data;

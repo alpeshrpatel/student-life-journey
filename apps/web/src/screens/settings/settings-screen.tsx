@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { MeResponse, RelocationResponse } from "@slj/contracts";
-import { type JSX, useEffect, useState, useSyncExternalStore } from "react";
+import { type JSX, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, useBlocker, useSearchParams } from "react-router";
@@ -9,11 +9,13 @@ import { issueHeads, useUpdateRelocation } from "../../lib/mutations/use-update-
 import { useUpdateMe } from "../../lib/mutations/use-update-me.js";
 import { useMe } from "../../lib/queries/use-me.js";
 import { useRelocation } from "../../lib/queries/use-relocation.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { Banner } from "../../ui/banner.js";
 import { Button } from "../../ui/button.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { useToast } from "../../ui/toast.js";
+import { InstallSection } from "./install-section.js";
 import { FeedbackSection } from "./feedback-section.js";
 import { PastPlans } from "./past-plans.js";
 import { PrivacySection } from "./privacy-section.js";
@@ -32,15 +34,6 @@ import {
   type SettingsValues,
 } from "./settings-form.js";
 
-const subscribeOnline = (cb: () => void) => {
-  window.addEventListener("online", cb);
-  window.addEventListener("offline", cb);
-  return () => {
-    window.removeEventListener("online", cb);
-    window.removeEventListener("offline", cb);
-  };
-};
-
 function SettingsBody({
   relocation,
   me,
@@ -51,7 +44,7 @@ function SettingsBody({
   const { t } = useTranslation("settings");
   const toast = useToast();
   const signOut = useSignOut();
-  const online = useSyncExternalStore(subscribeOnline, () => navigator.onLine);
+  const online = useOnline();
   const updateRelocation = useUpdateRelocation();
   const updateMe = useUpdateMe();
   const [baseline, setBaseline] = useState(() => initialValues(relocation, me));
@@ -170,6 +163,7 @@ function SettingsBody({
         )}
       </div>
       <PastPlans />
+      <InstallSection />
       <FeedbackSection />
       <PrivacySection isGuest={me.user.isGuest === true} />
       <footer className="flex flex-wrap items-center gap-x-4 text-meta text-ink-secondary">

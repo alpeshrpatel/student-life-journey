@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { useOnline } from "../lib/offline/use-online.js";
 import { StateBlock } from "./state-block.js";
 
 export interface QueryLike<T> {
@@ -23,11 +24,22 @@ export function QueryBoundary<T>(props: {
   children: (data: T) => ReactNode;
 }): JSX.Element {
   const { t } = useTranslation();
+  const online = useOnline();
   const { query } = props;
   // Stale data beats an error screen: data wins over a failed background refetch.
   if (query.data !== undefined) {
     if (props.isEmpty?.(query.data) === true) return <>{props.empty}</>;
     return <>{props.children(query.data)}</>;
+  }
+  // Never loaded and no connection: say so, instead of a skeleton that will not finish (S-R2-005).
+  if (!online && !query.isError) {
+    return (
+      <StateBlock
+        kind="offline"
+        title={t("offline.blockedTitle")}
+        message={t("offline.blockedMessage")}
+      />
+    );
   }
   if (query.isError) {
     return (

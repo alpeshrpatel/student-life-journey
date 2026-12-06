@@ -6,7 +6,10 @@ import { cn } from "../lib/cn.js";
 import { formatDate } from "../lib/format.js";
 import { useDashboard } from "../lib/queries/use-dashboard.js";
 import { Tag } from "../ui/tag.js";
+import { InstallBar } from "../ui/install-bar.js";
+import { OfflineBar } from "../ui/offline-bar.js";
 import { ToastViewport } from "../ui/toast.js";
+import { UpdateBar } from "../ui/update-bar.js";
 import { NAV_ITEMS } from "./navigation.js";
 import { useSession } from "./session.js";
 
@@ -168,12 +171,19 @@ export function AppShell({
         tabIndex={-1}
         className="min-w-0 flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] lg:pb-0"
       >
+        <OfflineBar />
         <div key={pathname} className="page-in mx-auto max-w-280">
           <Outlet />
         </div>
       </main>
 
       <ToastViewport />
+
+      {/* Update and install notices float above the mobile tabs, or sit bottom-left on desktop. */}
+      <div className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-10 flex flex-col lg:bottom-0 lg:start-61 lg:end-auto lg:max-w-md">
+        <UpdateBar />
+        <InstallBar />
+      </div>
 
       {/* Mobile bottom tabs (< 1024 px) */}
       <nav

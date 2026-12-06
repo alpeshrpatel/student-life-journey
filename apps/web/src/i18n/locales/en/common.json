@@ -74,5 +74,31 @@
     "checked": "checked {{date}}",
     "unchecked": "not checked yet",
     "maybeOld": "may be out of date"
+  },
+  "offline": {
+    "barSince": "Offline — showing saved data from {{when}}.",
+    "bar": "Offline — showing saved data.",
+    "backOnline": "Back online.",
+    "needsConnection": "Needs a connection",
+    "blockedTitle": "You're offline.",
+    "blockedMessage": "Open this screen once while connected to save it for later."
+  },
+  "update": {
+    "ready": "A new version is ready.",
+    "reload": "Reload",
+    "dismiss": "Later"
+  },
+  "install": {
+    "prompt": "Install the app for offline access.",
+    "action": "Install",
+    "notNow": "Not now",
+    "iosTitle": "Add it to your Home Screen",
+    "installed": "Installed. You can open it from your Home Screen.",
+    "settingsLabel": "Install the app",
+    "settingsHint": "Open the app from your Home Screen or desktop, even without a connection.",
+    "done": "Done",
+    "step1": "Tap the Share button.",
+    "step2": "Choose “Add to Home Screen”.",
+    "step3": "Open the app from your Home Screen."
   }
 }
