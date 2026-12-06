@@ -759,7 +759,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-018 | Add data export endpoint | 2 | M | S-R1-095, S-R2-022 | DONE | 5c8a15a | — |
 | S-R2-019 | Add account deletion endpoint | 3 | M | S-R2-018, S-R2-022 | DONE | 5c8a15a | — |
 | S-R2-020 | Build privacy controls in settings | 2 | M | S-R2-018, S-R2-019, S-R1-070, S-R1-081 | DONE | 5c8a15a | — |
-| S-R2-021 | Add retention purge job | 2 | S | S-R1-015, S-R1-095 | TODO | — | — |
+| S-R2-021 | Add retention purge job | 2 | S | S-R1-015, S-R1-095 | DONE | 627af02 | — |
 | S-R2-022 | Add audit log | 2 | S | S-R1-013, S-R1-095 | DONE | 5c8a15a | — |
 | S-R2-023 | Add analytics consent handling | 2 | S | S-R1-084, S-R1-086, S-R2-022 | TODO | — | — |
 | S-R2-024 | Finalise privacy policy and terms | HUMAN | S | S-R1-082, S-R2-019, S-R2-021, S-R2-023 | TODO | — | — |

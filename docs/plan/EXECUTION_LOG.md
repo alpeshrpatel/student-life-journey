@@ -202,6 +202,7 @@
 | S-R2-019 | [Add account deletion endpoint](stories/R2/S-R2-019-add-account-deletion-endpoint.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
 | S-R2-020 | [Build privacy controls in settings](stories/R2/S-R2-020-build-privacy-controls-in-settings.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
 | S-R2-022 | [Add audit log](stories/R2/S-R2-022-add-audit-log.md) | pr pending | `5c8a15a` | — | 2026-12-06 |
+| S-R2-021 | [Add retention purge job](stories/R2/S-R2-021-add-retention-purge-job.md) | pr pending | `627af02` | — | 2026-12-06 |
 
 ## Direct work (outside batches)
 
@@ -226,7 +227,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R1-094 | Create LLM provider key with cap | human task · waiting on S-R1-061 | [S-R1-094.md](../human-tasks/S-R1-094.md) |
 | S-R1-095 | Run beta readiness review | human task · waiting on S-R1-085, S-R1-086, S-R1-088 | [S-R1-095.md](../human-tasks/S-R1-095.md) |
 | S-R2-008 | Verify desktop PWA install | human task · waiting on S-R2-002, S-R2-004, S-R2-005 | [S-R2-008.md](../human-tasks/S-R2-008.md) |
-| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-021, S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
+| S-R2-024 | Finalise privacy policy and terms | human task · waiting on S-R2-023 | [S-R2-024.md](../human-tasks/S-R2-024.md) |
 | S-R2-026 | Rehearse database restore | human task · waiting on S-R2-025 | [S-R2-026.md](../human-tasks/S-R2-026.md) |
 | S-R2-028 | Buy domain and move DNS | human task · ready | [S-R2-028.md](../human-tasks/S-R2-028.md) |
 | S-R2-030 | Create Resend account and verify domain | human task · waiting on S-R2-028 | [S-R2-030.md](../human-tasks/S-R2-030.md) |
