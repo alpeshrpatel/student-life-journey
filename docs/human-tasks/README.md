@@ -24,6 +24,7 @@ Everything only a person can do: accounts, consoles, keys, real-device trials, r
 | chore-protect-main-branch | Protect the main branch on GitHub | 10 minutes | safe merging (nothing red can reach main) | [chore-protect-main-branch.md](chore-protect-main-branch.md) |
 | chore-set-sentry-dsn | Set SENTRY_DSN on the Worker and send the two test errors | 20 minutes | S-R0-040 acceptance criteria, S-R0-045 (R0 release check) | [chore-set-sentry-dsn.md](chore-set-sentry-dsn.md) |
 | chore-choose-email-provider | Choose an email provider so Landed can send people their plan | 30 minutes | "Email me my plan" (the start flow already saves the address) | [chore-choose-email-provider.md](chore-choose-email-provider.md) |
+| chore-city-guide-groups | Add a contact route for city guide group submissions, and vet any chat groups | 20 minutes | the "Group submissions open soon" slot on every city guide | [chore-city-guide-groups.md](chore-city-guide-groups.md) |
 | chore-delete-old-preview-resources | Remove the leftover GitHub preview environment and PRODUCTION_URL variable | 5 minutes | nothing (clean-up; stops confusion and stray cost) | [chore-delete-old-preview-resources.md](chore-delete-old-preview-resources.md) |
 
 ## Open, waiting on earlier stories
