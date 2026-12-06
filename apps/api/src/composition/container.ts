@@ -6,6 +6,8 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleFeedbackRepository } from "../infra/db/repositories/feedback-repository.js";
+import { FeedbackService } from "../modules/feedback/feedback-service.js";
 import { DrizzleAuditRepository } from "../infra/db/repositories/audit-repository.js";
 import { DrizzleUserDataRepository } from "../infra/db/repositories/user-data-repository.js";
 import { DrizzleSavedPlaceRepository } from "../infra/db/repositories/saved-place-repository.js";
@@ -71,6 +73,8 @@ export interface Container {
   profiles: ProfileService;
   /** Append-only record of sensitive actions, keyed by a hash of the user id. */
   audit: AuditService;
+  /** Messages people send from inside the app. */
+  feedback: FeedbackService;
   /** Download and delete everything about one person. */
   dataRights: DataRightsService;
   taskRepo: TaskRepository;
@@ -193,6 +197,12 @@ export function buildContainer(
     profileRepo,
     profiles: new ProfileService({ repo: profileRepo, uow, clock, audit }),
     audit,
+    feedback: new FeedbackService({
+      repo: new DrizzleFeedbackRepository(db),
+      budget,
+      clock,
+      ids: uuidGenerator,
+    }),
     dataRights: new DataRightsService({
       data: new DrizzleUserDataRepository(db),
       audit,

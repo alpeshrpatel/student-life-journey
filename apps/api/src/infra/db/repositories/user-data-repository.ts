@@ -10,6 +10,7 @@ import type { Db } from "../client.js";
 import {
   aiCall,
   conversation,
+  feedback,
   housingOption,
   idempotencyKey,
   message,
@@ -47,6 +48,7 @@ export class DrizzleUserDataRepository implements UserDataRepository {
       places,
       conversations,
       messages,
+      feedbackRows,
     ] = await db.batch([
       db.select().from(profile).where(eq(profile.userId, userId)),
       db.select().from(relocationProfile).where(eq(relocationProfile.userId, userId)),
@@ -68,6 +70,7 @@ export class DrizzleUserDataRepository implements UserDataRepository {
         .from(message)
         .innerJoin(conversation, eq(conversation.id, message.conversationId))
         .where(eq(conversation.userId, userId)),
+      db.select().from(feedback).where(eq(feedback.userId, userId)),
     ]);
     return {
       profile: profiles[0] ? plain(profiles[0]) : null,
@@ -79,6 +82,7 @@ export class DrizzleUserDataRepository implements UserDataRepository {
       savedPlaces: places.map(plain),
       conversation: conversations[0] ? plain(conversations[0]) : null,
       messages: messages.map(plain),
+      feedback: feedbackRows.map(plain),
     };
   }
 
@@ -116,6 +120,7 @@ export function ownerDeletes(db: Db, owner: (column: SQLiteColumn) => SQL): Batc
     db.delete(pastPlan).where(owner(pastPlan.userId)),
     db.delete(housingOption).where(owner(housingOption.userId)),
     db.delete(savedPlace).where(owner(savedPlace.userId)),
+    db.delete(feedback).where(owner(feedback.userId)),
     db.delete(aiCall).where(owner(aiCall.userId)),
     db.delete(relocationProfile).where(owner(relocationProfile.userId)),
     db.delete(profile).where(owner(profile.userId)),

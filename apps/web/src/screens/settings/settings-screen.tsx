@@ -14,6 +14,7 @@ import { Button } from "../../ui/button.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Skeleton } from "../../ui/skeleton.js";
 import { useToast } from "../../ui/toast.js";
+import { FeedbackSection } from "./feedback-section.js";
 import { PastPlans } from "./past-plans.js";
 import { PrivacySection } from "./privacy-section.js";
 import { AccountSection, PreferencesSection } from "./preferences-form.js";
@@ -159,6 +160,7 @@ function SettingsBody({
         )}
       </div>
       <PastPlans />
+      <FeedbackSection />
       <PrivacySection isGuest={me.user.isGuest === true} />
       <footer className="flex flex-wrap items-center gap-x-4 text-meta text-ink-secondary">
         <Link

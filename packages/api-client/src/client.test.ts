@@ -224,6 +224,7 @@ describe("createApiClient", () => {
       savedPlaces: [],
       conversation: null,
       messages: [],
+      feedback: [],
       notes: [],
     };
     const calls: { url: string; method: string | undefined }[] = [];
@@ -233,6 +234,30 @@ describe("createApiClient", () => {
     }) as typeof fetch;
     await expect(clientWith(fetchImpl).exportMyData()).resolves.toEqual(body);
     expect(calls).toEqual([{ url: "https://api.test/api/v1/me/export", method: "POST" }]);
+  });
+
+  it("sendFeedback() posts the message with the idempotency key", async () => {
+    const seen: { url: string; key: string | undefined; body: unknown }[] = [];
+    const fetchImpl = ((url: string, init?: RequestInit) => {
+      seen.push({
+        url,
+        key: (init?.headers as Record<string, string>)["Idempotency-Key"],
+        body: JSON.parse(init?.body as string),
+      });
+      return Promise.resolve(jsonResponse({ id: "f1" }, 201));
+    }) as typeof fetch;
+    const out = await clientWith(fetchImpl).sendFeedback(
+      { kind: "idea", message: "More cities" },
+      { idempotencyKey: "feedback-key-0001" },
+    );
+    expect(out).toEqual({ id: "f1" });
+    expect(seen).toEqual([
+      {
+        url: "https://api.test/api/v1/feedback",
+        key: "feedback-key-0001",
+        body: { kind: "idea", message: "More cities" },
+      },
+    ]);
   });
 
   it("deleteMyAccount() sends the confirmation word", async () => {

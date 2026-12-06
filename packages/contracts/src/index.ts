@@ -88,3 +88,10 @@ export { AutocompleteQuerySchema, AutocompleteResponseSchema } from "./geo.js";
 export type { AutocompleteResponse } from "./geo.js";
 export { DataExportSchema, DeleteAccountRequestSchema } from "./privacy.js";
 export type { DataExport, DeleteAccountRequest } from "./privacy.js";
+export {
+  FEEDBACK_MAX,
+  FeedbackKindSchema,
+  FeedbackRequestSchema,
+  FeedbackResponseSchema,
+} from "./feedback.js";
+export type { FeedbackKind, FeedbackRequest, FeedbackResponse } from "./feedback.js";

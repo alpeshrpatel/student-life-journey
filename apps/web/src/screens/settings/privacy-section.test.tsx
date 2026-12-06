@@ -36,6 +36,7 @@ const DATA: DataExport = {
   savedPlaces: [],
   conversation: null,
   messages: [],
+  feedback: [],
   notes: [],
 };
 const fresh = () =>

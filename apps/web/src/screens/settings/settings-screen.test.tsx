@@ -275,6 +275,7 @@ describe("SettingsScreen (S-R1-081)", () => {
       "Getting around",
       "Preferences",
       "Past plans",
+      "Help us improve",
       "Privacy and your data",
     ]);
     await expectNoAxeViolations(document.body);

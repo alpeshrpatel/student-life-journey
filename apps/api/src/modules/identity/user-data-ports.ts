@@ -11,6 +11,7 @@ export interface UserDataRows {
   savedPlaces: Record<string, unknown>[];
   conversation: Record<string, unknown> | null;
   messages: Record<string, unknown>[];
+  feedback: Record<string, unknown>[];
 }
 
 export interface UserDataRepository {

@@ -141,5 +141,26 @@
       "doneBody": "Everything you entered is gone from our database.",
       "restart": "Start again"
     }
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "section": "Help us improve",
+    "intro": "Tell us what is wrong, what would help, or what worked. We read every message.",
+    "open": "Send feedback",
+    "kind": "What kind?",
+    "kinds": {
+      "problem": "Problem",
+      "idea": "Idea",
+      "praise": "Something good"
+    },
+    "label": "What happened, or what would help?",
+    "hint": "Please don't include passwords, card numbers or documents.",
+    "count": "{{count}} / {{max}}",
+    "send": "Send",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "thanks": "Thanks. We read every message.",
+    "failed": "That didn't send. Try again.",
+    "card": "Please remove card numbers before sending."
   }
 }
