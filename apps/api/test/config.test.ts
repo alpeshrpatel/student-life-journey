@@ -24,6 +24,7 @@ describe("GET /api/v1/config", () => {
     expect(Object.keys(body.flags)).toHaveLength(7);
     expect(body.minClientVersion).toBe("0.0.0");
     expect(body.legal).toEqual({ privacyVersion: "2026-11-beta", termsVersion: "2026-11-beta" });
+    expect(body.signIn).toEqual({ google: false });
   });
 });
 

@@ -55,6 +55,7 @@ vi.mock("../../lib/api.js", () => ({
         flags: {},
         minClientVersion: "0.0.0",
         legal: { privacyVersion: "2026-11-beta", termsVersion: "2026-11-beta" },
+        signIn: { google: false },
       }),
     dashboard: () => Promise.resolve(DASHBOARD),
   },

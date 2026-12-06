@@ -31,6 +31,8 @@ export interface ConfigState {
   flags: Record<FlagKey, boolean>;
   legal: { privacyVersion: string; termsVersion: string };
   minClientVersion: string;
+  /** Ways to save a plan to an account that are switched on. */
+  signIn: { google: boolean };
   isLoading: boolean;
 }
 
@@ -45,6 +47,7 @@ export function useConfig(): ConfigState {
       flags: SAFE_FLAGS,
       legal: SAFE_LEGAL,
       minClientVersion: "0.0.0",
+      signIn: { google: false },
       isLoading: query.isPending,
     };
   }
@@ -57,6 +60,7 @@ export function useConfig(): ConfigState {
     flags,
     legal: query.data.legal,
     minClientVersion: query.data.minClientVersion,
+    signIn: query.data.signIn,
     isLoading: false,
   };
 }

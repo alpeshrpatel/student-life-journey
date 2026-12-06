@@ -6,7 +6,7 @@ import type {
   UpdateRelocationRequest,
 } from "@slj/contracts";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
@@ -56,7 +56,7 @@ const RELOCATION: RelocationResponse = {
 };
 const ME: MeResponse = { user, onboarded: true, profile: aProfile, legal: aLegal };
 
-async function renderScreen() {
+async function renderScreen(entry = "/settings") {
   const router = createMemoryRouter(
     [
       {
@@ -69,7 +69,7 @@ async function renderScreen() {
       },
       { path: "/other", element: <p>Other page</p> },
     ],
-    { initialEntries: ["/settings"] },
+    { initialEntries: [entry] },
   );
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
@@ -279,6 +279,12 @@ describe("SettingsScreen (S-R1-081)", () => {
       "Privacy and your data",
     ]);
     await expectNoAxeViolations(document.body);
+  });
+
+  it("coming back from Google with an account says the plan is saved, once", async () => {
+    const { router } = await renderScreen("/settings?saved=1");
+    expect(await screen.findByText("Your plan is saved to your account.")).toBeTruthy();
+    await waitFor(() => expect(router.state.location.search).toBe(""));
   });
 
   it("leaving with unsaved changes shows the banner; Keep editing stays, Discard leaves", async () => {

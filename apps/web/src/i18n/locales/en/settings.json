@@ -162,5 +162,13 @@
     "thanks": "Thanks. We read every message.",
     "failed": "That didn't send. Try again.",
     "card": "Please remove card numbers before sending."
+  },
+  "save": {
+    "title": "Keep your plan safe",
+    "body": "You're using Landed as a guest, so your plan lives in this browser. Save it with Google to open it on any device. Your plan moves to your account as it is.",
+    "action": "Save with Google",
+    "working": "Opening Google…",
+    "failed": "We couldn't start Google sign-in. Try again.",
+    "done": "Your plan is saved to your account."
   }
 }

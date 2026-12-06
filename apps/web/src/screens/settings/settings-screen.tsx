@@ -1,9 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { MeResponse, RelocationResponse } from "@slj/contracts";
-import { type JSX, useState, useSyncExternalStore } from "react";
+import { type JSX, useEffect, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Link, useBlocker } from "react-router";
+import { Link, useBlocker, useSearchParams } from "react-router";
 import { useSignOut } from "../../app/session.js";
 import { issueHeads, useUpdateRelocation } from "../../lib/mutations/use-update-relocation.js";
 import { useUpdateMe } from "../../lib/mutations/use-update-me.js";
@@ -19,6 +19,7 @@ import { PastPlans } from "./past-plans.js";
 import { PrivacySection } from "./privacy-section.js";
 import { AccountSection, PreferencesSection } from "./preferences-form.js";
 import { RelocationForm } from "./relocation-form.js";
+import { SavePlanCard } from "./save-plan-card.js";
 import {
   initialValues,
   PROFILE_KEYS,
@@ -65,6 +66,14 @@ function SettingsBody({
   const profPatch = profilePatch(values, baseline);
   const dirty = relPatch !== null || profPatch !== null;
   const blocker = useBlocker(dirty && !saving);
+  const [params, setParams] = useSearchParams();
+  const justSaved = params.get("saved") === "1" && me.user.isGuest !== true;
+  useEffect(() => {
+    // Back from Google with a real account: say so once, and tidy the address.
+    if (!justSaved) return;
+    toast.show(t("save.done"));
+    setParams({}, { replace: true });
+  }, [justSaved, setParams, t, toast]);
 
   const onSubmit = form.handleSubmit(async (v) => {
     const rel = relocationPatch(v, baseline);
@@ -136,6 +145,7 @@ function SettingsBody({
           )}
         />
       ) : null}
+      <SavePlanCard isGuest={me.user.isGuest === true} />
       <fieldset disabled={!online || saving} className="flex flex-col gap-5">
         <AccountSection form={form} email={me.user.email} isGuest={me.user.isGuest === true} />
         <RelocationForm form={form} />

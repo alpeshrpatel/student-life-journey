@@ -47,6 +47,7 @@ describe("createApiClient", () => {
       flags: { aiEnabled: true },
       minClientVersion: "0.0.0",
       legal: { privacyVersion: "p", termsVersion: "t" },
+      signIn: { google: false },
     };
     const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
     await expect(clientWith(fetchImpl).config()).resolves.toEqual(body);

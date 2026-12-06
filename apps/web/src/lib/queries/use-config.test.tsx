@@ -35,6 +35,7 @@ describe("useConfig", () => {
       flags: { conciergeEnabled: true, signupsOpen: false, unknownFlag: true },
       minClientVersion: "1.2.0",
       legal: { privacyVersion: "2026-01", termsVersion: "2026-02" },
+      signIn: { google: true },
     });
     const { result } = renderHook(() => useConfig(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -43,5 +44,6 @@ describe("useConfig", () => {
     expect(result.current.flags.pushEnabled).toBe(false);
     expect(result.current.minClientVersion).toBe("1.2.0");
     expect(result.current.legal.termsVersion).toBe("2026-02");
+    expect(result.current.signIn.google).toBe(true);
   });
 });

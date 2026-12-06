@@ -23,6 +23,9 @@ export function registerConfigRoutes(app: OpenAPIHono<AppBindings>): void {
         flags: env.flags,
         minClientVersion: "0.0.0",
         legal: LEGAL_VERSIONS,
+        signIn: {
+          google: env.GOOGLE_CLIENT_ID !== undefined && env.GOOGLE_CLIENT_SECRET !== undefined,
+        },
       },
       200,
     );
