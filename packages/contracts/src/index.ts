@@ -86,3 +86,5 @@ export type {
 } from "./places.js";
 export { AutocompleteQuerySchema, AutocompleteResponseSchema } from "./geo.js";
 export type { AutocompleteResponse } from "./geo.js";
+export { DataExportSchema, DeleteAccountRequestSchema } from "./privacy.js";
+export type { DataExport, DeleteAccountRequest } from "./privacy.js";

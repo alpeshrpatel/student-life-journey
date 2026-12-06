@@ -6,6 +6,8 @@ import { type Auth, createAuth } from "../infra/auth/auth.js";
 import { BetterAuthSessionResolver } from "../infra/auth/session-resolver.js";
 import { createDb, type Db } from "../infra/db/client.js";
 import { countingD1 } from "../infra/db/counting-d1.js";
+import { DrizzleAuditRepository } from "../infra/db/repositories/audit-repository.js";
+import { DrizzleUserDataRepository } from "../infra/db/repositories/user-data-repository.js";
 import { DrizzleSavedPlaceRepository } from "../infra/db/repositories/saved-place-repository.js";
 import { DrizzleHousingOptionRepository } from "../infra/db/repositories/housing-option-repository.js";
 import { DrizzleIdempotencyRepository } from "../infra/db/repositories/idempotency-repository.js";
@@ -30,6 +32,8 @@ import {
 import type { OutboxRepository } from "../modules/events/ports.js";
 import type { IdempotencyRepository } from "../modules/idempotency/ports.js";
 import type { ProfileRepository, SessionResolver } from "../modules/identity/ports.js";
+import { AuditService } from "../modules/identity/audit-service.js";
+import { DataRightsService } from "../modules/identity/data-rights-service.js";
 import { ProfileService } from "../modules/identity/profile-service.js";
 import { D1BudgetService } from "../modules/usage/budget-service.js";
 import type { ConversationRepository } from "../modules/concierge/ports.js";
@@ -65,6 +69,10 @@ export interface Container {
   relocationRepo: RelocationRepository;
   profileRepo: ProfileRepository;
   profiles: ProfileService;
+  /** Append-only record of sensitive actions, keyed by a hash of the user id. */
+  audit: AuditService;
+  /** Download and delete everything about one person. */
+  dataRights: DataRightsService;
   taskRepo: TaskRepository;
   planRepo: PlanRepository;
   /** Publishes domain events into the caller's unit of work (transactional outbox). */
@@ -124,6 +132,18 @@ export function buildContainer(
   const uow = () => createUnitOfWork(db);
   const snapshots = new DrizzleOnboardingSnapshotReader(db);
   const profileRepo = new DrizzleProfileRepository(db);
+  const audit = new AuditService({
+    repo: new DrizzleAuditRepository(db),
+    secret: env.BETTER_AUTH_SECRET,
+    clock,
+    ids: uuidGenerator,
+    uow,
+    warn: (error) =>
+      consoleLogger.log("warn", {
+        event: "audit.failed",
+        error: error instanceof Error ? error.message : String(error),
+      }),
+  });
   const userContext = new UserContextService(new DrizzleUserContextReader(db), clock);
   const plans = new PlanService({
     tasks: taskRepo,
@@ -171,7 +191,14 @@ export function buildContainer(
     ids: uuidGenerator,
     relocationRepo,
     profileRepo,
-    profiles: new ProfileService({ repo: profileRepo, uow, clock }),
+    profiles: new ProfileService({ repo: profileRepo, uow, clock, audit }),
+    audit,
+    dataRights: new DataRightsService({
+      data: new DrizzleUserDataRepository(db),
+      audit,
+      uow,
+      clock,
+    }),
     taskRepo,
     planRepo,
     events,
@@ -226,7 +253,10 @@ export function buildContainer(
       ids: uuidGenerator,
     }),
     get auth(): Auth {
-      auth ??= createAuth(env, db);
+      auth ??= createAuth(env, db, {
+        onSessionCreated: (userId) =>
+          audit.record({ userId, action: "sign_in", meta: { platform: "web" } }),
+      });
       return auth;
     },
     get sessions(): SessionResolver {

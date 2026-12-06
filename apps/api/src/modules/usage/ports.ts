@@ -9,6 +9,7 @@ export const DAILY_LIMITS = {
   places_upstream: 30,
   client_events: 200,
   task_creates: 100,
+  exports: 3,
   ai_cost_micro_usd: 30_000,
 } as const;
 export type CounterKey = keyof typeof DAILY_LIMITS;

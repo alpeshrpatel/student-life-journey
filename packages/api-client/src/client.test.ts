@@ -204,9 +204,45 @@ describe("createApiClient", () => {
       openTaskCount: 0,
       doneTaskCount: 0,
       nextAction: null,
+      readiness: null,
     };
     const fetchImpl = (() => Promise.resolve(jsonResponse(body))) as typeof fetch;
     await expect(clientWith(fetchImpl).dashboard()).resolves.toEqual(body);
+  });
+
+  it("exportMyData() posts to the export route and parses the file", async () => {
+    const body = {
+      exportVersion: 1,
+      generatedAt: "2026-12-06T10:00:00.000Z",
+      account: { createdAt: null, isGuest: true, email: null },
+      profile: null,
+      relocation: null,
+      plans: [],
+      pastPlans: [],
+      tasks: [],
+      housingOptions: [],
+      savedPlaces: [],
+      conversation: null,
+      messages: [],
+      notes: [],
+    };
+    const calls: { url: string; method: string | undefined }[] = [];
+    const fetchImpl = ((url: string, init?: RequestInit) => {
+      calls.push({ url, method: init?.method });
+      return Promise.resolve(jsonResponse(body));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).exportMyData()).resolves.toEqual(body);
+    expect(calls).toEqual([{ url: "https://api.test/api/v1/me/export", method: "POST" }]);
+  });
+
+  it("deleteMyAccount() sends the confirmation word", async () => {
+    let sent: unknown;
+    const fetchImpl = ((_url: string, init?: RequestInit) => {
+      sent = JSON.parse(init?.body as string);
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }) as typeof fetch;
+    await expect(clientWith(fetchImpl).deleteMyAccount()).resolves.toBeUndefined();
+    expect(sent).toEqual({ confirm: "DELETE" });
   });
 
   it("essentialPlaces() sends the category and parses the response", async () => {

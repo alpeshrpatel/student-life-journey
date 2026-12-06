@@ -1,4 +1,6 @@
 import {
+  type DataExport,
+  DataExportSchema,
   type ConfigResponse,
   ConfigResponseSchema,
   type DashboardResponse,
@@ -100,6 +102,10 @@ export interface ApiClient {
   getPlan(): Promise<PlanResponse>;
   listPastPlans(): Promise<PastPlansResponse>;
   regeneratePlan(): Promise<PlanResponse>;
+  /** Everything stored about the caller (three a day). */
+  exportMyData(): Promise<DataExport>;
+  /** Removes the account and all its data. The session ends with it. */
+  deleteMyAccount(): Promise<void>;
 }
 
 async function readJson(res: Response): Promise<unknown> {
@@ -242,6 +248,10 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
     },
     getPlan: () => request("GET", "/api/v1/plan", PlanResponseSchema),
     listPastPlans: () => request("GET", "/api/v1/plan/past", PastPlansResponseSchema),
+    exportMyData: () => request("POST", "/api/v1/me/export", DataExportSchema),
+    deleteMyAccount: async () => {
+      await request("DELETE", "/api/v1/me", z.undefined(), { body: { confirm: "DELETE" } });
+    },
     regeneratePlan: () => request("POST", "/api/v1/plan/regenerate", PlanResponseSchema),
   };
 }
