@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "f3797188-dcb7-4703-98d8-dedc2fc0179b",
+  "id": "f1f72ac4-b6a8-46a8-b5ba-de54f86b4672",
   "prevId": "150b63a0-0735-4c93-a1a1-2dbecb7aedf0",
   "tables": {
     "account": {
@@ -1088,13 +1088,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "reminder_checked_on": {
-          "name": "reminder_checked_on",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "integer",
@@ -2036,6 +2029,44 @@
         "notification_user_id_user_id_fk": {
           "name": "notification_user_id_user_id_fk",
           "tableFrom": "notification",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "reminder_scan": {
+      "name": "reminder_scan",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "checked_on": {
+          "name": "checked_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "reminder_scan_user_id_user_id_fk": {
+          "name": "reminder_scan_user_id_user_id_fk",
+          "tableFrom": "reminder_scan",
           "tableTo": "user",
           "columnsFrom": [
             "user_id"

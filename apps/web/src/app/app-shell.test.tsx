@@ -169,6 +169,7 @@ describe("AppShell", () => {
     if (nav === null) throw new Error("nav missing");
     await user.click(within(nav).getByRole("link", { name: "Tasks" }));
     expect(await screen.findByRole("heading", { name: "Tasks" })).toBeInTheDocument();
-    expect(screen.getByRole("main")).toHaveFocus();
+    // Focus moves in an effect after the route renders, so wait for it instead of racing it.
+    await vi.waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
   });
 });

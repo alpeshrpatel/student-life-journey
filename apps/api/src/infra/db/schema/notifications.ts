@@ -21,3 +21,15 @@ export const notification = sqliteTable(
     index("notification_user_created_idx").on(t.userId, t.createdAt),
   ],
 );
+
+/**
+ * The day each person last had their reminder turn. A table of its own, not a column on `profile`,
+ * so a pull-request preview running new code on the live database keeps working before this
+ * migration is applied: only the reminder scan touches it.
+ */
+export const reminderScan = sqliteTable("reminder_scan", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  checkedOn: text("checked_on").notNull(),
+});

@@ -202,6 +202,7 @@ describe("download my data (S-R2-018)", () => {
       ["idempotency_key", "request replay cache, 24 hours"],
       ["outbox_event", "internal delivery queue"],
       ["ai_call", "model-call metadata without content"],
+      ["reminder_scan", "which day the reminder job last looked at the person"],
       ["user", "the account itself (shown in `account`)"],
     ]);
     const tables = userLinkedTables().map((t) => t.name);

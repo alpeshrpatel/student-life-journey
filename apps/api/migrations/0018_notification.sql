@@ -12,4 +12,8 @@ CREATE TABLE `notification` (
 --> statement-breakpoint
 CREATE UNIQUE INDEX `notification_user_key_uq` ON `notification` (`user_id`,`key`);--> statement-breakpoint
 CREATE INDEX `notification_user_created_idx` ON `notification` (`user_id`,`created_at`);--> statement-breakpoint
-ALTER TABLE `profile` ADD `reminder_checked_on` text;
+CREATE TABLE `reminder_scan` (
+	`user_id` text PRIMARY KEY NOT NULL,
+	`checked_on` text NOT NULL,
+	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade
+);

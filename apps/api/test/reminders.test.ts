@@ -47,7 +47,7 @@ const keys = async (userId: string): Promise<string[]> =>
   ).results.map((r) => r.key);
 const checkedOn = async (userId: string) =>
   (
-    await env.DB.prepare("SELECT reminder_checked_on AS d FROM profile WHERE user_id = ?")
+    await env.DB.prepare("SELECT checked_on AS d FROM reminder_scan WHERE user_id = ?")
       .bind(userId)
       .first<{ d: string | null }>()
   )?.d ?? null;
@@ -89,18 +89,14 @@ describe("reminder scan (S-R2-036)", () => {
     for (let i = 0; i < 45; i += 1) await onboard(`r-many-${String(i)}@example.com`, "2099-04-21");
     const before =
       (
-        await env.DB.prepare(
-          "SELECT COUNT(*) AS n FROM profile WHERE reminder_checked_on IS NOT NULL",
-        ).first<{
+        await env.DB.prepare("SELECT COUNT(*) AS n FROM reminder_scan").first<{
           n: number;
         }>()
       )?.n ?? 0;
     await scan(at(15));
     const after =
       (
-        await env.DB.prepare(
-          "SELECT COUNT(*) AS n FROM profile WHERE reminder_checked_on IS NOT NULL",
-        ).first<{
+        await env.DB.prepare("SELECT COUNT(*) AS n FROM reminder_scan").first<{
           n: number;
         }>()
       )?.n ?? 0;

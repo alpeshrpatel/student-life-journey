@@ -17,7 +17,6 @@ export const profile = sqliteTable("profile", {
   termsVersion: text("terms_version"),
   privacyVersion: text("privacy_version"),
   /** UTC date (YYYY-MM-DD) the reminder scan last looked at this person. */
-  reminderCheckedOn: text("reminder_checked_on"),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });

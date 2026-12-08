@@ -10,7 +10,7 @@ import {
   localHour,
 } from "@slj/domain";
 import type { Container } from "../composition/container.js";
-import { profile, relocationProfile, task } from "../infra/db/schema/index.js";
+import { profile, relocationProfile, reminderScan, task } from "../infra/db/schema/index.js";
 import { consoleLogger as logger } from "../shared/logger.js";
 
 /** People looked at per run; with a run every 15 minutes that is 3,840 people a day. */
@@ -44,14 +44,15 @@ export async function runReminderScan(container: Container, nowMs: number): Prom
     })
     .from(relocationProfile)
     .leftJoin(profile, eq(profile.userId, relocationProfile.userId))
+    .leftJoin(reminderScan, eq(reminderScan.userId, relocationProfile.userId))
     .where(
       and(
         between(relocationProfile.arrivalDate, from, to),
         sql`${relocationProfile.onboardingCompletedAt} is not null`,
-        or(isNull(profile.reminderCheckedOn), lt(profile.reminderCheckedOn, today)),
+        or(isNull(reminderScan.checkedOn), lt(reminderScan.checkedOn, today)),
       ),
     )
-    .orderBy(asc(profile.reminderCheckedOn), asc(relocationProfile.userId))
+    .orderBy(asc(reminderScan.checkedOn), asc(relocationProfile.userId))
     .limit(REMINDER_BATCH);
 
   // It must be 09:00 or later where the person is going; otherwise try again on a later run.
@@ -105,7 +106,10 @@ export async function runReminderScan(container: Container, nowMs: number): Prom
 
   // One write marks everyone who has had their turn today.
   if (done.length > 0) {
-    await db.update(profile).set({ reminderCheckedOn: today }).where(inArray(profile.userId, done));
+    await db
+      .insert(reminderScan)
+      .values(done.map((userId) => ({ userId, checkedOn: today })))
+      .onConflictDoUpdate({ target: reminderScan.userId, set: { checkedOn: today } });
   }
   logger.log("info", { event: "reminders", looked: ready.length, created });
   return created;
