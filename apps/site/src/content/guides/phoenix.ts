@@ -16,6 +16,7 @@ export const phoenix: CityGuide = {
       },
       {
         name: "Valley Metro Bus",
+        photoQuery: "Valley Metro bus",
         kind: "Bus",
         blurb:
           "Buses cover the wider metro; the grid is big, so check frequency before you sign a lease.",
@@ -36,21 +37,25 @@ export const phoenix: CityGuide = {
     areas: [
       {
         name: "Mill Avenue, Tempe",
+        photoQuery: "Mill Avenue Tempe",
         budget: "mid",
         blurb: "The walkable strip beside ASU: coffee, burritos, late-night bites.",
       },
       {
         name: "Mesa and Chandler",
+        photoQuery: "Downtown Mesa Arizona",
         budget: "cheap",
         blurb: "Big strip-mall food scenes with international menus and student prices.",
       },
       {
         name: "Roosevelt Row, downtown Phoenix",
+        photoQuery: "Roosevelt Row mural",
         budget: "mid",
         blurb: "Murals, patios and local restaurants near ASU Downtown.",
       },
       {
         name: "Old Town Scottsdale",
+        photoQuery: "Old Town Scottsdale",
         budget: "special",
         blurb: "Resort-style dining for a parent visit.",
       },
@@ -63,13 +68,18 @@ export const phoenix: CityGuide = {
   },
   community: {
     offices: [
-      { label: "ASU: International Student and Scholar Center", url: "https://issc.asu.edu" },
+      {
+        label: "ASU: International Student and Scholar Center",
+        url: "https://issc.asu.edu",
+        photoQuery: "Old Main Arizona State University",
+      },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--az--Phoenix&source=GROUPS",
   },
   hoods: [
     {
       name: "Tempe",
+      photoQuery: "Tempe Town Lake",
       campuses: "Arizona State University",
       tags: ["lively", "walkable"],
       blurb: "The student heart of the metro, with Mill Avenue and the light rail on its doorstep.",
@@ -77,6 +87,7 @@ export const phoenix: CityGuide = {
     },
     {
       name: "Downtown Phoenix",
+      photoQuery: "Downtown Phoenix skyline",
       campuses: "ASU Downtown",
       tags: ["lively"],
       blurb: "Dense, with new apartments and the best transit connections.",
@@ -84,6 +95,7 @@ export const phoenix: CityGuide = {
     },
     {
       name: "Mesa",
+      photoQuery: "Mesa Arizona Temple",
       campuses: "Commute to ASU Tempe",
       tags: ["cheap", "quiet"],
       blurb: "Roomier and cheaper; you will want to be near a rail stop.",
@@ -91,6 +103,7 @@ export const phoenix: CityGuide = {
     },
     {
       name: "Chandler",
+      photoQuery: "Arizona Avenue Chandler Arizona",
       campuses: "Commute to ASU Polytechnic and Tempe",
       tags: ["quiet"],
       blurb: "Suburban and calm. Plan for a bike or a car.",

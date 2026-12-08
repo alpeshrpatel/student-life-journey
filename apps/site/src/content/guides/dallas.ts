@@ -9,6 +9,7 @@ export const dallas: CityGuide = {
     modes: [
       {
         name: "DART Rail",
+        photoQuery: "DART light rail train",
         kind: "Light rail",
         blurb:
           "Colour-named lines link downtown Dallas, Deep Ellum, Plano, Richardson and the airport.",
@@ -22,6 +23,7 @@ export const dallas: CityGuide = {
       },
       {
         name: "DART buses and streetcar",
+        photoQuery: "Dallas Streetcar Union Station",
         kind: "Bus",
         blurb:
           "Buses reach neighbourhoods off the rail; a short streetcar runs through downtown and Oak Cliff.",
@@ -29,6 +31,7 @@ export const dallas: CityGuide = {
       },
       {
         name: "Trinity Railway Express",
+        photoQuery: "Trinity Railway Express train",
         kind: "Commuter rail",
         blurb: "Train between Dallas and Fort Worth.",
         url: "https://www.dart.org",
@@ -48,21 +51,25 @@ export const dallas: CityGuide = {
     areas: [
       {
         name: "Richardson and Plano",
+        photoQuery: "Downtown Plano Texas",
         budget: "cheap",
         blurb: "Huge Indian, Korean and Chinese food scenes in the north, near UT Dallas.",
       },
       {
         name: "Deep Ellum",
+        photoQuery: "Deep Ellum mural",
         budget: "mid",
         blurb: "Live music, tacos and late-night bites, on the rail.",
       },
       {
         name: "Bishop Arts, Oak Cliff",
+        photoQuery: "Bishop Arts District",
         budget: "mid",
         blurb: "A walkable district of small restaurants and cafes.",
       },
       {
         name: "Uptown and Highland Park",
+        photoQuery: "Highland Park Village",
         budget: "special",
         blurb: "Polished dining for special nights.",
       },
@@ -77,13 +84,18 @@ export const dallas: CityGuide = {
   },
   community: {
     offices: [
-      { label: "UT Dallas: International Student Services", url: "https://isso.utdallas.edu" },
+      {
+        label: "UT Dallas: International Student Services",
+        url: "https://isso.utdallas.edu",
+        photoQuery: "University of Texas at Dallas",
+      },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--tx--Dallas&source=GROUPS",
   },
   hoods: [
     {
       name: "Richardson",
+      photoQuery: "University of Texas at Dallas",
       campuses: "UT Dallas",
       tags: ["cheap", "quiet"],
       blurb: "Student apartments and big grocery stores around the campus.",
@@ -91,6 +103,7 @@ export const dallas: CityGuide = {
     },
     {
       name: "Plano",
+      photoQuery: "Plano Texas Legacy",
       campuses: "Commute to UT Dallas",
       tags: ["quiet"],
       blurb: "Suburban and well served by supermarkets; plan for a car.",
@@ -98,6 +111,7 @@ export const dallas: CityGuide = {
     },
     {
       name: "University Park",
+      photoQuery: "Dallas Hall Southern Methodist University",
       campuses: "SMU",
       tags: ["quiet", "walkable"],
       blurb: "A leafy neighbourhood around campus with a pricey rent.",
@@ -105,6 +119,7 @@ export const dallas: CityGuide = {
     },
     {
       name: "Uptown and Deep Ellum",
+      photoQuery: "Klyde Warren Park Dallas",
       campuses: "Commute downtown",
       tags: ["lively", "walkable"],
       blurb: "The most walkable parts of the city, with rail close.",

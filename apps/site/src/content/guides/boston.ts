@@ -9,6 +9,7 @@ export const boston: CityGuide = {
     modes: [
       {
         name: "The T (MBTA subway)",
+        photoQuery: "MBTA Orange Line train",
         kind: "Metro",
         blurb:
           "Four colour-coded lines meet downtown. Red reaches Cambridge and Harvard, Orange runs through Back Bay and Jamaica Plain, Blue goes to the airport, Green serves Fenway, Kenmore and Allston.",
@@ -54,26 +55,31 @@ export const boston: CityGuide = {
     areas: [
       {
         name: "Chinatown",
+        photoQuery: "Boston Chinatown gate Beach Street",
         budget: "cheap",
         blurb: "Noodles, dumplings and bakeries within a short ride of most campuses.",
       },
       {
         name: "Allston and Brighton",
+        photoQuery: "Harvard Avenue Allston",
         budget: "cheap",
         blurb: "Student-priced eating along the Green Line, near BU.",
       },
       {
         name: "Central Square, Cambridge",
+        photoQuery: "Central Square MBTA station Cambridge",
         budget: "mid",
         blurb: "A mix of cheap international food and sit-down places, on the Red Line.",
       },
       {
         name: "North End",
+        photoQuery: "Paul Revere House",
         budget: "mid",
         blurb: "The old Italian quarter: a treat, not a weekly habit.",
       },
       {
         name: "Seaport and Back Bay",
+        photoQuery: "Institute of Contemporary Art Boston",
         budget: "special",
         blurb: "Where families visit and tasting menus live.",
       },
@@ -90,7 +96,11 @@ export const boston: CityGuide = {
         label: "Northeastern: Office of Global Services",
         url: "https://international.northeastern.edu/ogs/",
       },
-      { label: "Boston University: ISSO", url: "https://www.bu.edu/isso/" },
+      {
+        label: "Boston University: ISSO",
+        url: "https://www.bu.edu/isso/",
+        photoQuery: "Boston University Mugar Library",
+      },
       { label: "MIT: International Students Office", url: "https://iso.mit.edu" },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--ma--Boston&source=GROUPS",
@@ -98,6 +108,7 @@ export const boston: CityGuide = {
   hoods: [
     {
       name: "Fenway and Mission Hill",
+      photoQuery: "Fenway Park",
       campuses: "Northeastern, Wentworth, Berklee",
       tags: ["lively", "walkable"],
       blurb: "Most walkable for Northeastern; the busiest and priciest block of student flats.",
@@ -105,6 +116,7 @@ export const boston: CityGuide = {
     },
     {
       name: "Allston and Brighton",
+      photoQuery: "Union Square Allston",
       campuses: "Boston University, Boston College",
       tags: ["cheap", "lively"],
       blurb: "The classic first-year choice: lots of shared flats and cheap food.",
@@ -112,6 +124,7 @@ export const boston: CityGuide = {
     },
     {
       name: "Cambridge: Kendall and Central",
+      photoQuery: "Kendall Square",
       campuses: "MIT, Harvard",
       tags: ["walkable"],
       blurb: "Tech-heavy and compact, with the Red Line close at hand.",
@@ -119,6 +132,7 @@ export const boston: CityGuide = {
     },
     {
       name: "Somerville",
+      photoQuery: "Davis Square Somerville",
       campuses: "Tufts, and commuters to Cambridge",
       tags: ["cheap", "lively"],
       blurb: "Squares with cafes and bars, usually a notch cheaper than Cambridge.",
@@ -126,6 +140,7 @@ export const boston: CityGuide = {
     },
     {
       name: "Jamaica Plain",
+      photoQuery: "Jamaica Plain Boston Centre Street",
       campuses: "Commute to most campuses",
       tags: ["quiet", "cheap"],
       blurb: "Green and calmer, with more space for the money.",

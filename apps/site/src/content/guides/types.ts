@@ -14,6 +14,8 @@ export interface GuideLink {
   label: string;
   url: string;
   note?: string;
+  /** Wikimedia Commons search for this card's photo (campus photos for offices). */
+  photoQuery?: string;
 }
 
 export interface LineGroup {
@@ -27,6 +29,7 @@ export interface TransitMode {
   blurb: string;
   lines?: readonly LineGroup[];
   url: string;
+  photoQuery?: string;
 }
 
 export interface TransitPass {
@@ -42,6 +45,7 @@ export interface FoodArea {
   name: string;
   budget: Budget;
   blurb: string;
+  photoQuery?: string;
 }
 
 export interface Michelin {
@@ -61,6 +65,7 @@ export interface Hood {
   tags: readonly HoodTag[];
   blurb: string;
   getting: string;
+  photoQuery?: string;
 }
 
 export interface CityGuide {

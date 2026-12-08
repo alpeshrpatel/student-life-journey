@@ -9,6 +9,7 @@ export const seattle: CityGuide = {
     modes: [
       {
         name: "Link light rail",
+        photoQuery: "Sound Transit Link train",
         kind: "Light rail",
         blurb:
           "The 1 Line runs from Lynnwood through downtown and the University of Washington to the airport; the 2 Line serves the Eastside.",
@@ -17,12 +18,14 @@ export const seattle: CityGuide = {
       },
       {
         name: "King County Metro buses",
+        photoQuery: "King County Metro bus",
         kind: "Bus",
         blurb: "The bus network that reaches almost everywhere else.",
         url: "https://kingcounty.gov/en/dept/metro",
       },
       {
         name: "Sounder and ferries",
+        photoQuery: "Washington State Ferries",
         kind: "Commuter rail",
         blurb: "Commuter trains south to Tacoma and north to Everett; ferries cross Puget Sound.",
         url: "https://www.soundtransit.org",
@@ -48,21 +51,25 @@ export const seattle: CityGuide = {
     areas: [
       {
         name: "University District: the Ave",
+        photoQuery: "University Way the Ave",
         budget: "cheap",
         blurb: "Student-priced noodles, teriyaki and bubble tea around UW.",
       },
       {
         name: "Chinatown-International District",
+        photoQuery: "Hing Hay Park International District",
         budget: "cheap",
         blurb: "Pho, dim sum and bakeries on the light rail.",
       },
       {
         name: "Capitol Hill and Fremont",
+        photoQuery: "Capitol Hill Pike Pine",
         budget: "mid",
         blurb: "Cafes and neighbourhood restaurants with plenty of vegetarian options.",
       },
       {
         name: "Ballard and Pike Place",
+        photoQuery: "Pike Place Market",
         budget: "special",
         blurb: "Seafood and market-led dining for a treat.",
       },
@@ -78,6 +85,7 @@ export const seattle: CityGuide = {
       {
         label: "University of Washington: International Student Services",
         url: "https://iss.washington.edu",
+        photoQuery: "Drumheller Fountain University of Washington",
       },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--wa--Seattle&source=GROUPS",
@@ -85,6 +93,7 @@ export const seattle: CityGuide = {
   hoods: [
     {
       name: "University District",
+      photoQuery: "Suzzallo Library University of Washington",
       campuses: "University of Washington",
       tags: ["cheap", "walkable"],
       blurb:
@@ -93,6 +102,7 @@ export const seattle: CityGuide = {
     },
     {
       name: "Capitol Hill",
+      photoQuery: "Cal Anderson Park",
       campuses: "Seattle University, commute to UW",
       tags: ["lively", "walkable"],
       blurb: "Nightlife, cafes and tall apartment buildings, one rail ride to UW.",
@@ -100,6 +110,7 @@ export const seattle: CityGuide = {
     },
     {
       name: "Fremont and Ballard",
+      photoQuery: "Fremont Troll",
       campuses: "Commute to UW",
       tags: ["lively", "quiet"],
       blurb: "Small-town feel inside the city, linked by buses.",
@@ -107,6 +118,7 @@ export const seattle: CityGuide = {
     },
     {
       name: "Bellevue",
+      photoQuery: "Bellevue skyline",
       campuses: "Commute to tech campuses",
       tags: ["quiet"],
       blurb: "Across the lake, with new apartments and the 2 Line.",

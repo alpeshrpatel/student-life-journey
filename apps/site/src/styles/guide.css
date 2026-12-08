@@ -191,10 +191,14 @@ details.card summary {
   flex-direction: column;
   gap: 4px;
   min-height: 44px;
-  padding-right: 28px;
   position: relative;
   cursor: pointer;
   list-style: none;
+}
+
+details.card summary .card__kind,
+details.card summary .card__name {
+  padding-right: 28px;
 }
 
 details.card summary::-webkit-details-marker {
@@ -204,7 +208,7 @@ details.card summary::-webkit-details-marker {
 details.card summary::after {
   content: "";
   position: absolute;
-  top: 6px;
+  bottom: 10px;
   right: 4px;
   width: 10px;
   height: 10px;
@@ -395,5 +399,69 @@ details.card[open] summary::after {
   }
   .guide__tab span {
     white-space: nowrap;
+  }
+}
+
+/* Card photos: fixed ratio so nothing jumps while they load; credit stays visible. */
+.shot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: -20px -20px 8px;
+  overflow: hidden;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+details.card .shot {
+  margin: -20px -20px 8px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.shot--summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shot__credit {
+  padding-inline: 20px;
+  font-size: var(--text-meta);
+  color: var(--color-ink-secondary);
+  font-weight: 400;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: var(--color-track);
+  transition: transform 600ms var(--ease-standard);
+}
+
+.card:hover .shot img {
+  transform: scale(1.04);
+}
+
+.shot figcaption {
+  padding-inline: 20px;
+  font-size: var(--text-meta);
+  color: var(--color-ink-secondary);
+}
+
+.shot figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img {
+    transition: none;
+  }
+  .card:hover .shot img {
+    transform: none;
   }
 }

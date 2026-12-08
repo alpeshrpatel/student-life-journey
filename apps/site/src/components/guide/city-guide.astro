@@ -8,7 +8,9 @@ import type { City } from "../../content/cities.js";
 import { guidesPage } from "../../content/site.js";
 import type { CityGuide } from "../../content/guides/types.js";
 import { usEssentials } from "../../content/guides/us-essentials.js";
+import { slug } from "../../content/guides/photo-slots.js";
 import GuideLink from "./guide-link.astro";
+import Shot from "./shot.astro";
 
 interface Props {
   city: City;
@@ -24,6 +26,7 @@ const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UT
   new Date(`${guide.checked}T00:00:00Z`),
 );
 const stamp = w.checked(when);
+const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
 ---
 
 <section class="guide" aria-labelledby="guide-title" data-guide={city.id}>
@@ -55,6 +58,7 @@ const stamp = w.checked(when);
             <li style={`--i:${i}`}>
               <details class="card" open={i === 0}>
                 <summary>
+                  <Shot id={shot("transit", mode.name)} inSummary />
                   <span class="card__kind">{mode.kind}</span>
                   <span class="card__name">{mode.name}</span>
                 </summary>
@@ -119,6 +123,7 @@ const stamp = w.checked(when);
           {guide.food.areas.map((area, i) => (
             <li data-tags={area.budget} style={`--i:${i}`}>
               <article class="card card--flat">
+                <Shot id={shot("food", area.name)} />
                 <p class="card__kind">{w.filters.food.find((f) => f.id === area.budget)?.label}</p>
                 <p class="card__name">{area.name}</p>
                 <p class="muted">{area.blurb}</p>
@@ -166,6 +171,7 @@ const stamp = w.checked(when);
           {guide.community.offices.map((office, i) => (
             <li style={`--i:${i}`}>
               <article class="card card--flat">
+                <Shot id={shot("office", office.label)} />
                 <p class="card__name">{office.label}</p>
                 <GuideLink url={office.url} label="Visit" stamp={stamp} />
               </article>
@@ -230,6 +236,7 @@ const stamp = w.checked(when);
             <li data-tags={hood.tags.join(" ")} style={`--i:${i}`}>
               <details class="card" open={i === 0}>
                 <summary>
+                  <Shot id={shot("hood", hood.name)} inSummary />
                   <span class="card__kind">{hood.tags.join(" · ")}</span>
                   <span class="card__name">{hood.name}</span>
                 </summary>

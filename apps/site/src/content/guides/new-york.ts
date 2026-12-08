@@ -9,6 +9,7 @@ export const newYork: CityGuide = {
     modes: [
       {
         name: "NYC Subway",
+        photoQuery: "New York City Subway R160 train",
         kind: "Metro",
         blurb:
           "Numbered and lettered lines cover Manhattan, Brooklyn, Queens and the Bronx. Express and local trains share some tracks, so read the signs before boarding.",
@@ -27,6 +28,7 @@ export const newYork: CityGuide = {
       },
       {
         name: "MTA buses",
+        photoQuery: "MTA New York City bus",
         kind: "Bus",
         blurb:
           "Buses fill the gaps the subway leaves, especially across town and in outer boroughs.",
@@ -34,6 +36,7 @@ export const newYork: CityGuide = {
       },
       {
         name: "PATH to New Jersey",
+        photoQuery: "PATH train Jersey City",
         kind: "Metro",
         blurb:
           "The train to Jersey City and Hoboken, a cheaper-rent option for Manhattan commuters.",
@@ -54,21 +57,25 @@ export const newYork: CityGuide = {
     areas: [
       {
         name: "Jackson Heights and Flushing, Queens",
+        photoQuery: "Jackson Heights 74th Street",
         budget: "cheap",
         blurb: "Some of the best cheap regional food in the country, a subway ride from campus.",
       },
       {
         name: "Chinatown and the East Village",
+        photoQuery: "Chinatown Manhattan Mott Street",
         budget: "cheap",
         blurb: "Dumplings, noodles and ramen at student prices.",
       },
       {
         name: "Brooklyn: Williamsburg and Bushwick",
+        photoQuery: "Domino Sugar Refinery Williamsburg",
         budget: "mid",
         blurb: "Cafes, pizza and neighbourhood restaurants.",
       },
       {
         name: "West Village and SoHo",
+        photoQuery: "SoHo cast iron architecture",
         budget: "special",
         blurb: "Celebration dinners and tasting menus.",
       },
@@ -84,10 +91,15 @@ export const newYork: CityGuide = {
   },
   community: {
     offices: [
-      { label: "Columbia: ISSO", url: "https://isso.columbia.edu" },
+      {
+        label: "Columbia: ISSO",
+        url: "https://isso.columbia.edu",
+        photoQuery: "Low Memorial Library Columbia University",
+      },
       {
         label: "NYU: Office of Global Services",
         url: "https://www.nyu.edu/students/student-information-and-resources/student-community-life/office-of-global-services.html",
+        photoQuery: "Washington Square Park",
       },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--ny--New%20York&source=GROUPS",
@@ -95,6 +107,7 @@ export const newYork: CityGuide = {
   hoods: [
     {
       name: "Morningside Heights and Harlem",
+      photoQuery: "Morningside Park Manhattan",
       campuses: "Columbia, City College",
       tags: ["walkable", "lively"],
       blurb: "A campus neighbourhood on the 1 line with cheaper rent as you go north.",
@@ -102,6 +115,7 @@ export const newYork: CityGuide = {
     },
     {
       name: "Greenwich Village and East Village",
+      photoQuery: "Washington Square Arch",
       campuses: "NYU, The New School",
       tags: ["lively", "walkable"],
       blurb: "The most central and the priciest option; everything is a walk away.",
@@ -109,6 +123,7 @@ export const newYork: CityGuide = {
     },
     {
       name: "Astoria and Long Island City, Queens",
+      photoQuery: "Astoria Park Queens",
       campuses: "Commute to Manhattan campuses",
       tags: ["cheap", "lively"],
       blurb: "Good food and lower rent than Manhattan, with a short ride into town.",
@@ -116,6 +131,7 @@ export const newYork: CityGuide = {
     },
     {
       name: "Brooklyn",
+      photoQuery: "Brooklyn Bridge Park",
       campuses: "Pratt, NYU Tandon, commuters",
       tags: ["cheap", "lively"],
       blurb: "Many neighbourhoods; pick by the line, not the name.",
@@ -123,6 +139,7 @@ export const newYork: CityGuide = {
     },
     {
       name: "Jersey City",
+      photoQuery: "Jersey City Exchange Place skyline",
       campuses: "Commute to Manhattan",
       tags: ["cheap", "quiet"],
       blurb: "Across the river and often cheaper; check the PATH route to your campus.",

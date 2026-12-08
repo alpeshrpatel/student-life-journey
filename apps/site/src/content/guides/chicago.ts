@@ -9,6 +9,7 @@ export const chicago: CityGuide = {
     modes: [
       {
         name: "CTA 'L' trains",
+        photoQuery: "Chicago Brown Line train elevated Loop",
         kind: "Metro",
         blurb:
           "Eight colour-named lines. Red and Blue run all night; Brown, Purple and Pink reach neighbourhoods near the lakefront and the north side.",
@@ -26,12 +27,14 @@ export const chicago: CityGuide = {
       },
       {
         name: "CTA buses",
+        photoQuery: "CTA bus Chicago",
         kind: "Bus",
         blurb: "Frequent buses run along most main streets and fill the gaps between 'L' lines.",
         url: "https://www.transitchicago.com",
       },
       {
         name: "Metra",
+        photoQuery: "Metra train Union Station Chicago",
         kind: "Commuter rail",
         blurb: "Commuter rail to the suburbs, including Evanston and Hyde Park.",
         url: "https://metrarail.com",
@@ -63,26 +66,31 @@ export const chicago: CityGuide = {
     areas: [
       {
         name: "Chinatown and Bridgeport",
+        photoQuery: "Chinatown Gate Wentworth",
         budget: "cheap",
         blurb: "Dim sum and noodles at Red Line prices.",
       },
       {
         name: "Devon Avenue, West Rogers Park",
+        photoQuery: "Devon Avenue Chicago shops",
         budget: "cheap",
         blurb: "South Asian grocers and restaurants, a long-time student favourite.",
       },
       {
         name: "Pilsen and Little Village",
+        photoQuery: "Pilsen mural",
         budget: "cheap",
         blurb: "Mexican bakeries, taquerias and murals.",
       },
       {
         name: "Wicker Park and Logan Square",
+        photoQuery: "Wicker Park",
         budget: "mid",
         blurb: "Chef-led neighbourhood restaurants and cafes on the Blue Line.",
       },
       {
         name: "West Loop and River North",
+        photoQuery: "Chicago River skyline",
         budget: "special",
         blurb: "Restaurant Row, with plenty of starred names.",
       },
@@ -100,6 +108,7 @@ export const chicago: CityGuide = {
       {
         label: "University of Chicago: Office of International Affairs",
         url: "https://global.uchicago.edu",
+        photoQuery: "Rockefeller Chapel University of Chicago",
       },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--il--Chicago&source=GROUPS",
@@ -107,6 +116,7 @@ export const chicago: CityGuide = {
   hoods: [
     {
       name: "Hyde Park",
+      photoQuery: "Robie House",
       campuses: "University of Chicago",
       tags: ["quiet", "walkable"],
       blurb: "A leafy campus neighbourhood on the south side with its own shops and cafes.",
@@ -114,6 +124,7 @@ export const chicago: CityGuide = {
     },
     {
       name: "Lincoln Park and Lakeview",
+      photoQuery: "Lincoln Park Conservatory",
       campuses: "DePaul, Loyola commuters",
       tags: ["lively", "walkable"],
       blurb: "Bars, cafes and a lakeside park, with the Brown and Red Lines.",
@@ -121,6 +132,7 @@ export const chicago: CityGuide = {
     },
     {
       name: "The Loop and South Loop",
+      photoQuery: "Chicago Loop skyline",
       campuses: "Columbia College, Roosevelt, DePaul Loop",
       tags: ["walkable", "lively"],
       blurb: "Downtown with every line; fine for city life, quiet on weekends.",
@@ -128,6 +140,7 @@ export const chicago: CityGuide = {
     },
     {
       name: "Rogers Park",
+      photoQuery: "Rogers Park beach",
       campuses: "Loyola University Chicago",
       tags: ["cheap", "lively"],
       blurb: "Lakefront, diverse and cheaper, at the north end of the Red Line.",
@@ -135,6 +148,7 @@ export const chicago: CityGuide = {
     },
     {
       name: "Evanston",
+      photoQuery: "Evanston lakefront",
       campuses: "Northwestern",
       tags: ["quiet", "walkable"],
       blurb: "A separate college town just north of the city.",

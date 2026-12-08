@@ -9,6 +9,7 @@ export const bayArea: CityGuide = {
     modes: [
       {
         name: "BART",
+        photoQuery: "BART train",
         kind: "Metro",
         blurb:
           "Regional trains between San Francisco, Oakland, Berkeley and the East Bay and down the peninsula to the airport.",
@@ -23,12 +24,14 @@ export const bayArea: CityGuide = {
       },
       {
         name: "Muni",
+        photoQuery: "Muni Metro train",
         kind: "Light rail",
         blurb: "San Francisco's buses, Metro light rail, historic streetcars and cable cars.",
         url: "https://www.sfmta.com",
       },
       {
         name: "Caltrain",
+        photoQuery: "Caltrain train",
         kind: "Commuter rail",
         blurb:
           "Commuter rail from San Francisco to San Jose along the peninsula, with stops by Stanford.",
@@ -36,6 +39,7 @@ export const bayArea: CityGuide = {
       },
       {
         name: "VTA",
+        photoQuery: "VTA light rail train",
         kind: "Light rail",
         blurb: "Buses and light rail in San Jose and Silicon Valley.",
         url: "https://www.vta.org",
@@ -61,26 +65,31 @@ export const bayArea: CityGuide = {
     areas: [
       {
         name: "Berkeley: Telegraph and Shattuck",
+        photoQuery: "Telegraph Avenue Berkeley",
         budget: "cheap",
         blurb: "Student-priced eating around campus, with good coffee on the side.",
       },
       {
         name: "San Jose: Japantown and Santana Row area",
+        photoQuery: "Japantown San Jose",
         budget: "mid",
         blurb: "A mix of old Japantown places and newer sit-down restaurants.",
       },
       {
         name: "San Francisco: the Mission and the Sunset",
+        photoQuery: "Mission Dolores Park",
         budget: "cheap",
         blurb: "Burritos, bakeries and cheap regional food on the way to everywhere.",
       },
       {
         name: "Oakland: Temescal and Lake Merritt",
+        photoQuery: "Lake Merritt Oakland",
         budget: "mid",
         blurb: "Neighbourhood restaurants and an excellent mix of cuisines.",
       },
       {
         name: "San Francisco: downtown and North Beach",
+        photoQuery: "Coit Tower",
         budget: "special",
         blurb: "A celebration dinner or an old-school Italian night.",
       },
@@ -99,14 +108,20 @@ export const bayArea: CityGuide = {
       {
         label: "UC Berkeley: International Office",
         url: "https://internationaloffice.berkeley.edu",
+        photoQuery: "Doe Library Berkeley",
       },
-      { label: "Stanford: Bechtel International Center", url: "https://bechtel.stanford.edu" },
+      {
+        label: "Stanford: Bechtel International Center",
+        url: "https://bechtel.stanford.edu",
+        photoQuery: "Hoover Tower Stanford",
+      },
     ],
     meetupUrl: "https://www.meetup.com/find/?location=us--ca--San%20Francisco&source=GROUPS",
   },
   hoods: [
     {
       name: "Berkeley",
+      photoQuery: "Sather Gate Berkeley",
       campuses: "UC Berkeley",
       tags: ["lively", "walkable"],
       blurb:
@@ -115,6 +130,7 @@ export const bayArea: CityGuide = {
     },
     {
       name: "San Jose",
+      photoQuery: "Tower Hall San Jose State University",
       campuses: "San Jose State",
       tags: ["cheap", "lively"],
       blurb: "More room for the money than the city; downtown is a short walk from campus.",
@@ -122,6 +138,7 @@ export const bayArea: CityGuide = {
     },
     {
       name: "Palo Alto and Mountain View",
+      photoQuery: "University Avenue Palo Alto",
       campuses: "Stanford, tech campuses",
       tags: ["quiet"],
       blurb: "Pricey and calm, with Caltrain nearby.",
@@ -129,6 +146,7 @@ export const bayArea: CityGuide = {
     },
     {
       name: "Oakland",
+      photoQuery: "Oakland City Hall California",
       campuses: "Commute to Berkeley and San Francisco",
       tags: ["cheap", "lively"],
       blurb: "Often cheaper than San Francisco and one BART ride away.",
@@ -136,6 +154,7 @@ export const bayArea: CityGuide = {
     },
     {
       name: "San Francisco: Sunset and Richmond",
+      photoQuery: "Ocean Beach Sunset District",
       campuses: "USF, UCSF, SF State",
       tags: ["quiet", "cheap"],
       blurb: "Foggy and calm neighbourhoods, a bus or Muni ride from campus.",
