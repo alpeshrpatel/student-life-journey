@@ -25,6 +25,14 @@ The design system (Tide tokens, `docs/plan/07_UX_DESIGN_SYSTEM.md`) and the stor
 
 Considered and not added: `hallmark` (its floor bans the eyebrow and tracked-capital labels that Tide's `--text-eyebrow` uses, and it builds standalone pages with its own themes) and `@lucasmarkes/hairline` (decorative pointer-driven illustrations; the design system says no illustrations in the app, and the bundle is already over budget). Reopen if the founder wants either.
 
+## Images (hard rule, founder, 2026-12-08)
+
+Landed is an image-led product. Every card, tile, destination, city, neighbourhood, food area, transit system and campus on `apps/site` shows a real photo, and new screens in `apps/web` use photos wherever a place or a thing is named. A section with only text is a defect, not a style choice.
+- Photos come from Wikimedia Commons under CC0, public domain, CC BY or CC BY-SA only, are committed (the site loads nothing from another host), and show their credit beside them. Fetch with `apps/site/scripts/fetch-guide-photos.mjs` (guides) or `fetch-assets.mjs` (covers and icons). Never hotlink, never use a photo whose licence you could not read.
+- Look at what you fetched before you commit it: a photo that does not show the place is worse than none. Fix the card's `photoQuery` and fetch again.
+- New content slots must come with their photos: `test/guides.test.mjs` fails a guide card that has none. If no free photo exists, say so in the PR instead of shipping a bare card.
+- Photos stay `alt=""` with a visible credit unless a person confirmed the picture shows what the alt says.
+
 ## Notes
 
 - Product changes are stories in `docs/plan/stories/`; commit once per **feature** (a group of related stories that deliver one outcome), not once per story; the subject names the feature and ends with `(S-Rn-NNN, S-Rn-NNN)` or `(no-story)`, plus one record commit per feature. Keep PRs small and feature-shaped.

@@ -18,3 +18,9 @@ One interactive guide per city under `/city-guides/<city>`. Built 2026-12-06 (no
 - Michelin: link to the official `guide.michelin.com` city, starred and Bib Gourmand pages. We do not copy restaurant names, because stars change every year. Michelin answers scripts with HTTP 202, so those links are checked by hand: open them when you re-check a guide.
 - No rents or prices without a source and a date (the Costs slot stays "Coming soon").
 - Re-check every guide at least each autumn: run `node apps/site/scripts/check-links.mjs`, open the Michelin links, bump `checked`.
+
+## Photos (hard rule, founder 2026-12-08)
+- Every card (transit system, food area, campus office, neighbourhood) has a photo. The card list comes from `photoSlots()` in `content/guides/photo-slots.ts`; `test/guides.test.mjs` fails a card without one.
+- `node apps/site/scripts/fetch-guide-photos.mjs [city-id]` fetches them from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA only), writes `public/guides/<city>/<slot>.webp` (640 x 400) and the credits to `content/guides/photo-credits.json`. The page shows the credit under each photo.
+- A card's `photoQuery` picks the photo: `cat:<Commons category name>` takes a file from that category (and its first sub-categories), anything else is a text search that must share a word with the photo's title or description. Delete the card's entry in `photo-credits.json` (and its file), fix the query, run the script again.
+- Always look at the result before committing: the first automatic run put a capybara in Jamaica Plain.
