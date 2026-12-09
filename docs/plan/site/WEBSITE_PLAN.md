@@ -8,7 +8,7 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 
 | Item | Route | What it is | Status |
 |---|---|---|---|
-| Home | `/` | "From pin to porch" animated hero ([HOME_HERO.md](HOME_HERO.md), ADR-0037), popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
+| Home | `/` | "From pin to porch" animated hero ([HOME_HERO.md](HOME_HERO.md), ADR-0037), then the move-plan flight card on the dotted world map, popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
 | How it works | `/how-it-works` | The Landed animation, then the old landing page: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
 | Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
@@ -26,6 +26,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 |---|---|---|---|
 | Home | Feature cards | `src/content/feature-catalog.ts` | Add or change an entry; write its section in FEATURES.md first. Flip `status` to `live` and add `href` only when it works in production |
 | Home | Hero headline and animation | `home` in `src/content/site.ts`, `src/content/hero.ts`, `src/components/hero/scene.ts` | One `home.title` entry per stamped word. Timing changes: run `test/hero-scene.test.mjs` and look at every beat frame ([HOME_HERO.md](HOME_HERO.md)) |
+| Home | Move-plan card routes | `home.pass.routes` in `src/content/site.ts` | Four example routes, DEL → New York first; keep "Example" and made-up numbers. A new destination needs a flag in `public/flags/` and a photo: set `photo` and `photoQuery`, run `node --experimental-strip-types scripts/fetch-assets.mjs photos <id>`, and look at it |
 | Home | Popular destinations | `popular` in `src/content/destinations.ts` | Country ids; each card opens onboarding with `?to=<Country>` |
 | How it works | Landed animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
 | Destinations | Continents, countries, cities, pins | `src/content/destinations.ts` | Add a city with `lat`/`lon`; set `guide` once its guide page exists |
@@ -39,7 +40,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 - **Scripts only where listed** (`test/script-pages.json`). Home has one: the hero animation (ADR-0037). How it works keeps one for the Landed animation's hover replay (ADR-0031). The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`.
 - **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
 - **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
-- **Budgets:** Home HTML + CSS + JS, including every chunk a script imports, within 80 KB (`test/build.test.mjs`); it is about 75 KB now (hero JS 27.4 KB raw, about 11 KB gzipped). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
+- **Budgets:** Home HTML + CSS + JS, including every chunk a script imports, within 96 KB (`test/build.test.mjs`; 80 → 96 KB on 2026-12-09 for both Home animations); it is about 90 KB now, 27 KB gzipped (hero JS 27.4 KB raw). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
 - **Honesty:** everything said must be true in the shipped app (`11_GO_TO_MARKET.md` §3, §13). `test/site.test.mjs` checks that "Coming soon" features link nowhere and that the catalog agrees with `landing.ts` `features`.
 
 ## 4. Tests

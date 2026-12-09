@@ -4,13 +4,13 @@
 1. The Home hero is a 12-second loop at 120 BPM: a pin drops, its route draws, the route becomes a street grid, the map tilts and a skyline rises with city photos in its windows, the windows become a plan card that ticks off, the card folds into a front door that opens on Boston, and the door shrinks back into the pin. The headline "Pack light. Land ready." stamps a word a beat.
 2. Home now ships **one script**: the hero's Preact component and its loop. All motion is a pure `seek(t)` (`apps/site/src/components/hero/scene.ts`) called from `requestAnimationFrame`; it writes only transform, opacity and clip-path.
 3. **Preact, not React.** The founder's brief asked for "a React component". React (about 140 KB) does not fit the 80 KB Home budget and `build.test.mjs` forbids a React runtime. Preact gives the same model (JSX, hooks) in about 13 KB. Swapping to React later is an import change in two files plus that test and the budget.
-4. Founder decision, 2026-12-09 ("Add this Animation in the Home page background", with a full brief). It replaces the CSS-only move-plan card (ADR-0035) in the same slot. Reversal cost S: put `move-hero.astro` back from git history and drop `index.html` from `test/script-pages.json`.
+4. Founder decision, 2026-12-09 ("Add this Animation in the Home page background", with a full brief). It takes the hero slot from the CSS-only move-plan card (ADR-0035). The same day the founder asked to keep both, so the card now sits in its own section under the hero, on the dotted world map, with a photo for each destination (`components/move-plan.astro`). Reversal cost S: drop the hero, put the card section first, and take `index.html` out of `test/script-pages.json`.
 
 | Field | Value |
 |---|---|
 | Status | Accepted (2026-12-09) |
 | Deciders | Founder |
-| Supersedes | ADR-0035's "Home ships no script" and its move-plan hero card |
+| Supersedes | ADR-0035's "Home ships no script"; its move-plan card moves out of the hero into the next section |
 | Related | ADR-0031 (first-party scripts), ADR-0035 (website pages), `docs/plan/site/HOME_HERO.md` (storyboard and rules) |
 
 Numbered 0037 because 0036 was used by the Wayfarer theme PR (#45), which closed without merging.
@@ -24,7 +24,7 @@ The founder wants the front door to make a visitor feel "I can actually move the
 - **Units that scale.** The stage is 100 × 100 em with 1em = 1cqw, so one set of numbers fits every width. Phones see a 100 × 72 window on the middle of the scene; both layouts share the still frame, so the server render is right on both.
 - **Words stay put.** The headline, wordmark and button are real text outside the stage. The loop only moves them a little (a stamp on the beat). The stage is `aria-hidden`, clipped to its box and never overlaps them (an e2e test clicks the button through the middle).
 - **Stops itself.** Off screen (IntersectionObserver), in a hidden tab, on Pause, and under reduced motion (it shows the still frame and offers Play).
-- **Budget.** `build.test.mjs` now counts every chunk a page's scripts import. Home is about 75 KB of 80 KB: HTML 24 KB, CSS 23 KB, JS 27.4 KB (hero 14.0 KB, Preact 10.9 KB, hooks 2.5 KB; about 11 KB gzipped). Home-only components use global styles with unique class names, which saved about 7 KB of scoped-style attributes. `motion.css` (How it works' scroll motion) is now imported by that page only.
+- **Budget.** `build.test.mjs` now counts every chunk a page's scripts import. With both animations Home is about 90 KB, so its budget goes from 80 to 96 KB (27 KB gzipped). The hero alone was about 75 KB: HTML 24 KB, CSS 23 KB, JS 27.4 KB (hero 14.0 KB, Preact 10.9 KB, hooks 2.5 KB; about 11 KB gzipped). Home-only components use global styles with unique class names, which saved about 7 KB of scoped-style attributes. `motion.css` (How it works' scroll motion) is now imported by that page only.
 
 ## Consequences
 - `test/script-pages.json` lists `index.html`. The CSP is unchanged: the script is a module file from this site.

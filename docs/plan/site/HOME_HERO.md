@@ -33,6 +33,9 @@ Owner: founder (Amar), brief of 2026-12-09. Decision record: [ADR-0037](../adr/A
 
 Phone (under 760 px) has its own 9:16 composition from the same timeline: a shorter route, a 4 × 4 grid, 7 towers and a taller card. The hero script picks it with `matchMedia`.
 
+## The section under it: the move-plan card
+The founder liked the old hero too (2026-12-09: "Can we have both"), so the CSS-only move-plan card from ADR-0035 now sits right under the hero, on the dotted world map (`src/components/move-plan.astro`). It tells what the site does: four example routes, DEL → New York first, each with its destination's photo, departure-board tiles, a plane on the arc, days to go, a month's cost and tasks ticking off. It has its own Pause (a checkbox, no script), stops under a resting pointer and stands still under reduced motion. Routes and photos: `home.pass` in `src/content/site.ts`.
+
 ## Where things live
 | File | What |
 |---|---|
