@@ -47,7 +47,7 @@ Other countries (metric: °C, cm of snow, mm of rain; local currency):
 Some official sites refuse scripts (canada.ca, tfl.gov.uk, ato.gov.au, police sites): `check-links.mjs` reports them as unknown or as a network error, so open those by hand when you re-check.
 
 ## Add a city
-1. Add it to `cities.ts` (and set `guide` on the destinations map), then `node scripts/fetch-assets.mjs photos <city-id>` for its cover photo only.
+1. Add it to `cities.ts` (and set `guide` on the destinations map), then `node --experimental-strip-types scripts/fetch-assets.mjs photos <id,id>` for those cover photos only.
 1. A city in a new country also needs an entry in `guides/countries.ts`.
 2. Copy a guide file, fill it in, set `checked` to today, register it in `guides/index.ts`.
 3. `pnpm --filter site test` and `node scripts/check-links.mjs`.

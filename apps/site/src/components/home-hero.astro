@@ -1,0 +1,526 @@
+---
+/**
+ * Home's second section, right under the flight-card opening (move-plan.astro; the founder put the
+ * flight first on 2026-12-09): the promise and the start button on one side, the "From pin to
+ * porch" animation behind and beside them (components/hero, storyboard in
+ * docs/plan/site/HOME_HERO.md). Named "hero" because it was the opening when it was built.
+ *
+ * The headline, button and wordmark are real text in this file. The animation only moves them
+ * (`data-k`): the words stamp on the beat and never leave, so they read at every moment. The
+ * stage itself is decorative (aria-hidden); its photos are credited under it.
+ */
+import credits from "../content/photo-credits.json";
+import { stage } from "../content/hero.js";
+import { home } from "../content/site.js";
+import { cities } from "../content/cities.js";
+import { appLink } from "../lib/links.js";
+import PinToPorch from "./hero/pin-to-porch";
+
+const credit = credits as Record<string, { author: string; licence: string; source: string }>;
+const shown = [...stage.photos.windows, stage.photos.door].map((id) => {
+  const city = cities.find((c) => c.id === id);
+  const line = credit[id];
+  if (!city || !line) throw new Error(`Hero photo ${id} needs a city and a credit`);
+  return { id, name: city.name, ...line };
+});
+const [w0, w1, w2, w3] = home.title;
+// One licence for all four photos reads once, after the names.
+const licences = [...new Set(shown.map((photo) => photo.licence))];
+const oneLicence = licences.length === 1 ? licences[0] : undefined;
+---
+
+<section class="home-hero" aria-labelledby="hero-title">
+  <div class="wrap home-hero__inner">
+    <div class="home-hero__text">
+      <p class="home-hero__mark">
+        <span class="home-hero__pin" data-k="m" aria-hidden="true"></span>
+        {home.wordmark}
+      </p>
+      <h2 id="hero-title">
+        <span class="home-hero__row">
+          <span class="home-hero__word" data-k="w0">
+            {w0}
+          </span>{" "}
+          <span class="home-hero__word" data-k="w1">
+            {w1}
+          </span>
+        </span>{" "}
+        <span class="home-hero__row home-hero__ready">
+          <span class="home-hero__word" data-k="w2">
+            {w2}
+          </span>{" "}
+          <span class="home-hero__word" data-k="w3">
+            {w3}
+            <span class="home-hero__line" data-k="u" aria-hidden="true"></span>
+          </span>
+        </span>
+      </h2>
+      <p class="home-hero__lead muted">{home.lead}</p>
+      <div class="home-hero__actions">
+        <a class="button home-hero__cta" data-k="c" href={appLink("/signin")}>
+          {home.primary}
+        </a>
+        <p class="muted home-hero__note">{home.note}</p>
+      </div>
+    </div>
+
+    <div class="home-hero__art">
+      <div class="home-hero__stage" data-hero-root>
+        <PinToPorch />
+      </div>
+      <p class="home-hero__credits">
+        <span>{oneLicence ? `${home.photos} (${oneLicence}):` : `${home.photos}:`}</span>
+        {shown.map((photo) => (
+          <a href={photo.source} rel="noopener">
+            {photo.name}, {photo.author}
+            {!oneLicence && `, ${photo.licence}`}
+          </a>
+        ))}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "./hero/mount";
+</script>
+
+<style is:global>
+  /* ---------- Stage: 100 × 100 em, 1em = 1% of its width ---------- */
+  .p2p {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .p2p__stage {
+    position: relative;
+    width: 100cqw;
+    height: 100cqw;
+    height: var(--stage-h, 100cqw);
+    overflow: hidden;
+    font-size: 1cqw;
+    perspective: 170em;
+    perspective-origin: 50% 32%;
+  }
+
+  /* On wide screens the stage ends in open page, so the city fades out there instead of being
+     cut by a hard edge. The mask never moves; nothing the loop draws is near it but side towers. */
+  @media (min-width: 760px) {
+    .p2p__stage {
+      mask-image: linear-gradient(90deg, #000 calc(100% - 4em), transparent);
+    }
+  }
+
+  .p2p__stage :where(i, span, div) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+  }
+
+  .p2p__stage .p2p__doorway {
+    top: 24em;
+    left: 32em;
+  }
+
+  .p2p__cam,
+  .p2p__plane,
+  .p2p__tower,
+  .p2p__door {
+    transform-style: preserve-3d;
+  }
+
+  .p2p__stage .p2p__cam {
+    top: var(--stage-top, 0);
+    width: 100em;
+    height: 100em;
+    transform-origin: 0 0;
+  }
+
+  /* Phones: a wide window on the middle of the scene (y 14 to 86), under the words. */
+  @media (max-width: 759px) {
+    .p2p__stage {
+      --stage-h: 72cqw;
+      --stage-top: -14em;
+    }
+  }
+
+  .p2p__plane {
+    width: 100em;
+    height: 100em;
+    transform-origin: 50% 50%;
+  }
+
+  /* The map: a faint dot grid that runs past the stage, behind the words, and fades out. */
+  .p2p__stage .p2p__map {
+    inset: -30em;
+    width: auto;
+    height: auto;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--color-ink) 22%, transparent) 0.18em,
+        transparent 0.22em
+      )
+      0 0 / 4em 4em;
+    mask: radial-gradient(closest-side, #000 40%, transparent 72%);
+  }
+
+  .p2p__line,
+  .p2p__block,
+  .p2p__ring,
+  .p2p__box,
+  .p2p__tick {
+    width: 1em;
+    height: 1em;
+    transform-origin: 0 0;
+  }
+
+  .p2p__line {
+    background: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  .p2p__line--route {
+    background: var(--color-accent);
+  }
+
+  .p2p__block {
+    border-radius: 0.06em;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 0.03em color-mix(in srgb, var(--color-ink) 18%, transparent);
+  }
+
+  .p2p__ring {
+    border: 0.18em solid var(--color-urgent);
+    border-radius: 50%;
+    background: var(--color-ground);
+  }
+
+  /* Towers: a front with windows, one side in shade, a roof. */
+  .p2p__tower {
+    transform-origin: 0 0;
+  }
+
+  .p2p__front {
+    --face: var(--color-surface);
+    transform-origin: 50% 100%;
+    background:
+      linear-gradient(var(--face) 38%, transparent 0) 0 0.6em / 100% 2.6em,
+      linear-gradient(90deg, var(--face) 34%, transparent 0) 0.9em 0 / 2.8em 100%,
+      color-mix(in srgb, var(--color-ink) 22%, var(--face));
+    box-shadow: inset 0 0 0 0.12em color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  .p2p__front--photo {
+    --face: var(--color-accent);
+  }
+
+  .p2p__side {
+    background: color-mix(in srgb, var(--color-ink) 72%, var(--color-surface));
+  }
+
+  .p2p__roof {
+    background: var(--color-ground);
+    box-shadow: inset 0 0 0 0.12em color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  .p2p__tower:nth-of-type(-n + 3) .p2p__roof {
+    background: var(--color-urgent);
+  }
+
+  .p2p__win {
+    transform-origin: 0 0;
+    overflow: hidden;
+    background: var(--color-ink);
+    outline: 0.25em solid var(--color-ground);
+  }
+
+  .p2p__win img,
+  .p2p__doorway img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The plan card's words: real text in Archivo, 900 against 400. */
+  .p2p__head,
+  .p2p__task {
+    transform-origin: 0 0;
+    white-space: nowrap;
+    color: var(--color-ink);
+    line-height: 1.1;
+  }
+
+  .p2p__head b,
+  .p2p__task b {
+    font-size: calc(var(--fs) * 1em);
+    font-weight: inherit;
+  }
+
+  .p2p__head {
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .p2p__task {
+    font-weight: 400;
+  }
+
+  .p2p__box {
+    border: 0.12em solid var(--color-accent);
+    border-radius: 0.2em;
+    background: var(--color-ground);
+  }
+
+  .p2p__tick {
+    border-radius: 0.2em;
+    background: var(--color-accent);
+  }
+
+  .p2p__tick svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-ground);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Pin, card frame and door: one group, its shapes cut with clip-path. */
+  .p2p__door,
+  .p2p__frame,
+  .p2p__leaf {
+    width: 100em;
+    height: 100em;
+  }
+
+  .p2p__door {
+    transform-origin: 50% 50%;
+  }
+
+  .p2p__frame {
+    background: var(--color-accent);
+  }
+
+  .p2p__doorway {
+    width: 36em;
+    height: 56em;
+    background: var(--color-ink);
+  }
+
+  .p2p__leaf {
+    transform-origin: 32% 50%;
+    background: var(--color-surface);
+  }
+
+  .p2p__knob {
+    width: 1em;
+    height: 1em;
+    transform-origin: 0 0;
+    border-radius: 50%;
+    background: var(--color-urgent);
+  }
+
+  /* Pause sits under the stage; it appears once the script can act on it. */
+  .p2p__pause {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .p2p:not([data-ready]) .p2p__pause {
+    visibility: hidden;
+  }
+
+  .p2p__icon {
+    width: 10px;
+    height: 12px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .p2p__icon[data-playing] {
+    clip-path: polygon(
+      0 0,
+      35% 0,
+      35% 100%,
+      0 100%,
+      0 0,
+      65% 0,
+      100% 0,
+      100% 100%,
+      65% 100%,
+      65% 0
+    );
+  }
+</style>
+
+<style is:global>
+  .home-hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(40px, 5vw, 72px) clamp(40px, 5vw, 64px);
+  }
+
+  .home-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px 40px;
+  }
+
+  .home-hero__text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .home-hero__mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.375rem;
+    font-weight: 900;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  .home-hero__pin {
+    width: 22px;
+    height: 28px;
+    background: var(--color-accent);
+    clip-path: path(
+      "M11 28C11 28 0 17.4 0 11a11 11 0 0 1 22 0c0 6.4-11 17-11 17Zm0-12.4a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2Z"
+    );
+  }
+
+  .home-hero h2 {
+    font-size: clamp(2.75rem, 5.2vw, 5rem);
+    font-weight: 900;
+    font-stretch: 108%;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+
+  .home-hero__row {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .home-hero__word {
+    display: inline-block;
+    transform-origin: 50% 100%;
+  }
+
+  .home-hero__ready {
+    color: var(--color-accent);
+  }
+
+  .home-hero__word[data-k="w3"] {
+    position: relative;
+  }
+
+  .home-hero__line {
+    position: absolute;
+    right: 0.06em;
+    bottom: -0.02em;
+    left: 0;
+    height: 0.1em;
+    background: var(--color-urgent);
+  }
+
+  .home-hero__lead {
+    max-width: 30rem;
+    font-size: var(--text-lead, 1.25rem);
+    font-weight: 400;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+
+  .home-hero__cta {
+    transform-origin: 50% 50%;
+  }
+
+  .home-hero__art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* The stage runs past the column to the edge of the window, never into the words. */
+  .home-hero__stage {
+    position: relative;
+    width: calc(100% + min(120px, max(0px, (100vw - var(--content)) / 2)));
+    margin-block: -16px;
+  }
+
+  .home-hero__credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    color: var(--color-ink-secondary);
+  }
+
+  .home-hero__credits a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+  }
+
+  @media (max-width: 759px) {
+    .home-hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-hero h2 {
+      font-size: clamp(2.5rem, 12.5vw, 4rem);
+    }
+
+    .home-hero__text {
+      gap: 14px;
+    }
+
+    .home-hero__lead {
+      font-size: 1rem;
+    }
+
+    .home-hero__stage {
+      width: calc(100% + 2 * var(--gutter));
+      margin: 0 calc(-1 * var(--gutter));
+    }
+
+    .home-hero__credits {
+      gap: 0 10px;
+    }
+  }
+</style>

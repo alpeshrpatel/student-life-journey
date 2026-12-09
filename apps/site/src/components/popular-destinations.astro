@@ -1,0 +1,195 @@
+---
+/**
+ * Popular destinations on Home: a card a country, each opening onboarding with the country filled
+ * in (planFor in lib/links.ts sends the exact country name). Moved out of the old move-hero.
+ */
+import { allCountries, popular } from "../content/destinations.js";
+import { home } from "../content/site.js";
+import { appLink } from "../lib/links.js";
+
+const countries = popular.map((id) => {
+  const country = allCountries.find((c) => c.id === id);
+  if (!country) throw new Error(`Popular destination ${id} is not in destinations.ts`);
+  return country;
+});
+---
+
+<section class="popular-wrap" aria-labelledby="popular-title">
+  <div class="wrap popular">
+    <h2 class="popular__title" id="popular-title">
+      {home.popular.title}
+    </h2>
+    <ul class="popular__grid">
+      {countries.map((country, index) => (
+        <li style={`--i:${index}`}>
+          <a class="dest-card" href={appLink(`/onboarding?to=${encodeURIComponent(country.name)}`)}>
+            <img
+              class="dest-card__flag"
+              src={`/flags/${country.code}.svg`}
+              alt=""
+              width="48"
+              height="32"
+            />
+            <span class="dest-card__text">
+              <span class="dest-card__name">{country.name}</span>
+              <span class="dest-card__cities muted">
+                {home.popular.cities(country.cities.map((city) => city.name))}
+              </span>
+            </span>
+            <span class="dest-card__arrow" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .popular {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .popular__title {
+    font-size: var(--text-small);
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-secondary);
+  }
+
+  .popular__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dest-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 100%;
+    min-height: 88px;
+    padding: 16px 18px;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition:
+      transform var(--duration-base, 200ms) var(--ease-standard),
+      box-shadow var(--duration-base, 200ms) var(--ease-standard),
+      border-color var(--duration-base, 200ms);
+  }
+
+  .dest-card__flag {
+    flex-shrink: 0;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--color-rule);
+    transition: transform 320ms var(--ease-standard);
+  }
+
+  .dest-card__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .dest-card__name {
+    font-size: 1.0625rem;
+    font-weight: 800;
+  }
+
+  .dest-card__cities {
+    font-size: var(--text-small);
+  }
+
+  .dest-card__arrow {
+    position: relative;
+    flex-shrink: 0;
+    width: 18px;
+    height: 2px;
+    background: var(--color-accent);
+    transition: transform var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  .dest-card__arrow::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--color-accent);
+    border-right: 2px solid var(--color-accent);
+    transform: rotate(45deg);
+  }
+
+  @media (hover: hover) {
+    .dest-card:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+      color: var(--color-ink);
+      transform: translateY(-3px);
+    }
+
+    .dest-card:hover .dest-card__flag {
+      transform: perspective(200px) rotateY(-14deg) scale(1.06);
+    }
+
+    .dest-card:hover .dest-card__arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .popular__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Phones: two compact cards a row, flag above the name. */
+  @media (max-width: 559px) {
+    .popular__grid {
+      gap: 10px;
+    }
+
+    .dest-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .dest-card__flag {
+      width: 36px;
+      height: 24px;
+    }
+
+    .dest-card__arrow {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .popular__grid li {
+        animation: popular-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry calc(50% + var(--i) * 10%);
+      }
+    }
+  }
+
+  @keyframes popular-rise {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 /**
- * One-off asset fetch, run by hand: `node scripts/fetch-assets.mjs [icons|photos [city-id ...]]`.
+ * One-off asset fetch, run by hand: `node scripts/fetch-assets.mjs [icons|photos] [ids]`.
  * The results are committed, so the site never loads anything from another host.
  *
  * Icons: each site's own touch icon or favicon, asked for once (founder decision, S-R2-064).
@@ -10,6 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { cities } from "../src/content/cities.ts";
 import { logoSlug, sites } from "../src/content/resources.ts";
+import { home } from "../src/content/site.ts";
 
 const AGENT = "slj-asset-fetch/1.0";
 const at = (path) => new URL(`../${path}`, import.meta.url);
@@ -111,11 +112,18 @@ const plain = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** Cover photos. Name city ids to fetch only those and keep every other city's photo. */
+// Destinations on Home's move-plan card that have no city guide get a cover too.
+const covers = home.pass.routes
+  .map((route) => route.to)
+  .filter((to) => !cities.some((city) => city.id === to.photo))
+  .map((to) => ({ id: to.photo, name: to.city, photoQuery: to.photoQuery }));
+
+/** Fetches every cover, or only the ids listed (`photos london,sydney`); keeps the other credits. */
 async function photos(only) {
   const file = at("src/content/photo-credits.json");
-  const credits = only.length ? JSON.parse(readFileSync(file, "utf8")) : {};
-  for (const city of cities.filter((c) => !only.length || only.includes(c.id))) {
+  const credits = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const city of [...cities, ...covers]) {
+    if (only && !only.includes(city.id)) continue;
     const api = new URL("https://commons.wikimedia.org/w/api.php");
     api.search = new URLSearchParams({
       action: "query",
@@ -166,5 +174,5 @@ async function photos(only) {
 }
 
 const what = process.argv[2];
-if (!what || what === "photos") await photos(process.argv.slice(3));
+if (!what || what === "photos") await photos(process.argv[3]?.split(","));
 if (!what || what === "icons") await icons();

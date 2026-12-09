@@ -53,16 +53,22 @@
     "licence": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Toronto_Islands_Yacht_Club_and_Skyline.jpg"
   },
-  "london": {
-    "title": "View of the Tower Bridge from the Thames from northwest. London.jpg",
-    "author": "Ввласенко",
-    "licence": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Tower_Bridge_from_the_Thames_from_northwest._London.jpg"
-  },
   "sydney": {
-    "title": "Sydney Opera House and Sydney Harbour Bridge (5106362112).jpg",
-    "author": "sv1ambo",
-    "licence": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Sydney_Harbour_Bridge_(5106362112).jpg"
+    "title": "North view of Sydney Opera House, the Rocks and Sydney CBD 20230223 1.jpg",
+    "author": "DXR",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:North_view_of_Sydney_Opera_House,_the_Rocks_and_Sydney_CBD_20230223_1.jpg"
+  },
+  "london": {
+    "title": "London, Palace of Westminster -- 2016 -- 4800.jpg",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:London,_Palace_of_Westminster_--_2016_--_4800.jpg"
+  },
+  "berlin": {
+    "title": "(20260607) Spree Berlin 123721.jpg",
+    "author": "Roy Zuo",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(20260607)_Spree_Berlin_123721.jpg"
   }
 }

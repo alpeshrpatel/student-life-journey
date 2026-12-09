@@ -30,13 +30,26 @@ export const home = {
     description:
       "Moving to a new city or country? Pick where you're going, get an ordered plan for the move and find the sites people there use. Free, no sign-in.",
   },
-  eyebrow: "Moving cities or countries?",
-  title: ["Your whole move,", "in", "one plan."],
+  /** The wordmark over the headline; the hero ends on it with the button (the "lockup"). */
+  wordmark: "Landed",
+  /** The headline, a word at a time: the hero animation stamps one word a beat. */
+  title: ["Pack", "light.", "Land", "ready."],
   lead: "Pick where you're going and get an ordered list of what to do first, what a place really costs and the sites people there use.",
-  primary: "Begin your plan",
+  primary: "Start your move",
   secondary: "Explore destinations",
   note: "Free · no sign-up · no ads",
-  /** The move-plan card. Made-up examples, labelled as such; they shuffle every five seconds. */
+  photos: "Photos",
+  /**
+   * The move-plan section under the hero: the flight card on the dotted world map. Made-up
+   * examples, labelled as such; a route every five seconds. Destination photos are covers in
+   * public/cities (fetch-assets.mjs photos), credited under the card.
+   */
+  plan: {
+    eyebrow: "Moving cities or countries?",
+    title: ["Your whole move,", "in", "one plan."],
+    lead: "Tell us where you're going and when. You get the days to go, what a month there really costs and the tasks in the order to do them.",
+    action: "Begin your plan",
+  },
   pass: {
     label: "Move plan",
     example: "Example",
@@ -50,29 +63,57 @@ export const home = {
     ],
     routes: [
       {
-        from: { code: "BOM", country: "India", flag: "in" },
-        to: { code: "PHX", country: "United States", flag: "us" },
-        days: 21,
-        budget: "$929",
-        tasks: "7 of 22",
+        from: { code: "DEL", country: "India", flag: "in" },
+        to: {
+          code: "JFK",
+          city: "New York",
+          country: "United States",
+          flag: "us",
+          photo: "new-york",
+          photoQuery: "Manhattan view from Top of the Rock Empire State Building",
+        },
+        days: 30,
+        budget: "$2,100",
+        tasks: "9 of 23",
       },
       {
         from: { code: "YVR", country: "Canada", flag: "ca" },
-        to: { code: "SYD", country: "Australia", flag: "au" },
+        to: {
+          code: "SYD",
+          city: "Sydney",
+          country: "Australia",
+          flag: "au",
+          photo: "sydney",
+          photoQuery: "Sydney Opera House Harbour Bridge skyline",
+        },
         days: 45,
         budget: "A$2,150",
         tasks: "4 of 24",
       },
       {
-        from: { code: "DEL", country: "India", flag: "in" },
-        to: { code: "LHR", country: "United Kingdom", flag: "gb" },
-        days: 30,
+        from: { code: "BOM", country: "India", flag: "in" },
+        to: {
+          code: "LHR",
+          city: "London",
+          country: "United Kingdom",
+          flag: "gb",
+          photo: "london",
+          photoQuery: "Palace of Westminster Elizabeth Tower Westminster Bridge",
+        },
+        days: 21,
         budget: "£1,180",
-        tasks: "9 of 23",
+        tasks: "7 of 22",
       },
       {
         from: { code: "SIN", country: "Singapore", flag: "sg" },
-        to: { code: "BER", country: "Germany", flag: "de" },
+        to: {
+          code: "BER",
+          city: "Berlin",
+          country: "Germany",
+          flag: "de",
+          photo: "berlin",
+          photoQuery: "Berlin Spree Museum Island Fernsehturm",
+        },
         days: 60,
         budget: "€1,050",
         tasks: "2 of 21",

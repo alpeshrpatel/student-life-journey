@@ -388,4 +388,20 @@ const isCurrent = (href: string) =>
       padding-inline: 10px;
     }
   }
+
+  /* The progress bar fills as the page scrolls, where scroll-linked motion exists. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .header::after {
+        animation: header-fill 1ms linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @keyframes header-fill {
+    to {
+      transform: scaleX(1);
+    }
+  }
 </style>
