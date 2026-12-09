@@ -19,8 +19,21 @@ export interface Feature {
   href?: `/${string}` | `app:/${string}`;
   /** Inline SVG path data on a 24 × 24 grid, drawn with a 2 px stroke. */
   icon: string;
-  /** A real screen of the feature, in public/features (screenshots of the app or of this site). */
-  image?: { src: `/features/${string}.webp`; width: number; height: number; alt: string };
+  /**
+   * A real, credited photo (CLAUDE.md, Images): a city cover (`cities/<id>`, credits in
+   * photo-credits.json) or a guide photo (`guides/<city>/<slot>`, credits in guides/photo-credits.json).
+   */
+  photo?: `cities/${string}` | `guides/${string}/${string}`;
+  /** What the feature shows, drawn over the photo as live text so it stays sharp at any size. */
+  peek?:
+    | { kind: "chips"; items: readonly string[] }
+    | { kind: "countdown"; days: number; place: string; task: string }
+    | {
+        kind: "cost";
+        tag: string;
+        rows: readonly (readonly [string, string])[];
+        total: readonly [string, string];
+      };
 }
 
 const ICONS = {
@@ -45,12 +58,8 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/destinations",
     icon: ICONS.globe,
-    image: {
-      src: "/features/destinations.webp",
-      width: 800,
-      height: 495,
-      alt: "The Destinations map zoomed to North America, with a pin and name for each city",
-    },
+    photo: "cities/bay-area",
+    peek: { kind: "chips", items: ["World", "United States", "Bay Area"] },
   },
   {
     id: "city-guides",
@@ -59,12 +68,8 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/city-guides",
     icon: ICONS.book,
-    image: {
-      src: "/features/city-guides.webp",
-      width: 800,
-      height: 431,
-      alt: "City guide cards with photos of Phoenix, New York, Boston, the Bay Area and four more cities",
-    },
+    photo: "guides/boston/transit-the-t-mbta-subway",
+    peek: { kind: "chips", items: ["Universities", "Transit", "Food", "Groups"] },
   },
   {
     id: "countdown-tasks",
@@ -73,12 +78,8 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "app:/signin",
     icon: ICONS.checklist,
-    image: {
-      src: "/features/countdown.webp",
-      width: 800,
-      height: 694,
-      alt: "The app's home screen: 12 days until you land in Phoenix, a housing warning and the next step",
-    },
+    photo: "cities/phoenix",
+    peek: { kind: "countdown", days: 12, place: "Phoenix", task: "Find a place to live" },
   },
   {
     id: "housing-cost",
@@ -87,11 +88,17 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "app:/housing",
     icon: ICONS.house,
-    image: {
-      src: "/features/housing.webp",
-      width: 560,
-      height: 700,
-      alt: "A housing result: tight on budget, with rent, utilities, internet and transport adding up to a monthly total",
+    photo: "guides/chicago/hood-hyde-park",
+    peek: {
+      kind: "cost",
+      tag: "Example · tight on budget",
+      rows: [
+        ["Rent", "$1,150"],
+        ["Utilities", "$110"],
+        ["Internet", "$60"],
+        ["Transit", "$64"],
+      ],
+      total: ["A month", "$1,384"],
     },
   },
   {
@@ -101,12 +108,8 @@ export const catalog: readonly Feature[] = [
     status: "live",
     href: "/resources",
     icon: ICONS.link,
-    image: {
-      src: "/features/resources.webp",
-      width: 800,
-      height: 450,
-      alt: "The Resources page: everything for your move in one place, with a Phoenix city card",
-    },
+    photo: "cities/seattle",
+    peek: { kind: "chips", items: ["Homes", "Flights", "Groups", "Jobs"] },
   },
   {
     id: "plan-phases",
@@ -137,3 +140,6 @@ export const catalog: readonly Feature[] = [
     icon: ICONS.chat,
   },
 ];
+
+/** The photo over the "Coming soon" panel on Home. */
+export const soonPhoto = "guides/new-york/hood-brooklyn" as const;

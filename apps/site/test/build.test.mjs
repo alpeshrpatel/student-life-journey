@@ -31,6 +31,22 @@ function referenced(extension) {
   return [...index.matchAll(pattern)].map((match) => match[1]);
 }
 
+/** Those scripts and every chunk they import, so a split bundle cannot hide from the budget. */
+function scriptsWithImports() {
+  const found = new Set();
+  const queue = referenced("js");
+  while (queue.length) {
+    const name = queue.pop();
+    if (found.has(name)) continue;
+    found.add(name);
+    const dir = name.slice(0, name.lastIndexOf("/") + 1);
+    for (const [, chunk] of read(name).matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) {
+      queue.push(dir + chunk);
+    }
+  }
+  return [...found];
+}
+
 test("the build produces the pages and headers", () => {
   for (const name of [
     "index.html",
@@ -56,7 +72,8 @@ test("the home page has one h1 and a canonical link", () => {
 });
 
 test("HTML, CSS and JavaScript for the home page stay within 80 KB (raised from 60 by the founder, 2026-12-03)", () => {
-  const assets = ["index.html", ...referenced("css"), ...referenced("js")];
+  // The hero animation's script counts with every chunk it imports (Preact included).
+  const assets = ["index.html", ...referenced("css"), ...scriptsWithImports()];
   const total = assets.reduce((sum, name) => sum + statSync(join(dist, name)).size, 0);
   assert.ok(total <= 80 * 1024, `${total} bytes`);
 });
@@ -87,8 +104,9 @@ test("the script rule catches what it must", () => {
   assert.equal(scriptProblems("<script>alert(1)</script>", true).length, 1);
 });
 
-test("motion is CSS only, so reduced motion can switch it off", () => {
-  // SVG's own animation elements ignore the stylesheet's reduced-motion rule.
+test("no SVG animation elements or video, so reduced motion can stop all motion", () => {
+  // SVG's own animation elements ignore the stylesheet's reduced-motion rule. The Home hero moves
+  // by script and stops itself under reduced motion (components/hero).
   for (const name of files.filter((file) => /\.(html|svg)$/.test(file))) {
     assert.doesNotMatch(
       read(name),
@@ -122,6 +140,8 @@ test("links to other sites appear only on the Resources page and the city guides
     for (const url of urls) {
       const { host } = new URL(url, "https://relative.invalid");
       if (name === join("resources", "index.html")) continue;
+      // Photo credits link to each photo's page on Wikimedia Commons (CLAUDE.md, Images).
+      if (host === "commons.wikimedia.org") continue;
       // A city guide (city-guides/<city>/index.html) links to the official pages it cites, each with
       // its source and date (docs/plan/site/CITY_GUIDES.md). Links only: nothing loads from them.
       if (name.split(sep).length === 3 && name.startsWith(join("city-guides", ""))) continue;
@@ -130,9 +150,9 @@ test("links to other sites appear only on the Resources page and the city guides
   }
 });
 
-test("the site does not contain a React runtime", () => {
+test("the site does not contain a React runtime (the Home hero is Preact, ADR-0037)", () => {
   for (const name of files.filter((file) => /\.(html|css|js)$/.test(file))) {
-    assert.doesNotMatch(read(name), /react/i, name);
+    assert.doesNotMatch(read(name), /\breact(?:-dom)?\b/i, name);
   }
 });
 

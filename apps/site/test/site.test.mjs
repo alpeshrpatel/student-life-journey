@@ -8,6 +8,7 @@ import { cities } from "../src/content/cities.ts";
 import { allCountries, allPlaces, continents, popular } from "../src/content/destinations.ts";
 import { home as homeWords, nav, site } from "../src/content/site.ts";
 import { features } from "../src/content/landing.ts";
+import { stage } from "../src/content/hero.ts";
 import { worldGrid } from "../src/content/world-dots.ts";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -64,19 +65,30 @@ test("a city guide marks City guides as the current section", () => {
   assert.deepEqual([...new Set(current.map((link) => link.href))], ["/city-guides"]);
 });
 
-test("Home lists every feature; ready ones link and show a real screen, the rest sit under Coming soon", () => {
+test("Home lists every feature; ready ones link and show a credited photo, the rest sit under Coming soon", () => {
   const html = read("index.html");
-  const soonPanel = html.match(/<li[^>]*class="soon"[\s\S]*?<\/ul>\s*<\/li>/)?.[0] ?? "";
+  const soonPanel = html.match(/<li[^>]*class="soon"[\s\S]*?<\/ul>[\s\S]*?<\/li>/)?.[0] ?? "";
   assert.match(textOf(soonPanel), /Coming soon/);
+  assert.match(soonPanel, /<img[^>]*src="\/guides\/[^"]+\.webp"/, "the soon panel has a photo");
   for (const feature of catalog) {
     const card = html.match(new RegExp(`<li[^>]*id="feature-${feature.id}"[\\s\\S]*?</li>`))?.[0];
     assert.ok(card, feature.id);
     if (feature.status === "live") {
       assert.match(card, /<a\b/, `${feature.id}: links`);
       assert.match(textOf(card), /Ready/, feature.id);
-      assert.ok(feature.image, `${feature.id}: has a screen`);
-      assert.ok(existsSync(new URL(`../public${feature.image.src}`, import.meta.url)), feature.id);
-      assert.ok(card.includes(`src="${feature.image.src}"`), feature.id);
+      assert.ok(feature.photo, `${feature.id}: has a photo`);
+      assert.ok(
+        existsSync(new URL(`../public/${feature.photo}.webp`, import.meta.url)),
+        feature.id,
+      );
+      assert.ok(card.includes(`src="/${feature.photo}.webp"`), feature.id);
+      assert.match(
+        card,
+        /href="https:\/\/commons\.wikimedia\.org\/[^"]+"[^>]*>\s*Photo: /,
+        `${feature.id}: credit`,
+      );
+      // No screenshots: what the feature shows is live text over the photo.
+      assert.doesNotMatch(card, /\/features\//, feature.id);
     } else {
       assert.doesNotMatch(card, /<a\b/, `${feature.id}: no link`);
       assert.equal(feature.href, undefined, feature.id);
@@ -88,19 +100,25 @@ test("Home lists every feature; ready ones link and show a real screen, the rest
   }
 });
 
-test("Home's move-plan card shows every example route, says Example, and can be paused", () => {
+test("Home's hero: the headline and button are real text, the animation is decorative and credited", () => {
   const html = read("index.html");
-  const pass = html.match(/<div[^>]*class="pass"[\s\S]*?<\/ul>\s*<\/div>/)?.[0] ?? "";
-  assert.match(textOf(pass), new RegExp(homeWords.pass.example));
-  for (const route of homeWords.pass.routes) {
-    for (const end of [route.from, route.to]) {
-      assert.ok(existsSync(new URL(`../public/flags/${end.flag}.svg`, import.meta.url)), end.flag);
-      assert.ok(pass.includes(`/flags/${end.flag}.svg`), end.flag);
-    }
-    assert.ok(textOf(pass).includes(route.budget), route.budget);
+  const hero = html.match(/<section class="home-hero"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const h1 = hero.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "";
+  assert.equal(textOf(h1).trim(), homeWords.title.join(" "));
+  const cta = linksOf(hero).find((link) => link.label === homeWords.primary);
+  assert.match(cta?.href ?? "", /^https?:\/\/[^/]+\/signin$/);
+  assert.match(hero, /<div class="p2p__stage" aria-hidden="true">/);
+  assert.match(hero, /<button type="button" class="p2p__pause"/);
+  // The server sends the still frame: the door open on Boston, and nothing hidden is sent.
+  assert.match(hero, /<img src="\/cities\/boston\.webp"/);
+  assert.doesNotMatch(hero, /p2p__tower/, "the city is added in the browser");
+  for (const id of [...stage.photos.windows, stage.photos.door]) {
+    assert.ok(existsSync(new URL(`../public/cities/${id}.webp`, import.meta.url)), id);
   }
-  assert.match(html, /<input[^>]*id="pass-pause"/);
-  assert.match(html, /<label[^>]*for="pass-pause"/);
+  const credits = linksOf(hero).filter((link) => /commons\.wikimedia\.org/.test(link.href));
+  assert.equal(credits.length, stage.photos.windows.length + 1, "a credit for each photo");
+  // The page loads one script of its own, as a module.
+  assert.match(html, /<script type="module" src="\/_astro\/[^"]+\.js"><\/script>/);
 });
 
 test("popular destinations open onboarding with the country filled in, each with its flag", () => {

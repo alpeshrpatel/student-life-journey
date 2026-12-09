@@ -51,54 +51,66 @@ test("on a phone the menu opens, lists every page and marks this one", async ({ 
   await expect(page).toHaveURL(/\/destinations\/?$/);
 });
 
-test("Home links each ready feature, and the map land loads from this site", async ({ page }) => {
-  const svg = page.waitForResponse((response) => response.url().endsWith("/world-dots.svg"));
+test("Home links each ready feature from its card", async ({ page }) => {
   await page.goto("/");
-  expect((await svg).status()).toBe(200);
-  await page.locator("#feature-destinations a").click();
+  await page.locator("#feature-destinations .feature__link").click();
   await expect(page).toHaveURL(/\/destinations\/?$/);
 });
 
-test("the move-plan card shuffles routes, flies the plane, and the Pause switch stops it", async ({
+test("the hero plays its loop, Pause stops it, and the headline and button stay usable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  const visible = () =>
+  await expect(page.locator(".p2p")).toHaveAttribute("data-ready", "");
+  const frame = () =>
     page.evaluate(() =>
-      [...document.querySelectorAll(".pass__route")].findIndex(
-        (route) => getComputedStyle(route).visibility === "visible",
-      ),
+      [".p2p__cam", ".p2p__door", ".p2p__leaf"]
+        .map((selector) => document.querySelector<HTMLElement>(selector)!.style.cssText)
+        .join("|"),
     );
-  await expect.poll(visible).toBe(0);
-  // Each route has five seconds.
-  await expect.poll(visible, { timeout: 8000 }).toBe(1);
+  const first = await frame();
+  await expect.poll(frame).not.toBe(first);
 
-  const running = () =>
-    page.evaluate(
-      () =>
-        document
-          .querySelector(".pass")!
-          .getAnimations({ subtree: true })
-          .filter((a) => a.playState === "running").length,
-    );
-  await page.mouse.move(5, 5);
-  await expect.poll(running).toBeGreaterThan(5);
-  await page.locator("label[for=pass-pause]").click();
-  await page.mouse.move(5, 5);
-  await expect.poll(running).toBe(0);
-  await expect(page.locator(".pass__when-paused")).toBeVisible();
-  await expect(page.locator(".pass__when-playing")).toBeHidden();
+  await page.getByRole("button", { name: "Pause animation" }).click();
+  await expect(page.getByRole("button", { name: "Play animation" })).toBeVisible();
+  const paused = await frame();
+  await page.waitForTimeout(600);
+  expect(await frame()).toBe(paused);
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pack light. Land ready.");
+  // Nothing in the animation lies over the button: a click in its middle reaches it.
+  const cta = page.getByRole("link", { name: "Start your move" });
+  const box = (await cta.boundingBox())!;
+  const hit = await page.evaluate(
+    ([x, y]) => document.elementFromPoint(x!, y!)?.closest("a")?.textContent?.trim(),
+    [box.x + box.width / 2, box.y + box.height / 2],
+  );
+  expect(hit).toBe("Start your move");
 });
 
-test("with reduced motion the card shows one route and the plane mid-flight, standing still", async ({
+test("the hero stops while it is off screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.locator(".p2p")).toHaveAttribute("data-ready", "");
+  await page.locator("#features-title").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const style = () => page.locator(".p2p__cam").getAttribute("style");
+  const before = await style();
+  await page.waitForTimeout(600);
+  expect(await style()).toBe(before);
+});
+
+test("with reduced motion the hero stands still on the door open to Boston, with Play", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const routes = await page.evaluate(() =>
-    [...document.querySelectorAll(".pass__route")].map((r) => getComputedStyle(r).visibility),
-  );
-  expect(routes).toEqual(["visible", "hidden", "hidden", "hidden"]);
-  await expect(page.locator(".plane")).toBeVisible();
+  await expect(page.locator(".p2p")).toHaveAttribute("data-ready", "");
+  await expect(page.getByRole("button", { name: "Play animation" })).toBeVisible();
+  await expect(page.locator(".p2p__doorway img")).toBeVisible();
+  const door = () => page.locator(".p2p__door").getAttribute("style");
+  const before = await door();
+  await page.waitForTimeout(600);
+  expect(await door()).toBe(before);
 });
