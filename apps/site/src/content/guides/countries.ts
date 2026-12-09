@@ -243,7 +243,7 @@ const au: CountryKit = {
   careers: [
     {
       label: "Workplace rights for visa holders (Fair Work)",
-      url: "https://www.fairwork.gov.au/find-help-for/visa-holders-and-migrants",
+      url: "https://www.fairwork.gov.au/find-help-for/visa-holders-migrants",
       note: "You get the same minimum pay and rights as anyone else, whatever your visa.",
     },
     {
