@@ -241,4 +241,28 @@ describe("TasksScreen", () => {
     ).toBeInTheDocument();
     expect(router.state.location.search).toBe("");
   });
+
+  it("the category chips and the Must-dos switch filter the list", async () => {
+    listTasks.mockResolvedValue({
+      tasks: [
+        task({ title: "Find housing", category: "HOUSING", priority: "CRITICAL" }),
+        task({ title: "Buy groceries", category: "FOOD", priority: "MEDIUM" }),
+        task({ title: "Pick a phone plan", category: "CONNECTIVITY", priority: "HIGH" }),
+      ],
+    });
+    renderTasks();
+    await screen.findByRole("main");
+    await main().findByRole("checkbox", { name: "Complete: Buy groceries" });
+    const chips = main().getByRole("radiogroup", { name: "Category" });
+    await userEvent.click(within(chips).getByRole("radio", { name: /^Food/ }));
+    expect(main().queryByRole("checkbox", { name: "Complete: Find housing" })).toBeNull();
+    expect(main().getByRole("checkbox", { name: "Complete: Buy groceries" })).toBeInTheDocument();
+    await userEvent.click(within(chips).getByRole("radio", { name: /^All/ }));
+    await userEvent.click(main().getByRole("checkbox", { name: "Must-dos only" }));
+    expect(main().queryByRole("checkbox", { name: "Complete: Buy groceries" })).toBeNull();
+    expect(main().getByRole("checkbox", { name: "Complete: Find housing" })).toBeInTheDocument();
+    expect(
+      main().getByRole("checkbox", { name: "Complete: Pick a phone plan" }),
+    ).toBeInTheDocument();
+  });
 });

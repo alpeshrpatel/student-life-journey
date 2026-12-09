@@ -12,14 +12,18 @@ import { expectNoAxeViolations } from "../../test/axe.js";
 import { ToastProvider } from "../../ui/toast.js";
 import { aLegal, aProfile } from "../../test/profile.js";
 
-const { me, dashboard, updateTask, getPlan } = vi.hoisted(() => ({
+const { me, dashboard, updateTask, getPlan, listTasks, getRelocation } = vi.hoisted(() => ({
   me: vi.fn<() => Promise<MeResponse>>(),
   dashboard: vi.fn<() => Promise<DashboardResponse>>(),
   updateTask: vi.fn<(id: string, body: { status?: string }) => Promise<TaskDto>>(),
   getPlan: vi.fn<() => Promise<PlanResponse>>(),
+  listTasks: vi.fn(() => Promise.resolve({ tasks: [] })),
+  getRelocation: vi.fn(() => Promise.reject(new Error("not needed"))),
 }));
 
-vi.mock("../../lib/api.js", () => ({ api: { me, dashboard, updateTask, getPlan } }));
+vi.mock("../../lib/api.js", () => ({
+  api: { me, dashboard, updateTask, getPlan, listTasks, getRelocation },
+}));
 vi.mock("../../lib/auth-client.js", () => ({ authClient: { signOut: vi.fn() } }));
 
 const priority = (

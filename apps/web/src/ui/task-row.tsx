@@ -4,7 +4,9 @@ import { type JSX, useId } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "../lib/cn.js";
 import { formatDate } from "../lib/format.js";
+import { CATEGORY_PHOTO } from "../content/photos.js";
 import { Checkbox } from "./checkbox.js";
+import { Photo } from "./photo.js";
 import { PriorityMarker } from "./priority-marker.js";
 import { Tag } from "./tag.js";
 
@@ -19,7 +21,8 @@ export type TaskRowTask = Pick<
   | "source"
   | "estimateMinutes"
   | "dueDate"
->;
+> &
+  Partial<Pick<TaskDto, "category">>;
 
 export interface TaskRowProps {
   task: TaskRowTask;
@@ -127,6 +130,13 @@ export function TaskRow({
             ) : null}
           </p>
         </div>
+        {task.category === undefined ? null : (
+          <Photo
+            id={CATEGORY_PHOTO[task.category]}
+            sizes="64px"
+            className={cn("mt-2 h-11 w-16 shrink-0 rounded-md", done && "opacity-50 grayscale")}
+          />
+        )}
         {task.reason === null ? null : (
           <button
             type="button"
