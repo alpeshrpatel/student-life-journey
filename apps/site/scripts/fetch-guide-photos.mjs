@@ -163,10 +163,15 @@ for (const city of cities.filter((c) => !only.length || only.includes(c.id))) {
         continue;
       }
       const info = pick.imageinfo[0];
-      const raw = Buffer.from(await (await get(info.thumburl)).arrayBuffer());
+      // Chapter banners run full width, so they are fetched and kept larger than card photos.
+      const banner = slot.key.startsWith("banner-");
+      // Commons serves thumbnails only at its standard widths (960, 1280, ...), so ask for 1280.
+      const big = banner && info.width >= 1280;
+      const src = big ? info.thumburl.replace(/\/960px-/, "/1280px-") : info.thumburl;
+      const raw = Buffer.from(await (await get(src)).arrayBuffer());
       await sharp(raw)
-        .resize(640, 400, { fit: "cover" })
-        .webp({ quality: 66 })
+        .resize(banner ? 1200 : 640, banner ? 520 : 400, { fit: "cover" })
+        .webp({ quality: banner ? 60 : 66 })
         .toFile(at(`public/guides/${key}.webp`).pathname);
       used.add(pick.title);
       credits[key] = {

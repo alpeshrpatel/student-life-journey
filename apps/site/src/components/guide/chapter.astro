@@ -1,0 +1,67 @@
+---
+/**
+ * One chapter of a city guide: an optional full-width photo banner with the title over it, then the
+ * chapter's content. Every guide uses the same chapters in the same order (site.ts `chapters`).
+ */
+import credits from "../../content/guides/photo-credits.json";
+
+interface Props {
+  id: string;
+  number: number;
+  title: string;
+  lead?: string;
+  /** `<city id>/banner-<chapter>`: a credited Commons photo behind the title. */
+  banner?: string;
+  tone?: "ground" | "surface";
+}
+
+const { id, number, title, lead, banner, tone = "ground" } = Astro.props;
+const credit = banner
+  ? (credits as Record<string, { author: string; licence: string; source: string }>)[banner]
+  : undefined;
+const num = String(number).padStart(2, "0");
+---
+
+<section
+  class:list={["chapter", `chapter--${tone}`, { "chapter--banner": credit }]}
+  id={id}
+  aria-labelledby={`${id}-title`}
+>
+  {credit ? (
+    <figure class="chapter__banner">
+      <div class="chapter__frame">
+        <img
+          src={`/guides/${banner}.webp`}
+          alt=""
+          width="1200"
+          height="520"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="wrap chapter__over">
+          <span class="chapter__num" aria-hidden="true">
+            {num}
+          </span>
+          <h2 id={`${id}-title`}>{title}</h2>
+        </div>
+      </div>
+      <figcaption class="wrap">
+        <a href={credit.source} rel="noopener">
+          Photo: {credit.author}, {credit.licence}
+        </a>
+      </figcaption>
+    </figure>
+  ) : null}
+  <div class="wrap chapter__body">
+    {!credit && (
+      <div class="chapter__head">
+        <span class="chapter__num chapter__num--plain" aria-hidden="true">
+          {num}
+        </span>
+        <h2 id={`${id}-title`}>{title}</h2>
+      </div>
+    )}
+    {lead && <p class="chapter__lead muted">{lead}</p>}
+    <slot />
+  </div>
+</section>
