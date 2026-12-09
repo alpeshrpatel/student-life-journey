@@ -11,6 +11,8 @@ export interface PlanIntake {
 }
 
 export interface BaselinePlanInput {
+  /** Where the move starts. Absent (old callers) reads as an unknown, so international, route. */
+  origin?: string;
   destination: string;
   arrivalDate: IsoDate;
   arrivalTime: string | null;

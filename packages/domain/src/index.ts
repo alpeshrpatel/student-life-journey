@@ -86,11 +86,13 @@ export { addDays } from "./time/dates.js";
 export {
   buildBaselinePlan,
   planContextKey,
+  TEMPLATE_SET,
   templateApplies,
 } from "./planning/build-baseline-plan.js";
 export type { BaselinePlanInput } from "./planning/build-baseline-plan.js";
 export type { PlanIntake } from "./planning/plan-input.js";
 export { INTAKE_TEMPLATES } from "./planning/intake-templates.js";
+export { MOVE_TEMPLATES, isDocumentKey } from "./planning/move-templates.js";
 export {
   LATE_ARRIVAL_TONIGHT_KEYS,
   applyLateArrival,
@@ -110,6 +112,15 @@ export type {
 } from "./housing/move-in-money.js";
 export { COUNTRY_LINKS, countryForDestination, linkFreshness } from "./content/official-links.js";
 export type { CountryLinks, Freshness, OfficialLink } from "./content/official-links.js";
+export { GUIDE_COUNTRIES, countryOf, guideCountryOf, moveScope } from "./content/countries.js";
+export type { GuideCountry, MoveScope } from "./content/countries.js";
+export type { SourceLink } from "./content/guide-types.js";
+export { VISA_GUIDES, visaGuideFor, visaPurposeFor } from "./content/visa-guide.js";
+export type { CountryVisaGuide, VisaPurpose, VisaRoute } from "./content/visa-guide.js";
+export { HOUSING_SITES, STUDENT_HOUSING_SITES, housingSitesFor } from "./content/housing-sites.js";
+export type { CountryHousingSites, HousingSite } from "./content/housing-sites.js";
+export { RULE_CHANGES, ruleChangesFor } from "./content/rule-changes.js";
+export type { RuleAudience, RuleChange, RuleStatus } from "./content/rule-changes.js";
 export {
   CATEGORY_WEIGHT,
   LifecycleStageSchema,

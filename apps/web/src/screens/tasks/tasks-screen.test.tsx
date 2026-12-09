@@ -42,6 +42,7 @@ const task = (overrides: Partial<TaskDto> = {}): TaskDto => {
     estimateMinutes: null,
     dueDate: null,
     sortOrder: seq,
+    templateKey: null,
     completedAt: null,
     ...overrides,
   };

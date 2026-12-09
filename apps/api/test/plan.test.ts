@@ -51,7 +51,7 @@ describe("plan API", () => {
     const plan = PlanResponseSchema.parse(await res.json());
     expect(plan).toMatchObject({ version: 1, enhanced: false, lateArrival: false });
     expect(plan.summary.length).toBeGreaterThan(0);
-    expect(plan.tasks.length).toBeGreaterThanOrEqual(30);
+    expect(plan.tasks.length).toBeGreaterThanOrEqual(12);
     const orders = plan.tasks.map((t) => t.sortOrder);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));
   });
@@ -137,7 +137,7 @@ describe("plan API", () => {
     expect(await planRows(userId)).toEqual([]);
     const plan = PlanResponseSchema.parse(await (await getPlan(cookie)).json());
     expect(plan.version).toBe(1);
-    expect(plan.tasks.length).toBeGreaterThan(20);
+    expect(plan.tasks.length).toBeGreaterThan(12);
     expect(await planRows(userId)).toEqual([1]);
     expect(PlanResponseSchema.parse(await (await getPlan(cookie)).json()).version).toBe(1);
   });

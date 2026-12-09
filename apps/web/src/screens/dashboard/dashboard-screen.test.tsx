@@ -85,6 +85,7 @@ const taskDto = (id: string, status: TaskDto["status"]): TaskDto => ({
   estimateMinutes: null,
   dueDate: null,
   sortOrder: 1,
+  templateKey: null,
   completedAt: null,
 });
 

@@ -39,11 +39,7 @@ describe("plans shaped by the start-flow answers", () => {
   });
 
   it("a student gets campus steps, also when the work answer is Student", () => {
-    const study = [
-      "intake.study.first_class_route",
-      "intake.study.orientation",
-      "intake.study.student_offers",
-    ];
+    const study = ["intake.study.first_class_route", "intake.study.orientation"];
     expect(keys({ ...ANSWERS, purpose: "STUDY" }).sort()).toEqual(study);
     expect(keys({ ...ANSWERS, work: "STUDENT" }).sort()).toEqual(study);
   });
@@ -55,7 +51,6 @@ describe("plans shaped by the start-flow answers", () => {
     ]);
     expect(keys({ ...ANSWERS, work: "JOB_HUNTING" }).sort()).toEqual([
       "intake.work.local_network",
-      "intake.work.quiet_workplace",
       "intake.work.refresh_profile",
     ]);
     expect(keys({ ...ANSWERS, work: "STARTING_BUSINESS" })).toEqual(["intake.work.workspace"]);
@@ -63,12 +58,10 @@ describe("plans shaped by the start-flow answers", () => {
   });
 
   it("company, money and notice change the plan", () => {
-    expect(keys({ ...ANSWERS, companions: "SOLO" })).toEqual(["intake.solo.keep_in_touch"]);
+    // Dec 9 2026: the low-value solo and household chores were dropped.
+    expect(keys({ ...ANSWERS, companions: "SOLO" })).toEqual([]);
     for (const companions of ["PARTNER", "FAMILY"] as const) {
-      expect(keys({ ...ANSWERS, companions }).sort()).toEqual([
-        "intake.together.share_plan",
-        "intake.together.split_week",
-      ]);
+      expect(keys({ ...ANSWERS, companions })).toEqual(["intake.together.share_plan"]);
     }
     expect(keys({ ...ANSWERS, fund: "UNDER_5K" }).sort()).toEqual([
       "intake.money.cheap_groceries",
@@ -86,7 +79,7 @@ describe("plans shaped by the start-flow answers", () => {
       expect(en[`task.${t.key}.reason`], t.key).toBeTruthy();
       expect(isValidDayIndex(t.phase, t.dayIndex), t.key).toBe(true);
     }
-    expect(conditions.size).toBe(8);
+    expect(conditions.size).toBe(7);
     // each condition is true for at least one set of answers
     const everyAnswer: PlanIntake[] = [
       { ...ANSWERS, purpose: "STUDY" },
@@ -94,7 +87,6 @@ describe("plans shaped by the start-flow answers", () => {
       { ...ANSWERS, work: "JOB_HUNTING" },
       { ...ANSWERS, work: "STARTING_BUSINESS" },
       { ...ANSWERS, companions: "PARTNER" },
-      { ...ANSWERS, companions: "SOLO" },
       { ...ANSWERS, fund: "UNDER_5K" },
       { ...ANSWERS, takeoff: "UNDER_1_MONTH" },
     ];

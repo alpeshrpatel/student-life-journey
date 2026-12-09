@@ -1,5 +1,5 @@
 import type { DashboardResponse } from "@slj/contracts";
-import { computeReadiness, type Task } from "@slj/domain";
+import { computeReadiness, isDocumentKey, type Task } from "@slj/domain";
 import type { SessionUser } from "../identity/ports.js";
 import type { UserContextService, UserSnapshot } from "./user-context-service.js";
 
@@ -18,19 +18,43 @@ export function screenFor(task: Task, snapshot: UserSnapshot): NextScreen {
     return "housing";
   }
   const key = task.templateKey ?? "";
-  if (key.startsWith("day0.locate_") || key.startsWith("week.d6.")) return "places";
+  if (isDocumentKey(task.templateKey)) return "documents";
+  if (key === "move.before.visa" || key === "move.week.register") return "visa";
+  if (key === "day0.essentials_nearby") return "places";
   return "tasks";
 }
 
 /** The home screen: where and when the move is, and the ranked things to do next. */
+/** The part of PlanService the dashboard uses to refresh a plan built from older templates. */
+export interface PlanRefresher {
+  isStale(profile: UserSnapshot["relocation"], contextHash: string): Promise<boolean>;
+  refreshIfStale(userId: string): Promise<void>;
+}
+
 export class DashboardService {
   constructor(
     private readonly context: UserContextService,
     private readonly flags: { readinessEnabled: boolean },
+    private readonly plans: PlanRefresher | null = null,
   ) {}
 
+  /**
+   * Two database calls. When the saved plan is stale (Dec 2026 template set, or a changed route),
+   * it is refreshed first and the response says so, so the app reloads its task lists.
+   */
   async get(user: SessionUser): Promise<DashboardResponse> {
-    const snapshot = await this.context.load(user);
+    let snapshot = await this.context.load(user);
+    let planRefreshed = false;
+    const hash = snapshot.planContextHash;
+    if (
+      this.plans !== null &&
+      hash !== null &&
+      (await this.plans.isStale(snapshot.relocation, hash))
+    ) {
+      await this.plans.refreshIfStale(user.id);
+      snapshot = await this.context.load(user);
+      planRefreshed = true;
+    }
     const profile = snapshot.relocation;
     const top = snapshot.ranked.slice(0, TOP_PRIORITIES).map(({ task }) => task);
     const next = top[0];
@@ -57,6 +81,7 @@ export class DashboardService {
       lateArrival: snapshot.lateArrival,
       openTaskCount: snapshot.openTasks.length,
       doneTaskCount: snapshot.doneCount,
+      planRefreshed,
       readiness:
         this.flags.readinessEnabled && snapshot.taskRows.length > 0
           ? computeReadiness(snapshot.taskRows)
