@@ -2,7 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const newYork: CityGuide = {
   id: "new-york",
-  checked: "2026-12-06",
+  checked: "2026-12-09",
   intro:
     "The subway runs all day and night, so most students pick a borough by commute and rent. Trains matter more than distance.",
   transit: {
@@ -150,4 +150,227 @@ export const newYork: CityGuide = {
     { label: "New York State DMV (ID and licence)", url: "https://dmv.ny.gov" },
     { label: "City of New York", url: "https://www.nyc.gov" },
   ],
+  profile: {
+    tagline:
+      "Eight million people, a subway that never sleeps and a job market that rewards hustle.",
+    badges: [
+      "Best for: finance, media, tech, health",
+      "Winters: cold, some snow",
+      "Live without a car",
+    ],
+    population: {
+      value: 8804190,
+      source: "US Census 2020",
+      url: "https://www.census.gov/quickfacts/fact/table/newyorkcitynewyork/POP010220",
+    },
+    rent: {
+      area: "New York, NY metro area",
+      year: "FY2027",
+      studio: 2593,
+      oneBed: 2729,
+      twoBed: 2971,
+      source: "HUD FY2027 Fair Market Rents",
+      url: "https://www.huduser.gov/datasets/fmr/fmr2027/summary?reporttype=hmfa&year=2027&hmfa=METRO35620MM5600",
+    },
+    climate: {
+      station: "Central Park",
+      highs: [40, 42, 50, 62, 71, 80, 85, 83, 76, 64, 54, 44],
+      lows: [28, 30, 36, 46, 55, 64, 70, 69, 62, 51, 42, 34],
+      snowIn: 29.8,
+      rainIn: 49.5,
+    },
+    salesTax: {
+      rate: 8.875,
+      source: "NY State Department of Taxation",
+      url: "https://www.tax.ny.gov/bus/st/rates.htm",
+    },
+    incomeTax: {
+      summary: "State 4% to 10.9%, plus New York City tax of 3.078% to 3.876%",
+      source: "NY State Department of Taxation",
+      url: "https://www.tax.ny.gov/pit/file/tax_tables.htm",
+    },
+    minWage: {
+      amount: 17.0,
+      since: "2026-01-01",
+      source: "NY State Department of Labor",
+      url: "https://dol.ny.gov/minimum-wage-0",
+    },
+    fit: {
+      good: [
+        "You want to live without a car: trains run all night",
+        "You work in finance, media, fashion, tech or health care",
+        "You want food and people from every country on one train line",
+        "You like walking, late nights and a fast pace",
+      ],
+      think: [
+        "Rent is the highest in the US, so most students share",
+        "Flats are small and many buildings have no lift",
+        "Winters are cold and summers are humid",
+        "Landlords often ask for proof of income or a guarantor",
+      ],
+    },
+    facts: [
+      {
+        label: "Time zone",
+        value: "Eastern Time (ET)",
+      },
+      {
+        label: "Airports",
+        value: "JFK, LaGuardia (LGA) and Newark (EWR) in New Jersey",
+      },
+      {
+        label: "Boroughs",
+        value: "Manhattan, Brooklyn, Queens, the Bronx and Staten Island",
+      },
+      {
+        label: "Nickname",
+        value: "The Big Apple",
+      },
+    ],
+    careers: {
+      industries: ["Finance", "Media and advertising", "Tech", "Health care", "Fashion"],
+      employers: [
+        {
+          label: "JPMorganChase",
+          url: "https://www.jpmorganchase.com/careers",
+        },
+        {
+          label: "Goldman Sachs",
+          url: "https://www.goldmansachs.com/careers/",
+        },
+        {
+          label: "Google New York",
+          url: "https://www.google.com/about/careers/applications/",
+        },
+        {
+          label: "Mount Sinai",
+          url: "https://careers.mountsinai.org",
+        },
+        {
+          label: "NYC Health + Hospitals",
+          url: "https://www.nychealthandhospitals.org",
+        },
+      ],
+      boards: [
+        {
+          label: "NYC Jobs (city government)",
+          url: "https://cityjobs.nyc.gov",
+        },
+      ],
+    },
+    rules: [
+      {
+        title: "Broker fees: the hirer pays",
+        body: "Under the FARE Act, in force since June 2025, a broker the landlord hired is paid by the landlord, not by you.",
+        url: "https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page",
+      },
+      {
+        title: "Heat and repairs are your right",
+        body: "Landlords must provide heat in the cold months and fix problems. HPD explains your rights and how to complain.",
+        url: "https://www.nyc.gov/site/hpd/services-and-information/tenants-rights-and-responsibilities.page",
+      },
+      {
+        title: "Get IDNYC, free",
+        body: "The city's free photo ID is open to residents 10 and older whatever their immigration status, and comes with museum and library perks.",
+        url: "https://www.nyc.gov/site/idnyc/index.page",
+      },
+      {
+        title: "Cannabis is legal at 21, with limits",
+        body: "Adults 21 and over may use it, but not where smoking is banned. It is still illegal under federal law, which can matter for visas.",
+        url: "https://cannabis.ny.gov",
+      },
+      {
+        title: "Sort recycling and food scraps",
+        body: "Recycling is required, and food scraps go in a separate brown bin for composting. The sanitation department explains what goes where.",
+        url: "https://www.nyc.gov/site/dsny/index.page",
+      },
+    ],
+    news: [
+      {
+        label: "The New York Times",
+        kind: "Newspaper",
+        url: "https://www.nytimes.com",
+      },
+      {
+        label: "Gothamist (WNYC)",
+        kind: "Public radio",
+        url: "https://gothamist.com",
+      },
+      {
+        label: "NY1",
+        kind: "TV news",
+        url: "https://ny1.com",
+      },
+      {
+        label: "amNY",
+        kind: "Local news site",
+        url: "https://www.amny.com",
+      },
+    ],
+    channels: [
+      {
+        owner: "NYC Government",
+        platform: "Instagram",
+        url: "https://www.instagram.com/nycgov",
+      },
+      {
+        owner: "NYC Government",
+        platform: "Facebook",
+        url: "https://www.facebook.com/NYCGov/",
+      },
+      {
+        owner: "NYC Mayor's Office",
+        platform: "YouTube",
+        url: "https://www.youtube.com/nycmayorsoffice",
+      },
+      {
+        owner: "NYC Emergency Management",
+        platform: "X",
+        url: "https://x.com/nycemergencymgt",
+      },
+      {
+        owner: "NYC 311",
+        platform: "Instagram",
+        url: "https://www.instagram.com/nyc311",
+      },
+      {
+        owner: "MTA",
+        platform: "Instagram",
+        url: "https://www.instagram.com/mta",
+      },
+    ],
+    safety: [
+      {
+        label: "NYC 311",
+        url: "https://portal.311.nyc.gov",
+        note: "Non-emergency city help: noise, heat, repairs, lost property.",
+      },
+      {
+        label: "Notify NYC alerts",
+        url: "https://a858-nycnotify.nyc.gov/notifynyc/",
+        note: "Free official texts and emails about storms, outages and emergencies.",
+      },
+      {
+        label: "NYC Health + Hospitals",
+        url: "https://www.nychealthandhospitals.org",
+        note: "The city's public hospitals and clinics.",
+      },
+    ],
+    firstWeek: [
+      "Tap in on the subway with a contactless card or phone (OMNY)",
+      "Apply for a free IDNYC card",
+      "Sign up for Notify NYC alerts",
+      "Save 311 for anything that is not an emergency",
+      "Check in with your university's international office",
+    ],
+    banners: {
+      decide: "Flatiron Building Madison Square",
+      meet: "Bow Bridge Central Park",
+      money: "New York Stock Exchange Wall Street facade",
+      careers: "Hudson Yards Vessel",
+      rules: "Brooklyn brownstones Park Slope",
+      news: "New York Times Building Eighth Avenue",
+      safety: "FDNY fire engine Manhattan",
+    },
+  },
 };

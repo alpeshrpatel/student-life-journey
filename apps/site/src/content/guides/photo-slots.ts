@@ -1,5 +1,16 @@
 import type { City } from "../cities.js";
-import type { CityGuide } from "./types.js";
+import type { BannerChapter, CityGuide } from "./types.js";
+
+/** Chapters that open with a full-width photo, in page order. */
+export const bannerChapters: readonly BannerChapter[] = [
+  "decide",
+  "meet",
+  "money",
+  "careers",
+  "rules",
+  "news",
+  "safety",
+];
 
 /** Lower-case, dash-separated key for a card's name, used in image file names. */
 export const slug = (name: string): string =>
@@ -32,5 +43,7 @@ export async function photoSlots(city: City): Promise<PhotoSlot[]> {
     out.push({ key: `office-${slug(o.label)}`, query: o.photoQuery ?? o.label.split(":")[0]! });
   for (const h of guide.hoods)
     out.push({ key: `hood-${slug(h.name)}`, query: h.photoQuery ?? `${h.name} ${city.name}` });
+  for (const chapter of bannerChapters)
+    out.push({ key: `banner-${chapter}`, query: guide.profile.banners[chapter] });
   return out;
 }

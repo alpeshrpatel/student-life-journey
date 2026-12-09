@@ -2,7 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const losAngeles: CityGuide = {
   id: "los-angeles",
-  checked: "2026-12-06",
+  checked: "2026-12-09",
   intro:
     "A very big city. A rail line helps, but most students pick a neighbourhood near campus and take buses or bikes for the rest.",
   transit: {
@@ -152,4 +152,209 @@ export const losAngeles: CityGuide = {
     { label: "California DMV (ID and licence)", url: "https://www.dmv.ca.gov" },
     { label: "City of Los Angeles", url: "https://www.lacity.gov" },
   ],
+  profile: {
+    tagline:
+      "Sun, sprawl and the screen industry, with beaches, mountains and every cuisine on Earth.",
+    badges: ["Best for: entertainment, aerospace, health", "Weather: sunny and dry", "A car helps"],
+    population: {
+      value: 3898747,
+      source: "US Census 2020",
+      url: "https://www.census.gov/quickfacts/fact/table/losangelescitycalifornia/POP010220",
+    },
+    rent: {
+      area: "Los Angeles-Long Beach-Glendale metro area",
+      year: "FY2026",
+      studio: 1863,
+      oneBed: 2085,
+      twoBed: 2601,
+      source: "HUD FY2026 Fair Market Rents",
+      url: "https://www.huduser.gov/portal/datasets/fmr.html",
+    },
+    climate: {
+      station: "Downtown Los Angeles (USC)",
+      highs: [68, 68, 70, 72, 74, 77, 82, 84, 83, 79, 73, 67],
+      lows: [49, 50, 52, 55, 58, 61, 65, 65, 64, 60, 53, 48],
+      snowIn: 0.0,
+      rainIn: 14.2,
+    },
+    salesTax: {
+      rate: 10.25,
+      source: "CDTFA (City of Los Angeles)",
+      url: "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    },
+    incomeTax: {
+      summary: "1% to 12.3%, plus 1% more on income over $1 million",
+      source: "California Franchise Tax Board",
+      url: "https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates.asp",
+    },
+    minWage: {
+      amount: 18.42,
+      since: "2026-07-01",
+      source: "City of Los Angeles",
+      url: "https://wagesla.lacity.gov",
+    },
+    fit: {
+      good: [
+        "You work in film, TV, music, games, aerospace or health",
+        "You want sunshine nearly every day",
+        "You love beaches, hiking and outdoor life",
+        "You want huge communities from Asia and Latin America",
+      ],
+      think: [
+        "Distances are big and traffic is heavy",
+        "Living car-free works only near a Metro line",
+        "Summer heat and wildfire smoke can hit inland areas",
+        "Rent near the best campuses is high",
+      ],
+    },
+    facts: [
+      {
+        label: "Time zone",
+        value: "Pacific Time (PT)",
+      },
+      {
+        label: "Airports",
+        value: "LAX, Burbank (BUR) and Long Beach (LGB)",
+      },
+      {
+        label: "Areas",
+        value: "Downtown, the Westside, Hollywood, the Valley and the South Bay",
+      },
+      {
+        label: "Nickname",
+        value: "City of Angels",
+      },
+    ],
+    careers: {
+      industries: [
+        "Film, TV and music",
+        "Aerospace",
+        "Health care",
+        "Ports and logistics",
+        "Games and tech",
+      ],
+      employers: [
+        {
+          label: "The Walt Disney Company",
+          url: "https://www.disneycareers.com",
+        },
+        {
+          label: "SpaceX",
+          url: "https://www.spacex.com/careers/",
+        },
+        {
+          label: "Snap",
+          url: "https://www.snap.com/en-US/jobs",
+        },
+        {
+          label: "Netflix",
+          url: "https://jobs.netflix.com",
+        },
+      ],
+      boards: [
+        {
+          label: "City of Los Angeles jobs",
+          url: "https://www.governmentjobs.com/careers/lacity",
+        },
+        {
+          label: "CalJOBS (State of California)",
+          url: "https://www.caljobs.ca.gov",
+        },
+      ],
+    },
+    rules: [
+      {
+        title: "Know LA's renter protections",
+        body: "The city's housing department explains rent limits on older buildings, just-cause eviction rules and relocation help.",
+        url: "https://housing.lacity.gov/renter-protections-2",
+      },
+      {
+        title: "Cannabis is legal at 21, with limits",
+        body: "Adults 21 and over may buy it from licensed shops, but not use it in public. It is still illegal under federal law.",
+        url: "https://cannabis.ca.gov",
+      },
+      {
+        title: "Blue, black and green bins",
+        body: "LA Sanitation collects recycling, trash and yard and food waste in separate bins.",
+        url: "https://sanitation.lacity.gov",
+      },
+    ],
+    news: [
+      {
+        label: "Los Angeles Times",
+        kind: "Newspaper",
+        url: "https://www.latimes.com",
+      },
+      {
+        label: "LAist (KPCC)",
+        kind: "Public radio",
+        url: "https://laist.com",
+      },
+      {
+        label: "KTLA 5",
+        kind: "TV news",
+        url: "https://ktla.com",
+      },
+    ],
+    channels: [
+      {
+        owner: "City of Los Angeles",
+        platform: "Instagram",
+        url: "https://instagram.com/LACity",
+      },
+      {
+        owner: "City of Los Angeles",
+        platform: "YouTube",
+        url: "https://www.youtube.com/@LACity",
+      },
+      {
+        owner: "City of Los Angeles",
+        platform: "X",
+        url: "https://x.com/lacity",
+      },
+      {
+        owner: "City of Los Angeles",
+        platform: "Facebook",
+        url: "https://facebook.com/LACity",
+      },
+      {
+        owner: "LA Metro",
+        platform: "Instagram",
+        url: "https://www.instagram.com/metrolosangeles/",
+      },
+      {
+        owner: "LA Metro",
+        platform: "TikTok",
+        url: "https://www.tiktok.com/@metrolosangeles",
+      },
+    ],
+    safety: [
+      {
+        label: "MyLA311",
+        url: "https://myla311.lacity.gov",
+        note: "Non-emergency city help: bulky items, graffiti, potholes.",
+      },
+      {
+        label: "NotifyLA",
+        url: "https://emergency.lacity.gov/notifyla",
+        note: "Free official alerts about wildfires, earthquakes and emergencies.",
+      },
+    ],
+    firstWeek: [
+      "Get a TAP card or add TAP to your phone for Metro",
+      "Sign up for NotifyLA and learn your wildfire and earthquake plan",
+      "Check how long your commute really takes at rush hour",
+      "Keep sunscreen and water with you",
+      "Check in with your university's international office",
+    ],
+    banners: {
+      decide: "Hollywood Boulevard Walk of Fame",
+      meet: "Santa Monica Pier",
+      money: "Downtown Los Angeles skyline",
+      careers: "Walt Disney Studios Burbank",
+      rules: "Venice Canals Los Angeles",
+      news: "Los Angeles City Hall",
+      safety: "Griffith Observatory",
+    },
+  },
 };

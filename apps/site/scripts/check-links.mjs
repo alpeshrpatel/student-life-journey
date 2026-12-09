@@ -1,13 +1,14 @@
 /** Checks every link on the Resources page. Run: `pnpm check-links`. Exits 1 if any needs a look. */
 import { writeFileSync } from "node:fs";
 import { cities } from "../src/content/cities.ts";
-import { usEssentials } from "../src/content/guides/us-essentials.ts";
+import { usCareers, usEssentials, usRules } from "../src/content/guides/us-essentials.ts";
 import { sites } from "../src/content/resources.ts";
 import { classify } from "./link-status.mjs";
 
 /** Every outbound URL in the city guides. Michelin answers scripts with 202, which counts as ok. */
 async function guideLinks() {
-  const out = usEssentials.map((e) => ({ name: e.label, url: e.url }));
+  const out = [...usEssentials, ...usCareers].map((e) => ({ name: e.label, url: e.url }));
+  for (const r of usRules) out.push({ name: r.title, url: r.url });
   for (const city of cities) {
     const guide = Object.values(await import(`../src/content/guides/${city.id}.ts`))[0];
     const add = (name, url) => url && out.push({ name: `${city.name}: ${name}`, url });
@@ -21,6 +22,13 @@ async function guideLinks() {
     for (const o of guide.community.offices) add(o.label, o.url);
     add("Meetup", guide.community.meetupUrl);
     for (const e of guide.essentials) add(e.label, e.url);
+    const p = guide.profile;
+    for (const fact of ["population", "rent", "salesTax", "incomeTax", "minWage"])
+      add(p[fact].source, p[fact].url);
+    for (const l of [...p.careers.employers, ...p.careers.boards, ...p.safety]) add(l.label, l.url);
+    for (const r of p.rules) add(r.title, r.url);
+    for (const n of p.news) add(n.label, n.url);
+    for (const c of p.channels) add(`${c.owner} on ${c.platform}`, c.url);
   }
   return [...new Map(out.map((l) => [l.url, l])).values()];
 }
