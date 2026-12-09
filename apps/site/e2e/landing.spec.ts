@@ -232,28 +232,30 @@ test("security headers are sent and unknown paths show the 404 page", async ({ p
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can't find that page.");
 });
 
-test("the city photos and site marks run slowly, stop under the pointer, and stand still with reduced motion", async ({
-  page,
-}) => {
-  await page.goto("/how-it-works");
-  await page.locator(".marquee").scrollIntoViewIfNeeded();
-  await page.mouse.move(1, 1);
-  const states = () =>
-    page.evaluate(() =>
-      [...document.querySelectorAll(".explore__cities, .marquee__track")].flatMap((el) =>
-        el.getAnimations().map((a) => a.playState),
-      ),
-    );
-  await expect.poll(states).toEqual(["running", "running", "running"]);
-  await expect(page.locator(".explore").getByRole("checkbox")).toHaveCount(0);
-  await page.locator(".marquee").hover();
-  await expect.poll(states).toEqual(["running", "paused", "paused"]);
-  await page.locator(".explore__strip").hover();
-  await expect.poll(states).toEqual(["paused", "running", "running"]);
+for (const path of ["/how-it-works", "/city-guides/toronto"]) {
+  test(`the city photos and site marks run slowly, stop under the pointer, and stand still with reduced motion on ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await page.locator(".marquee").scrollIntoViewIfNeeded();
+    await page.mouse.move(1, 1);
+    const states = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll(".explore__cities, .marquee__track")].flatMap((el) =>
+          el.getAnimations().map((a) => a.playState),
+        ),
+      );
+    await expect.poll(states).toEqual(["running", "running", "running"]);
+    await expect(page.locator(".explore").getByRole("checkbox")).toHaveCount(0);
+    await page.locator(".marquee").hover();
+    await expect.poll(states).toEqual(["running", "paused", "paused"]);
+    await page.locator(".explore__strip").hover();
+    await expect.poll(states).toEqual(["paused", "running", "running"]);
 
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(states).toEqual([]);
-  // Standing still, every photo and mark shows once.
-  await expect(page.locator(".explore__cities li:visible")).toHaveCount(11);
-  await expect(page.locator(".marquee__track li:visible")).toHaveCount(26);
-});
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect.poll(states).toEqual([]);
+    // Standing still, every photo and mark shows once.
+    await expect(page.locator(".explore__cities li:visible")).toHaveCount(11);
+    await expect(page.locator(".marquee__track li:visible")).toHaveCount(26);
+  });
+}

@@ -1,7 +1,7 @@
 ---
 /**
- * The Resources teaser on the home page: a slow loop of eight city photos and two rows of site marks.
- * CSS only (the home page ships no script). Everything stops while the pointer or focus is on it, and
+ * The Resources teaser on How it works and at the end of every city guide: a slow loop of city photos
+ * and two rows of site marks. CSS only, and its motion lives here so every page that shows it moves. Everything stops while the pointer or focus is on it, and
  * stands still under reduced motion. No Pause switch, by the founder's decision (2026-12-03).
  */
 import { cities } from "../content/cities.js";
@@ -180,6 +180,69 @@ const rows = explore.rows.map((row) =>
 
     .explore__cities span {
       font-size: var(--text-control);
+    }
+  }
+
+  /* The site marks: a pill row that rides sideways for ever. */
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* ---------- Running on their own, slowly: city photos and site marks. Hover or focus stops them. ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__row {
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+
+    .explore__strip {
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    }
+
+    .explore .explore__cities {
+      display: flex;
+      gap: 0;
+      width: max-content;
+      animation: marquee 120s linear infinite;
+    }
+
+    .explore .explore__cities li {
+      width: clamp(220px, 24cqw, 300px);
+      margin-right: 16px;
+    }
+
+    .explore .explore__cities li[aria-hidden] {
+      display: block;
+    }
+
+    .explore__strip:hover .explore__cities,
+    .explore__strip:focus-within .explore__cities {
+      animation-play-state: paused;
+    }
+
+    .marquee__row {
+      overflow: hidden;
+    }
+
+    .marquee__track {
+      flex-wrap: nowrap;
+      width: max-content;
+      animation: marquee 60s linear infinite;
+    }
+
+    .marquee__row--back .marquee__track {
+      animation-direction: reverse;
+      animation-duration: 75s;
+    }
+
+    .marquee__track li[aria-hidden] {
+      display: inline-flex;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
     }
   }
 </style>
