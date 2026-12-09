@@ -115,7 +115,11 @@ export function CountryPicker({
   label: string;
 }): JSX.Element {
   return (
-    <div role="radiogroup" aria-label={label} className="snap-x-rail -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="snap-x-rail -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:px-0"
+    >
       {GUIDE_COUNTRIES.map((code) => {
         const selected = code === value;
         return (
