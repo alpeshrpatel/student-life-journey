@@ -1,16 +1,16 @@
-# ADR-0037 — Home's hero is a scripted "From pin to porch" animation (Preact, one script)
+# ADR-0037 — Home's "From pin to porch" animation (Preact, one script) under the flight-card opening
 
 **TL;DR**
-1. The Home hero is a 12-second loop at 120 BPM: a pin drops, its route draws, the route becomes a street grid, the map tilts and a skyline rises with city photos in its windows, the windows become a plan card that ticks off, the card folds into a front door that opens on Boston, and the door shrinks back into the pin. The headline "Pack light. Land ready." stamps a word a beat.
-2. Home now ships **one script**: the hero's Preact component and its loop. All motion is a pure `seek(t)` (`apps/site/src/components/hero/scene.ts`) called from `requestAnimationFrame`; it writes only transform, opacity and clip-path.
+1. Home's second section is a 12-second loop at 120 BPM (it was built as the hero; the founder later put the flight card first, see 4): a pin drops, its route draws, the route becomes a street grid, the map tilts and a skyline rises with city photos in its windows, the windows become a plan card that ticks off, the card folds into a front door that opens on Boston, and the door shrinks back into the pin. The headline "Pack light. Land ready." stamps a word a beat.
+2. Home now ships **one script**: this animation's Preact component and its loop. All motion is a pure `seek(t)` (`apps/site/src/components/hero/scene.ts`) called from `requestAnimationFrame`; it writes only transform, opacity and clip-path.
 3. **Preact, not React.** The founder's brief asked for "a React component". React (about 140 KB) does not fit the 80 KB Home budget and `build.test.mjs` forbids a React runtime. Preact gives the same model (JSX, hooks) in about 13 KB. Swapping to React later is an import change in two files plus that test and the budget.
-4. Founder decision, 2026-12-09 ("Add this Animation in the Home page background", with a full brief). It takes the hero slot from the CSS-only move-plan card (ADR-0035). The same day the founder asked to keep both, so the card now sits in its own section under the hero, on the dotted world map, with a photo for each destination (`components/move-plan.astro`). Reversal cost S: drop the hero, put the card section first, and take `index.html` out of `test/script-pages.json`.
+4. Founder decision, 2026-12-09 ("Add this Animation in the Home page background", with a full brief). It first took the hero slot from the CSS-only move-plan card (ADR-0035). The same day the founder asked to keep both, then to put the flight card first "because that's more catchy": the card (`components/move-plan.astro`, on the dotted world map, a photo for each destination) opens Home with the h1, and this animation follows it with "Pack light. Land ready." as an h2. Reversal cost S: drop the section and take `index.html` out of `test/script-pages.json`.
 
 | Field | Value |
 |---|---|
 | Status | Accepted (2026-12-09) |
 | Deciders | Founder |
-| Supersedes | ADR-0035's "Home ships no script"; its move-plan card moves out of the hero into the next section |
+| Supersedes | ADR-0035's "Home ships no script" (its move-plan card still opens Home) |
 | Related | ADR-0031 (first-party scripts), ADR-0035 (website pages), `docs/plan/site/HOME_HERO.md` (storyboard and rules) |
 
 Numbered 0037 because 0036 was used by the Wayfarer theme PR (#45), which closed without merging.

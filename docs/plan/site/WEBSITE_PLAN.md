@@ -8,7 +8,7 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 
 | Item | Route | What it is | Status |
 |---|---|---|---|
-| Home | `/` | "From pin to porch" animated hero ([HOME_HERO.md](HOME_HERO.md), ADR-0037), then the move-plan flight card on the dotted world map, popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
+| Home | `/` | The move-plan flight card on the dotted world map (the opening, with the h1), then the "From pin to porch" animation ([HOME_HERO.md](HOME_HERO.md), ADR-0037), popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
 | How it works | `/how-it-works` | The Landed animation, then the old landing page: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
 | Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
@@ -25,7 +25,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 | Page | Slot | Data | How to fill it |
 |---|---|---|---|
 | Home | Feature cards | `src/content/feature-catalog.ts` | Add or change an entry; write its section in FEATURES.md first. Flip `status` to `live` and add `href` only when it works in production |
-| Home | Hero headline and animation | `home` in `src/content/site.ts`, `src/content/hero.ts`, `src/components/hero/scene.ts` | One `home.title` entry per stamped word. Timing changes: run `test/hero-scene.test.mjs` and look at every beat frame ([HOME_HERO.md](HOME_HERO.md)) |
+| Home | "Pack light. Land ready." and its animation | `home` in `src/content/site.ts`, `src/content/hero.ts`, `src/components/hero/scene.ts` | One `home.title` entry per stamped word. Timing changes: run `test/hero-scene.test.mjs` and look at every beat frame ([HOME_HERO.md](HOME_HERO.md)) |
 | Home | Move-plan card routes | `home.pass.routes` in `src/content/site.ts` | Four example routes, DEL → New York first; keep "Example" and made-up numbers. A new destination needs a flag in `public/flags/` and a photo: set `photo` and `photoQuery`, run `node --experimental-strip-types scripts/fetch-assets.mjs photos <id>`, and look at it |
 | Home | Popular destinations | `popular` in `src/content/destinations.ts` | Country ids; each card opens onboarding with `?to=<Country>` |
 | How it works | Landed animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
