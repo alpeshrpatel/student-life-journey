@@ -1,8 +1,10 @@
 ---
-// Home: the "From pin to porch" hero, popular destinations, what the product does, and how it works.
+// Home: the "From pin to porch" hero, the move-plan card on the world map, popular destinations,
+// what the product does, and how it works.
 // The storyboard and the Landed animation are on /how-it-works. See docs/plan/site/WEBSITE_PLAN.md.
 import FeatureGrid from "../components/feature-grid.astro";
 import HomeHero from "../components/home-hero.astro";
+import MovePlan from "../components/move-plan.astro";
 import PopularDestinations from "../components/popular-destinations.astro";
 import { landing } from "../content/landing.js";
 import { home } from "../content/site.js";
@@ -11,6 +13,8 @@ import Base from "../layouts/base.astro";
 
 <Base title={home.meta.title} description={home.meta.description} canonicalPath="/">
   <HomeHero />
+
+  <MovePlan />
 
   <PopularDestinations />
 

@@ -39,6 +39,87 @@ export const home = {
   secondary: "Explore destinations",
   note: "Free · no sign-up · no ads",
   photos: "Photos",
+  /**
+   * The move-plan section under the hero: the flight card on the dotted world map. Made-up
+   * examples, labelled as such; a route every five seconds. Destination photos are covers in
+   * public/cities (fetch-assets.mjs photos), credited under the card.
+   */
+  plan: {
+    eyebrow: "Moving cities or countries?",
+    title: ["Your whole move,", "in", "one plan."],
+    lead: "Tell us where you're going and when. You get the days to go, what a month there really costs and the tasks in the order to do them.",
+    action: "Begin your plan",
+  },
+  pass: {
+    label: "Move plan",
+    example: "Example",
+    pause: "Pause",
+    play: "Play",
+    stats: { days: "Days to go", budget: "A month", tasks: "Tasks done" },
+    checklist: [
+      "Find a place to live",
+      "Plan your trip from the airport",
+      "Set up your phone and money",
+    ],
+    routes: [
+      {
+        from: { code: "DEL", country: "India", flag: "in" },
+        to: {
+          code: "JFK",
+          city: "New York",
+          country: "United States",
+          flag: "us",
+          photo: "new-york",
+          photoQuery: "Manhattan view from Top of the Rock Empire State Building",
+        },
+        days: 30,
+        budget: "$2,100",
+        tasks: "9 of 23",
+      },
+      {
+        from: { code: "YVR", country: "Canada", flag: "ca" },
+        to: {
+          code: "SYD",
+          city: "Sydney",
+          country: "Australia",
+          flag: "au",
+          photo: "sydney",
+          photoQuery: "Sydney Opera House Harbour Bridge skyline",
+        },
+        days: 45,
+        budget: "A$2,150",
+        tasks: "4 of 24",
+      },
+      {
+        from: { code: "BOM", country: "India", flag: "in" },
+        to: {
+          code: "LHR",
+          city: "London",
+          country: "United Kingdom",
+          flag: "gb",
+          photo: "london",
+          photoQuery: "Palace of Westminster Elizabeth Tower Westminster Bridge",
+        },
+        days: 21,
+        budget: "£1,180",
+        tasks: "7 of 22",
+      },
+      {
+        from: { code: "SIN", country: "Singapore", flag: "sg" },
+        to: {
+          code: "BER",
+          city: "Berlin",
+          country: "Germany",
+          flag: "de",
+          photo: "berlin",
+          photoQuery: "Berlin Spree Museum Island Fernsehturm",
+        },
+        days: 60,
+        budget: "€1,050",
+        tasks: "2 of 21",
+      },
+    ],
+  },
   popular: {
     title: "Popular destinations · tap one to start",
     cities: (names: readonly string[]) =>

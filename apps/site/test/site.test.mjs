@@ -121,6 +121,35 @@ test("Home's hero: the headline and button are real text, the animation is decor
   assert.match(html, /<script type="module" src="\/_astro\/[^"]+\.js"><\/script>/);
 });
 
+test("Home's move-plan card shows every example route with its photo, says Example, and can be paused", () => {
+  const html = read("index.html");
+  const section = html.match(/<section class="plan"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const pass = section.match(/<div[^>]*class="pass"[\s\S]*?<\/ul>\s*<\/div>/)?.[0] ?? "";
+  assert.match(textOf(pass), new RegExp(homeWords.pass.example));
+  // The founder remembers it as "DEL to New York": that route comes first, in the still picture.
+  assert.equal(homeWords.pass.routes[0].from.code, "DEL");
+  assert.equal(homeWords.pass.routes[0].to.city, "New York");
+  const credits = linksOf(section).filter((link) => /commons\.wikimedia\.org/.test(link.href));
+  for (const route of homeWords.pass.routes) {
+    for (const end of [route.from, route.to]) {
+      assert.ok(existsSync(new URL(`../public/flags/${end.flag}.svg`, import.meta.url)), end.flag);
+      assert.ok(pass.includes(`/flags/${end.flag}.svg`), end.flag);
+    }
+    assert.ok(textOf(pass).includes(route.budget), route.budget);
+    // Every destination shows its photo, credited beside the card (CLAUDE.md, Images).
+    const photo = `/cities/${route.to.photo}.webp`;
+    assert.ok(existsSync(new URL(`../public${photo}`, import.meta.url)), photo);
+    assert.ok(pass.includes(`src="${photo}"`), photo);
+    assert.ok(
+      credits.some((link) => link.label.startsWith(route.to.city)),
+      route.to.city,
+    );
+  }
+  assert.match(section, /<input[^>]*id="pass-pause"/);
+  assert.match(section, /<label[^>]*for="pass-pause"/);
+  assert.match(section, /<h2 id="plan-title">/);
+});
+
 test("popular destinations open onboarding with the country filled in, each with its flag", () => {
   const html = read("index.html");
   for (const id of popular) {
