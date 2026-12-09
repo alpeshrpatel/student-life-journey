@@ -1,7 +1,9 @@
 ---
 /**
- * Home hero: the promise and the start button on one side, the "From pin to porch" animation
- * behind and beside them (components/hero, storyboard in docs/plan/site/HOME_HERO.md).
+ * Home's second section, right under the flight-card opening (move-plan.astro; the founder put the
+ * flight first on 2026-12-09): the promise and the start button on one side, the "From pin to
+ * porch" animation behind and beside them (components/hero, storyboard in
+ * docs/plan/site/HOME_HERO.md). Named "hero" because it was the opening when it was built.
  *
  * The headline, button and wordmark are real text in this file. The animation only moves them
  * (`data-k`): the words stamp on the beat and never leave, so they read at every moment. The
@@ -34,7 +36,7 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
         <span class="home-hero__pin" data-k="m" aria-hidden="true"></span>
         {home.wordmark}
       </p>
-      <h1 id="hero-title">
+      <h2 id="hero-title">
         <span class="home-hero__row">
           <span class="home-hero__word" data-k="w0">
             {w0}
@@ -52,7 +54,7 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
             <span class="home-hero__line" data-k="u" aria-hidden="true"></span>
           </span>
         </span>
-      </h1>
+      </h2>
       <p class="home-hero__lead muted">{home.lead}</p>
       <div class="home-hero__actions">
         <a class="button home-hero__cta" data-k="c" href={appLink("/signin")}>
@@ -60,9 +62,6 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
         </a>
         <p class="muted home-hero__note">{home.note}</p>
       </div>
-      <a class="text-link home-hero__more" href="/destinations">
-        {home.secondary}
-      </a>
     </div>
 
     <div class="home-hero__art">
@@ -377,7 +376,7 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
   .home-hero {
     position: relative;
     overflow: clip;
-    padding-block: clamp(16px, 3vw, 40px) clamp(40px, 5vw, 64px);
+    padding-block: clamp(40px, 5vw, 72px) clamp(40px, 5vw, 64px);
   }
 
   .home-hero__inner {
@@ -415,8 +414,8 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
     );
   }
 
-  .home-hero h1 {
-    font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+  .home-hero h2 {
+    font-size: clamp(2.75rem, 5.2vw, 5rem);
     font-weight: 900;
     font-stretch: 108%;
     line-height: 0.98;
@@ -430,7 +429,7 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
 
   .home-hero__word {
     display: inline-block;
-    transform-origin: 0 100%;
+    transform-origin: 50% 100%;
   }
 
   .home-hero__ready {
@@ -503,7 +502,7 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .home-hero h1 {
+    .home-hero h2 {
       font-size: clamp(2.5rem, 12.5vw, 4rem);
     }
 
@@ -513,11 +512,6 @@ const oneLicence = licences.length === 1 ? licences[0] : undefined;
 
     .home-hero__lead {
       font-size: 1rem;
-    }
-
-    /* The Destinations link is in the menu; on a phone the animation gets its place. */
-    .home-hero__more {
-      display: none;
     }
 
     .home-hero__stage {

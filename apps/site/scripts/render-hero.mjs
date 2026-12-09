@@ -27,6 +27,12 @@ async function open(browser, viewport, scale = 1) {
   await page.waitForSelector("[data-hero-root] .p2p[data-ready] .p2p__win img", {
     state: "attached",
   });
+  // The animation is the second section (the flight card opens Home): bring it to the top.
+  await page.evaluate(() => {
+    const section = document.querySelector(".home-hero");
+    const header = document.querySelector(".header")?.getBoundingClientRect().height ?? 0;
+    window.scrollTo(0, section.getBoundingClientRect().top + window.scrollY - header);
+  });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.race([

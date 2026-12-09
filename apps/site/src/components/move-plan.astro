@@ -1,10 +1,10 @@
 ---
 /**
- * Home, under the hero: what a move looks like here. The promise on one side; on the other, the
- * move-plan card on the dotted world map, whose route changes every five seconds (departure-board
- * tiles flip, the destination's photo comes in, a plane flies the arc, tasks tick off). This was
- * the Home hero before "From pin to porch" (ADR-0037); the founder asked to keep both (2026-12-09).
- * CSS only: the page's one script is the hero's.
+ * Home's opening (the hero): the promise and the page's h1 on one side; on the other, the move-plan
+ * card on the dotted world map, whose route changes every five seconds (departure-board tiles
+ * flip, the destination's photo comes in, a plane flies the arc, tasks tick off). The founder
+ * kept both Home animations and put this one first, as the catchier (2026-12-09); "From pin to
+ * porch" follows it (home-hero.astro, ADR-0037). CSS only: the page's one script is that one's.
  *
  * Rule: the un-animated styles are a finished picture (first route, plane at the top of its arc,
  * two tasks done). Reduced motion switches every animation off (site.css). Other routes are hidden
@@ -37,14 +37,19 @@ const stats = [
   <div class="wrap plan__inner">
     <div class="plan__text">
       <p class="plan__eyebrow">{plan.eyebrow}</p>
-      <h2 id="plan-title">
-        {plan.title[0]}
-        <br />
+      <h1 id="plan-title">
+        {plan.title[0]} <br />
         {plan.title[1]} <span class="plan__mark">{plan.title[2]}</span>
-      </h2>
+      </h1>
       <p class="plan__lead muted">{plan.lead}</p>
-      <a class="button" href={appLink("/signin")}>
-        {plan.action}
+      <div class="plan__actions">
+        <a class="button" href={appLink("/signin")}>
+          {plan.action}
+        </a>
+        <p class="muted">{home.note}</p>
+      </div>
+      <a class="text-link" href="/destinations">
+        {home.secondary}
       </a>
     </div>
 
@@ -185,7 +190,7 @@ const stats = [
   .plan {
     position: relative;
     overflow: clip;
-    padding-block: clamp(24px, 3vw, 48px) clamp(56px, 7vw, 104px);
+    padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 88px);
   }
 
   /* The dotted world, faint, behind the card. */
@@ -221,9 +226,16 @@ const stats = [
     color: var(--color-accent);
   }
 
-  .plan h2 {
-    font-size: clamp(2.125rem, 3.7vw, 3.375rem);
-    line-height: 1.04;
+  .plan h1 {
+    font-size: clamp(2.5rem, 4vw, 3.375rem);
+    line-height: 1.02;
+  }
+
+  .plan__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
   }
 
   /* "one plan." in teal, with an amber route line drawn under it. */
@@ -688,19 +700,25 @@ const stats = [
 
   /* ---------- Motion. Off under reduced motion (site.css), paused by Pause or a resting pointer. */
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .plan__text > *,
-      .pass {
-        animation: plan-in linear both;
-        animation-timeline: view();
-        animation-range: entry 10% entry 70%;
-      }
+    /* The opening: the words rise in turn, the card lands, the route line draws under "one plan." */
+    .plan__text > * {
+      animation: plan-in 700ms var(--ease-standard) backwards;
+    }
 
-      .plan__mark::after {
-        animation: plan-underline linear both;
-        animation-timeline: view();
-        animation-range: entry 50% cover 45%;
-      }
+    .plan__text > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .plan__text > :nth-child(n + 3) {
+      animation-delay: 160ms;
+    }
+
+    .plan__mark::after {
+      animation: plan-underline 900ms 500ms var(--ease-standard) backwards;
+    }
+
+    .pass {
+      animation: pass-in 900ms 150ms var(--ease-standard) backwards;
     }
 
     /* Each route has a five-second slot in a twenty-second loop. */
@@ -772,6 +790,13 @@ const stats = [
   @keyframes plan-underline {
     from {
       transform: scaleX(0);
+    }
+  }
+
+  @keyframes pass-in {
+    from {
+      opacity: 0;
+      transform: translateY(32px) rotate(4deg);
     }
   }
 

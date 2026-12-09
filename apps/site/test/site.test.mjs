@@ -100,11 +100,12 @@ test("Home lists every feature; ready ones link and show a credited photo, the r
   }
 });
 
-test("Home's hero: the headline and button are real text, the animation is decorative and credited", () => {
+test("Home's pin-to-porch section: headline and button are real text, the animation is decorative and credited", () => {
   const html = read("index.html");
   const hero = html.match(/<section class="home-hero"[\s\S]*?<\/section>/)?.[0] ?? "";
-  const h1 = hero.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? "";
-  assert.equal(textOf(h1).trim(), homeWords.title.join(" "));
+  // The flight card opens the page and has the h1 (founder, 2026-12-09); this section comes next.
+  const h2 = hero.match(/<h2[\s\S]*?<\/h2>/)?.[0] ?? "";
+  assert.equal(textOf(h2).trim(), homeWords.title.join(" "));
   const cta = linksOf(hero).find((link) => link.label === homeWords.primary);
   assert.match(cta?.href ?? "", /^https?:\/\/[^/]+\/signin$/);
   assert.match(hero, /<div class="p2p__stage" aria-hidden="true">/);
@@ -147,7 +148,9 @@ test("Home's move-plan card shows every example route with its photo, says Examp
   }
   assert.match(section, /<input[^>]*id="pass-pause"/);
   assert.match(section, /<label[^>]*for="pass-pause"/);
-  assert.match(section, /<h2 id="plan-title">/);
+  // It opens Home: the page's h1, and the first section in <main>.
+  assert.match(section, /<h1 id="plan-title">/);
+  assert.ok(html.indexOf('<section class="plan"') < html.indexOf('<section class="home-hero"'));
 });
 
 test("popular destinations open onboarding with the country filled in, each with its flag", () => {

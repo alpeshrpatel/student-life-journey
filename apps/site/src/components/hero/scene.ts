@@ -525,11 +525,12 @@ export function seek(time: number, layout: Layout): Frame {
   op[PART.group] = gs > 0.0002 ? 1 : 0;
 
   // Hero text: the headline stamps a word a beat (bar 2), "ready." gets its underline on beat 8,
-  // and the button and wordmark stamp on beat 23 (the lockup). The words never leave.
+  // and the button and wordmark stamp on beat 23 (the lockup). The words never leave. A word grows
+  // from its middle by at most 8%, less than the space beside it, so it never touches its neighbour.
   const text: string[] = [];
   for (let i = 0; i < 4; i++) {
     const k = kick(t - 2 - i * BEAT);
-    text.push(`translate(${f2(-0.04 * k)}em,${f2(-0.12 * k)}em) scale(${f2(1 + 0.12 * k)})`);
+    text.push(`translateY(${f2(-0.15 * k)}em) scale(${f2(1 + 0.08 * k)})`);
   }
   const under = expOut(win(t, 3.5, 0.4)) * (1 - expInOut(win(t, 11.5, 0.45)));
   text.push(`inset(0 ${f1(100 * (1 - under))}% 0 0)`);

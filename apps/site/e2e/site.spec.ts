@@ -57,12 +57,14 @@ test("Home links each ready feature from its card", async ({ page }) => {
   await expect(page).toHaveURL(/\/destinations\/?$/);
 });
 
-test("the hero plays its loop, Pause stops it, and the headline and button stay usable", async ({
+test("the pin-to-porch loop plays on screen, Pause stops it, and the headline and button stay usable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
   await expect(page.locator(".p2p")).toHaveAttribute("data-ready", "");
+  // It comes after the flight card, which opens the page; it plays once it is on screen.
+  await page.locator(".home-hero").scrollIntoViewIfNeeded();
   const frame = () =>
     page.evaluate(() =>
       [".p2p__cam", ".p2p__door", ".p2p__leaf"]
@@ -78,7 +80,10 @@ test("the hero plays its loop, Pause stops it, and the headline and button stay 
   await page.waitForTimeout(600);
   expect(await frame()).toBe(paused);
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Pack light. Land ready.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your whole move, in one plan.");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Pack light. Land ready." }),
+  ).toBeVisible();
   // Nothing in the animation lies over the button: a click in its middle reaches it.
   const cta = page.getByRole("link", { name: "Start your move" });
   const box = (await cta.boundingBox())!;
@@ -138,10 +143,14 @@ test("with reduced motion the card shows one route, its photo and the plane, sta
   await expect(page.locator(".pass__plane")).toBeVisible();
 });
 
-test("the hero stops while it is off screen", async ({ page }) => {
+test("the pin-to-porch loop stops while it is off screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(page.locator(".p2p")).toHaveAttribute("data-ready", "");
+  await page.locator(".home-hero").scrollIntoViewIfNeeded();
+  const cam = () => page.locator(".p2p__cam").getAttribute("style");
+  const shown = await cam();
+  await expect.poll(cam).not.toBe(shown);
   await page.locator("#features-title").scrollIntoViewIfNeeded();
   await page.waitForTimeout(300);
   const style = () => page.locator(".p2p__cam").getAttribute("style");
@@ -150,7 +159,7 @@ test("the hero stops while it is off screen", async ({ page }) => {
   expect(await style()).toBe(before);
 });
 
-test("with reduced motion the hero stands still on the door open to Boston, with Play", async ({
+test("with reduced motion the pin-to-porch loop stands still on the door open to Boston, with Play", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
