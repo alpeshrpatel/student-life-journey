@@ -1,0 +1,650 @@
+{
+  "phoenix/transit-valley-metro-rail": {
+    "title": "METRO Light Rail Tri-City Station.jpg",
+    "author": "Ixnayonthetimmay",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:METRO_Light_Rail_Tri-City_Station.jpg"
+  },
+  "phoenix/transit-valley-metro-bus": {
+    "title": "Valley Metro Bus - Downtown Phoenix, Arizona (49441796646).jpg",
+    "author": "Tony Webster from Minneapolis, Minnesota, United States",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_Metro_Bus_-_Downtown_Phoenix,_Arizona_(49441796646).jpg"
+  },
+  "phoenix/food-mill-avenue-tempe": {
+    "title": "Downtown Tempe METRO Station - 2009-11-13.jpg",
+    "author": "Cygnusloop99",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Tempe_METRO_Station_-_2009-11-13.jpg"
+  },
+  "phoenix/food-mesa-and-chandler": {
+    "title": "Downtown Mesa Arizona.jpg",
+    "author": "Ixnayonthetimmay",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Mesa_Arizona.jpg"
+  },
+  "phoenix/food-roosevelt-row-downtown-phoenix": {
+    "title": "Phoenix, AZ Roosevelt Row, No GMO, 2011 - panoramio.jpg",
+    "author": "Chris English",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Phoenix,_AZ_Roosevelt_Row,_No_GMO,_2011_-_panoramio.jpg"
+  },
+  "phoenix/food-old-town-scottsdale": {
+    "title": "Scottsdale-Old Town Scottsdale-2.JPG",
+    "author": "Marine 69-71",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Scottsdale-Old_Town_Scottsdale-2.JPG"
+  },
+  "phoenix/office-asu-international-student-and-scholar-center": {
+    "title": "ASU Old Main.jpg",
+    "author": "Titoxd",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ASU_Old_Main.jpg"
+  },
+  "phoenix/hood-tempe": {
+    "title": "Tempe Town Lake - West Dams - 2009-09-04.JPG",
+    "author": "Cygnusloop99",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tempe_Town_Lake_-_West_Dams_-_2009-09-04.JPG"
+  },
+  "phoenix/hood-downtown-phoenix": {
+    "title": "Downtown Phoenix Skyline Lights.jpg",
+    "author": "Alan Stark",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Skyline_Lights.jpg"
+  },
+  "new-york/transit-mta-buses": {
+    "title": "MTA New York City Bus New Flyer Xcelsior XE60 4950 on the M14 Select.jpg",
+    "author": "AEMoreira042281",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MTA_New_York_City_Bus_New_Flyer_Xcelsior_XE60_4950_on_the_M14_Select.jpg"
+  },
+  "new-york/transit-path-to-new-jersey": {
+    "title": "Jersey City Grove Street PATH train station, Jersey City, NJ (12551675055).jpg",
+    "author": "Andy Atzert from Jersey City, NJ, United States",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jersey_City_Grove_Street_PATH_train_station,_Jersey_City,_NJ_(12551675055).jpg"
+  },
+  "new-york/food-jackson-heights-and-flushing-queens": {
+    "title": "34-56 74th Street, at 35th Street, Jackson Heights, Queens, New York.jpg",
+    "author": "Deans Charbal",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:34-56_74th_Street,_at_35th_Street,_Jackson_Heights,_Queens,_New_York.jpg"
+  },
+  "new-york/food-chinatown-and-the-east-village": {
+    "title": "Chinatown-manhattan-2004.jpg",
+    "author": "Derek Jensen (Tysto)",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinatown-manhattan-2004.jpg"
+  },
+  "new-york/food-west-village-and-soho": {
+    "title": "Cast-Iron 451-Broome-Street from Greene Street.jpg",
+    "author": "Axel Tschentscher",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cast-Iron_451-Broome-Street_from_Greene_Street.jpg"
+  },
+  "new-york/office-columbia-isso": {
+    "title": "Columbia University New York November 2016 002.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Columbia_University_New_York_November_2016_002.jpg"
+  },
+  "new-york/office-nyu-office-of-global-services": {
+    "title": "Skateboarders at the central fountain, Washington Square Park, Manhattan, New York.jpg",
+    "author": "Christian David",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skateboarders_at_the_central_fountain,_Washington_Square_Park,_Manhattan,_New_York.jpg"
+  },
+  "new-york/hood-greenwich-village-and-east-village": {
+    "title": "Washington Square Arch September 2022.jpg",
+    "author": "Kidfly182",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Washington_Square_Arch_September_2022.jpg"
+  },
+  "new-york/hood-astoria-and-long-island-city-queens": {
+    "title": "View of Hell Gate Bridge from Astoria Park, Queens New York.jpg",
+    "author": "Kenneth C. Zirkel",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Hell_Gate_Bridge_from_Astoria_Park,_Queens_New_York.jpg"
+  },
+  "new-york/hood-brooklyn": {
+    "title": "View of Manhattan from Brooklyn Bridge Park, New York City, 20231005 0856 2141.jpg",
+    "author": "Jakub Hałun",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Manhattan_from_Brooklyn_Bridge_Park,_New_York_City,_20231005_0856_2141.jpg"
+  },
+  "new-york/hood-jersey-city": {
+    "title": "Lower Manhattan from Jersey City September 2020 panorama.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan_from_Jersey_City_September_2020_panorama.jpg"
+  },
+  "boston/transit-mbta-buses-and-commuter-rail": {
+    "title": "MBTA bilevel commuter rail train at South Station.jpg",
+    "author": "4300streetcar",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MBTA_bilevel_commuter_rail_train_at_South_Station.jpg"
+  },
+  "boston/food-chinatown": {
+    "title": "Boston Chinatown gate front 01.jpg",
+    "author": "Peacearth",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_Chinatown_gate_front_01.jpg"
+  },
+  "boston/food-allston-and-brighton": {
+    "title": "Boston Korea newspaper office building, Harvard Avenue, Allston.jpg",
+    "author": "Chang at Boston Korea",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_Korea_newspaper_office_building,_Harvard_Avenue,_Allston.jpg"
+  },
+  "boston/office-northeastern-office-of-global-services": {
+    "title": "Northeastern University.jpg",
+    "author": "Edward Orde",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Northeastern_University.jpg"
+  },
+  "boston/office-mit-international-students-office": {
+    "title": "Great Dome, Massachusetts Institute of Technology, Aug 2019.jpg",
+    "author": "Mys 721tx",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Great_Dome,_Massachusetts_Institute_of_Technology,_Aug_2019.jpg"
+  },
+  "boston/hood-fenway-and-mission-hill": {
+    "title": "Fenway Park01.jpg",
+    "author": "Bernard Gagnon",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fenway_Park01.jpg"
+  },
+  "boston/hood-cambridge-kendall-and-central": {
+    "title": "Community Ice Skating at Kendall Square - Cambridge, MA - DSC05545.JPG",
+    "author": "Daderot",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Community_Ice_Skating_at_Kendall_Square_-_Cambridge,_MA_-_DSC05545.JPG"
+  },
+  "boston/hood-somerville": {
+    "title": "Davis Square intersection.jpg",
+    "author": "4300streetcar",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Davis_Square_intersection.jpg"
+  },
+  "bay-area/transit-bart": {
+    "title": "Orange Line BART Fleet of the Future Train at Coliseum station.jpg",
+    "author": "Insightwm",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Orange_Line_BART_Fleet_of_the_Future_Train_at_Coliseum_station.jpg"
+  },
+  "bay-area/transit-muni": {
+    "title": "Muni Metro train at Montgomery Street station, December 2023.jpg",
+    "author": "Taavi Väänänen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Muni_Metro_train_at_Montgomery_Street_station,_December_2023.jpg"
+  },
+  "bay-area/transit-caltrain": {
+    "title": "Sunnyvale Caltrain Station on a rainy day.jpg",
+    "author": "Dllu",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunnyvale_Caltrain_Station_on_a_rainy_day.jpg"
+  },
+  "bay-area/transit-vta": {
+    "title": "VTA Light Rail train at Milpitas station.jpg",
+    "author": "FloofyMiddle",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:VTA_Light_Rail_train_at_Milpitas_station.jpg"
+  },
+  "bay-area/food-berkeley-telegraph-and-shattuck": {
+    "title": "Telegraph Ave., Berkeley looking north 1.JPG",
+    "author": "BrokenSphere",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Telegraph_Ave.,_Berkeley_looking_north_1.JPG"
+  },
+  "bay-area/food-san-jose-japantown-and-santana-row-area": {
+    "title": "Japantown, San Jose 342.jpg",
+    "author": "Cristiano Tomás",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Japantown,_San_Jose_342.jpg"
+  },
+  "bay-area/food-san-francisco-the-mission-and-the-sunset": {
+    "title": "Mission Dolores Park.JPG",
+    "author": "Artico2",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mission_Dolores_Park.JPG"
+  },
+  "bay-area/food-oakland-temescal-and-lake-merritt": {
+    "title": "Lake Merritt Oakland aerial.jpg",
+    "author": "Dicklyon",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Merritt_Oakland_aerial.jpg"
+  },
+  "bay-area/food-san-francisco-downtown-and-north-beach": {
+    "title": "Coit Memorial Tower-2.jpg",
+    "author": "Almonroth",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Coit_Memorial_Tower-2.jpg"
+  },
+  "bay-area/office-uc-berkeley-international-office": {
+    "title": "Doe library uc berkeley 2023.jpg",
+    "author": "Mizzlbrd",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doe_library_uc_berkeley_2023.jpg"
+  },
+  "bay-area/office-stanford-bechtel-international-center": {
+    "title": "Stanford University from Hoover Tower May 2011 001.jpg",
+    "author": "King of Hearts",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Stanford_University_from_Hoover_Tower_May_2011_001.jpg"
+  },
+  "bay-area/hood-san-jose": {
+    "title": "Tower Hall - Morris Dailey Auditorium - San Jose State University.jpg",
+    "author": "Will Buckner",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_Hall_-_Morris_Dailey_Auditorium_-_San_Jose_State_University.jpg"
+  },
+  "bay-area/hood-palo-alto-and-mountain-view": {
+    "title": "University Avenue at Florence Street, Palo Alto, California, April 24, 2020.jpg",
+    "author": "Brian Sterling",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:University_Avenue_at_Florence_Street,_Palo_Alto,_California,_April_24,_2020.jpg"
+  },
+  "bay-area/hood-san-francisco-sunset-and-richmond": {
+    "title": "Ocean Beach San Francisco aerial view.jpg",
+    "author": "Robert Campbell, U.S. Army Corps of Engineers",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ocean_Beach_San_Francisco_aerial_view.jpg"
+  },
+  "los-angeles/transit-metro-rail": {
+    "title": "Metro Rail at Los Angeles Union Station.jpg",
+    "author": "My Train Pix",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Metro_Rail_at_Los_Angeles_Union_Station.jpg"
+  },
+  "los-angeles/transit-metro-and-ladot-buses": {
+    "title": "Los Angeles Metro Local Bus 8706.jpg",
+    "author": "Chaffee Yiu Photo",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Metro_Local_Bus_8706.jpg"
+  },
+  "los-angeles/transit-metrolink": {
+    "title": "LA Metro A Line & Metrolink Trains at Union Station.jpg",
+    "author": "RailTypes",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:LA_Metro_A_Line_%26_Metrolink_Trains_at_Union_Station.jpg"
+  },
+  "los-angeles/food-koreatown": {
+    "title": "Looking west on Wilshire Blvd in Koreatown.jpg",
+    "author": "Downtowngal",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Looking_west_on_Wilshire_Blvd_in_Koreatown.jpg"
+  },
+  "los-angeles/food-beverly-hills-and-west-hollywood": {
+    "title": "Buildings at North Rodeo Drive, Beverly Hills, West view 20110806 1.jpg",
+    "author": "DXR",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Buildings_at_North_Rodeo_Drive,_Beverly_Hills,_West_view_20110806_1.jpg"
+  },
+  "los-angeles/hood-westwood": {
+    "title": "Westwood Village, Los Angeles, California (3124966155).jpg",
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Westwood_Village,_Los_Angeles,_California_(3124966155).jpg"
+  },
+  "los-angeles/hood-university-park-and-exposition-park": {
+    "title": "Bovard Auditorium at dusk, University of Southern California.jpg",
+    "author": "EEJCC",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bovard_Auditorium_at_dusk,_University_of_Southern_California.jpg"
+  },
+  "los-angeles/hood-santa-monica": {
+    "title": "Los Angeles (California, USA), Santa Monica Beach -- 2012 -- 5301.jpg",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_(California,_USA),_Santa_Monica_Beach_--_2012_--_5301.jpg"
+  },
+  "los-angeles/hood-pasadena": {
+    "title": "Pasadena City Hall DSC 4681 ad.JPG",
+    "author": "Adavyd",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasadena_City_Hall_DSC_4681_ad.JPG"
+  },
+  "chicago/transit-cta-buses": {
+    "title": "CTA 76 Diversey bus at Diversey station - Chicago, IL - May 2026.jpg",
+    "author": "AlphaBeta135",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:CTA_76_Diversey_bus_at_Diversey_station_-_Chicago,_IL_-_May_2026.jpg"
+  },
+  "chicago/food-chinatown-and-bridgeport": {
+    "title": "Chinatown Gate, Wentworth Avenue and Cermak Road, Chinatown, Chicago, IL (54839706385).jpg",
+    "author": "Warren LeMay from Chicago, IL, United States",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chinatown_Gate,_Wentworth_Avenue_and_Cermak_Road,_Chinatown,_Chicago,_IL_(54839706385).jpg"
+  },
+  "chicago/food-pilsen-and-little-village": {
+    "title": "Pilsen Mural along 17th street (223567475).jpg",
+    "author": "Señor Codo from Chicago",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pilsen_Mural_along_17th_street_(223567475).jpg"
+  },
+  "chicago/food-wicker-park-and-logan-square": {
+    "title": "Wicker Park - Chicago - Illinois - USA.jpg",
+    "author": "Adam Jones, Ph.D.",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wicker_Park_-_Chicago_-_Illinois_-_USA.jpg"
+  },
+  "chicago/food-west-loop-and-river-north": {
+    "title": "Chicago River and Skyline of Chicago (9960231563).jpg",
+    "author": "Wagner Tamanaha from Sao Paulo, Brazil",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicago_River_and_Skyline_of_Chicago_(9960231563).jpg"
+  },
+  "chicago/office-university-of-chicago-office-of-international-affairs": {
+    "title": "Rockefeller Memorial Chapel, University of Chicago, 59th Street and Woodlawn Avenue, Hyde Park, Chicago, IL.jpg",
+    "author": "w_lemay",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rockefeller_Memorial_Chapel,_University_of_Chicago,_59th_Street_and_Woodlawn_Avenue,_Hyde_Park,_Chicago,_IL.jpg"
+  },
+  "chicago/hood-hyde-park": {
+    "title": "Frederick C. Robie House, Woodlawn Avenue and 58th Street, Hyde Park, Chicago, IL - 54214023795.jpg",
+    "author": "w_lemay",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Frederick_C._Robie_House,_Woodlawn_Avenue_and_58th_Street,_Hyde_Park,_Chicago,_IL_-_54214023795.jpg"
+  },
+  "chicago/hood-lincoln-park-and-lakeview": {
+    "title": "Lincoln Park Conservatory kz01.jpg",
+    "author": "Krzysztof Ziarnek, Kenraiz",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lincoln_Park_Conservatory_kz01.jpg"
+  },
+  "chicago/hood-the-loop-and-south-loop": {
+    "title": "Chicago Loop Skyline at Sunset.jpg",
+    "author": "GazeboJake",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicago_Loop_Skyline_at_Sunset.jpg"
+  },
+  "chicago/hood-rogers-park": {
+    "title": "Rogers Park Chicago Dog Beach Daytime Lake.jpg",
+    "author": "BolanderKnows",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rogers_Park_Chicago_Dog_Beach_Daytime_Lake.jpg"
+  },
+  "chicago/hood-evanston": {
+    "title": "Northwestern University Evanston Campus lakefront soccer field in September 2010 (14131301735).jpg",
+    "author": "Eric Fredericks from Rancho Cordova, CA, United States",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Northwestern_University_Evanston_Campus_lakefront_soccer_field_in_September_2010_(14131301735).jpg"
+  },
+  "dallas/transit-dart-rail": {
+    "title": "DART Light Rail interior July 2015 1.jpg",
+    "author": "Michael Barera",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DART_Light_Rail_interior_July_2015_1.jpg"
+  },
+  "dallas/transit-trinity-railway-express": {
+    "title": "Irving June 2019 03 (Trinity Railway Express).jpg",
+    "author": "Michael Barera",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irving_June_2019_03_(Trinity_Railway_Express).jpg"
+  },
+  "dallas/food-deep-ellum": {
+    "title": "Deep Ellum - 29.jpg",
+    "author": "Brittygriffy",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deep_Ellum_-_29.jpg"
+  },
+  "dallas/food-bishop-arts-oak-cliff": {
+    "title": "Bishop Arts District Wiki (1 of 1).jpg",
+    "author": "Renelibrary",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bishop_Arts_District_Wiki_(1_of_1).jpg"
+  },
+  "dallas/food-uptown-and-highland-park": {
+    "title": "HighlandPark2.JPG",
+    "author": "Renelibrary",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HighlandPark2.JPG"
+  },
+  "dallas/hood-richardson": {
+    "title": "Residence Hall (University of Texas at Dallas).jpg",
+    "author": "Stan9999",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Residence_Hall_(University_of_Texas_at_Dallas).jpg"
+  },
+  "dallas/hood-plano": {
+    "title": "Legacy West Foodhall Plano, Texas.jpg",
+    "author": "Ranch9613",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Legacy_West_Foodhall_Plano,_Texas.jpg"
+  },
+  "dallas/hood-university-park": {
+    "title": "Dallas Hall (Southern Methodist University).JPG",
+    "author": "Jeffrey Beall",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_Hall_(Southern_Methodist_University).JPG"
+  },
+  "seattle/transit-king-county-metro-buses": {
+    "title": "King County Metro New Flyer DE60LFA.jpg",
+    "author": "Tim",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:King_County_Metro_New_Flyer_DE60LFA.jpg"
+  },
+  "seattle/transit-sounder-and-ferries": {
+    "title": "Washington State Ferries vessel MV Puyallup departing Seattle.jpg",
+    "author": "Quintin Soloviev",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Washington_State_Ferries_vessel_MV_Puyallup_departing_Seattle.jpg"
+  },
+  "seattle/food-university-district-the-ave": {
+    "title": "University Way (The Ave) southbound from NE 45th Street.jpg",
+    "author": "The original uploader was Gephart at English Wikipedia.",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:University_Way_(The_Ave)_southbound_from_NE_45th_Street.jpg"
+  },
+  "seattle/food-chinatown-international-district": {
+    "title": "Seattle - Hing Hay Park and Bush Hotel (hugin).jpg",
+    "author": "Joe Mabel",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Hing_Hay_Park_and_Bush_Hotel_(hugin).jpg"
+  },
+  "seattle/food-capitol-hill-and-fremont": {
+    "title": "Rainbow crosswalk Capitol Hill, Seattle.jpg",
+    "author": "Ntowle98",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rainbow_crosswalk_Capitol_Hill,_Seattle.jpg"
+  },
+  "seattle/food-ballard-and-pike-place": {
+    "title": "Blown Glass for sale in Pike Place Market, Seattle, Washington, 2025.jpg",
+    "author": "Julian Lupyan",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blown_Glass_for_sale_in_Pike_Place_Market,_Seattle,_Washington,_2025.jpg"
+  },
+  "seattle/office-university-of-washington-international-student-services": {
+    "title": "MK03244 University of Washington Drumheller Fountain.jpg",
+    "author": "Martin Kraft",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MK03244_University_of_Washington_Drumheller_Fountain.jpg"
+  },
+  "seattle/hood-university-district": {
+    "title": "Suzzallo Reading Room University of Washington restoration Seattle Washington 2026.jpg",
+    "author": "Guywelch2000",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Suzzallo_Reading_Room_University_of_Washington_restoration_Seattle_Washington_2026.jpg"
+  },
+  "seattle/hood-capitol-hill": {
+    "title": "Cal Anderson Park.jpg",
+    "author": "Douglas J. McLaughlin, Greenmnm69, Jeff G.",
+    "licence": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Cal_Anderson_Park.jpg"
+  },
+  "seattle/hood-fremont-and-ballard": {
+    "title": "Troll Ave Fremont Seattle USA.jpg",
+    "author": "GeoTrinity",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Troll_Ave_Fremont_Seattle_USA.jpg"
+  },
+  "seattle/hood-bellevue": {
+    "title": "Bellevue skyline from Lake Washington.JPG",
+    "author": "Dllu",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bellevue_skyline_from_Lake_Washington.JPG"
+  },
+  "phoenix/hood-mesa": {
+    "title": "Mesa Temple.jpg",
+    "author": "midiman from Tempe, USA",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mesa_Temple.jpg"
+  },
+  "new-york/transit-nyc-subway": {
+    "title": "New York City Subway (9073523546).jpg",
+    "author": "Matias Garabedian from Montreal, Canada",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:New_York_City_Subway_(9073523546).jpg"
+  },
+  "new-york/food-brooklyn-williamsburg-and-bushwick": {
+    "title": "Historic Domino Sugar Refinery.jpg",
+    "author": "Idamantium",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Historic_Domino_Sugar_Refinery.jpg"
+  },
+  "new-york/hood-morningside-heights-and-harlem": {
+    "title": "Morningside Park May 2026 05.jpg",
+    "author": "Epicgenius",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morningside_Park_May_2026_05.jpg"
+  },
+  "boston/transit-the-t-mbta-subway": {
+    "title": "Northbound MBTA Orange Line train at Sullivan station.jpg",
+    "author": "4300streetcar",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Northbound_MBTA_Orange_Line_train_at_Sullivan_station.jpg"
+  },
+  "boston/food-central-square-cambridge": {
+    "title": "MBTA Central Station, Outbound Train, August 2021.jpg",
+    "author": "Hutima",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MBTA_Central_Station,_Outbound_Train,_August_2021.jpg"
+  },
+  "boston/food-north-end": {
+    "title": "The Paul Revere House (926711833).jpg",
+    "author": "Rob Young from United Kingdom",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Paul_Revere_House_(926711833).jpg"
+  },
+  "boston/office-boston-university-isso": {
+    "title": "Mugar Memorial Library Exterior.jpg",
+    "author": "Shorelander (self)",
+    "licence": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Mugar_Memorial_Library_Exterior.jpg"
+  },
+  "boston/hood-allston-and-brighton": {
+    "title": "Union Square, Allston MA.jpg",
+    "author": "John Phelan",
+    "licence": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Union_Square,_Allston_MA.jpg"
+  },
+  "boston/hood-jamaica-plain": {
+    "title": "Galway House restaurant in Jamaica Plain, Boston July 2026.jpg",
+    "author": "4300streetcar",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galway_House_restaurant_in_Jamaica_Plain,_Boston_July_2026.jpg"
+  },
+  "bay-area/hood-berkeley": {
+    "title": "Sather Gate - University of California, Berkeley - DSC04925.JPG",
+    "author": "Daderot",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sather_Gate_-_University_of_California,_Berkeley_-_DSC04925.JPG"
+  },
+  "bay-area/hood-oakland": {
+    "title": "Oakland City Hall-9.jpg",
+    "author": "Almonroth",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Oakland_City_Hall-9.jpg"
+  },
+  "los-angeles/food-san-gabriel-valley": {
+    "title": "Garfield Avenue, Alhambra, California (14494684856).jpg",
+    "author": "Ken Lund from Reno, Nevada, USA",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Garfield_Avenue,_Alhambra,_California_(14494684856).jpg"
+  },
+  "los-angeles/food-westwood-and-santa-monica": {
+    "title": "USA Santa Monica Beach and pier CA.jpg",
+    "author": "Daniel Schwen",
+    "licence": "CC BY-SA 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:USA_Santa_Monica_Beach_and_pier_CA.jpg"
+  },
+  "los-angeles/food-downtown-and-arts-district": {
+    "title": "Skyline of Los Angeles, Downtown Los Angeles, California 13.jpg",
+    "author": "Levi Clancy",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyline_of_Los_Angeles,_Downtown_Los_Angeles,_California_13.jpg"
+  },
+  "los-angeles/hood-koreatown": {
+    "title": "Vermont Avenue at 7th Street, Los Angeles 2.jpg",
+    "author": "Downtowngal",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vermont_Avenue_at_7th_Street,_Los_Angeles_2.jpg"
+  },
+  "chicago/transit-cta-l-trains": {
+    "title": "Chicago L Stop - Brown and Purple Line (52868020937).jpg",
+    "author": "Tony Webster",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicago_L_Stop_-_Brown_and_Purple_Line_(52868020937).jpg"
+  },
+  "chicago/transit-metra": {
+    "title": "Metra train at Chicago Union Station (52041612329).jpg",
+    "author": "Chris Rycroft from Cambridge, Massachusetts, United States",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Metra_train_at_Chicago_Union_Station_(52041612329).jpg"
+  },
+  "chicago/food-devon-avenue-west-rogers-park": {
+    "title": "Chicagodevon2.jpg",
+    "author": "Marc Heiden - User: (WT-shared) Gorilla Jones at wts wikivoyage",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicagodevon2.jpg"
+  },
+  "dallas/food-richardson-and-plano": {
+    "title": "DART Downtown Plano station - February 2020.jpg",
+    "author": "Danazar",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DART_Downtown_Plano_station_-_February_2020.jpg"
+  },
+  "dallas/hood-uptown-and-deep-ellum": {
+    "title": "Dallas - Klyde Warren Park 15.jpg",
+    "author": "Joe Mabel",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_-_Klyde_Warren_Park_15.jpg"
+  },
+  "seattle/transit-link-light-rail": {
+    "title": "Sound Transit Link Test Train (3565374321).jpg",
+    "author": "Atomic Taco from Seattle, WA, USA",
+    "licence": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sound_Transit_Link_Test_Train_(3565374321).jpg"
+  },
+  "dallas/transit-dart-buses-and-streetcar": {
+    "title": "Dallas Streetcar car 304 at Union Station terminus, at end of track (2022).jpg",
+    "author": "David Wilson from Oak Park, Illinois, USA",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_Streetcar_car_304_at_Union_Station_terminus,_at_end_of_track_(2022).jpg"
+  },
+  "dallas/office-ut-dallas-international-student-services": {
+    "title": "Natural Science Engineering and Research Lab building (University of Texas at Dallas).jpg",
+    "author": "Stan9999 (talk) 03:13, 27 July 2010 (UTC) (Transfered by stan9999/Original uploaded by Stan9999)",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Natural_Science_Engineering_and_Research_Lab_building_(University_of_Texas_at_Dallas).jpg"
+  },
+  "phoenix/hood-chandler": {
+    "title": "Commercial strip on Arizona Avenue in Chandler, Arizona.jpg",
+    "author": "ChandlerDude26",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Commercial_strip_on_Arizona_Avenue_in_Chandler,_Arizona.jpg"
+  },
+  "boston/food-seaport-and-back-bay": {
+    "title": "ICA (36339).jpg",
+    "author": "Rhododendrites",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ICA_(36339).jpg"
+  },
+  "los-angeles/office-ucla-dashew-center-for-international-students": {
+    "title": "2019 UCLA Royce Hall arcade.jpg",
+    "author": "Beyond My Ken",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_UCLA_Royce_Hall_arcade.jpg"
+  }
+}

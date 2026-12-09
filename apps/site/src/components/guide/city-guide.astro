@@ -1,0 +1,304 @@
+---
+/**
+ * The interactive part of a city guide: section tabs, budget and trait filters, expandable cards.
+ * No script. Tabs and filters are radio buttons read with :has() in styles/guide.css; without
+ * :has() support every section simply shows. Data comes from content/guides/<city>.ts.
+ */
+import type { City } from "../../content/cities.js";
+import { guidesPage } from "../../content/site.js";
+import type { CityGuide } from "../../content/guides/types.js";
+import { usEssentials } from "../../content/guides/us-essentials.js";
+import { slug } from "../../content/guides/photo-slots.js";
+import GuideLink from "./guide-link.astro";
+import Shot from "./shot.astro";
+
+interface Props {
+  city: City;
+  guide: CityGuide;
+}
+
+const { city, guide } = Astro.props;
+const w = guidesPage.guide;
+const q = encodeURIComponent;
+const facebook = (term: string) => `https://www.facebook.com/search/groups/?q=${q(term)}`;
+const redditUrl = (name: string) => `https://www.reddit.com/r/${name}/`;
+const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(
+  new Date(`${guide.checked}T00:00:00Z`),
+);
+const stamp = w.checked(when);
+const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
+---
+
+<section class="guide" aria-labelledby="guide-title" data-guide={city.id}>
+  <div class="wrap">
+    <div class="guide__head">
+      <h2 id="guide-title">{city.name} guide</h2>
+      <p class="muted guide__intro">{guide.intro}</p>
+    </div>
+
+    <fieldset class="guide__tabs">
+      <legend class="visually-hidden">{w.tabsLabel}</legend>
+      {w.tabs.map((tab, index) => (
+        <label class="guide__tab">
+          <input type="radio" name="guide-tab" value={tab.id} checked={index === 0} />
+          <span>{tab.label}</span>
+        </label>
+      ))}
+    </fieldset>
+
+    <div class="guide__panels">
+      <!-- Getting around -->
+      <section class="panel" data-panel="transit" aria-labelledby="p-transit">
+        <h3 id="p-transit" class="visually-hidden">
+          {w.tabs[0]?.label}
+        </h3>
+        <p class="muted panel__lead">{w.transitIntro}</p>
+        <ul class="cards">
+          {guide.transit.modes.map((mode, i) => (
+            <li style={`--i:${i}`}>
+              <details class="card" open={i === 0}>
+                <summary>
+                  <Shot id={shot("transit", mode.name)} inSummary />
+                  <span class="card__kind">{mode.kind}</span>
+                  <span class="card__name">{mode.name}</span>
+                </summary>
+                <div class="card__body">
+                  <p>{mode.blurb}</p>
+                  {mode.lines && (
+                    <ul class="lines" aria-label={`${mode.name} lines`}>
+                      {mode.lines.map((line) => (
+                        <li class="line" style={line.color ? `--line:${line.color}` : undefined}>
+                          {line.name}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <GuideLink url={mode.url} label="Official site" stamp={stamp} />
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+        <h4>{w.passes}</h4>
+        <ul class="cards cards--tight">
+          {guide.transit.passes.map((pass, i) => (
+            <li style={`--i:${i}`}>
+              <article class="card card--flat">
+                <p class="card__kind">{pass.who}</p>
+                <p class="card__name">{pass.name}</p>
+                <p class="muted">{pass.blurb}</p>
+                <GuideLink url={pass.url} label="Official page" stamp={stamp} />
+              </article>
+            </li>
+          ))}
+        </ul>
+        <h4>{w.apps}</h4>
+        <ul class="chips">
+          {guide.transit.apps.map((app) => (
+            <li>
+              <a href={app.url} rel="noopener">
+                {app.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Food -->
+      <section class="panel filterable" data-panel="food" aria-labelledby="p-food">
+        <h3 id="p-food" class="visually-hidden">
+          {w.tabs[1]?.label}
+        </h3>
+        <p class="muted panel__lead">{w.foodIntro}</p>
+        <fieldset class="filters">
+          <legend class="visually-hidden">Filter food areas by budget</legend>
+          {w.filters.food.map((f, index) => (
+            <label class="filter">
+              <input type="radio" name="filter-food" value={f.id} checked={index === 0} />
+              <span>{f.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <ul class="cards">
+          {guide.food.areas.map((area, i) => (
+            <li data-tags={area.budget} style={`--i:${i}`}>
+              <article class="card card--flat">
+                <Shot id={shot("food", area.name)} />
+                <p class="card__kind">{w.filters.food.find((f) => f.id === area.budget)?.label}</p>
+                <p class="card__name">{area.name}</p>
+                <p class="muted">{area.blurb}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+        <div class="michelin">
+          <h4>{w.michelinTitle}</h4>
+          <p class="muted">{guide.food.michelin.note}</p>
+          <p class="muted">{w.michelinLead}</p>
+          <ul class="chips chips--links">
+            <li>
+              <a href={guide.food.michelin.url} rel="noopener">
+                {w.michelinCity}
+              </a>
+            </li>
+            {guide.food.michelin.starredUrl && (
+              <li>
+                <a href={guide.food.michelin.starredUrl} rel="noopener">
+                  {w.michelinAll}
+                </a>
+              </li>
+            )}
+            {guide.food.michelin.bibUrl && (
+              <li>
+                <a href={guide.food.michelin.bibUrl} rel="noopener">
+                  {w.michelinBib}
+                </a>
+              </li>
+            )}
+          </ul>
+          <p class="stamp">{stamp} · guide.michelin.com</p>
+        </div>
+      </section>
+
+      <!-- Community -->
+      <section class="panel" data-panel="community" aria-labelledby="p-community">
+        <h3 id="p-community" class="visually-hidden">
+          {w.tabs[2]?.label}
+        </h3>
+        <p class="muted panel__lead">{w.communityIntro}</p>
+        <h4>{w.offices}</h4>
+        <ul class="cards cards--tight">
+          {guide.community.offices.map((office, i) => (
+            <li style={`--i:${i}`}>
+              <article class="card card--flat">
+                <Shot id={shot("office", office.label)} />
+                <p class="card__name">{office.label}</p>
+                <GuideLink url={office.url} label="Visit" stamp={stamp} />
+              </article>
+            </li>
+          ))}
+        </ul>
+        <h4>{w.reddit}</h4>
+        <ul class="chips chips--links">
+          {city.subreddits.map((name) => (
+            <li>
+              <a href={redditUrl(name)} rel="noopener">
+                r/{name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h4>{w.meetup}</h4>
+        <ul class="chips chips--links">
+          <li>
+            <a href={guide.community.meetupUrl} rel="noopener">
+              {w.meetupLink}
+            </a>
+          </li>
+        </ul>
+        <h4>{w.facebook}</h4>
+        <p class="muted">{w.facebookNote}</p>
+        <ul class="chips chips--links">
+          {city.facebookSearches.map((term) => (
+            <li>
+              <a href={facebook(term)} rel="noopener">
+                {term}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="submit" data-submit-slot>
+          <h4>{w.chat}</h4>
+          <p class="muted">{w.chatBody}</p>
+          <p class="submit__cta" aria-disabled="true">
+            {w.chatCta}
+          </p>
+        </div>
+      </section>
+
+      <!-- Neighbourhoods -->
+      <section class="panel filterable" data-panel="hoods" aria-labelledby="p-hoods">
+        <h3 id="p-hoods" class="visually-hidden">
+          {w.tabs[3]?.label}
+        </h3>
+        <p class="muted panel__lead">{w.hoodsIntro}</p>
+        <fieldset class="filters">
+          <legend class="visually-hidden">Filter neighbourhoods</legend>
+          {w.filters.hoods.map((f, index) => (
+            <label class="filter">
+              <input type="radio" name="filter-hoods" value={f.id} checked={index === 0} />
+              <span>{f.label}</span>
+            </label>
+          ))}
+        </fieldset>
+        <ul class="cards">
+          {guide.hoods.map((hood, i) => (
+            <li data-tags={hood.tags.join(" ")} style={`--i:${i}`}>
+              <details class="card" open={i === 0}>
+                <summary>
+                  <Shot id={shot("hood", hood.name)} inSummary />
+                  <span class="card__kind">{hood.tags.join(" · ")}</span>
+                  <span class="card__name">{hood.name}</span>
+                </summary>
+                <div class="card__body">
+                  <p>{hood.blurb}</p>
+                  <dl class="facts">
+                    <div>
+                      <dt>{w.campuses}</dt>
+                      <dd>{hood.campuses}</dd>
+                    </div>
+                    <div>
+                      <dt>{w.getting}</dt>
+                      <dd>{hood.getting}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Essentials -->
+      <section class="panel" data-panel="essentials" aria-labelledby="p-ess">
+        <h3 id="p-ess" class="visually-hidden">
+          {w.tabs[4]?.label}
+        </h3>
+        <p class="muted panel__lead">{w.essentialsIntro}</p>
+        <h4>{w.local}</h4>
+        <ul class="cards cards--tight">
+          {guide.essentials.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <article class="card card--flat">
+                <p class="card__name">{item.label}</p>
+                <GuideLink url={item.url} label="Official page" stamp={stamp} />
+              </article>
+            </li>
+          ))}
+        </ul>
+        <h4>{w.national}</h4>
+        <ul class="cards cards--tight">
+          {usEssentials.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <article class="card card--flat">
+                <p class="card__name">{item.label}</p>
+                {item.note && <p class="muted">{item.note}</p>}
+                <GuideLink url={item.url} label="Official page" stamp={stamp} />
+              </article>
+            </li>
+          ))}
+        </ul>
+        <div class="slot-soon">
+          <div class="heading-row">
+            <h4>{w.costs.title}</h4>
+            <span class="tag">{w.soon}</span>
+          </div>
+          <p class="muted">{w.costs.body}</p>
+        </div>
+      </section>
+    </div>
+    <p class="muted guide__updated">
+      {stamp}. {w.updated}
+    </p>
+  </div>
+</section>

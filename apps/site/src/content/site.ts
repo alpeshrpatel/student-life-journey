@@ -146,23 +146,67 @@ export const guidesPage = {
     people: "Find your people",
     peopleBody: "Long-standing city and campus communities on Reddit:",
     soon: "Coming soon",
-    sections: [
-      {
-        id: "neighbourhoods",
-        title: "Neighbourhoods",
-        body: "Where students live, and what each area is like for getting to campus.",
-      },
-      {
-        id: "costs",
-        title: "What it costs",
-        body: "Typical rent, utilities and transit for a month, with the date we checked them.",
-      },
-      {
-        id: "first-week",
-        title: "Your first week here",
-        body: "SIM, bank, transit card and groceries, in the order that works in this city.",
-      },
+    tabsLabel: "Guide sections",
+    tabs: [
+      { id: "transit", label: "Getting around" },
+      { id: "food", label: "Food" },
+      { id: "community", label: "Community" },
+      { id: "hoods", label: "Neighbourhoods" },
+      { id: "essentials", label: "Essentials" },
     ],
+    checked: (date: string) => `Checked ${date}`,
+    source: "Source",
+    filters: {
+      food: [
+        { id: "all", label: "Everything" },
+        { id: "cheap", label: "Student budget" },
+        { id: "mid", label: "Mid-range" },
+        { id: "special", label: "Special night" },
+      ],
+      hoods: [
+        { id: "all", label: "All areas" },
+        { id: "cheap", label: "Cheaper" },
+        { id: "walkable", label: "Walkable" },
+        { id: "lively", label: "Lively" },
+        { id: "quiet", label: "Quiet" },
+      ],
+    },
+    transitIntro: "Systems, passes and apps. Open a card for the lines and the official page.",
+    passes: "Passes and fare cards",
+    apps: "Apps",
+    foodIntro:
+      "Food areas sorted by budget. We name areas, not single restaurants, because those change.",
+    michelinTitle: "Michelin Guide picks",
+    michelinLead:
+      "Official Michelin Guide pages. Stars and listings change each year, so we link to the live list.",
+    michelinAll: "All starred restaurants",
+    michelinBib: "Bib Gourmand: good value",
+    michelinCity: "Michelin Guide page",
+    communityIntro: "Start with your university, then the open communities.",
+    offices: "Your university's international office",
+    reddit: "Reddit communities",
+    facebook: "Facebook group searches",
+    facebookNote:
+      "These open Facebook's own group search. We cannot check who runs a group, so we do not list single groups.",
+    meetup: "Meetups",
+    meetupLink: "Find groups near here on Meetup",
+    chat: "WhatsApp and Telegram groups",
+    chatBody:
+      "We only list invite links we can check, and we have none for this city yet. Know a student or expat group that is open to new people? Send it and we will check it and add it.",
+    chatCta: "Group submissions open soon",
+    hoodsIntro:
+      "Pick a trait to narrow the list. Rents change fast, so ask for current prices before you sign.",
+    campuses: "Near",
+    getting: "Getting there",
+    essentialsIntro:
+      "Official pages for the paperwork you will meet in your first weeks. Links only: check each office for what applies to you.",
+    national: "For arrivals in the US",
+    local: "In this city",
+    costs: {
+      title: "What it costs",
+      body: "Typical rent, utilities and transit for a month, with the date we checked them.",
+    },
+    updated: "Spot something out of date? Tell us from the app's feedback button.",
     plan: "Plan my move here",
     movingTo: (name: string) => `Moving to ${name}?`,
     photo: "Photo",

@@ -1,0 +1,20 @@
+---
+/** An outbound link that shows where it goes and when we last checked it. */
+interface Props {
+  url: string;
+  label: string;
+  stamp: string;
+}
+const { url, label, stamp } = Astro.props;
+const host = new URL(url).hostname.replace(/^www\./, "");
+---
+
+<p class="source">
+  <a href={url} rel="noopener">
+    {label}
+    <span class="visually-hidden"> ({host})</span>
+  </a>
+  <span class="stamp">
+    {host} · {stamp}
+  </span>
+</p>

@@ -1,0 +1,43 @@
+---
+/**
+ * A card photo from Wikimedia Commons with its credit. Nothing renders when no credit is recorded;
+ * test/guides.test.mjs makes that a failure (CLAUDE.md, Images).
+ */
+import credits from "../../content/guides/photo-credits.json";
+
+interface Props {
+  /** `<city id>/<slot key>`, as made by `photoSlots()`. */
+  id: string;
+  eager?: boolean;
+  /** Inside a <summary>: the credit is plain text, because a link there would fight the toggle. */
+  inSummary?: boolean;
+}
+
+const { id, eager = false, inSummary = false } = Astro.props;
+const credit = (credits as Record<string, { author: string; licence: string; source: string }>)[id];
+const Tag = inSummary ? "span" : "figure";
+---
+
+{credit && (
+  <Tag class:list={["shot", { "shot--summary": inSummary }]}>
+    <img
+      src={`/guides/${id}.webp`}
+      alt=""
+      width="640"
+      height="400"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+    {inSummary ? (
+      <span class="shot__credit">
+        Photo: {credit.author}, {credit.licence}
+      </span>
+    ) : (
+      <figcaption>
+        <a href={credit.source} rel="noopener">
+          Photo: {credit.author}, {credit.licence}
+        </a>
+      </figcaption>
+    )}
+  </Tag>
+)}

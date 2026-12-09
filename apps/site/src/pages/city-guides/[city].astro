@@ -1,14 +1,16 @@
 ---
 /**
- * One city guide. Ready sections come from `cities.ts`; the rest are reserved slots labelled
- * "Coming soon" (guidesPage.guide.sections), each with its own anchor, so a later change can fill
- * one in without touching the layout. See docs/plan/site/FEATURES.md, "City guides".
+ * One city guide: the cover and at-a-glance tiles from `cities.ts`, then the interactive guide
+ * (tabs, filters, expandable cards) from `content/guides/<city>.ts`. See docs/plan/site/CITY_GUIDES.md.
  */
 import { type City, cities } from "../../content/cities.js";
 import credits from "../../content/photo-credits.json";
 import { guidesPage } from "../../content/site.js";
 import Base from "../../layouts/base.astro";
+import CityGuide from "../../components/guide/city-guide.astro";
+import { guides } from "../../content/guides/index.js";
 import { planFor } from "../../lib/links.js";
+import "../../styles/guide.css";
 
 export function getStaticPaths() {
   return cities.map((city) => ({ params: { city: city.id }, props: { city } }));
@@ -23,6 +25,8 @@ const page = guidesPage.guide;
 const credit = (credits as Record<string, { author: string; licence: string; source: string }>)[
   city.id
 ];
+const guide = guides[city.id];
+if (!guide) throw new Error(`No guide data for ${city.id}: add content/guides/${city.id}.ts`);
 const others = cities.filter((other) => other.id !== city.id);
 ---
 
@@ -84,17 +88,7 @@ const others = cities.filter((other) => other.id !== city.id);
     </div>
   </section>
 
-  <div class="wrap slots">
-    {page.sections.map((section) => (
-      <section class="slot" id={section.id} aria-labelledby={`${section.id}-title`}>
-        <div class="heading-row">
-          <h2 id={`${section.id}-title`}>{section.title}</h2>
-          <span class="tag">{page.soon}</span>
-        </div>
-        <p class="muted">{section.body}</p>
-      </section>
-    ))}
-  </div>
+  <CityGuide city={city} guide={guide} />
 
   <section class="next" aria-labelledby="next-title">
     <div class="wrap next__inner">
@@ -249,27 +243,6 @@ const others = cities.filter((other) => other.id !== city.id);
     font-weight: 600;
   }
 
-  .slots {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    padding-block: 24px 64px;
-  }
-
-  .slot {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 24px;
-    border: 2px dashed var(--color-rule);
-    border-radius: var(--radius-lg);
-  }
-
-  .slot h2 {
-    font-size: var(--text-title, 1.25rem);
-    font-stretch: 100%;
-  }
-
   .next {
     padding-block: 64px;
     background: var(--color-surface);
@@ -297,8 +270,7 @@ const others = cities.filter((other) => other.id !== city.id);
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .tile,
-      .slot {
+      .tile {
         animation: cover-rise linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 60%;
@@ -307,8 +279,7 @@ const others = cities.filter((other) => other.id !== city.id);
   }
 
   @media (max-width: 859px) {
-    .glance__grid,
-    .slots {
+    .glance__grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }

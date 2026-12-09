@@ -1,12 +1,34 @@
 /** Checks every link on the Resources page. Run: `pnpm check-links`. Exits 1 if any needs a look. */
 import { writeFileSync } from "node:fs";
 import { cities } from "../src/content/cities.ts";
+import { usEssentials } from "../src/content/guides/us-essentials.ts";
 import { sites } from "../src/content/resources.ts";
 import { classify } from "./link-status.mjs";
+
+/** Every outbound URL in the city guides. Michelin answers scripts with 202, which counts as ok. */
+async function guideLinks() {
+  const out = usEssentials.map((e) => ({ name: e.label, url: e.url }));
+  for (const city of cities) {
+    const guide = Object.values(await import(`../src/content/guides/${city.id}.ts`))[0];
+    const add = (name, url) => url && out.push({ name: `${city.name}: ${name}`, url });
+    for (const m of guide.transit.modes) add(m.name, m.url);
+    for (const p of guide.transit.passes) add(p.name, p.url);
+    for (const a of guide.transit.apps) add(a.label, a.url);
+    const { michelin } = guide.food;
+    add("Michelin", michelin.url);
+    add("Michelin starred", michelin.starredUrl);
+    add("Michelin Bib Gourmand", michelin.bibUrl);
+    for (const o of guide.community.offices) add(o.label, o.url);
+    add("Meetup", guide.community.meetupUrl);
+    for (const e of guide.essentials) add(e.label, e.url);
+  }
+  return [...new Map(out.map((l) => [l.url, l])).values()];
+}
 
 const links = [
   ...sites.map((site) => ({ name: site.name, url: site.url })),
   ...cities.map((city) => ({ name: city.transit.name, url: city.transit.url })),
+  ...(await guideLinks()),
 ];
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
