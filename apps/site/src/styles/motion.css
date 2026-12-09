@@ -1,5 +1,6 @@
 /*
- * All motion below the opening animation, in one place. CSS only.
+ * All motion below the opening animation on How it works, in one place. CSS only. Only that page
+ * imports it, so Home's budget does not carry it; the header's progress bar is in site-header.astro.
  *
  * Rule: the un-animated styles are the finished page. Everything here applies only when the visitor
  * accepts motion, so reduced motion and older browsers get the complete page, standing still.
@@ -255,7 +256,6 @@
 /* ---------- Linked to scrolling: it moves only as far as the visitor scrolls. ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .header::after,
     .scene--surface,
     .scene__fill,
     .scene__tip::after,
@@ -281,12 +281,6 @@
       animation-duration: 1ms; /* Replaced by the scroll range; Firefox needs a value. */
       animation-fill-mode: both;
       animation-timing-function: linear;
-    }
-
-    /* The page progress bar under the header. */
-    .header::after {
-      animation-name: fill-bar;
-      animation-timeline: scroll(root);
     }
 
     /* The route: it fills down to a line 85% of the way down the screen. */

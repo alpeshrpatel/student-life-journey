@@ -19,9 +19,9 @@ The design system (Tide tokens, `docs/plan/07_UX_DESIGN_SYSTEM.md`) and the stor
 | Reviewing a diff or a PR for bloat as well as bugs | `/ponytail-review`; `/ponytail-audit` for the whole repo (report only) | Complements `/code-review`; run one or both before asking for a merge. |
 | A screen in `apps/web` or `apps/site` looks generic or "AI-made" | `unslop` plugin, **Polish mode only** | Keep the Tide tokens, copy meaning and component set; fix spacing, icons, copy and details. Do not let it pick a new palette, fonts or a hero image, and do not run its story-video step. |
 | Designing a new visual or reshaping a layout | `frontend-design` skill | Tokens still apply. `resources-page` for anything under `/resources`. |
-| Anything that moves | `accessible-animation` and `60fps-animation` (always), then `micro-interaction`, `svg-animation` or `page-transition-animation` | Only opacity and transforms; stops under reduced motion; `apps/site` size limits and "home ships no script" stand. |
+| Anything that moves | `accessible-animation` and `60fps-animation` (always), then `micro-interaction`, `svg-animation` or `page-transition-animation` | Only opacity and transforms; stops under reduced motion; `apps/site` size limits stand; Home ships only its hero script (ADR-0037, `docs/plan/site/HOME_HERO.md`). |
 | Marketing videos (MP4) | `breakdown`, `graph`, `map-route`, `minimal-graphics`, `stick-figure`, `zachdfilms` | Only when the founder asks for a video. Not for page code. |
-| Do not use here | `gsap-web`, `lottie-animation`, `ascii-animation`, `glassmorphism` | They add libraries or looks the design system rules out (flat Tide surfaces, no script on the home page). Ask the founder first. |
+| Do not use here | `gsap-web`, `lottie-animation`, `ascii-animation`, `glassmorphism` | They add libraries or looks the design system rules out (flat Tide surfaces, one small script on the home page). Ask the founder first. |
 
 Considered and not added: `hallmark` (its floor bans the eyebrow and tracked-capital labels that Tide's `--text-eyebrow` uses, and it builds standalone pages with its own themes) and `@lucasmarkes/hairline` (decorative pointer-driven illustrations; the design system says no illustrations in the app, and the bundle is already over budget). Reopen if the founder wants either.
 

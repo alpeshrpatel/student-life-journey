@@ -8,7 +8,7 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 
 | Item | Route | What it is | Status |
 |---|---|---|---|
-| Home | `/` | Move-plan card with shuffling example routes and a flying plane, popular destinations with flags, feature cards with real screens, three-step teaser | Built (this change) |
+| Home | `/` | The move-plan flight card on the dotted world map (the opening, with the h1), then the "From pin to porch" animation ([HOME_HERO.md](HOME_HERO.md), ADR-0037), popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
 | How it works | `/how-it-works` | The Landed animation, then the old landing page: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
 | Destinations | `/destinations` | Dotted world map, zoom by continent, continent → country → city list | Built (this change) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
@@ -25,7 +25,8 @@ Each page is built from data files, so a later thread can fill a slot without to
 | Page | Slot | Data | How to fill it |
 |---|---|---|---|
 | Home | Feature cards | `src/content/feature-catalog.ts` | Add or change an entry; write its section in FEATURES.md first. Flip `status` to `live` and add `href` only when it works in production |
-| Home | Move-plan card routes | `home.pass.routes` in `src/content/site.ts` | Four example routes; keep "Example" and made-up numbers. Add a flag to `public/flags/` for a new country |
+| Home | "Pack light. Land ready." and its animation | `home` in `src/content/site.ts`, `src/content/hero.ts`, `src/components/hero/scene.ts` | One `home.title` entry per stamped word. Timing changes: run `test/hero-scene.test.mjs` and look at every beat frame ([HOME_HERO.md](HOME_HERO.md)) |
+| Home | Move-plan card routes | `home.pass.routes` in `src/content/site.ts` | Four example routes, DEL → New York first; keep "Example" and made-up numbers. A new destination needs a flag in `public/flags/` and a photo: set `photo` and `photoQuery`, run `node --experimental-strip-types scripts/fetch-assets.mjs photos <id>`, and look at it |
 | Home | Popular destinations | `popular` in `src/content/destinations.ts` | Country ids; each card opens onboarding with `?to=<Country>` |
 | How it works | Landed animation | `src/components/animation/` | See `apps/site/ANIMATION.md` |
 | Destinations | Continents, countries, cities, pins | `src/content/destinations.ts` | Add a city with `lat`/`lon`; set `guide` once its guide page exists |
@@ -35,11 +36,11 @@ Each page is built from data files, so a later thread can fill a slot without to
 
 ## 3. Architecture
 
-- Astro, static output, no client framework (S-R2-056). Tokens come from `apps/web/src/styles/tokens.css` (Tide Day). Fonts: Archivo, self-hosted.
-- **No script on Home or the new pages.** The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`; the hero Pause is a checkbox. How it works keeps one first-party script for the Landed animation's hover replay (ADR-0031).
+- Astro, static output. The only client framework is Preact, for the Home hero (ADR-0037); every other page ships no framework (S-R2-056). Tokens come from `apps/web/src/styles/tokens.css` (Tide Day). Fonts: Archivo, self-hosted.
+- **Scripts only where listed** (`test/script-pages.json`). Home has one: the hero animation (ADR-0037). How it works keeps one for the Landed animation's hover replay (ADR-0031). The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`.
 - **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
 - **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
-- **Budgets:** Home HTML + CSS + JS within 80 KB (`test/build.test.mjs`); it is about 72 KB now. The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
+- **Budgets:** Home HTML + CSS + JS, including every chunk a script imports, within 96 KB (`test/build.test.mjs`; 80 → 96 KB on 2026-12-09 for both Home animations); it is about 90 KB now, 27 KB gzipped (hero JS 27.4 KB raw). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
 - **Honesty:** everything said must be true in the shipped app (`11_GO_TO_MARKET.md` §3, §13). `test/site.test.mjs` checks that "Coming soon" features link nowhere and that the catalog agrees with `landing.ts` `features`.
 
 ## 4. Tests
@@ -48,7 +49,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 |---|---|
 | `test/site.test.mjs` | Navigation on every page and `aria-current`, feature cards, map data (unique ids, pins inside the map, guides exist), Destinations markup, city guide pages, Pricing, forbidden claims |
 | `test/landing.test.mjs` | How it works (the old landing page) |
-| `test/build.test.mjs` | Pages exist, budgets, no script except listed pages, only first-party assets, external links only on Resources and city guide photo credits |
+| `test/build.test.mjs` | Pages exist, budgets, no script except listed pages, only first-party assets, external links only on Resources and to Wikimedia Commons photo credits |
 | `e2e/landing.spec.ts` | Every page at five sizes: no sideways scroll, 44 px targets, no serious axe findings; motion on How it works |
 | `e2e/site.spec.ts` | Continent zoom by pointer and keyboard, guide links, phone menu, Home feature links |
 

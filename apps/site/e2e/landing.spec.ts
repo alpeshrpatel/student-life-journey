@@ -89,8 +89,9 @@ for (const path of ["/", "/how-it-works", "/city-guides", "/city-guides/boston",
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     const faded = await page.evaluate(
       () =>
+        // The Home hero's decorative stage keeps the parts its still frame does not show hidden.
         [...document.querySelectorAll("main *")].filter(
-          (el) => getComputedStyle(el).opacity !== "1",
+          (el) => !el.closest('[aria-hidden="true"]') && getComputedStyle(el).opacity !== "1",
         ).length,
     );
     expect(faded).toBe(0);
