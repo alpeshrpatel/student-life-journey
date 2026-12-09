@@ -1,14 +1,17 @@
 /** Checks every link on the Resources page. Run: `pnpm check-links`. Exits 1 if any needs a look. */
 import { writeFileSync } from "node:fs";
 import { cities } from "../src/content/cities.ts";
-import { usCareers, usEssentials, usRules } from "../src/content/guides/us-essentials.ts";
+import { countries } from "../src/content/guides/countries.ts";
 import { sites } from "../src/content/resources.ts";
 import { classify } from "./link-status.mjs";
 
 /** Every outbound URL in the city guides. Michelin answers scripts with 202, which counts as ok. */
 async function guideLinks() {
-  const out = [...usEssentials, ...usCareers].map((e) => ({ name: e.label, url: e.url }));
-  for (const r of usRules) out.push({ name: r.title, url: r.url });
+  const out = [];
+  for (const kit of Object.values(countries)) {
+    for (const e of [...kit.essentials, ...kit.careers]) out.push({ name: e.label, url: e.url });
+    for (const r of kit.rules) out.push({ name: r.title, url: r.url });
+  }
   for (const city of cities) {
     const guide = Object.values(await import(`../src/content/guides/${city.id}.ts`))[0];
     const add = (name, url) => url && out.push({ name: `${city.name}: ${name}`, url });
@@ -16,14 +19,14 @@ async function guideLinks() {
     for (const p of guide.transit.passes) add(p.name, p.url);
     for (const a of guide.transit.apps) add(a.label, a.url);
     const { michelin } = guide.food;
-    add("Michelin", michelin.url);
-    add("Michelin starred", michelin.starredUrl);
-    add("Michelin Bib Gourmand", michelin.bibUrl);
+    add("Michelin", michelin?.url);
+    add("Michelin starred", michelin?.starredUrl);
+    add("Michelin Bib Gourmand", michelin?.bibUrl);
     for (const o of guide.community.offices) add(o.label, o.url);
     add("Meetup", guide.community.meetupUrl);
     for (const e of guide.essentials) add(e.label, e.url);
     const p = guide.profile;
-    for (const fact of ["population", "rent", "salesTax", "incomeTax", "minWage"])
+    for (const fact of ["population", "rent", "climate", "salesTax", "incomeTax", "minWage"])
       add(p[fact].source, p[fact].url);
     for (const l of [...p.careers.employers, ...p.careers.boards, ...p.safety]) add(l.label, l.url);
     for (const r of p.rules) add(r.title, r.url);

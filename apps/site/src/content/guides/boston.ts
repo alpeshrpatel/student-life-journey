@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const boston: CityGuide = {
   id: "boston",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "A compact, walkable city where most students ride the T. Neighbourhoods are small, so the line you live on matters more than the distance.",
@@ -180,8 +181,10 @@ export const boston: CityGuide = {
       station: "Logan Airport",
       highs: [37, 39, 46, 56, 66, 76, 82, 80, 73, 62, 52, 42],
       lows: [23, 25, 31, 41, 50, 60, 66, 65, 58, 48, 38, 29],
-      snowIn: 49.2,
-      rainIn: 43.6,
+      snow: 49.2,
+      rain: 43.6,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 6.25,

@@ -8,7 +8,7 @@
 import type { City } from "../../content/cities.js";
 import { guidesPage } from "../../content/site.js";
 import type { CityGuide } from "../../content/guides/types.js";
-import { usCareers, usEssentials, usRules } from "../../content/guides/us-essentials.js";
+import { countries, money, toF } from "../../content/guides/countries.js";
 import { slug } from "../../content/guides/photo-slots.js";
 import { planFor } from "../../lib/links.js";
 import Chapter from "./chapter.astro";
@@ -23,6 +23,13 @@ interface Props {
 
 const { city, guide } = Astro.props;
 const p = guide.profile;
+const kit = countries[guide.country];
+const michelin = guide.food.michelin;
+const unit = {
+  temp: kit.metric ? "°C" : "°F",
+  snow: (n: number) => (kit.metric ? `${Math.round(n)} cm` : `${n} in`),
+  rain: (n: number) => (kit.metric ? `${Math.round(n)} mm` : `${n} in`),
+};
 const w = guidesPage.guide;
 const t = w.titles;
 const q = encodeURIComponent;
@@ -37,22 +44,27 @@ const stamp = w.checked(when);
 const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
 const banner = (chapter: string) => `${city.id}/banner-${chapter}`;
 const number = (id: string) => w.chapters.findIndex((c) => c.id === id) + 1;
-const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 const day = (iso: string) =>
   new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
     new Date(`${iso}T00:00:00Z`),
   );
-const maxRent = Math.max(p.rent.studio, p.rent.oneBed, p.rent.twoBed);
-const rentRows = (["studio", "oneBed", "twoBed"] as const).map((key) => ({
-  label: w.rentRows[key],
-  value: p.rent[key],
-}));
+const rentRows = (["studio", "oneBed", "twoBed"] as const).flatMap((key) => {
+  const value = p.rent[key];
+  return value === undefined ? [] : [{ label: w.rentRows[key], value }];
+});
+const maxRent = Math.max(...rentRows.map((row) => row.value));
+const per = p.rent.perWeek ? w.quest.perWeek : w.quest.perMonth;
 
-/** What to pack, read from the NOAA normals: winter is Dec-Feb, summer Jun-Aug. */
+/**
+ * What to pack, read from the normals in °F: winter is the three coldest months and summer the
+ * three warmest, so it works on both sides of the equator.
+ */
 const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-const h = p.climate.highs;
-const winter = avg([h[11]!, h[0]!, h[1]!]);
-const summer = avg([h[5]!, h[6]!, h[7]!]);
+const byWarmth = p.climate.highs.map((t) => toF(kit, t)).sort((a, b) => a - b);
+const winter = avg(byWarmth.slice(0, 3));
+const summer = avg(byWarmth.slice(-3));
+const snowIn = (p.climate.snow ?? 0) / (kit.metric ? 2.54 : 1);
+const rainIn = p.climate.rain / (kit.metric ? 25.4 : 1);
 const pack = [
   winter <= 45
     ? "A heavy winter coat, gloves and a hat"
@@ -64,8 +76,8 @@ const pack = [
     : summer >= 80
       ? "Light, breathable clothes for a warm summer"
       : "Layers for summer: evenings turn cool",
-  ...(p.climate.snowIn >= 10 ? ["Waterproof boots with grip for snow and ice"] : []),
-  ...(p.climate.rainIn >= 35 ? ["A rain jacket or a sturdy umbrella"] : []),
+  ...(snowIn >= 10 ? ["Waterproof boots with grip for snow and ice"] : []),
+  ...(rainIn >= 35 ? ["A rain jacket or a sturdy umbrella"] : []),
 ];
 const platforms = ["Instagram", "YouTube", "Facebook", "X", "TikTok"] as const;
 const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
@@ -157,15 +169,17 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
       ))}
     </dl>
     <h3>{w.climate.title}</h3>
-    <Climate climate={p.climate} />
+    <Climate climate={p.climate} unit={unit.temp} metric={kit.metric} />
     <div class="weather">
-      <p class="weather__stat reveal">
-        <span class="weather__icon weather__icon--snow" aria-hidden="true"></span>
-        {w.climate.snow(p.climate.snowIn)}
-      </p>
+      {p.climate.snow !== undefined && (
+        <p class="weather__stat reveal">
+          <span class="weather__icon weather__icon--snow" aria-hidden="true"></span>
+          {w.climate.snow(p.climate.snow > 0 ? unit.snow(p.climate.snow) : null)}
+        </p>
+      )}
       <p class="weather__stat reveal" style="--i:1">
         <span class="weather__icon weather__icon--rain" aria-hidden="true"></span>
-        {w.climate.rain(p.climate.rainIn)}
+        {w.climate.rain(unit.rain(p.climate.rain))}
       </p>
     </div>
     <h3>{w.climate.pack}</h3>
@@ -177,13 +191,10 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
       ))}
     </ul>
     <p class="stamp">
-      <a
-        href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
-        rel="noopener"
-      >
-        {w.climate.source}
+      <a href={p.climate.url} rel="noopener">
+        {p.climate.source}
       </a>{" "}
-      · 1991-2020 · {stamp}
+      · {stamp}
     </p>
   </Chapter>
 
@@ -191,7 +202,7 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
     id="money"
     number={number("money")}
     title={t.money}
-    lead={w.leads.money}
+    lead={`${w.leads.money} ${kit.rentNote}`}
     banner={banner("money")}
   >
     <section class="rent" aria-labelledby="rent-title">
@@ -204,7 +215,10 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
             <span class="rent__track">
               <span class="rent__bar" />
             </span>
-            <span class="rent__value">{money(row.value)}</span>
+            <span class="rent__value">
+              {money(kit, row.value)}
+              <small>{per}</small>
+            </span>
           </li>
         ))}
       </ul>
@@ -217,7 +231,7 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
     </section>
     <div class="tiles">
       <article class="tile reveal" style="--i:0">
-        <h3>{w.taxes.sales}</h3>
+        <h3>{kit.taxes.sales}</h3>
         <p class="tile__figure">{p.salesTax.rate}%</p>
         <p class="stamp">
           <a href={p.salesTax.url} rel="noopener">
@@ -227,7 +241,7 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
         </p>
       </article>
       <article class="tile reveal" style="--i:1">
-        <h3>{w.taxes.income}</h3>
+        <h3>{kit.taxes.income}</h3>
         <p class="tile__text">{p.incomeTax.summary}</p>
         <p class="stamp">
           <a href={p.incomeTax.url} rel="noopener">
@@ -237,9 +251,9 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
         </p>
       </article>
       <article class="tile reveal" style="--i:2">
-        <h3>{w.taxes.wage}</h3>
+        <h3>{w.wage}</h3>
         <p class="tile__figure">
-          ${p.minWage.amount.toFixed(2)}
+          {money(kit, p.minWage.amount, true)}
           {w.quest.perHour}
         </p>
         <p class="muted">{w.since(day(p.minWage.since))}</p>
@@ -390,7 +404,7 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
     </ul>
     <h3>{w.boards}</h3>
     <ul class="cards cards--tight">
-      {[...p.careers.boards, ...usCareers].map((board, i) => (
+      {[...p.careers.boards, ...kit.careers].map((board, i) => (
         <li class="reveal" style={`--i:${i}`}>
           <article class="card card--flat">
             <p class="card__name">{board.label}</p>
@@ -421,9 +435,9 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
         </li>
       ))}
     </ol>
-    <h3>{w.rulesNational}</h3>
+    <h3>{w.rulesNational(kit.name)}</h3>
     <ol class="rules rules--national">
-      {usRules.map((rule, i) => (
+      {kit.rules.map((rule, i) => (
         <li class="rule" style={`--i:${i}`}>
           <h4 class="rule__title">{rule.title}</h4>
           <p>{rule.body}</p>
@@ -487,33 +501,35 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
       </section>
       <p class="stamp">{w.yelpNote}</p>
     </div>
-    <div class="michelin">
-      <h3>{w.michelinTitle}</h3>
-      <p class="muted">{guide.food.michelin.note}</p>
-      <p class="muted">{w.michelinLead}</p>
-      <ul class="chips chips--links">
-        <li>
-          <a href={guide.food.michelin.url} rel="noopener">
-            {w.michelinCity}
-          </a>
-        </li>
-        {guide.food.michelin.starredUrl && (
+    {michelin && (
+      <div class="michelin">
+        <h3>{w.michelinTitle}</h3>
+        <p class="muted">{michelin.note}</p>
+        <p class="muted">{w.michelinLead}</p>
+        <ul class="chips chips--links">
           <li>
-            <a href={guide.food.michelin.starredUrl} rel="noopener">
-              {w.michelinAll}
+            <a href={michelin.url} rel="noopener">
+              {w.michelinCity}
             </a>
           </li>
-        )}
-        {guide.food.michelin.bibUrl && (
-          <li>
-            <a href={guide.food.michelin.bibUrl} rel="noopener">
-              {w.michelinBib}
-            </a>
-          </li>
-        )}
-      </ul>
-      <p class="stamp">{stamp} · guide.michelin.com</p>
-    </div>
+          {michelin.starredUrl && (
+            <li>
+              <a href={michelin.starredUrl} rel="noopener">
+                {w.michelinAll}
+              </a>
+            </li>
+          )}
+          {michelin.bibUrl && (
+            <li>
+              <a href={michelin.bibUrl} rel="noopener">
+                {w.michelinBib}
+              </a>
+            </li>
+          )}
+        </ul>
+        <p class="stamp">{stamp} · guide.michelin.com</p>
+      </div>
+    )}
   </Chapter>
 
   <Chapter id="people" number={number("people")} title={t.people} lead={w.communityIntro}>
@@ -622,11 +638,11 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
   >
     <div class="sos reveal">
       <span class="sos__num" aria-hidden="true">
-        911
+        {kit.emergency.number}
       </span>
       <div>
-        <h3>{w.emergency.title}</h3>
-        <p>{w.emergency.body}</p>
+        <h3>{w.emergency(kit.emergency.number)}</h3>
+        <p>{kit.emergency.body}</p>
       </div>
     </div>
     <h3>{w.cityHelp}</h3>
@@ -652,9 +668,9 @@ const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
         </li>
       ))}
     </ul>
-    <h3>{w.national}</h3>
+    <h3>{w.national(kit.name)}</h3>
     <ul class="cards cards--tight">
-      {usEssentials.map((item, i) => (
+      {kit.essentials.map((item, i) => (
         <li class="reveal" style={`--i:${i}`}>
           <article class="card card--flat">
             <p class="card__name">{item.label}</p>

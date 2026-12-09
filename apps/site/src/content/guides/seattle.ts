@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const seattle: CityGuide = {
   id: "seattle",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "Hills, water and rain. Link light rail runs north to the University of Washington, and an ORCA card works on nearly everything.",
@@ -154,8 +155,10 @@ export const seattle: CityGuide = {
       station: "Seattle-Tacoma Airport",
       highs: [48, 50, 54, 59, 66, 71, 77, 78, 72, 60, 52, 47],
       lows: [38, 38, 40, 43, 49, 53, 57, 57, 54, 47, 41, 37],
-      snowIn: 6.3,
-      rainIn: 39.3,
+      snow: 6.3,
+      rain: 39.3,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 10.55,

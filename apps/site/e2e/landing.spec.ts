@@ -253,6 +253,6 @@ test("the city photos and site marks run slowly, stop under the pointer, and sta
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect.poll(states).toEqual([]);
   // Standing still, every photo and mark shows once.
-  await expect(page.locator(".explore__cities li:visible")).toHaveCount(8);
+  await expect(page.locator(".explore__cities li:visible")).toHaveCount(11);
   await expect(page.locator(".marquee__track li:visible")).toHaveCount(26);
 });

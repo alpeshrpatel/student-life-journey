@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const bayArea: CityGuide = {
   id: "bay-area",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "Several cities, not one. Pick your campus first, then choose the train or bus line that connects home to it, because a Clipper card works on most of them.",
@@ -187,8 +188,10 @@ export const bayArea: CityGuide = {
       station: "Downtown San Francisco",
       highs: [58, 60, 62, 63, 64, 66, 66, 68, 70, 70, 64, 58],
       lows: [47, 48, 49, 50, 51, 53, 54, 56, 56, 54, 51, 47],
-      snowIn: 0.0,
-      rainIn: 22.9,
+      snow: 0.0,
+      rain: 22.9,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 8.625,

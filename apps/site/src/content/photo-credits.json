@@ -46,5 +46,23 @@
     "author": "King of Hearts",
     "licence": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Seattle_from_Space_Needle_June_2018_003.jpg"
+  },
+  "toronto": {
+    "title": "Toronto Islands Yacht Club and Skyline.jpg",
+    "author": "Jchmrt",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_Islands_Yacht_Club_and_Skyline.jpg"
+  },
+  "london": {
+    "title": "View of the Tower Bridge from the Thames from northwest. London.jpg",
+    "author": "Ввласенко",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Tower_Bridge_from_the_Thames_from_northwest._London.jpg"
+  },
+  "sydney": {
+    "title": "Sydney Opera House and Sydney Harbour Bridge (5106362112).jpg",
+    "author": "sv1ambo",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Sydney_Harbour_Bridge_(5106362112).jpg"
   }
 }

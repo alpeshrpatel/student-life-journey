@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cities } from "../src/content/cities.ts";
-import { usCareers, usEssentials, usRules } from "../src/content/guides/us-essentials.ts";
+import { countries } from "../src/content/guides/countries.ts";
 
 const guides = {};
 for (const city of cities) {
@@ -16,6 +16,7 @@ const urlsOf = (guide) => {
   return [
     profile.population.url,
     profile.rent.url,
+    profile.climate.url,
     profile.salesTax.url,
     profile.incomeTax.url,
     profile.minWage.url,
@@ -28,9 +29,9 @@ const urlsOf = (guide) => {
     ...transit.modes.map((m) => m.url),
     ...transit.passes.map((p) => p.url),
     ...transit.apps.map((a) => a.url),
-    food.michelin.url,
-    food.michelin.starredUrl,
-    food.michelin.bibUrl,
+    food.michelin?.url,
+    food.michelin?.starredUrl,
+    food.michelin?.bibUrl,
     ...community.offices.map((o) => o.url),
     community.meetupUrl,
     ...essentials.map((e) => e.url),
@@ -51,7 +52,8 @@ test("every city has a guide file with its own id and a recent check date", () =
 
 test("links are https and none is a chat invite we cannot check", () => {
   for (const guide of Object.values(guides)) {
-    const national = [...usEssentials, ...usCareers, ...usRules].map((e) => e.url);
+    const kit = countries[guide.country];
+    const national = [...kit.essentials, ...kit.careers, ...kit.rules].map((e) => e.url);
     for (const url of [...urlsOf(guide), ...national]) {
       const parsed = new URL(url);
       assert.equal(parsed.protocol, "https:", url);
@@ -63,6 +65,7 @@ test("links are https and none is a chat invite we cannot check", () => {
 test("Michelin links go to guide.michelin.com, and a city without a selection says so", () => {
   for (const guide of Object.values(guides)) {
     const { michelin } = guide.food;
+    if (!michelin) continue;
     for (const url of [michelin.url, michelin.starredUrl, michelin.bibUrl].filter(Boolean)) {
       assert.equal(new URL(url).hostname, "guide.michelin.com", url);
     }
@@ -75,15 +78,18 @@ test("every guide fills the common layout with sourced numbers (CITY_GUIDES.md)"
     assert.ok(p.tagline.length > 20 && p.badges.length >= 2, `${id}: cover words`);
     assert.ok(p.population.value > 100_000, `${id}: population`);
     const { studio, oneBed, twoBed } = p.rent;
-    assert.ok(studio > 500 && studio <= oneBed && oneBed <= twoBed, `${id}: rents rise with size`);
-    assert.match(p.rent.source, /^HUD FY20\d\d Fair Market Rents/, `${id}: rent source`);
+    assert.ok((studio ?? 0) <= oneBed && oneBed <= twoBed, `${id}: rents rise with size`);
+    assert.ok(oneBed > (p.rent.perWeek ? 200 : 500), `${id}: a plausible rent`);
+    if (guides[id].country === "us")
+      assert.match(p.rent.source, /^HUD FY20\d\d Fair Market Rents/, `${id}: rent source`);
+    assert.match(p.climate.source, /1991-2020/, `${id}: climate normals period`);
     assert.equal(p.climate.highs.length, 12, `${id}: twelve highs`);
     assert.equal(p.climate.lows.length, 12, `${id}: twelve lows`);
     p.climate.highs.forEach((high, m) => assert.ok(high > p.climate.lows[m], `${id}: month ${m}`));
-    assert.ok(p.salesTax.rate > 0 && p.salesTax.rate < 15, `${id}: sales tax`);
+    assert.ok(p.salesTax.rate > 0 && p.salesTax.rate <= 25, `${id}: sales tax`);
     assert.ok(p.minWage.amount >= 7.25 && p.minWage.amount < 40, `${id}: minimum wage`);
     assert.match(p.minWage.since, /^\d{4}-\d{2}-\d{2}$/, `${id}: minimum wage date`);
-    for (const fact of [p.population, p.rent, p.salesTax, p.incomeTax, p.minWage]) {
+    for (const fact of [p.population, p.rent, p.climate, p.salesTax, p.incomeTax, p.minWage]) {
       assert.ok(fact.source.length > 3, `${id}: every number names its source`);
     }
     assert.ok(p.fit.good.length >= 3 && p.fit.think.length >= 3, `${id}: fit lists`);
@@ -126,7 +132,8 @@ test("the built guide shows every chapter in the same order, a Michelin link and
       `${city.id}: chapter order`,
     );
     for (const id of chapters) assert.ok(html.includes(`href="#${id}"`), `${city.id}: rail ${id}`);
-    assert.ok(html.includes("guide.michelin.com"), `${city.id}: Michelin link`);
+    if (guides[city.id].food.michelin)
+      assert.ok(html.includes("guide.michelin.com"), `${city.id}: Michelin link`);
     assert.ok(html.includes("data-submit-slot"), `${city.id}: group submission slot`);
     assert.ok(html.includes("Checked 9 December 2026"), `${city.id}: last-checked date`);
     assert.ok(html.includes('class="explore"'), `${city.id}: Resources loop at the bottom`);

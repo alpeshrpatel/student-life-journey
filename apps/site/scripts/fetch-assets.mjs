@@ -1,5 +1,5 @@
 /**
- * One-off asset fetch, run by hand: `node scripts/fetch-assets.mjs [icons|photos]`.
+ * One-off asset fetch, run by hand: `node scripts/fetch-assets.mjs [icons|photos [city-id ...]]`.
  * The results are committed, so the site never loads anything from another host.
  *
  * Icons: each site's own touch icon or favicon, asked for once (founder decision, S-R2-064).
@@ -111,9 +111,11 @@ const plain = (value) =>
     .replace(/\s+/g, " ")
     .trim();
 
-async function photos() {
-  const credits = {};
-  for (const city of cities) {
+/** Cover photos. Name city ids to fetch only those and keep every other city's photo. */
+async function photos(only) {
+  const file = at("src/content/photo-credits.json");
+  const credits = only.length ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const city of cities.filter((c) => !only.length || only.includes(c.id))) {
     const api = new URL("https://commons.wikimedia.org/w/api.php");
     api.search = new URLSearchParams({
       action: "query",
@@ -160,9 +162,9 @@ async function photos() {
     console.log("photo     ", city.name, credits[city.id].licence, pick.title);
     await new Promise((resolve) => setTimeout(resolve, 1500));
   }
-  writeFileSync(at("src/content/photo-credits.json"), `${JSON.stringify(credits, null, 2)}\n`);
+  writeFileSync(file, `${JSON.stringify(credits, null, 2)}\n`);
 }
 
 const what = process.argv[2];
-if (!what || what === "photos") await photos();
+if (!what || what === "photos") await photos(process.argv.slice(3));
 if (!what || what === "icons") await icons();

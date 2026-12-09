@@ -67,7 +67,14 @@ export const continents: readonly Continent[] = [
         code: "ca",
         name: "Canada",
         cities: [
-          { id: "toronto", name: "Toronto", lat: 43.7, lon: -79.4, labelLeft: true },
+          {
+            id: "toronto",
+            name: "Toronto",
+            lat: 43.7,
+            lon: -79.4,
+            labelLeft: true,
+            guide: "toronto",
+          },
           { id: "vancouver", name: "Vancouver", lat: 49.3, lon: -123.1, labelLeft: true },
           { id: "montreal", name: "Montreal", lat: 45.5, lon: -73.6 },
         ],
@@ -107,7 +114,7 @@ export const continents: readonly Continent[] = [
         code: "gb",
         name: "United Kingdom",
         cities: [
-          { id: "london", name: "London", lat: 51.5, lon: -0.1 },
+          { id: "london", name: "London", lat: 51.5, lon: -0.1, guide: "london" },
           { id: "manchester", name: "Manchester", lat: 53.5, lon: -2.2 },
         ],
       },
@@ -220,7 +227,7 @@ export const continents: readonly Continent[] = [
         code: "au",
         name: "Australia",
         cities: [
-          { id: "sydney", name: "Sydney", lat: -33.9, lon: 151.2 },
+          { id: "sydney", name: "Sydney", lat: -33.9, lon: 151.2, guide: "sydney" },
           { id: "melbourne", name: "Melbourne", lat: -37.8, lon: 145.0 },
         ],
       },

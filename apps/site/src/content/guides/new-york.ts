@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const newYork: CityGuide = {
   id: "new-york",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "The subway runs all day and night, so most students pick a borough by commute and rent. Trains matter more than distance.",
@@ -176,8 +177,10 @@ export const newYork: CityGuide = {
       station: "Central Park",
       highs: [40, 42, 50, 62, 71, 80, 85, 83, 76, 64, 54, 44],
       lows: [28, 30, 36, 46, 55, 64, 70, 69, 62, 51, 42, 34],
-      snowIn: 29.8,
-      rainIn: 49.5,
+      snow: 29.8,
+      rain: 49.5,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 8.875,
