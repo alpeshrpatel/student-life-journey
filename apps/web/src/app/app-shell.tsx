@@ -1,18 +1,21 @@
-import { MapPin, Settings } from "lucide-react";
-import { type JSX, type ReactNode, useEffect, useRef } from "react";
+import { Ellipsis, MapPin, Settings } from "lucide-react";
+import { type JSX, type ReactNode, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { cn } from "../lib/cn.js";
+import { stagger } from "../lib/stagger.js";
 import { formatDate } from "../lib/format.js";
 import { useConfig } from "../lib/queries/use-config.js";
 import { useDashboard } from "../lib/queries/use-dashboard.js";
+import { Dialog } from "../ui/dialog.js";
+import { Photo } from "../ui/photo.js";
 import { Tag } from "../ui/tag.js";
 import { InstallBar } from "../ui/install-bar.js";
 import { OfflineBar } from "../ui/offline-bar.js";
 import { ToastViewport } from "../ui/toast.js";
 import { UpdateBar } from "../ui/update-bar.js";
 import { NotificationBell } from "./notification-bell.js";
-import { NAV_ITEMS } from "./navigation.js";
+import { NAV_ITEMS, type NavItem } from "./navigation.js";
 import { useSession } from "./session.js";
 
 export interface AppShellProps {
@@ -246,8 +249,77 @@ export function AppShell({
               </NavLink>
             </li>
           ))}
+          <li>
+            <MoreTab items={available.filter((item) => !item.mobile)} />
+          </li>
         </ul>
       </nav>
     </div>
+  );
+}
+
+const TAB_CLASS =
+  "group relative flex min-h-14 w-full flex-col items-center justify-center gap-1 whitespace-nowrap px-0.5 text-meta font-semibold transition-colors duration-(--duration-base)";
+
+/** The fifth phone tab: a sheet with every screen that has no tab of its own, with its photo. */
+function MoreTab({ items }: { items: NavItem[] }): JSX.Element {
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const here = items.some((item) => pathname.startsWith(item.path)) || pathname === "/settings";
+  // Close the sheet whenever the route changes (a link inside it was followed).
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+  return (
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen(true);
+        }}
+        className={cn(TAB_CLASS, here ? "text-accent" : "text-ink-secondary")}
+      >
+        <Ellipsis size={20} strokeWidth={2} aria-hidden="true" />
+        <span>{t("nav.more")}</span>
+      </button>
+      <Dialog open={open} onOpenChange={setOpen} title={t("nav.moreTitle")}>
+        <ul className="grid grid-cols-2 gap-3">
+          {items.map((item, index) => (
+            <li key={item.id}>
+              <Link
+                to={item.path}
+                aria-current={pathname.startsWith(item.path) ? "page" : undefined}
+                style={stagger(index)}
+                className="rise-in group relative flex h-28 overflow-hidden rounded-md bg-ink text-ground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[current=page]:ring-2 aria-[current=page]:ring-accent"
+              >
+                {item.photo === undefined ? null : (
+                  <Photo
+                    id={item.photo}
+                    className="absolute inset-0 size-full opacity-70 transition-transform duration-(--duration-base) group-hover:scale-105"
+                  />
+                )}
+                <span className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/40 to-transparent" />
+                <span className="relative mt-auto flex items-center gap-2 p-3 font-bold">
+                  <item.icon size={18} strokeWidth={2} aria-hidden="true" />
+                  {t(item.labelKey)}
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/settings"
+              className="flex h-28 items-end gap-2 rounded-md border border-rule p-3 font-bold text-ink focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <Settings size={18} strokeWidth={2} aria-hidden="true" />
+              {t("shell.settings")}
+            </Link>
+          </li>
+        </ul>
+      </Dialog>
+    </>
   );
 }

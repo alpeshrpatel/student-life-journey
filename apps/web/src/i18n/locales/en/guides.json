@@ -1,0 +1,135 @@
+{
+  "opensNewTab": "(opens a new tab)",
+  "pickCountry": "Country",
+  "notAdvice": "Landed points you to official sources and gives no visa, legal or tax advice. Rules change: always confirm on the official page before you apply or travel.",
+  "purpose": {
+    "ALL": "All",
+    "STUDY": "Study",
+    "WORK": "Work",
+    "FAMILY": "Family",
+    "VISIT": "Visit",
+    "EVERYONE": "Everyone"
+  },
+  "visa": {
+    "eyebrow": "Visa · {{country}}",
+    "title": "Your visa route to {{country}}",
+    "titleDomestic": "Moving within {{country}}",
+    "body": "Start with the government's own checker, then read the route that fits why you're moving. Every link goes to an official page.",
+    "bodyDomestic": "You don't need a visa to move inside the country. The links below are still here if you're helping someone else.",
+    "noVisaDomestic": "No visa needed: you're moving within {{country}}.",
+    "unknownDestination": "We couldn't tell which country you're moving to, so here's the United States. Pick your country below.",
+    "checkTitle": "Check first",
+    "checkBody": "Answer a few questions on the official {{country}} site to see whether you need a visa and which one.",
+    "routesTitle": "Common routes",
+    "groupLabel": "Why you're moving",
+    "noRoutes": "No routes for this reason in {{country}} yet. Use the official checker above.",
+    "afterTitle": "After you arrive",
+    "afterBody": "Registrations and ID numbers people usually sort out in the first weeks.",
+    "rulesEyebrow": "Rule changes",
+    "rulesNone": "No recent changes logged for {{country}}",
+    "rulesCount_one": "{{count}} recent change in {{country}}",
+    "rulesCount_other": "{{count}} recent changes in {{country}}",
+    "rulesOpen": "See what changed",
+    "newsTitle": "Where official news is posted"
+  },
+  "rules": {
+    "eyebrow": "Rule changes",
+    "title": "What changed in {{country}}",
+    "body": "Recent changes to visas and work rights, each dated and linked to its official source. Last reviewed {{date}}.",
+    "audienceLabel": "Who it affects",
+    "listTitle_one": "{{count}} change in {{country}}",
+    "listTitle_other": "{{count}} changes in {{country}}",
+    "none": "No changes logged for {{country}} that match. Check the official news page below.",
+    "newsTitle": "Official news for {{country}}",
+    "newsBody": "Governments post rule changes here first. We add the ones that affect people moving.",
+    "from": "From {{date}}",
+    "since": "Since {{date}}",
+    "status": {
+      "UPCOMING": "Coming soon",
+      "IN_EFFECT": "In effect",
+      "BLOCKED": "Blocked by a court"
+    }
+  },
+  "docs": {
+    "eyebrow": "Documents",
+    "title": "{{ready}} of {{total}} documents ready",
+    "titleEmpty": "Your documents",
+    "body": "The papers your move needs, from your plan. Tick each one when it's in your folder, on paper and offline.",
+    "listTitle": "Your checklist",
+    "progress": "{{ready}} of {{total}} documents ready",
+    "emptyTitle": "No documents in your plan yet",
+    "emptyBody": "They appear here when your plan refreshes.",
+    "errorTitle": "We couldn't load your documents",
+    "errorBody": "Check your connection and try again.",
+    "loading": "Loading your documents",
+    "tipsTitle": "Keep them safe",
+    "tip": {
+      "copies": "Keep a printed copy apart from the originals, in another bag.",
+      "cloud": "Save scans to a cloud folder you can open from any phone.",
+      "carry": "Carry the originals in your hand luggage, never in a checked bag."
+    },
+    "officialTitle": "Official pages for {{country}}",
+    "toVisa": "See visa routes"
+  },
+  "housing": {
+    "title": "Where people look for homes in {{country}}",
+    "body": "Well-known rental sites. Landed isn't paid by any of them. Never pay a deposit before you've seen the place or the contract.",
+    "student": "Student halls",
+    "rights": "Your rights as a renter",
+    "none": "We don't have rental sites for this place yet. Student halls below work in many countries.",
+    "jump": "Still looking? See rental sites and student halls"
+  },
+  "places": {
+    "title": "Useful links",
+    "guides": "Landed city guides",
+    "guidesBody": "Neighbourhoods, food, transit and campus offices, with photos.",
+    "emergency": "Emergency number in {{country}}: {{number}}"
+  },
+  "kit": {
+    "title": "Your move kit",
+    "visa": "Visa",
+    "visaDomestic": "No visa needed",
+    "visaNote": "{{count}} official routes",
+    "documents": "Documents",
+    "documentsNote": "{{ready}} of {{total}} ready",
+    "housing": "Housing",
+    "housingSearching": "Rental sites and checks",
+    "rules": "Rule changes",
+    "rulesNote_one": "{{count}} change",
+    "rulesNote_other": "{{count}} changes",
+    "rulesNone": "Official news"
+  },
+  "recommend": {
+    "title": "Recommended for you",
+    "label": "Recommendations",
+    "open": "Open",
+    "visa": {
+      "title": "Check the {{country}} visa route",
+      "body": "The longest wait in any move. Start with the official checker."
+    },
+    "documents": {
+      "title": "Gather {{count}} documents",
+      "body": "Passport, letters and records, ticked off in one place."
+    },
+    "housing": {
+      "title": "Find a place in {{country}}",
+      "body": "The rental sites people use there, plus your renter rights."
+    },
+    "housingAny": {
+      "title": "Compare the homes you're considering",
+      "body": "Rent, move-in money and red flags side by side."
+    },
+    "rule": {
+      "title": "{{title}}",
+      "body": "A rule change in {{country}} that may affect you."
+    },
+    "places": {
+      "title": "Find essentials near your new home",
+      "body": "Groceries, a pharmacy and a clinic before you need them."
+    },
+    "plan": {
+      "title": "See your whole plan",
+      "body": "Before you go, the first day, the first week and after."
+    }
+  }
+}

@@ -11,7 +11,13 @@
     "places": "Places",
     "concierge": "Concierge",
     "chat": "Chat",
-    "settings": "Settings"
+    "settings": "Settings",
+    "visa": "Visa",
+    "documents": "Documents",
+    "docs": "Docs",
+    "rules": "Rule changes",
+    "more": "More",
+    "moreTitle": "More of your move"
   },
   "placeholder": {
     "home": "Student Life Journey",
@@ -75,7 +81,8 @@
     "official": "Official",
     "checked": "checked {{date}}",
     "unchecked": "not checked yet",
-    "maybeOld": "may be out of date"
+    "maybeOld": "may be out of date",
+    "explainer": "Explainer"
   },
   "offline": {
     "barSince": "Offline — showing saved data from {{when}}.",
@@ -113,5 +120,9 @@
     "emptyTitle": "No reminders yet.",
     "emptyBody": "We'll remind you about the few things that matter before and after you arrive.",
     "loadFailed": "We couldn't load your reminders."
+  },
+  "photo": {
+    "credit": "Photo: {{credit}}",
+    "credits": "Photos:"
   }
 }

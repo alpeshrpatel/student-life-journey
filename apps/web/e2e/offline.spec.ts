@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { nav } from "./helpers/journey.js";
 
 test("the dashboard reopens offline from the saved copy", async ({ page, context }) => {
   await page.goto("/");
@@ -33,8 +34,12 @@ test("the dashboard reopens offline from the saved copy", async ({ page, context
   await expect(heading).toContainText("until you land in Toronto");
   await expect(page.getByTestId("offline-bar")).toContainText("Offline — showing saved data");
 
-  // A screen never opened while connected says so instead of loading forever.
+  // Home loads the task list for its Recommended rail, so Tasks opens from the saved copy too.
   await page.getByRole("link", { name: "Tasks" }).first().click();
+  await expect(page.getByRole("checkbox", { name: /^Complete: / }).first()).toBeVisible();
+
+  // A screen never opened while connected says so instead of loading forever.
+  await nav(page, "Plan");
   await expect(page.getByText("You're offline.")).toBeVisible();
 
   await context.setOffline(false);
