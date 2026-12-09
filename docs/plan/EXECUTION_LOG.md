@@ -268,6 +268,7 @@ Guides and the index: [`docs/human-tasks/`](../human-tasks/README.md). Open ones
 | S-R3-039 | Review launch metrics and decide | human task · waiting on S-R3-016 | [S-R3-039.md](../human-tasks/S-R3-039.md) |
 | S-R3-040 | Hold beta kill-or-continue review | human task · waiting on S-R2-062 | [S-R3-040.md](../human-tasks/S-R3-040.md) |
 | chore-choose-email-provider | Choose an email provider so Landed can send people their plan | human task · ready | [chore-choose-email-provider.md](../human-tasks/chore-choose-email-provider.md) |
+| chore-city-guide-groups | Add a contact route for city guide group submissions, and vet any chat groups | human task · ready | [chore-city-guide-groups.md](../human-tasks/chore-city-guide-groups.md) |
 | chore-delete-old-preview-resources | Remove the leftover GitHub preview environment and PRODUCTION_URL variable | human task · ready | [chore-delete-old-preview-resources.md](../human-tasks/chore-delete-old-preview-resources.md) |
 | chore-google-oauth-redirect-uris | Fix the Google OAuth redirect URIs for the new workers.dev address | human task · done | [chore-google-oauth-redirect-uris.md](../human-tasks/chore-google-oauth-redirect-uris.md) |
 | chore-protect-main-branch | Protect the main branch on GitHub | human task · ready | [chore-protect-main-branch.md](../human-tasks/chore-protect-main-branch.md) |

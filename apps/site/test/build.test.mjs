@@ -1,7 +1,7 @@
 // Checks the built site (S-R2-056 AC1, AC5, AC6 and the size budgets). Run after `astro build`.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { lightTokens } from "../src/lib/tokens.ts";
@@ -114,7 +114,7 @@ test("what a page loads comes only from this site or the app", () => {
   }
 });
 
-test("links to other sites appear only on the Resources page, and as photo credits on city guides", () => {
+test("links to other sites appear only on the Resources page and the city guides", () => {
   for (const name of files.filter((file) => file.endsWith(".html"))) {
     const urls = [...read(name).matchAll(/<a\b[^>]*href="((?:https?:)?\/\/[^"]+)"/g)].map(
       (match) => match[1],
@@ -122,8 +122,9 @@ test("links to other sites appear only on the Resources page, and as photo credi
     for (const url of urls) {
       const { host } = new URL(url, "https://relative.invalid");
       if (name === join("resources", "index.html")) continue;
-      // CC BY-SA photos are credited with a link to their Wikimedia Commons page.
-      if (name.startsWith(join("city-guides", "")) && host === "commons.wikimedia.org") continue;
+      // A city guide (city-guides/<city>/index.html) links to the official pages it cites, each with
+      // its source and date (docs/plan/site/CITY_GUIDES.md). Links only: nothing loads from them.
+      if (name.split(sep).length === 3 && name.startsWith(join("city-guides", ""))) continue;
       assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} links to ${host}`);
     }
   }
