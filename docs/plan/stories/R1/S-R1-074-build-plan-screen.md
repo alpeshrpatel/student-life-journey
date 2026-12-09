@@ -1,6 +1,6 @@
 # S-R1-074 — Build plan screen
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `9560dfd`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -81,3 +81,57 @@ pnpm typecheck && pnpm lint     # expected: exit 0
 
 ## 11. Out of scope
 Calendar export, sharing a plan (parked); offline behaviour (`S-R2-005`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit 9560dfd, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+The Plan tab is a real screen: a summary card, four phase tabs (Before, 24 hours, 7 days, Ongoing) kept in the URL, a first-night note when the arrival is late, a numbered first-day list, a seven-day list with the current day marked Today and unplaced tasks under Any day, a Regenerate button with its own daily-limit message, and a footer. Checking a task works the same way as on Home.
+
+### Where to look
+- apps/web/src/screens/plan/plan-screen.tsx, plan-panels.tsx, task-list.tsx
+- apps/web/src/lib/queries/use-plan.ts and lib/mutations/use-regenerate-plan.ts
+- apps/web/src/i18n/locales/en/plan.json
+- apps/web/src/app/router.tsx
+- apps/web/src/screens/plan/plan-screen.test.tsx
+
+### Decisions and why
+- The first-day panel reuses the shared task row (checkbox, priority, why panel) in a numbered list instead of a separate checklist component, so a task looks and behaves the same everywhere.
+- A thin progress bar shows how many tasks in the Before and 24-hour panels are done (an addition to the story).
+- Regenerate is disabled offline with a visible Needs a connection hint (S-R2-005).
+- The single refetch eight seconds after a first visit looks for the AI rewrite once; no polling.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 434 passed (12 new in plan-screen.test.tsx, app-shell tests updated, 1 new for the tab title) |
+| pnpm --filter @slj/api exec vitest run test/config.test.ts test/flags.test.ts | 14 passed with conciergeEnabled now false by default |
+| pnpm lint; pnpm --filter @slj/web typecheck | clean |
+| Real browser (Playwright, phone size) against the local Worker, as a guest | Plan tab shows the summary, four tabs and the seven-day list; tab title reads Plan · Student Life Journey |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 Before tab by default, ArrowRight moves | met | plan-screen.test.tsx |
+| AC2 late arrival note | met | plan-screen.test.tsx |
+| AC3 seven days, Today tag | met | plan-screen.test.tsx |
+| AC4 Regenerate disabled and busy, one POST, toast | met | plan-screen.test.tsx |
+| AC5 429 shows the limit toast | met | plan-screen.test.tsx |
+| AC6 AI line only when enhanced | met | plan-screen.test.tsx |
+| AC7 axe and tab roles in each phase | met | plan-screen.test.tsx |
+
+### Deviations from the story
+- No separate plan-summary.tsx, first-day-checklist.tsx or first-week-grid.tsx files: the pieces are small and live in plan-panels.tsx.
+- The story said the Concierge-driven AI enhancement (S-R1-059) is a dependency. The screen works without it: it shows the baseline summary until an enhanced one arrives.
+
+### Follow-ups for the founder
+None for the founder.
+
+### Re-check and rollback
+Open /plan on the preview. Roll back with git revert; the route falls back to the empty placeholder.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 9560dfd)

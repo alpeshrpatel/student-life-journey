@@ -1,6 +1,6 @@
 # S-R2-007 — Run housing math offline
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `d1beba6`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -76,3 +76,55 @@ pnpm typecheck && pnpm lint            # expected: exit 0
 
 ## 11. Out of scope
 Offline listing extraction (needs a model); saving options offline (not queued by design).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit d1beba6, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+Run the numbers now shows the monthly cost, move-in cash, verdict, flags and risk warning at once, computed on the device with the same evaluateHousing the server uses, so it works with no signal. Online, the server double-checks in the background and replaces the result only if it differs. Save, Update and Remove are disabled offline with a hint.
+
+### Where to look
+- apps/web/src/lib/local-housing.ts (+ test)
+- apps/web/src/lib/mutations/use-evaluate-housing.ts, lib/report-error.ts (reportWarning)
+- apps/web/src/screens/housing/housing-form.tsx, housing-screen.tsx, housing.json
+- apps/web/src/screens/housing/housing-screen.test.tsx, housing-form.test.tsx
+- apps/api/test/housing-parity.test.ts
+
+### Decisions and why
+- No localExplanation: the server's evaluate never returns an explanation (always null) and the result screen already shows the verdict sentence and one sentence per flag, so there was nothing to mirror or replace. Dropped from the design notes.
+- The monthly budget (for the half-of-budget flag) comes from the cached relocation answers; if it is not cached the flag is missing until the server check corrects it online.
+- The note 'Connect once to load your budget' is not needed: the screen cannot open without the cached dashboard, and the existing 'Add a housing budget' verdict covers a missing budget.
+- A run counter drops a late server answer if the person has pressed Run again.
+- The old 'We couldn't run that' banner is gone: the device result cannot fail, and a failed background check is silent.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 450 passed (new: local-housing.test.ts 4, housing-screen.test.tsx 2, housing-form tests rewritten for the device-first flow) |
+| pnpm --filter @slj/api exec vitest run test/housing-parity.test.ts | 1 passed: 50 generated inputs, server answer deep-equals the domain function |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations (464 modules) |
+| Real browser (Playwright, phone size) against the local Worker: open /housing, go offline, press Run the numbers | Result with totals and verdict appeared, 0 API requests while offline, Save disabled with its hint, enabled again after reconnect |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 offline: numbers, verdict, flags, warning, no request | met | housing-screen.test.tsx, housing-form.test.tsx, browser check |
+| AC2 online: device answer first, server answer replaces it only if different | met (the story's 'explanation replaced' part does not apply, see decisions) | housing-form.test.tsx |
+| AC3 parity for 50 generated inputs | met | apps/api/test/housing-parity.test.ts |
+| AC4 offline: Save disabled with its hint | met | housing-screen.test.tsx, browser check |
+| AC5 local-housing.ts has no arithmetic on Minor amounts | met | local-housing.test.ts reads the file and checks |
+
+### Deviations from the story
+No template explanation (see decisions); `pnpm size` is not a script in this repo, so the bundle was not measured separately (the build passed; the housing screen is a lazy chunk).
+
+### Follow-ups for the founder
+The server's evaluate could be removed in a later release once the parity warning has stayed silent in Sentry for a while.
+
+### Re-check and rollback
+After merge: in the live app, open Housing, turn on airplane mode and run the numbers.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit d1beba6)

@@ -1,6 +1,6 @@
 # S-R2-033 — Add notification table and API
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `e9effc4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -99,3 +99,56 @@ pnpm typecheck && pnpm lint                                                     
 
 ## 11. Out of scope
 Bell and panel (`S-R2-034`); scheduling (`S-R2-036`); channels (`S-R2-037`, `S-R2-038`, `S-R2-052`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit e9effc4, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+Reminders are stored per person (one row per reminder key, so a retry never repeats one) and served by three routes: list newest first with the unread count, mark one read, mark all read. They are in the data export and removed by the 90-day purge and by account deletion.
+
+### Where to look
+- apps/api/src/infra/db/schema/notifications.ts and migrations/0018_notification.sql
+- apps/api/src/modules/notifications/notification-service.ts
+- apps/api/src/infra/db/repositories/notification-repository.ts
+- apps/api/src/http/routes/notifications.ts
+- packages/contracts/src/notifications.ts
+- apps/api/test/notifications.test.ts
+
+### Decisions and why
+- A link in a reminder must be a path inside the app; the contract refuses anything else (checked again in the service).
+- The retention rule is notifications_90d.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 442 passed (7 new in notification-bell.test.tsx; one dashboard test made to wait instead of racing) |
+| pnpm --filter @slj/api test | 354 passed (8 new in notifications.test.ts, 6 new in reminders.test.ts) |
+| pnpm --filter @slj/domain test | 165 passed (9 new in reminder-rules.test.ts) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Real browser against the local Worker with one seeded reminder | bell reads Notifications, 1 unread; the panel lists the reminder with New and 2 hours ago; opening it marks it read and goes to its page |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 same key twice gives one row | met | notifications.test.ts |
+| AC2 newest first with unread count | met | notifications.test.ts |
+| AC3 read-all | met | notifications.test.ts |
+| AC4 another person gets 404 | met | notifications.test.ts |
+| AC5 a link to another site is refused | met | notifications.test.ts |
+| AC6 export and purge | met | notifications.test.ts |
+| AC7 database calls at most 3 | met | notifications.test.ts |
+
+### Deviations from the story
+The route-table contract test file named in the story does not exist yet (S-R1-087, S-R1-088 are not built).
+
+### Follow-ups for the founder
+Migration 0018 applies on merge through the Deploy workflow.
+
+### Re-check and rollback
+GET /api/v1/notifications as a signed-in person. Roll back: revert; the table can stay, nothing reads it.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit e9effc4)

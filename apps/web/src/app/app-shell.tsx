@@ -4,12 +4,14 @@ import { useTranslation } from "react-i18next";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { cn } from "../lib/cn.js";
 import { formatDate } from "../lib/format.js";
+import { useConfig } from "../lib/queries/use-config.js";
 import { useDashboard } from "../lib/queries/use-dashboard.js";
 import { Tag } from "../ui/tag.js";
 import { InstallBar } from "../ui/install-bar.js";
 import { OfflineBar } from "../ui/offline-bar.js";
 import { ToastViewport } from "../ui/toast.js";
 import { UpdateBar } from "../ui/update-bar.js";
+import { NotificationBell } from "./notification-bell.js";
 import { NAV_ITEMS } from "./navigation.js";
 import { useSession } from "./session.js";
 
@@ -88,9 +90,23 @@ export function AppShell({
     }
   }, [pathname]);
 
+  // The tab title says where you are, so a browser history list and a screen reader both know.
+  const here = NAV_ITEMS.find((item) => pathname.startsWith(item.path));
+  const screenName = pathname.startsWith("/settings")
+    ? t("shell.settings")
+    : here === undefined
+      ? null
+      : t(here.labelKey);
+  useEffect(() => {
+    document.title = screenName === null ? t("app.name") : `${screenName} · ${t("app.name")}`;
+  }, [screenName, t]);
+
   const user = session.status === "signedIn" ? session.user : null;
-  const mobileItems = NAV_ITEMS.filter((item) => item.mobile);
-  const desktopItems = NAV_ITEMS.filter((item) => item.desktop);
+  const { flags } = useConfig();
+  // A tab for a feature that is switched off would open an empty screen.
+  const available = NAV_ITEMS.filter((item) => item.flag === undefined || flags[item.flag]);
+  const mobileItems = available.filter((item) => item.mobile);
+  const desktopItems = available.filter((item) => item.desktop);
 
   return (
     <div className="min-h-screen bg-ground text-ink lg:flex">
@@ -113,6 +129,7 @@ export function AppShell({
         </Link>
         <div className="ms-auto flex items-center gap-2">
           {topBarEnd}
+          <NotificationBell />
           <Link
             to="/settings"
             aria-label={t("shell.settings")}
@@ -153,13 +170,26 @@ export function AppShell({
         </nav>
         <div className="mt-auto">
           {sidebarFooter}
+          <div className="border-t border-rule px-5 py-2">
+            <NotificationBell />
+          </div>
           {user !== null && (
             <Link
               to="/settings"
+              aria-label={t("shell.settings")}
               className="block border-t border-rule px-5 py-4 text-small hover:bg-surface"
             >
-              <span className="block font-semibold text-ink">{user.name ?? user.email}</span>
-              <span className="block break-all text-ink-tertiary">{user.email}</span>
+              {user.isGuest === true ? (
+                <>
+                  <span className="block font-semibold text-ink">{t("shell.guest")}</span>
+                  <span className="block text-ink-tertiary">{t("shell.guestNote")}</span>
+                </>
+              ) : (
+                <>
+                  <span className="block font-semibold text-ink">{user.name ?? user.email}</span>
+                  <span className="block break-all text-ink-tertiary">{user.email}</span>
+                </>
+              )}
             </Link>
           )}
         </div>
@@ -191,7 +221,7 @@ export function AppShell({
         data-nav="tabs"
         className="fixed inset-x-0 bottom-0 z-20 border-t border-rule bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="grid grid-cols-6">
+        <ul className="grid grid-flow-col auto-cols-fr">
           {mobileItems.map((item) => (
             <li key={item.id}>
               <NavLink

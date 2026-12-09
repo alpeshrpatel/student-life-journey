@@ -56,7 +56,10 @@ export const routes: RouteObject[] = [
                       "DashboardScreen",
                     ),
                   },
-                  { path: "/plan", element: <PlaceholderScreen titleKey="plan" inShell /> },
+                  {
+                    path: "/plan",
+                    lazy: lazyScreen(() => import("../screens/plan/plan-screen.js"), "PlanScreen"),
+                  },
                   {
                     path: "/tasks",
                     lazy: lazyScreen(

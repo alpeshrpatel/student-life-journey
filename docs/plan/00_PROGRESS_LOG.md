@@ -717,7 +717,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-071 | Build full onboarding wizard | 2 | M | S-R1-031, S-R1-032, S-R1-065, S-R1-066, S-R1-068 | DONE | 4c156ccb93 | — |
 | S-R1-072 | Build dashboard screen | 2 | M | S-R1-020, S-R1-065, S-R1-067, S-R1-068, S-R1-069 | DONE | b81b2ecb8d | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
 | S-R1-073 | Build tasks screen | 2 | M | S-R1-018, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | b5c89ea7dd | https://github.com/alpeshrpatel/student-life-journey/pull/20 |
-| S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | TODO | — | — |
+| S-R1-074 | Build plan screen | 2 | M | S-R1-019, S-R1-059, S-R1-065, S-R1-066, S-R1-067, S-R1-069, S-R1-072 | DONE | 9560dfd | — |
 | S-R1-075 | Build housing evaluate form | 2 | M | S-R1-025, S-R1-065, S-R1-066, S-R1-068 | DONE | 393218dbc8 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-076 | Build housing result panel | 2 | M | S-R1-060, S-R1-075 | DONE* | 6a908ed9c3 | https://github.com/alpeshrpatel/student-life-journey/pull/19 |
 | S-R1-077 | Build paste listing flow | 2 | M | S-R1-060, S-R1-070, S-R1-075 | TODO | — | — |
@@ -732,7 +732,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R1-086 | Add client event endpoint and tracker | 2 | S | S-R1-065, S-R1-080, S-R1-084 | TODO | — | — |
 | S-R1-087 | Publish OpenAPI document | 2 | S | S-R1-018, S-R1-019, S-R1-024, S-R1-029, S-R1-058 | TODO | — | — |
 | S-R1-088 | Add API contract tests | 2 | M | S-R1-087 | TODO | — | — |
-| S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | TODO | — | — |
+| S-R1-089 | Add core journey E2E | 3 | M | S-R1-071, S-R1-072, S-R1-073, S-R1-074, S-R1-076, S-R1-077, S-R1-078, S-R1-079, S-R1-080, S-R1-081 | DONE | 662e712 | — |
 | S-R1-090 | Add accessibility checks to E2E | 2 | S | S-R1-089 | TODO | — | — |
 | S-R1-091 | Add bundle size budget | 1 | S | S-R1-080 | TODO | — | — |
 | S-R1-092 | Add dev seed script | 1 | S | S-R1-017, S-R1-024, S-R1-030 | DONE | 12025d8339 | — |
@@ -745,7 +745,7 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-004 | Add offline mutation outbox | 3 | M | S-R2-003, S-R1-016 | TODO | — | — |
 | S-R2-005 | Add offline indicator and states | 1 | S | S-R2-003, S-R2-004 | DONE | 918bfd8 | — |
 | S-R2-006 | Add install prompt | 2 | S | S-R2-001, S-R2-002 | DONE | 918bfd8 | — |
-| S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | TODO | — | — |
+| S-R2-007 | Run housing math offline | 2 | S | S-R2-003, S-R2-005 | DONE | d1beba6 | — |
 | S-R2-008 | Verify desktop PWA install | HUMAN | S | S-R2-002, S-R2-004, S-R2-005, S-R2-006, S-R2-007 | TODO | — | — |
 | S-R2-009 | Implement readiness score in domain | 2 | S | S-R1-005, S-R1-095 | DONE | c1fcbec | — |
 | S-R2-010 | Add readiness to dashboard endpoint | 2 | S | S-R2-009 | DONE | c1fcbec | — |
@@ -771,10 +771,10 @@ Columns: story · title · executor tier (`1`, `2`, `3`, `HUMAN`) · size · dep
 | S-R2-030 | Create Resend account and verify domain | HUMAN | XS | S-R2-028 | TODO | — | — |
 | S-R2-031 | Add email sender adapter | 2 | S | S-R2-030 | TODO | — | — |
 | S-R2-032 | Add magic link sign-in | 3 | M | S-R2-029, S-R2-031 | TODO | — | — |
-| S-R2-033 | Add notification table and API | 2 | M | S-R1-013, S-R1-095 | TODO | — | — |
-| S-R2-034 | Build notification centre | 2 | S | S-R2-033 | TODO | — | — |
-| S-R2-035 | Add reminder rules in domain | 2 | S | S-R1-006, S-R1-010, S-R1-095 | TODO | — | — |
-| S-R2-036 | Add reminder scheduler job | 2 | M | S-R2-033, S-R2-035 | TODO | — | — |
+| S-R2-033 | Add notification table and API | 2 | M | S-R1-013, S-R1-095 | DONE | e9effc4 | — |
+| S-R2-034 | Build notification centre | 2 | S | S-R2-033 | DONE | e9effc4 | — |
+| S-R2-035 | Add reminder rules in domain | 2 | S | S-R1-006, S-R1-010, S-R1-095 | DONE | e9effc4 | — |
+| S-R2-036 | Add reminder scheduler job | 2 | M | S-R2-033, S-R2-035 | DONE | e9effc4 | — |
 | S-R2-037 | Add email digest delivery | 2 | S | S-R2-031, S-R2-036 | TODO | — | — |
 | S-R2-038 | Add web push subscription and delivery | 3 | M | S-R2-002, S-R2-036, S-R0-047 | TODO | — | — |
 | S-R2-039 | Add notification preferences | 2 | S | S-R2-033, S-R2-037 | TODO | — | — |

@@ -16,6 +16,7 @@ export const queryKeys = {
   housingOptions: ["housing", "options"] as const,
   essentialPlaces: (category: string) => ["places", "essential", category] as const,
   savedPlaces: ["places", "saved"] as const,
+  notifications: ["notifications"] as const,
   conversation: ["concierge", "conversation"] as const,
   autocomplete: (q: string) => ["geo", "autocomplete", q] as const,
 };

@@ -226,6 +226,7 @@ describe("createApiClient", () => {
       conversation: null,
       messages: [],
       feedback: [],
+      notifications: [],
       notes: [],
     };
     const calls: { url: string; method: string | undefined }[] = [];

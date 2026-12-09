@@ -1,6 +1,6 @@
 # S-R2-036 — Add reminder scheduler job
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `e9effc4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -79,3 +79,54 @@ Set `remindersEnabled` to false, or `git revert`.
 
 ## 11. Out of scope
 Email, web push and FCM channels (`S-R2-037`, `S-R2-038`, `S-R2-052`); preferences (`S-R2-039`).
+
+## 12. Execution record
+
+- **Result:** DONE for the in-app channel; email and push channels are not built
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit e9effc4, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+Every 15 minutes a scan looks at up to 40 people who land within a week or landed in the last ten days, once it is 09:00 where they are going, and creates the reminder that is due. Each person is marked as looked at for that UTC day, except someone landing later today whose evening reminder is still to come.
+
+### Where to look
+- apps/api/src/cron/reminders.ts
+- apps/api/src/cron/scheduled.ts (runs from the every-minute trigger when the minute is a multiple of 15)
+- apps/api/src/infra/db/schema/profile.ts (reminder_checked_on) and migrations/0018_notification.sql
+- apps/api/test/reminders.test.ts
+
+### Decisions and why
+- The reminder is created directly, not through the outbox and a handler: the in-app write is idempotent already, and the channel registry the story describes has no channel to hold yet. Email and push can add the registry when they are built.
+- Arrival-day people stay in line until 20:00 local so a late landing is not missed; this is the only case that is looked at more than once a day.
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 442 passed (7 new in notification-bell.test.tsx; one dashboard test made to wait instead of racing) |
+| pnpm --filter @slj/api test | 354 passed (8 new in notifications.test.ts, 6 new in reminders.test.ts) |
+| pnpm --filter @slj/domain test | 165 passed (9 new in reminder-rules.test.ts) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Real browser against the local Worker with one seeded reminder | bell reads Notifications, 1 unread; the panel lists the reminder with New and 2 hours ago; opening it marks it read and goes to its page |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 two days out at 11:00 local makes one reminder and marks the day | met | reminders.test.ts |
+| AC2 second scan same day makes none | met | reminders.test.ts |
+| AC3 07:00 local makes none and does not mark | met | reminders.test.ts |
+| AC4 at most 40 people per scan | met | reminders.test.ts |
+| AC5 remindersEnabled false does nothing | not built | there is no such setting yet (S-R2-039) |
+| AC6 a failing channel does not lose the reminder | not applicable | no channels yet |
+| AC7 UTC-7 evaluated twice in a day | met in effect | the one-reminder rule plus the unique key mean a repeat creates nothing |
+
+### Deviations from the story
+No outbox event, no ChannelRegistry, no remindersEnabled setting, no notification_sent analytics event (see decisions).
+
+### Follow-ups for the founder
+None for the founder; email and push need the provider choices already listed under Needs you.
+
+### Re-check and rollback
+After merge, check the Worker logs for the line event reminders every 15 minutes. Roll back: revert; or remove the call in scheduled.ts.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit e9effc4)

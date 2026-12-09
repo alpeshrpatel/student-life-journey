@@ -1,6 +1,6 @@
 # S-R2-035 — Add reminder rules in domain
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `e9effc4`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -99,3 +99,54 @@ pnpm typecheck && pnpm lint      # expected: exit 0
 
 ## 11. Out of scope
 Scheduling and delivery (`S-R2-036` onward); user-defined reminders (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commit e9effc4, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+Pure rules choose the one reminder due now: arrival in about a week (only if a high-priority pre-arrival task is open), in two days, on arrival day (two hours before a late landing), day three (only if less than half the first week is done) and the end of week one. Nothing is sent from 21:00 to 07:59 local time. Texts name no city, amount or task.
+
+### Where to look
+- packages/domain/src/notifications/reminder-rules.ts
+- packages/domain/src/time/dates.ts (localHour)
+- packages/domain/src/i18n/en.ts (reminder.* texts)
+- packages/domain/src/notifications/reminder-rules.test.ts
+
+### Decisions and why
+- The sending window is 08:00 to 20:59 as in the story; each reminder also waits for 09:00, except a late arrival whose time comes from the landing time.
+- The link for arrival day is /plan?phase=day and for the first week /plan?phase=week, matching the tab names built in S-R1-074 (the story said 24h and 7d).
+
+### Verification
+| Command | Result |
+|---|---|
+| pnpm --filter @slj/web test | 442 passed (7 new in notification-bell.test.tsx; one dashboard test made to wait instead of racing) |
+| pnpm --filter @slj/api test | 354 passed (8 new in notifications.test.ts, 6 new in reminders.test.ts) |
+| pnpm --filter @slj/domain test | 165 passed (9 new in reminder-rules.test.ts) |
+| pnpm lint; pnpm -r typecheck; pnpm depcruise | clean; no dependency violations |
+| Real browser against the local Worker with one seeded reminder | bell reads Notifications, 1 unread; the panel lists the reminder with New and 2 hours ago; opening it marks it read and goes to its page |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 7 days out with a high task | met | reminder-rules.test.ts |
+| AC2 08:59 nothing, 09:00 arrival day | met | reminder-rules.test.ts |
+| AC3 late arrival from 20:00 local | met | reminder-rules.test.ts |
+| AC4 quiet hours | met | reminder-rules.test.ts |
+| AC5 already sent is skipped | met | reminder-rules.test.ts |
+| AC6 no digits, currency or placeholders | met | reminder-rules.test.ts |
+| AC7 same input, same output | met | reminder-rules.test.ts |
+
+### Deviations from the story
+None beyond the link names above.
+
+### Follow-ups for the founder
+None.
+
+### Re-check and rollback
+Run the domain tests. Roll back: revert.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit e9effc4)

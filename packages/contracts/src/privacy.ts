@@ -21,6 +21,7 @@ export const DataExportSchema = z.object({
   conversation: Row.nullable(),
   messages: z.array(Row),
   feedback: z.array(Row),
+  notifications: z.array(Row),
   notes: z.array(z.string()),
 });
 export type DataExport = z.infer<typeof DataExportSchema>;

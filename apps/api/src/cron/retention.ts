@@ -8,6 +8,7 @@ import {
   conversation,
   geocodeCache,
   message,
+  notification,
   outboxEvent,
   placeCache,
   session,
@@ -112,6 +113,12 @@ export const RETENTION_RULES: readonly RetentionRule[] = [
         .limit(GUESTS_PER_RUN);
       return ownerDeletes(db, (column) => inArray(column, guests));
     },
+  },
+  {
+    name: "notifications_90d",
+    statements: (db, now) => [
+      db.delete(notification).where(limited("notification", sql`created_at < ${now - 90 * DAY}`)),
+    ],
   },
   {
     name: "sessions_expired_90d",

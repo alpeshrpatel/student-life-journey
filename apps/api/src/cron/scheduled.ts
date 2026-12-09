@@ -1,4 +1,5 @@
 import { type Container, buildContainer } from "../composition/container.js";
+import { REMINDER_EVERY_MINUTES, runReminderScan } from "./reminders.js";
 import { runRetention } from "./retention.js";
 import { utcDay } from "../modules/usage/budget-service.js";
 import { consoleLogger as logger } from "../shared/logger.js";
@@ -42,6 +43,10 @@ export async function handleScheduled(
       const container = buildContainer(rawEnv, ctx);
       await container.outbox.releaseStuck(container.clock.now() - STUCK_AFTER_MS);
       processed = await container.dispatcher.drain(10);
+      // Reminders are looked at every 15 minutes, not every minute.
+      if (new Date(controller.scheduledTime).getUTCMinutes() % REMINDER_EVERY_MINUTES === 0) {
+        processed += await runReminderScan(container, container.clock.now());
+      }
     } else if (cron === DAILY_AT_3) {
       processed = await runDailyMaintenance(buildContainer(rawEnv, ctx));
     } else {

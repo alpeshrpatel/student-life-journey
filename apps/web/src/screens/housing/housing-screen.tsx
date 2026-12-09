@@ -12,7 +12,9 @@ import {
   useUpdateHousingOption,
 } from "../../lib/mutations/use-save-housing-option.js";
 import { useDashboard } from "../../lib/queries/use-dashboard.js";
+import { useOnline } from "../../lib/offline/use-online.js";
 import { useHousingOptions } from "../../lib/queries/use-housing-options.js";
+import { useRelocation } from "../../lib/queries/use-relocation.js";
 import { Banner } from "../../ui/banner.js";
 import { Button } from "../../ui/button.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
@@ -58,6 +60,8 @@ export function HousingScreen(): JSX.Element {
   const { t, i18n } = useTranslation("housing");
   const dashboard = useDashboard();
   const options = useHousingOptions();
+  const relocation = useRelocation();
+  const online = useOnline();
   const toast = useToast();
   const save = useSaveHousingOption();
   const update = useUpdateHousingOption();
@@ -236,6 +240,10 @@ export function HousingScreen(): JSX.Element {
                 <HousingForm
                   key={mode.kind === "option" ? mode.id : "new"}
                   currency={data.currency}
+                  budgets={{
+                    housingBudgetMinor: data.housingBudgetMinor,
+                    monthlyBudgetMinor: relocation.data?.monthlyBudgetMinor ?? null,
+                  }}
                   {...(active === undefined ? {} : { defaultValues: formValuesFor(active) })}
                   onResult={setResult}
                 />
@@ -267,6 +275,8 @@ export function HousingScreen(): JSX.Element {
                           variant="secondary"
                           loading={saving}
                           loadingLabel={t("running")}
+                          disabled={!online}
+                          aria-describedby={online ? undefined : "housing-offline-hint"}
                           onClick={() => {
                             onSave(result);
                           }}
@@ -274,11 +284,21 @@ export function HousingScreen(): JSX.Element {
                           {t(active === undefined ? "save.save" : "save.update")}
                         </Button>
                         {active === undefined ? null : (
-                          <Button variant="ghost" onClick={onRemove} loading={archive.isPending}>
+                          <Button
+                            variant="ghost"
+                            onClick={onRemove}
+                            loading={archive.isPending}
+                            disabled={!online}
+                          >
                             {t(confirmRemove ? "save.confirmRemove" : "save.remove")}
                           </Button>
                         )}
                       </div>
+                      {online ? null : (
+                        <p id="housing-offline-hint" className="text-small text-ink-secondary">
+                          {t("save.offline")}
+                        </p>
+                      )}
                     </div>
                   )}
                 </section>

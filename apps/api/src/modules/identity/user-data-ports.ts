@@ -12,6 +12,7 @@ export interface UserDataRows {
   conversation: Record<string, unknown> | null;
   messages: Record<string, unknown>[];
   feedback: Record<string, unknown>[];
+  notifications: Record<string, unknown>[];
 }
 
 export interface UserDataRepository {

@@ -2,7 +2,8 @@ import { z } from "zod";
 
 export const FLAG_DEFAULTS = {
   aiEnabled: true,
-  conciergeEnabled: true,
+  // Off until the Concierge screen ships (S-R1-080, deferred by the founder 2026-12-05); the Chat tab follows this flag.
+  conciergeEnabled: false,
   listingPasteEnabled: true,
   placesLiveEnabled: true,
   signupsOpen: true,

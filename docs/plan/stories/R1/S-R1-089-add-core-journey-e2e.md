@@ -1,6 +1,6 @@
 # S-R1-089 — Add core journey E2E
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `662e712`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -87,3 +87,50 @@ pnpm --filter @slj/web exec playwright test core-journey --repeat-each=5   # exp
 
 ## 11. Out of scope
 Accessibility assertions (`S-R1-090`); mobile shells (`S-R3-036`); visual regression (parked).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-06, branch claude/project-thread-ano3pi, commits 4b9d80d and 662e712, PR: the round-2 PR (see PROGRESS_LOG.md).
+
+### What changed
+A browser test runs the journey a first-time guest takes: start flow (five questions, no email), dashboard countdown and ranked priorities with a Why panel, budgets in Settings, the four Plan tabs and the seven-day list, adding a task then completing and reopening it, the housing numbers (Tight verdict, assumed deposit, risk warning), the same screen offline (numbers still work, Save disabled), saving an option, and moving the arrival date so the countdown changes. It runs on a phone project and a new desktop project, and asserts that every request goes to localhost.
+
+### Where to look
+- apps/web/e2e/core-journey.spec.ts, apps/web/e2e/helpers/journey.ts
+- apps/web/playwright.config.ts (desktop project, retries 1 in CI)
+- apps/web/src/app/app-shell.tsx and common.json (guest label fix found by the run)
+
+### Decisions and why
+- The story was written for sign-in, the old onboarding form, paste-a-listing and the concierge. Open access removed sign-in and the five-question start flow replaced the form, and the paste and concierge steps depend on stories that are not built or are gated (S-R0-043), so the journey covers what a visitor can do today.
+- Checking a task uses the keyboard (Space): the real checkbox is a 1px control under the fixed bottom tabs on a phone, and Playwright's check() reads a row that leaves the list at once as a failed toggle.
+- The existing phone project name 'chromium' stays so smoke and offline specs are unchanged; 'desktop' only runs the journey.
+
+### Verification
+| Command | Result |
+|---|---|
+| playwright test core-journey --repeat-each=5 (phone project 390x844 and desktop project 1280x800, local Worker from dev:e2e, system Chromium) | 10 of 10 passed; about 19 s on the phone project, about 10 s on desktop |
+| pnpm --filter @slj/web test (app-shell tests) | 37 passed in src/app, including a new guest-label test |
+| pnpm lint; pnpm --filter @slj/web typecheck | clean |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 core-journey passes on both projects | met | 10 of 10 repeat runs |
+| AC2 --repeat-each=5 all pass | met | 5 per project, local |
+| AC3 no waitForTimeout, no selector starting with . or # | met | grep of the spec and helper |
+| AC4 no request leaves localhost | met | last step asserts the set of hosts is exactly localhost:8787 |
+| AC5 a deliberate break fails at a named step | not demonstrated | each phase is a test.step with a readable name, but I did not break a button on purpose |
+
+### Deviations from the story
+Steps 1, 2, 8, 10, 11, 12 and 14 of the design notes are replaced or dropped as explained in decisions; the story's dev:e2e FLAGS change was not needed because the journey uses no flagged feature.
+
+### Follow-ups for the founder
+Add the paste-listing and concierge steps when those features ship. S-R1-090 (accessibility run on the same journey) can now build on this spec.
+
+### Re-check and rollback
+CI runs `pnpm e2e` on the PR; the desktop project is new there.
+
+### History
+- 2026-12-06 — status -> IN PROGRESS
+- 2026-12-06 — status -> DONE (commit 662e712)

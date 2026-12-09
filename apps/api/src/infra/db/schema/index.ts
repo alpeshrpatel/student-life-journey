@@ -10,3 +10,4 @@ export * from "./concierge.js";
 export * from "./places.js";
 export * from "./audit.js";
 export * from "./feedback.js";
+export * from "./notifications.js";

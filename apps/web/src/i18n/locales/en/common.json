@@ -50,6 +50,8 @@
   },
   "shell": {
     "skip": "Skip to content",
+    "guest": "Guest",
+    "guestNote": "Your plan is saved in this browser",
     "daysTag_one": "{{count}} day",
     "daysTag_other": "{{count}} days",
     "arrival": "Arrival",
@@ -100,5 +102,16 @@
     "step1": "Tap the Share button.",
     "step2": "Choose “Add to Home Screen”.",
     "step3": "Open the app from your Home Screen."
+  },
+  "notifications": {
+    "label": "Notifications",
+    "labelUnread_one": "Notifications, {{count}} unread",
+    "labelUnread_other": "Notifications, {{count}} unread",
+    "title": "Reminders",
+    "markAll": "Mark all read",
+    "new": "New",
+    "emptyTitle": "No reminders yet.",
+    "emptyBody": "We'll remind you about the few things that matter before and after you arrive.",
+    "loadFailed": "We couldn't load your reminders."
   }
 }

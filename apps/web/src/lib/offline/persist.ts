@@ -15,6 +15,7 @@ export const PERSISTED_PREFIXES: readonly (readonly string[])[] = [
   ["housing", "options"],
   ["places", "saved"],
   ["places", "essential"],
+  ["notifications"],
 ];
 
 /** The device remembers which account's copy to open at start, before `/me` has answered. Not a secret. */

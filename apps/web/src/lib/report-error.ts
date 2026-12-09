@@ -5,3 +5,10 @@
 export function reportError(error: unknown): void {
   void import("@sentry/react").then((Sentry) => Sentry.captureException(error));
 }
+
+/** Sends a tagged warning to Sentry (for "this must never happen" checks that do not crash). */
+export function reportWarning(message: string, tag: string): void {
+  void import("@sentry/react").then((Sentry) =>
+    Sentry.captureMessage(message, { level: "warning", tags: { kind: tag } }),
+  );
+}
