@@ -1,14 +1,18 @@
 ---
 /**
- * The interactive part of a city guide: section tabs, budget and trait filters, expandable cards.
- * No script. Tabs and filters are radio buttons read with :has() in styles/guide.css; without
- * :has() support every section simply shows. Data comes from content/guides/<city>.ts.
+ * The common city guide: the same twelve chapters, in the same order, for every city. A city only
+ * supplies data (content/guides/<city>.ts); this file decides the layout. No script: filters are
+ * radios read with :has() in styles/guide.css, and motion is CSS that stops under reduced motion.
+ * Rules for the data: docs/plan/site/CITY_GUIDES.md.
  */
 import type { City } from "../../content/cities.js";
 import { guidesPage } from "../../content/site.js";
 import type { CityGuide } from "../../content/guides/types.js";
-import { usEssentials } from "../../content/guides/us-essentials.js";
+import { usCareers, usEssentials, usRules } from "../../content/guides/us-essentials.js";
 import { slug } from "../../content/guides/photo-slots.js";
+import { planFor } from "../../lib/links.js";
+import Chapter from "./chapter.astro";
+import Climate from "./climate.astro";
 import GuideLink from "./guide-link.astro";
 import Shot from "./shot.astro";
 
@@ -18,167 +22,507 @@ interface Props {
 }
 
 const { city, guide } = Astro.props;
+const p = guide.profile;
 const w = guidesPage.guide;
+const t = w.titles;
 const q = encodeURIComponent;
 const facebook = (term: string) => `https://www.facebook.com/search/groups/?q=${q(term)}`;
 const redditUrl = (name: string) => `https://www.reddit.com/r/${name}/`;
+const yelp = (term: string) =>
+  `https://www.yelp.com/search?find_desc=${q(term)}&find_loc=${q(city.place)}`;
 const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(
   new Date(`${guide.checked}T00:00:00Z`),
 );
 const stamp = w.checked(when);
 const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
+const banner = (chapter: string) => `${city.id}/banner-${chapter}`;
+const number = (id: string) => w.chapters.findIndex((c) => c.id === id) + 1;
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+const day = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
+const maxRent = Math.max(p.rent.studio, p.rent.oneBed, p.rent.twoBed);
+const rentRows = (["studio", "oneBed", "twoBed"] as const).map((key) => ({
+  label: w.rentRows[key],
+  value: p.rent[key],
+}));
+
+/** What to pack, read from the NOAA normals: winter is Dec-Feb, summer Jun-Aug. */
+const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+const h = p.climate.highs;
+const winter = avg([h[11]!, h[0]!, h[1]!]);
+const summer = avg([h[5]!, h[6]!, h[7]!]);
+const pack = [
+  winter <= 45
+    ? "A heavy winter coat, gloves and a hat"
+    : winter <= 60
+      ? "A warm jacket and layers for winter"
+      : "A light jacket for winter evenings",
+  summer >= 95
+    ? "Sun hat, light clothes and a big water bottle: the heat is dangerous"
+    : summer >= 80
+      ? "Light, breathable clothes for a warm summer"
+      : "Layers for summer: evenings turn cool",
+  ...(p.climate.snowIn >= 10 ? ["Waterproof boots with grip for snow and ice"] : []),
+  ...(p.climate.rainIn >= 35 ? ["A rain jacket or a sturdy umbrella"] : []),
+];
+const platforms = ["Instagram", "YouTube", "Facebook", "X", "TikTok"] as const;
+const icon = (platform: string) => `/platforms/${platform.toLowerCase()}.svg`;
 ---
 
-<section class="guide" aria-labelledby="guide-title" data-guide={city.id}>
-  <div class="wrap">
-    <div class="guide__head">
-      <h2 id="guide-title">{city.name} guide</h2>
-      <p class="muted guide__intro">{guide.intro}</p>
+<nav class="rail" aria-label={w.railLabel}>
+  <ol class="wrap rail__list">
+    {w.chapters.map((chapter, i) => (
+      <li style={`--i:${i}`}>
+        <a href={`#${chapter.id}`}>
+          <span class="rail__num" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          {chapter.label}
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<div class="guide" data-guide={city.id}>
+  <Chapter
+    id="decide"
+    number={number("decide")}
+    title={t.decide(city.name)}
+    lead={w.leads.decide}
+    banner={banner("decide")}
+  >
+    <div class="fit">
+      <section class="fit__col fit__col--good" aria-labelledby="fit-good">
+        <h3 id="fit-good">{w.fitGood}</h3>
+        <ul class="fit__list">
+          {p.fit.good.map((item, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="fit__col fit__col--think" aria-labelledby="fit-think">
+        <h3 id="fit-think">{w.fitThink}</h3>
+        <ul class="fit__list">
+          {p.fit.think.map((item, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
+    <div class="tiles">
+      <article class="tile reveal" style="--i:0">
+        <h3>{w.universities}</h3>
+        <p class="muted">{city.universities}</p>
+      </article>
+      <article class="tile reveal" style="--i:1">
+        <h3>{w.transit}</h3>
+        <p class="muted">{w.transitBody(city.transit.name)}</p>
+      </article>
+      <article class="tile reveal" style="--i:2">
+        <h3>{w.people}</h3>
+        <p class="muted">{w.peopleBody}</p>
+        <ul class="tile__chips">
+          {city.subreddits.map((name) => (
+            <li>r/{name}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+    <a class="text-link" href={`/resources?city=${city.id}#cities-title`}>
+      {guidesPage.resources} {city.name}
+    </a>
+  </Chapter>
 
-    <fieldset class="guide__tabs">
-      <legend class="visually-hidden">{w.tabsLabel}</legend>
-      {w.tabs.map((tab, index) => (
-        <label class="guide__tab">
-          <input type="radio" name="guide-tab" value={tab.id} checked={index === 0} />
-          <span>{tab.label}</span>
-        </label>
-      ))}
-    </fieldset>
-
-    <div class="guide__panels">
-      <!-- Getting around -->
-      <section class="panel" data-panel="transit" aria-labelledby="p-transit">
-        <h3 id="p-transit" class="visually-hidden">
-          {w.tabs[0]?.label}
-        </h3>
-        <p class="muted panel__lead">{w.transitIntro}</p>
-        <ul class="cards">
-          {guide.transit.modes.map((mode, i) => (
-            <li style={`--i:${i}`}>
-              <details class="card" open={i === 0}>
-                <summary>
-                  <Shot id={shot("transit", mode.name)} inSummary />
-                  <span class="card__kind">{mode.kind}</span>
-                  <span class="card__name">{mode.name}</span>
-                </summary>
-                <div class="card__body">
-                  <p>{mode.blurb}</p>
-                  {mode.lines && (
-                    <ul class="lines" aria-label={`${mode.name} lines`}>
-                      {mode.lines.map((line) => (
-                        <li class="line" style={line.color ? `--line:${line.color}` : undefined}>
-                          {line.name}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <GuideLink url={mode.url} label="Official site" stamp={stamp} />
-                </div>
-              </details>
-            </li>
-          ))}
-        </ul>
-        <h4>{w.passes}</h4>
-        <ul class="cards cards--tight">
-          {guide.transit.passes.map((pass, i) => (
-            <li style={`--i:${i}`}>
-              <article class="card card--flat">
-                <p class="card__kind">{pass.who}</p>
-                <p class="card__name">{pass.name}</p>
-                <p class="muted">{pass.blurb}</p>
-                <GuideLink url={pass.url} label="Official page" stamp={stamp} />
-              </article>
-            </li>
-          ))}
-        </ul>
-        <h4>{w.apps}</h4>
-        <ul class="chips">
-          {guide.transit.apps.map((app) => (
-            <li>
-              <a href={app.url} rel="noopener">
-                {app.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <!-- Food -->
-      <section class="panel filterable" data-panel="food" aria-labelledby="p-food">
-        <h3 id="p-food" class="visually-hidden">
-          {w.tabs[1]?.label}
-        </h3>
-        <p class="muted panel__lead">{w.foodIntro}</p>
-        <fieldset class="filters">
-          <legend class="visually-hidden">Filter food areas by budget</legend>
-          {w.filters.food.map((f, index) => (
-            <label class="filter">
-              <input type="radio" name="filter-food" value={f.id} checked={index === 0} />
-              <span>{f.label}</span>
-            </label>
-          ))}
-        </fieldset>
-        <ul class="cards">
-          {guide.food.areas.map((area, i) => (
-            <li data-tags={area.budget} style={`--i:${i}`}>
-              <article class="card card--flat">
-                <Shot id={shot("food", area.name)} />
-                <p class="card__kind">{w.filters.food.find((f) => f.id === area.budget)?.label}</p>
-                <p class="card__name">{area.name}</p>
-                <p class="muted">{area.blurb}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-        <div class="michelin">
-          <h4>{w.michelinTitle}</h4>
-          <p class="muted">{guide.food.michelin.note}</p>
-          <p class="muted">{w.michelinLead}</p>
-          <ul class="chips chips--links">
-            <li>
-              <a href={guide.food.michelin.url} rel="noopener">
-                {w.michelinCity}
-              </a>
-            </li>
-            {guide.food.michelin.starredUrl && (
-              <li>
-                <a href={guide.food.michelin.starredUrl} rel="noopener">
-                  {w.michelinAll}
-                </a>
-              </li>
-            )}
-            {guide.food.michelin.bibUrl && (
-              <li>
-                <a href={guide.food.michelin.bibUrl} rel="noopener">
-                  {w.michelinBib}
-                </a>
-              </li>
-            )}
-          </ul>
-          <p class="stamp">{stamp} · guide.michelin.com</p>
+  <Chapter
+    id="meet"
+    number={number("meet")}
+    title={t.meet(city.name)}
+    lead={w.leads.meet}
+    banner={banner("meet")}
+    tone="surface"
+  >
+    <dl class="facts-grid">
+      {p.facts.map((fact, i) => (
+        <div class="reveal" style={`--i:${i}`}>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
         </div>
-      </section>
+      ))}
+    </dl>
+    <h3>{w.climate.title}</h3>
+    <Climate climate={p.climate} />
+    <div class="weather">
+      <p class="weather__stat reveal">
+        <span class="weather__icon weather__icon--snow" aria-hidden="true"></span>
+        {w.climate.snow(p.climate.snowIn)}
+      </p>
+      <p class="weather__stat reveal" style="--i:1">
+        <span class="weather__icon weather__icon--rain" aria-hidden="true"></span>
+        {w.climate.rain(p.climate.rainIn)}
+      </p>
+    </div>
+    <h3>{w.climate.pack}</h3>
+    <ul class="pack">
+      {pack.map((item, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          {item}
+        </li>
+      ))}
+    </ul>
+    <p class="stamp">
+      <a
+        href="https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals"
+        rel="noopener"
+      >
+        {w.climate.source}
+      </a>{" "}
+      · 1991-2020 · {stamp}
+    </p>
+  </Chapter>
 
-      <!-- Community -->
-      <section class="panel" data-panel="community" aria-labelledby="p-community">
-        <h3 id="p-community" class="visually-hidden">
-          {w.tabs[2]?.label}
+  <Chapter
+    id="money"
+    number={number("money")}
+    title={t.money}
+    lead={w.leads.money}
+    banner={banner("money")}
+  >
+    <section class="rent" aria-labelledby="rent-title">
+      <h3 id="rent-title">{w.rentTitle}</h3>
+      <p class="muted">{p.rent.area}</p>
+      <ul class="rent__bars">
+        {rentRows.map((row, i) => (
+          <li style={`--i:${i};--w:${(row.value / maxRent).toFixed(3)}`}>
+            <span class="rent__label">{row.label}</span>
+            <span class="rent__track">
+              <span class="rent__bar" />
+            </span>
+            <span class="rent__value">{money(row.value)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="stamp">
+        <a href={p.rent.url} rel="noopener">
+          {p.rent.source}
+        </a>{" "}
+        · {p.rent.year} · {stamp}
+      </p>
+    </section>
+    <div class="tiles">
+      <article class="tile reveal" style="--i:0">
+        <h3>{w.taxes.sales}</h3>
+        <p class="tile__figure">{p.salesTax.rate}%</p>
+        <p class="stamp">
+          <a href={p.salesTax.url} rel="noopener">
+            {p.salesTax.source}
+          </a>{" "}
+          · {stamp}
+        </p>
+      </article>
+      <article class="tile reveal" style="--i:1">
+        <h3>{w.taxes.income}</h3>
+        <p class="tile__text">{p.incomeTax.summary}</p>
+        <p class="stamp">
+          <a href={p.incomeTax.url} rel="noopener">
+            {p.incomeTax.source}
+          </a>{" "}
+          · {stamp}
+        </p>
+      </article>
+      <article class="tile reveal" style="--i:2">
+        <h3>{w.taxes.wage}</h3>
+        <p class="tile__figure">
+          ${p.minWage.amount.toFixed(2)}
+          {w.quest.perHour}
+        </p>
+        <p class="muted">{w.since(day(p.minWage.since))}</p>
+        <p class="stamp">
+          <a href={p.minWage.url} rel="noopener">
+            {p.minWage.source}
+          </a>{" "}
+          · {stamp}
+        </p>
+      </article>
+    </div>
+    <div class="afford">
+      <div>
+        <h3>{w.afford}</h3>
+        <p class="muted">{w.affordBody}</p>
+      </div>
+      <a class="button" href={planFor(city.place)}>
+        {w.plan}
+      </a>
+    </div>
+  </Chapter>
+
+  <Chapter id="hoods" number={number("hoods")} title={t.hoods} lead={w.hoodsIntro} tone="surface">
+    <div class="filterable">
+      <fieldset class="filters">
+        <legend class="visually-hidden">Filter neighbourhoods</legend>
+        {w.filters.hoods.map((f, index) => (
+          <label class="filter">
+            <input type="radio" name="filter-hoods" value={f.id} checked={index === 0} />
+            <span>{f.label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <ul class="cards cards--rail">
+        {guide.hoods.map((hood, i) => (
+          <li data-tags={hood.tags.join(" ")} style={`--i:${i}`}>
+            <article class="card card--flat">
+              <Shot id={shot("hood", hood.name)} />
+              <p class="card__kind">{hood.tags.join(" · ")}</p>
+              <p class="card__name">{hood.name}</p>
+              <p>{hood.blurb}</p>
+              <dl class="facts">
+                <div>
+                  <dt>{w.campuses}</dt>
+                  <dd>{hood.campuses}</dd>
+                </div>
+                <div>
+                  <dt>{w.getting}</dt>
+                  <dd>{hood.getting}</dd>
+                </div>
+              </dl>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Chapter>
+
+  <Chapter id="transit" number={number("transit")} title={t.transit} lead={w.transitIntro}>
+    <ul class="cards">
+      {guide.transit.modes.map((mode, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <details class="card" open={i === 0}>
+            <summary>
+              <Shot id={shot("transit", mode.name)} inSummary />
+              <span class="card__kind">{mode.kind}</span>
+              <span class="card__name">{mode.name}</span>
+            </summary>
+            <div class="card__body">
+              <p>{mode.blurb}</p>
+              {mode.lines && (
+                <ul class="lines" aria-label={`${mode.name} lines`}>
+                  {mode.lines.map((line, j) => (
+                    <li class="line" style={`--j:${j}${line.color ? `;--line:${line.color}` : ""}`}>
+                      {line.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <GuideLink url={mode.url} label="Official site" stamp={stamp} />
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.passes}</h3>
+    <ul class="cards cards--tight">
+      {guide.transit.passes.map((pass, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <p class="card__kind">{pass.who}</p>
+            <p class="card__name">{pass.name}</p>
+            <p class="muted">{pass.blurb}</p>
+            <GuideLink url={pass.url} label="Official page" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.apps}</h3>
+    <ul class="chips chips--links">
+      {guide.transit.apps.map((app) => (
+        <li>
+          <a href={app.url} rel="noopener">
+            {app.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Chapter>
+
+  <Chapter
+    id="careers"
+    number={number("careers")}
+    title={t.careers}
+    lead={w.leads.careers}
+    banner={banner("careers")}
+    tone="surface"
+  >
+    <h3>{w.offices}</h3>
+    <ul class="cards cards--tight">
+      {guide.community.offices.map((office, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <Shot id={shot("office", office.label)} />
+            <p class="card__name">{office.label}</p>
+            <GuideLink url={office.url} label="Visit" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.industries}</h3>
+    <ul class="chips chips--plain">
+      {p.careers.industries.map((name, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          {name}
+        </li>
+      ))}
+    </ul>
+    <h3>{w.employers}</h3>
+    <ul class="chips chips--links">
+      {p.careers.employers.map((employer) => (
+        <li>
+          <a href={employer.url} rel="noopener">
+            {employer.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.boards}</h3>
+    <ul class="cards cards--tight">
+      {[...p.careers.boards, ...usCareers].map((board, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <p class="card__name">{board.label}</p>
+            {board.note && <p class="muted">{board.note}</p>}
+            <GuideLink url={board.url} label="Official page" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Chapter>
+
+  <Chapter
+    id="rules"
+    number={number("rules")}
+    title={t.rules}
+    lead={w.leads.rules}
+    banner={banner("rules")}
+  >
+    <ol class="rules">
+      {p.rules.map((rule, i) => (
+        <li class="rule" style={`--i:${i}`}>
+          <span class="rule__num" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 class="rule__title">{rule.title}</h3>
+          <p>{rule.body}</p>
+          <GuideLink url={rule.url} label="Official page" stamp={stamp} />
+        </li>
+      ))}
+    </ol>
+    <h3>{w.rulesNational}</h3>
+    <ol class="rules rules--national">
+      {usRules.map((rule, i) => (
+        <li class="rule" style={`--i:${i}`}>
+          <h4 class="rule__title">{rule.title}</h4>
+          <p>{rule.body}</p>
+          <GuideLink url={rule.url} label="Official page" stamp={stamp} />
+        </li>
+      ))}
+    </ol>
+  </Chapter>
+
+  <Chapter id="food" number={number("food")} title={t.food} lead={w.foodIntro} tone="surface">
+    <div class="filterable">
+      <fieldset class="filters">
+        <legend class="visually-hidden">Filter food areas by budget</legend>
+        {w.filters.food.map((f, index) => (
+          <label class="filter">
+            <input type="radio" name="filter-food" value={f.id} checked={index === 0} />
+            <span>{f.label}</span>
+          </label>
+        ))}
+      </fieldset>
+      <ul class="cards">
+        {guide.food.areas.map((area, i) => (
+          <li data-tags={area.budget} class="reveal" style={`--i:${i}`}>
+            <article class="card card--flat">
+              <Shot id={shot("food", area.name)} />
+              <p class="card__kind">{w.filters.food.find((f) => f.id === area.budget)?.label}</p>
+              <p class="card__name">{area.name}</p>
+              <p class="muted">{area.blurb}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="searches">
+      <section aria-labelledby="yelp-title">
+        <h3 id="yelp-title">
+          <img src="/logos/yelp.svg" alt="" width="22" height="22" />
+          {w.yelp}
         </h3>
-        <p class="muted panel__lead">{w.communityIntro}</p>
-        <h4>{w.offices}</h4>
-        <ul class="cards cards--tight">
-          {guide.community.offices.map((office, i) => (
-            <li style={`--i:${i}`}>
-              <article class="card card--flat">
-                <Shot id={shot("office", office.label)} />
-                <p class="card__name">{office.label}</p>
-                <GuideLink url={office.url} label="Visit" stamp={stamp} />
-              </article>
+        <ul class="chips chips--links">
+          {w.cuisines.map((name) => (
+            <li>
+              <a href={yelp(`${name} restaurants`)} rel="noopener">
+                {name}
+              </a>
             </li>
           ))}
         </ul>
-        <h4>{w.reddit}</h4>
+      </section>
+      <section aria-labelledby="home-title">
+        <h3 id="home-title">{w.homeTaste}</h3>
+        <ul class="chips chips--links">
+          {w.groceries.map((name) => (
+            <li>
+              <a href={yelp(name)} rel="noopener">
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <p class="stamp">{w.yelpNote}</p>
+    </div>
+    <div class="michelin">
+      <h3>{w.michelinTitle}</h3>
+      <p class="muted">{guide.food.michelin.note}</p>
+      <p class="muted">{w.michelinLead}</p>
+      <ul class="chips chips--links">
+        <li>
+          <a href={guide.food.michelin.url} rel="noopener">
+            {w.michelinCity}
+          </a>
+        </li>
+        {guide.food.michelin.starredUrl && (
+          <li>
+            <a href={guide.food.michelin.starredUrl} rel="noopener">
+              {w.michelinAll}
+            </a>
+          </li>
+        )}
+        {guide.food.michelin.bibUrl && (
+          <li>
+            <a href={guide.food.michelin.bibUrl} rel="noopener">
+              {w.michelinBib}
+            </a>
+          </li>
+        )}
+      </ul>
+      <p class="stamp">{stamp} · guide.michelin.com</p>
+    </div>
+  </Chapter>
+
+  <Chapter id="people" number={number("people")} title={t.people} lead={w.communityIntro}>
+    <div class="groups">
+      <section class="group reveal" aria-labelledby="g-reddit">
+        <h3 id="g-reddit">
+          <img src="/logos/reddit.webp" alt="" width="24" height="24" />
+          {w.reddit}
+        </h3>
         <ul class="chips chips--links">
           {city.subreddits.map((name) => (
             <li>
@@ -188,15 +532,12 @@ const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
             </li>
           ))}
         </ul>
-        <h4>{w.meetup}</h4>
-        <ul class="chips chips--links">
-          <li>
-            <a href={guide.community.meetupUrl} rel="noopener">
-              {w.meetupLink}
-            </a>
-          </li>
-        </ul>
-        <h4>{w.facebook}</h4>
+      </section>
+      <section class="group reveal" style="--i:1" aria-labelledby="g-facebook">
+        <h3 id="g-facebook">
+          <img src="/platforms/facebook.svg" alt="" width="24" height="24" />
+          {w.facebook}
+        </h3>
         <p class="muted">{w.facebookNote}</p>
         <ul class="chips chips--links">
           {city.facebookSearches.map((term) => (
@@ -207,98 +548,147 @@ const shot = (kind: string, name: string) => `${city.id}/${kind}-${slug(name)}`;
             </li>
           ))}
         </ul>
-        <div class="submit" data-submit-slot>
-          <h4>{w.chat}</h4>
-          <p class="muted">{w.chatBody}</p>
-          <p class="submit__cta" aria-disabled="true">
-            {w.chatCta}
-          </p>
-        </div>
       </section>
-
-      <!-- Neighbourhoods -->
-      <section class="panel filterable" data-panel="hoods" aria-labelledby="p-hoods">
-        <h3 id="p-hoods" class="visually-hidden">
-          {w.tabs[3]?.label}
+      <section class="group reveal" style="--i:2" aria-labelledby="g-meetup">
+        <h3 id="g-meetup">
+          <img src="/logos/meetup.webp" alt="" width="24" height="24" />
+          {w.meetup}
         </h3>
-        <p class="muted panel__lead">{w.hoodsIntro}</p>
-        <fieldset class="filters">
-          <legend class="visually-hidden">Filter neighbourhoods</legend>
-          {w.filters.hoods.map((f, index) => (
-            <label class="filter">
-              <input type="radio" name="filter-hoods" value={f.id} checked={index === 0} />
-              <span>{f.label}</span>
-            </label>
-          ))}
-        </fieldset>
-        <ul class="cards">
-          {guide.hoods.map((hood, i) => (
-            <li data-tags={hood.tags.join(" ")} style={`--i:${i}`}>
-              <details class="card" open={i === 0}>
-                <summary>
-                  <Shot id={shot("hood", hood.name)} inSummary />
-                  <span class="card__kind">{hood.tags.join(" · ")}</span>
-                  <span class="card__name">{hood.name}</span>
-                </summary>
-                <div class="card__body">
-                  <p>{hood.blurb}</p>
-                  <dl class="facts">
-                    <div>
-                      <dt>{w.campuses}</dt>
-                      <dd>{hood.campuses}</dd>
-                    </div>
-                    <div>
-                      <dt>{w.getting}</dt>
-                      <dd>{hood.getting}</dd>
-                    </div>
-                  </dl>
-                </div>
-              </details>
-            </li>
-          ))}
+        <ul class="chips chips--links">
+          <li>
+            <a href={guide.community.meetupUrl} rel="noopener">
+              {w.meetupLink}
+            </a>
+          </li>
         </ul>
-      </section>
-
-      <!-- Essentials -->
-      <section class="panel" data-panel="essentials" aria-labelledby="p-ess">
-        <h3 id="p-ess" class="visually-hidden">
-          {w.tabs[4]?.label}
-        </h3>
-        <p class="muted panel__lead">{w.essentialsIntro}</p>
-        <h4>{w.local}</h4>
-        <ul class="cards cards--tight">
-          {guide.essentials.map((item, i) => (
-            <li style={`--i:${i}`}>
-              <article class="card card--flat">
-                <p class="card__name">{item.label}</p>
-                <GuideLink url={item.url} label="Official page" stamp={stamp} />
-              </article>
-            </li>
-          ))}
-        </ul>
-        <h4>{w.national}</h4>
-        <ul class="cards cards--tight">
-          {usEssentials.map((item, i) => (
-            <li style={`--i:${i}`}>
-              <article class="card card--flat">
-                <p class="card__name">{item.label}</p>
-                {item.note && <p class="muted">{item.note}</p>}
-                <GuideLink url={item.url} label="Official page" stamp={stamp} />
-              </article>
-            </li>
-          ))}
-        </ul>
-        <div class="slot-soon">
-          <div class="heading-row">
-            <h4>{w.costs.title}</h4>
-            <span class="tag">{w.soon}</span>
-          </div>
-          <p class="muted">{w.costs.body}</p>
-        </div>
       </section>
     </div>
+    <div class="submit" data-submit-slot>
+      <h3>{w.chat}</h3>
+      <p class="muted">{w.chatBody}</p>
+      <p class="submit__cta" aria-disabled="true">
+        {w.chatCta}
+      </p>
+    </div>
+  </Chapter>
+
+  <Chapter
+    id="news"
+    number={number("news")}
+    title={t.news}
+    lead={w.leads.news}
+    banner={banner("news")}
+    tone="surface"
+  >
+    <h3>{w.outlets}</h3>
+    <ul class="cards cards--tight">
+      {p.news.map((outlet, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat outlet">
+            <p class="card__kind">{outlet.kind}</p>
+            <p class="card__name">{outlet.label}</p>
+            <GuideLink url={outlet.url} label="Read" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.channels}</h3>
+    <ul class="channels">
+      {platforms.flatMap((platform) =>
+        p.channels
+          .filter((c) => c.platform === platform)
+          .map((c, i) => (
+            <li class="reveal" style={`--i:${i}`}>
+              <a href={c.url} rel="noopener">
+                <img src={icon(platform)} alt="" width="28" height="28" />
+                <span>
+                  <span class="channels__owner">{c.owner}</span>
+                  <span class="channels__platform">{platform}</span>
+                </span>
+              </a>
+            </li>
+          )),
+      )}
+    </ul>
+    <p class="stamp">{stamp}. Accounts listed on each office's own website.</p>
+  </Chapter>
+
+  <Chapter
+    id="safety"
+    number={number("safety")}
+    title={t.safety}
+    lead={w.leads.safety}
+    banner={banner("safety")}
+  >
+    <div class="sos reveal">
+      <span class="sos__num" aria-hidden="true">
+        911
+      </span>
+      <div>
+        <h3>{w.emergency.title}</h3>
+        <p>{w.emergency.body}</p>
+      </div>
+    </div>
+    <h3>{w.cityHelp}</h3>
+    <ul class="cards cards--tight">
+      {p.safety.map((item, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <p class="card__name">{item.label}</p>
+            {item.note && <p class="muted">{item.note}</p>}
+            <GuideLink url={item.url} label="Official page" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.local}</h3>
+    <ul class="cards cards--tight">
+      {guide.essentials.map((item, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <p class="card__name">{item.label}</p>
+            <GuideLink url={item.url} label="Official page" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+    <h3>{w.national}</h3>
+    <ul class="cards cards--tight">
+      {usEssentials.map((item, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <article class="card card--flat">
+            <p class="card__name">{item.label}</p>
+            {item.note && <p class="muted">{item.note}</p>}
+            <GuideLink url={item.url} label="Official page" stamp={stamp} />
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Chapter>
+
+  <Chapter
+    id="first-week"
+    number={number("first-week")}
+    title={t.firstWeek}
+    lead={w.leads.firstWeek}
+    tone="surface"
+  >
+    <ol class="week">
+      {p.firstWeek.map((item, i) => (
+        <li class="week__item" style={`--i:${i}`}>
+          <span class="week__day" aria-hidden="true">
+            Day {i + 1}
+          </span>
+          <span class="week__tick" aria-hidden="true"></span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ol>
+    <a class="button button--big" href={planFor(city.place)}>
+      {w.firstWeekCta(city.name)}
+    </a>
     <p class="muted guide__updated">
       {stamp}. {w.updated}
     </p>
-  </div>
-</section>
+  </Chapter>
+</div>

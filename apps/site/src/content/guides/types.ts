@@ -68,6 +68,74 @@ export interface Hood {
   photoQuery?: string;
 }
 
+/** A fact with the public page it comes from. */
+export interface Sourced {
+  url: string;
+  /** Who published it, shown beside the number, e.g. "HUD FY2027 Fair Market Rents". */
+  source: string;
+}
+
+export interface Rule {
+  title: string;
+  body: string;
+  url: string;
+}
+
+export interface Outlet {
+  label: string;
+  kind: "Newspaper" | "Public radio" | "TV news" | "Local news site";
+  url: string;
+}
+
+export interface Channel {
+  /** Who runs the account, e.g. "City of Boston". */
+  owner: string;
+  platform: "Instagram" | "YouTube" | "Facebook" | "X" | "TikTok";
+  url: string;
+}
+
+/** The decision layer of a guide: numbers, fit, rules, news. Every number carries its source. */
+export interface CityProfile {
+  /** One line under the city name on the cover. */
+  tagline: string;
+  /** Two or three short badges on the cover, e.g. "Best for: finance, media". */
+  badges: readonly string[];
+  /** Census 2020 count for the city itself (not the metro). */
+  population: { value: number } & Sourced;
+  /** HUD Fair Market Rents, monthly, US dollars. `area` names the HUD area or ZIP code. */
+  rent: { area: string; year: string; studio: number; oneBed: number; twoBed: number } & Sourced;
+  /** NOAA 1991-2020 monthly normals, degrees F, January first; yearly snow and rain in inches. */
+  climate: {
+    station: string;
+    highs: readonly number[];
+    lows: readonly number[];
+    snowIn: number;
+    rainIn: number;
+  };
+  salesTax: { rate: number } & Sourced;
+  incomeTax: { summary: string } & Sourced;
+  minWage: { amount: number; since: string } & Sourced;
+  fit: { good: readonly string[]; think: readonly string[] };
+  /** Time zone, airports, districts and the like: label and value. */
+  facts: readonly { label: string; value: string }[];
+  careers: {
+    industries: readonly string[];
+    employers: readonly GuideLink[];
+    boards: readonly GuideLink[];
+  };
+  rules: readonly Rule[];
+  news: readonly Outlet[];
+  channels: readonly Channel[];
+  /** 311, emergency alerts and other safety pages. */
+  safety: readonly GuideLink[];
+  firstWeek: readonly string[];
+  /** Commons searches for the chapter banner photos. */
+  banners: Readonly<Record<BannerChapter, string>>;
+}
+
+/** Chapters that open with a full-width photo; `bannerChapters` in photo-slots.ts lists them. */
+export type BannerChapter = "decide" | "meet" | "money" | "careers" | "rules" | "news" | "safety";
+
 export interface CityGuide {
   id: string;
   /** ISO date (YYYY-MM-DD) the links and facts below were last checked. */
@@ -85,4 +153,5 @@ export interface CityGuide {
   };
   hoods: readonly Hood[];
   essentials: readonly GuideLink[];
+  profile: CityProfile;
 }

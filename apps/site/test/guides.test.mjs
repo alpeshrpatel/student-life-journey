@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cities } from "../src/content/cities.ts";
-import { usEssentials } from "../src/content/guides/us-essentials.ts";
+import { usCareers, usEssentials, usRules } from "../src/content/guides/us-essentials.ts";
 
 const guides = {};
 for (const city of cities) {
@@ -12,8 +12,19 @@ for (const city of cities) {
 }
 
 const urlsOf = (guide) => {
-  const { transit, food, community, essentials } = guide;
+  const { transit, food, community, essentials, profile } = guide;
   return [
+    profile.population.url,
+    profile.rent.url,
+    profile.salesTax.url,
+    profile.incomeTax.url,
+    profile.minWage.url,
+    ...profile.careers.employers.map((e) => e.url),
+    ...profile.careers.boards.map((b) => b.url),
+    ...profile.rules.map((r) => r.url),
+    ...profile.news.map((n) => n.url),
+    ...profile.channels.map((c) => c.url),
+    ...profile.safety.map((s) => s.url),
     ...transit.modes.map((m) => m.url),
     ...transit.passes.map((p) => p.url),
     ...transit.apps.map((a) => a.url),
@@ -40,7 +51,8 @@ test("every city has a guide file with its own id and a recent check date", () =
 
 test("links are https and none is a chat invite we cannot check", () => {
   for (const guide of Object.values(guides)) {
-    for (const url of [...urlsOf(guide), ...usEssentials.map((e) => e.url)]) {
+    const national = [...usEssentials, ...usCareers, ...usRules].map((e) => e.url);
+    for (const url of [...urlsOf(guide), ...national]) {
       const parsed = new URL(url);
       assert.equal(parsed.protocol, "https:", url);
       assert.doesNotMatch(parsed.hostname, /(^|\.)(whatsapp\.com|t\.me|telegram\.(me|org))$/, url);
@@ -58,18 +70,67 @@ test("Michelin links go to guide.michelin.com, and a city without a selection sa
   }
 });
 
-test("the built guide shows its tabs, a Michelin link and the group submission slot", () => {
+test("every guide fills the common layout with sourced numbers (CITY_GUIDES.md)", () => {
+  for (const [id, { profile: p }] of Object.entries(guides)) {
+    assert.ok(p.tagline.length > 20 && p.badges.length >= 2, `${id}: cover words`);
+    assert.ok(p.population.value > 100_000, `${id}: population`);
+    const { studio, oneBed, twoBed } = p.rent;
+    assert.ok(studio > 500 && studio <= oneBed && oneBed <= twoBed, `${id}: rents rise with size`);
+    assert.match(p.rent.source, /^HUD FY20\d\d Fair Market Rents/, `${id}: rent source`);
+    assert.equal(p.climate.highs.length, 12, `${id}: twelve highs`);
+    assert.equal(p.climate.lows.length, 12, `${id}: twelve lows`);
+    p.climate.highs.forEach((high, m) => assert.ok(high > p.climate.lows[m], `${id}: month ${m}`));
+    assert.ok(p.salesTax.rate > 0 && p.salesTax.rate < 15, `${id}: sales tax`);
+    assert.ok(p.minWage.amount >= 7.25 && p.minWage.amount < 40, `${id}: minimum wage`);
+    assert.match(p.minWage.since, /^\d{4}-\d{2}-\d{2}$/, `${id}: minimum wage date`);
+    for (const fact of [p.population, p.rent, p.salesTax, p.incomeTax, p.minWage]) {
+      assert.ok(fact.source.length > 3, `${id}: every number names its source`);
+    }
+    assert.ok(p.fit.good.length >= 3 && p.fit.think.length >= 3, `${id}: fit lists`);
+    assert.ok(p.facts.length >= 3, `${id}: quick facts`);
+    assert.ok(p.careers.employers.length >= 3, `${id}: employers`);
+    assert.ok(p.careers.boards.length >= 1, `${id}: job boards`);
+    assert.ok(p.rules.length >= 3, `${id}: rules`);
+    assert.ok(p.news.length >= 3, `${id}: news`);
+    assert.ok(p.channels.length >= 4, `${id}: official channels`);
+    assert.ok(p.safety.length >= 2, `${id}: safety`);
+    assert.equal(p.firstWeek.length, 5, `${id}: first week`);
+  }
+});
+
+test("the built guide shows every chapter in the same order, a Michelin link and the group slot", () => {
+  const chapters = [
+    "decide",
+    "meet",
+    "money",
+    "hoods",
+    "transit",
+    "careers",
+    "rules",
+    "food",
+    "people",
+    "news",
+    "safety",
+    "first-week",
+  ];
   for (const city of cities) {
     const html = readFileSync(
       new URL(`../dist/city-guides/${city.id}/index.html`, import.meta.url),
       "utf8",
     );
-    for (const tab of ["Getting around", "Food", "Community", "Neighbourhoods", "Essentials"]) {
-      assert.ok(html.includes(`<span>${tab}</span>`), `${city.id}: ${tab} tab`);
-    }
+    const at = chapters.map((id) => html.indexOf(`id="${id}"`));
+    at.forEach((index, i) => assert.ok(index > 0, `${city.id}: chapter ${chapters[i]}`));
+    assert.deepEqual(
+      [...at].sort((a, b) => a - b),
+      at,
+      `${city.id}: chapter order`,
+    );
+    for (const id of chapters) assert.ok(html.includes(`href="#${id}"`), `${city.id}: rail ${id}`);
     assert.ok(html.includes("guide.michelin.com"), `${city.id}: Michelin link`);
     assert.ok(html.includes("data-submit-slot"), `${city.id}: group submission slot`);
-    assert.ok(html.includes("Checked 6 December 2026"), `${city.id}: last-checked date`);
+    assert.ok(html.includes("Checked 9 December 2026"), `${city.id}: last-checked date`);
+    assert.ok(html.includes('class="explore"'), `${city.id}: Resources loop at the bottom`);
+    assert.ok(html.includes("www.yelp.com/search"), `${city.id}: Yelp searches`);
     assert.doesNotMatch(html, /chat\.whatsapp\.com|t\.me\//, `${city.id}: no invite links`);
   }
 });

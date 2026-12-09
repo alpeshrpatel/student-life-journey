@@ -2,7 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const bayArea: CityGuide = {
   id: "bay-area",
-  checked: "2026-12-06",
+  checked: "2026-12-09",
   intro:
     "Several cities, not one. Pick your campus first, then choose the train or bus line that connects home to it, because a Clipper card works on most of them.",
   transit: {
@@ -165,4 +165,218 @@ export const bayArea: CityGuide = {
     { label: "California DMV (ID and licence)", url: "https://www.dmv.ca.gov" },
     { label: "City and County of San Francisco", url: "https://www.sf.gov" },
   ],
+  profile: {
+    tagline:
+      "The tech world's front porch: mild weather, big salaries and some of the priciest rent anywhere.",
+    badges: ["Best for: tech, AI, startups", "Weather: mild all year", "Pricey but well paid"],
+    population: {
+      value: 873965,
+      source: "US Census 2020 (San Francisco)",
+      url: "https://www.census.gov/quickfacts/fact/table/sanfranciscocitycalifornia/POP010220",
+    },
+    rent: {
+      area: "San Francisco metro area (Marin, San Francisco, San Mateo)",
+      year: "FY2027",
+      studio: 2574,
+      oneBed: 3003,
+      twoBed: 3697,
+      source: "HUD FY2027 Fair Market Rents",
+      url: "https://www.huduser.gov/datasets/fmr/fmr2027/summary?reporttype=hmfa&year=2027&hmfa=METRO41860MM7360",
+    },
+    climate: {
+      station: "Downtown San Francisco",
+      highs: [58, 60, 62, 63, 64, 66, 66, 68, 70, 70, 64, 58],
+      lows: [47, 48, 49, 50, 51, 53, 54, 56, 56, 54, 51, 47],
+      snowIn: 0.0,
+      rainIn: 22.9,
+    },
+    salesTax: {
+      rate: 8.625,
+      source: "CDTFA (San Francisco)",
+      url: "https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    },
+    incomeTax: {
+      summary: "1% to 12.3%, plus 1% more on income over $1 million",
+      source: "California Franchise Tax Board",
+      url: "https://www.ftb.ca.gov/file/personal/tax-calculator-tables-rates.asp",
+    },
+    minWage: {
+      amount: 19.61,
+      since: "2026-07-01",
+      source: "City of San Francisco",
+      url: "https://www.sf.gov/information--minimum-wage-ordinance",
+    },
+    fit: {
+      good: [
+        "You want to work in tech, AI or a startup",
+        "You like mild weather all year, with no snow",
+        "You love hiking, coast and bay views",
+        "You want a big, long-settled international community",
+      ],
+      think: [
+        "Rent is among the highest in the US",
+        "Campuses and offices are spread out across the region",
+        "Summer is foggy and cool in San Francisco",
+        "Car break-ins are common: leave nothing in sight",
+      ],
+    },
+    facts: [
+      {
+        label: "Time zone",
+        value: "Pacific Time (PT)",
+      },
+      {
+        label: "Airports",
+        value: "SFO, Oakland (OAK) and San Jose (SJC)",
+      },
+      {
+        label: "Main cities",
+        value: "San Francisco, Oakland, Berkeley, San Jose and Palo Alto",
+      },
+      {
+        label: "Nickname",
+        value: "The Bay",
+      },
+    ],
+    careers: {
+      industries: [
+        "Software and AI",
+        "Hardware and chips",
+        "Startups and venture capital",
+        "Biotech",
+        "Health care",
+      ],
+      employers: [
+        {
+          label: "Apple",
+          url: "https://jobs.apple.com",
+        },
+        {
+          label: "Google",
+          url: "https://www.google.com/about/careers/applications/",
+        },
+        {
+          label: "NVIDIA",
+          url: "https://www.nvidia.com/en-us/about-nvidia/careers/",
+        },
+        {
+          label: "Salesforce",
+          url: "https://careers.salesforce.com",
+        },
+        {
+          label: "Netflix",
+          url: "https://jobs.netflix.com",
+        },
+      ],
+      boards: [
+        {
+          label: "City and County of San Francisco jobs",
+          url: "https://careers.sf.gov",
+        },
+        {
+          label: "CalJOBS (State of California)",
+          url: "https://www.caljobs.ca.gov",
+        },
+      ],
+    },
+    rules: [
+      {
+        title: "Rent control covers many older buildings",
+        body: "San Francisco's Rent Board explains which homes are covered, rent increase limits and eviction rules.",
+        url: "https://www.sf.gov/departments/rent-board",
+      },
+      {
+        title: "Cannabis is legal at 21, with limits",
+        body: "Adults 21 and over may buy it from licensed shops, but not use it in public. It is still illegal under federal law.",
+        url: "https://cannabis.ca.gov",
+      },
+      {
+        title: "Three bins: blue, green, black",
+        body: "San Francisco requires recycling (blue), compost (green) and landfill (black) to be sorted.",
+        url: "https://www.sfenvironment.org",
+      },
+    ],
+    news: [
+      {
+        label: "San Francisco Chronicle",
+        kind: "Newspaper",
+        url: "https://www.sfchronicle.com",
+      },
+      {
+        label: "KQED",
+        kind: "Public radio",
+        url: "https://www.kqed.org",
+      },
+      {
+        label: "The Mercury News",
+        kind: "Newspaper",
+        url: "https://www.mercurynews.com",
+      },
+      {
+        label: "The San Francisco Standard",
+        kind: "Local news site",
+        url: "https://sfstandard.com",
+      },
+    ],
+    channels: [
+      {
+        owner: "City of San Francisco",
+        platform: "Instagram",
+        url: "https://www.instagram.com/sfgov",
+      },
+      {
+        owner: "City of San Francisco",
+        platform: "Facebook",
+        url: "https://www.facebook.com/SF",
+      },
+      {
+        owner: "City of San Francisco",
+        platform: "X",
+        url: "https://x.com/sfgov",
+      },
+      {
+        owner: "BART",
+        platform: "Instagram",
+        url: "https://www.instagram.com/sfbayarearapidtransit/",
+      },
+      {
+        owner: "BART",
+        platform: "YouTube",
+        url: "https://www.youtube.com/bartable",
+      },
+      {
+        owner: "BART",
+        platform: "TikTok",
+        url: "https://www.tiktok.com/@sfbart",
+      },
+    ],
+    safety: [
+      {
+        label: "SF 311",
+        url: "https://www.sf.gov/departments/311-customer-service-center",
+        note: "Non-emergency city help.",
+      },
+      {
+        label: "AlertSF",
+        url: "https://www.alertsf.org",
+        note: "Free official texts about earthquakes, fires and emergencies.",
+      },
+    ],
+    firstWeek: [
+      "Add a Clipper card to your phone's wallet",
+      "Sign up for AlertSF and learn what to do in an earthquake",
+      "Pack a warm layer: summer evenings are cold",
+      "Never leave bags visible in a parked car",
+      "Check in with your university's international office",
+    ],
+    banners: {
+      decide: "Painted Ladies Alamo Square",
+      meet: "Lombard Street San Francisco",
+      money: "Salesforce Tower San Francisco",
+      careers: "Apple Park Cupertino aerial",
+      rules: "San Francisco Victorian houses Haight-Ashbury",
+      news: "Ferry Building San Francisco",
+      safety: "San Francisco cable car Powell Street",
+    },
+  },
 };

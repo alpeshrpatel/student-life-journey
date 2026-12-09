@@ -1,0 +1,33 @@
+---
+/**
+ * A number whose digits roll into place like a car's odometer. Transforms only; stands still under
+ * reduced motion. Screen readers get the plain value: the rolling columns are hidden from them.
+ */
+interface Props {
+  value: string;
+  /** Delay before this number starts rolling, in milliseconds. */
+  delay?: number;
+}
+
+const { value, delay = 0 } = Astro.props;
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+
+<span class="odo" style={`--delay:${delay}ms`}>
+  <span class="visually-hidden">{value}</span>
+  <span class="odo__face" aria-hidden="true">
+    {[...value].map((char, i) =>
+      /\d/.test(char) ? (
+        <span class="odo__digit" style={`--d:${char};--i:${i}`}>
+          <span class="odo__col">
+            {digits.map((d) => (
+              <span>{d}</span>
+            ))}
+          </span>
+        </span>
+      ) : (
+        <span class="odo__char">{char}</span>
+      ),
+    )}
+  </span>
+</span>

@@ -243,11 +243,8 @@ test("each city guide names its transit and links to its city on the Resources p
     const plan = linksOf(html).find((link) => link.label === "Plan my move here");
     const to = new URL(plan.href.replace(/&amp;/g, "&")).searchParams.get("to");
     assert.equal(to, city.place, city.id);
-    assert.equal(
-      text.split("Coming soon").length - 1,
-      1,
-      `${city.id}: one reserved section (costs)`,
-    );
+    // The costs slot is filled now (the Money chapter), so nothing on a guide is "coming soon".
+    assert.equal(text.split("Coming soon").length - 1, 0, `${city.id}: no reserved sections left`);
   }
 });
 
