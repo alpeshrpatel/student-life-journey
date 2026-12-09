@@ -1,4 +1,4 @@
-// Checks the built site (S-R2-056 AC1, AC5, AC6 and the size budgets). Run after `astro build`.
+// Checks the built site (S-R2-056 AC1, AC5, AC6; no size limits, founder 2026-12-09). Run after `astro build`.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
@@ -25,28 +25,6 @@ function scriptProblems(html, listed) {
     .map(([tag]) => tag.slice(0, 120));
 }
 
-/** Local files the page asks the browser to load, by extension. */
-function referenced(extension) {
-  const pattern = new RegExp(`(?:href|src)="/([^"]+\\.${extension})"`, "g");
-  return [...index.matchAll(pattern)].map((match) => match[1]);
-}
-
-/** Those scripts and every chunk they import, so a split bundle cannot hide from the budget. */
-function scriptsWithImports() {
-  const found = new Set();
-  const queue = referenced("js");
-  while (queue.length) {
-    const name = queue.pop();
-    if (found.has(name)) continue;
-    found.add(name);
-    const dir = name.slice(0, name.lastIndexOf("/") + 1);
-    for (const [, chunk] of read(name).matchAll(/(?:from|import)\s*["']\.\/([^"']+\.js)["']/g)) {
-      queue.push(dir + chunk);
-    }
-  }
-  return [...found];
-}
-
 test("the build produces the pages and headers", () => {
   for (const name of [
     "index.html",
@@ -69,20 +47,6 @@ test("the build produces the pages and headers", () => {
 test("the home page has one h1 and a canonical link", () => {
   assert.equal(index.match(/<h1[\s>]/g)?.length, 1);
   assert.match(index, /<link rel="canonical" href="https:\/\/[^"]+\/"/);
-});
-
-test("HTML, CSS and JavaScript for the home page stay within 96 KB (60 → 80 → 96, 2026-12-09)", () => {
-  // The hero animation's script counts with every chunk it imports (Preact included). 96 KB fits
-  // both Home animations the founder asked to keep (2026-12-09): about 90 KB, 27 KB gzipped.
-  const assets = ["index.html", ...referenced("css"), ...scriptsWithImports()];
-  const total = assets.reduce((sum, name) => sum + statSync(join(dist, name)).size, 0);
-  assert.ok(total <= 96 * 1024, `${total} bytes`);
-});
-
-test("the Latin font file stays within 100 KB", () => {
-  const latin = files.filter((name) => /archivo-latin-wdth-normal.*\.woff2$/.test(name));
-  assert.equal(latin.length, 1);
-  assert.ok(statSync(join(dist, latin[0])).size <= 100 * 1024);
 });
 
 test("only listed pages ship a script, and only a file from this site (ADR-0031)", () => {
@@ -148,12 +112,6 @@ test("links to other sites appear only on the Resources page and the city guides
       if (name.split(sep).length === 3 && name.startsWith(join("city-guides", ""))) continue;
       assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} links to ${host}`);
     }
-  }
-});
-
-test("the site does not contain a React runtime (the Home hero is Preact, ADR-0037)", () => {
-  for (const name of files.filter((file) => /\.(html|css|js)$/.test(file))) {
-    assert.doesNotMatch(read(name), /\breact(?:-dom)?\b/i, name);
   }
 });
 

@@ -22,7 +22,7 @@ A visitor to the app's address landed straight on sign-in: nothing said what the
 
 1. Build `apps/site` as planned (Astro, static output) and deploy it as Worker `slj-site` with static assets only (`apps/site/wrangler.jsonc`). One deployed environment, as for the app.
 2. Design "Tide Day": the app's light tokens, read at build time from `apps/web/src/styles/tokens.css`. No `packages/ui-tokens` move for now.
-3. Self-host the Archivo variable font (width axis, about 90 KB for Latin), as the app does with its weight-only cut. The 60 KB page budget covers HTML, CSS and JavaScript; the font has its own limit of 100 KB.
+3. Self-host the Archivo variable font (width axis, about 90 KB for Latin), as the app does with its weight-only cut. (Update 2026-12-09: the founder removed every page size limit.) The 60 KB page budget covered HTML, CSS and JavaScript; the font has its own limit of 100 KB.
 4. The deploy job `site` in `.github/workflows/deploy.yml` runs after the app's job and is off until `DEPLOY_SITE` is `true`, so merging does not publish the page by accident.
 5. Sections that describe features not yet built are labelled "Coming soon", say "We're building this" and link nowhere (`features` in `apps/site/src/content/landing.ts`). Changed 2026-12-01 at the founder's request; they were first hidden.
 6. Links into the app go to `/signin`. The app's `/` keeps redirecting to `/dashboard` until the site is live; sending signed-out visitors to the site is a follow-up story.
