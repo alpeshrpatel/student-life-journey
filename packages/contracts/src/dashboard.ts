@@ -55,9 +55,11 @@ export const DashboardResponseSchema = z.object({
       taskId: z.string(),
       title: z.string(),
       reason: z.string().nullable(),
-      screen: z.enum(["housing", "places", "tasks"]),
+      screen: z.enum(["housing", "places", "tasks", "visa", "documents"]),
     })
     .nullable(),
+  /** True when this request rebuilt a plan made from older templates; the app reloads its lists. */
+  planRefreshed: z.boolean().optional(),
   /** null when the readiness flag is off or the person has no tasks */
   readiness: ReadinessSchema.nullable(),
 });

@@ -16,7 +16,11 @@ export type TemplateCondition =
   | "WITH_OTHERS"
   | "SOLO"
   | "FUNDS_TIGHT"
-  | "SHORT_NOTICE";
+  | "SHORT_NOTICE"
+  // The route (Dec 9 2026): DOMESTIC when both ends are in one country; anything else counts as
+  // INTERNATIONAL, so a place Landed cannot read still gets the passport and visa steps.
+  | "INTERNATIONAL"
+  | "DOMESTIC";
 
 export interface TaskTemplate {
   /** Stable, e.g. "before.housing.find"; never renamed once shipped. */

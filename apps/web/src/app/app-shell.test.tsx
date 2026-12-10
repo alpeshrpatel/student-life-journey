@@ -45,6 +45,8 @@ function linkNames(nav: HTMLElement | null): string[] {
     .map((link) => link.textContent);
 }
 
+const SIDEBAR = ["Home", "Plan", "Tasks", "Housing", "Places", "Visa", "Documents", "Rule changes"];
+
 describe("AppShell", () => {
   beforeEach(() => {
     me.mockReset();
@@ -58,13 +60,28 @@ describe("AppShell", () => {
     });
   });
 
-  it("AC1: five tabs and five sidebar links while the concierge is off", async () => {
+  it("AC1: four tabs plus More on phones, every screen in the sidebar while the concierge is off", async () => {
     await renderAt("/dashboard");
-    expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places"]);
-    expect(linkNames(sidebar())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places"]);
+    expect(linkNames(tabs())).toEqual(["Home", "Tasks", "Housing", "Visa"]);
+    expect(within(tabs() ?? document.body).getByRole("button", { name: "More" })).toBeVisible();
+    expect(linkNames(sidebar())).toEqual(SIDEBAR);
   });
 
-  it("shows Chat and Concierge once the concierge flag is on, in NAV_ITEMS order", async () => {
+  it("the More sheet opens photo tiles for the other screens and Settings", async () => {
+    const user = userEvent.setup();
+    await renderAt("/dashboard");
+    await user.click(within(tabs() ?? document.body).getByRole("button", { name: "More" }));
+    const sheet = await screen.findByRole("dialog", { name: "More of your move" });
+    expect(
+      within(sheet)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Plan", "Places", "Documents", "Rule changes", "Settings"]);
+    await user.click(within(sheet).getByRole("link", { name: "Documents" }));
+    await vi.waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("shows Concierge once the concierge flag is on, in NAV_ITEMS order", async () => {
     config.mockResolvedValue({
       flags: { conciergeEnabled: true },
       legal: { privacyVersion: "1", termsVersion: "1" },
@@ -72,23 +89,17 @@ describe("AppShell", () => {
       signIn: { google: false },
     });
     await renderAt("/dashboard");
-    await vi.waitFor(() =>
-      expect(linkNames(tabs())).toEqual(["Home", "Plan", "Tasks", "Housing", "Places", "Chat"]),
-    );
-    expect(linkNames(sidebar())).toEqual([
-      "Home",
-      "Plan",
-      "Tasks",
-      "Housing",
-      "Places",
-      "Concierge",
-    ]);
+    await vi.waitFor(() => expect(linkNames(sidebar())).toEqual([...SIDEBAR, "Concierge"]));
+    expect(linkNames(tabs())).toEqual(["Home", "Tasks", "Housing", "Visa"]);
     expect(NAV_ITEMS.map((item) => item.id)).toEqual([
       "home",
       "plan",
       "tasks",
       "housing",
       "places",
+      "visa",
+      "documents",
+      "rules",
       "concierge",
     ]);
   });
@@ -125,16 +136,17 @@ describe("AppShell", () => {
     expect(sidebar()?.closest("aside")?.className).toContain("lg:flex");
   });
 
-  it("AC2: on /plan the Plan link is aria-current=page in both navs", async () => {
+  it("AC2: on /plan the Plan link is aria-current=page in the sidebar and More is lit", async () => {
     await renderAt("/plan");
-    for (const nav of [tabs(), sidebar()]) {
-      if (nav === null) throw new Error("nav missing");
-      expect(within(nav).getByRole("link", { name: "Plan" })).toHaveAttribute(
-        "aria-current",
-        "page",
-      );
-      expect(within(nav).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
-    }
+    const nav = sidebar();
+    if (nav === null) throw new Error("nav missing");
+    expect(within(nav).getByRole("link", { name: "Plan" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+    const more = within(tabs() ?? document.body).getByRole("button", { name: "More" });
+    expect(more.className).toContain("text-accent");
+    expect(within(tabs() ?? document.body).getByRole("link", { name: "Home" })).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("AC3: the first Tab focuses Skip to content, which moves focus to main", async () => {

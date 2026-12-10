@@ -35,7 +35,9 @@
     "open": {
       "housing": "Open Housing",
       "places": "Open Places",
-      "tasks": "Open Tasks"
+      "tasks": "Open Tasks",
+      "visa": "Open Visa",
+      "documents": "Open Documents"
     }
   },
   "scrub": {

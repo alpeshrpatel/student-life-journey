@@ -1,14 +1,17 @@
-import { TaskCategorySchema } from "@slj/domain";
+import { isDocumentKey, TaskCategorySchema } from "@slj/domain";
 import type { TaskDto } from "@slj/contracts";
 import { type JSX, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router";
+import { ArrowRight } from "lucide-react";
+import { Link, useSearchParams } from "react-router";
+import { CATEGORY_PHOTO } from "../../content/photos.js";
 import { cn } from "../../lib/cn.js";
 import { useScrollSpy } from "../../lib/use-scroll-spy.js";
 import { useSetTaskStatus } from "../../lib/mutations/use-set-task-status.js";
 import { useDashboard } from "../../lib/queries/use-dashboard.js";
 import { useTasks } from "../../lib/queries/use-tasks.js";
 import { Button } from "../../ui/button.js";
+import { Photo, PhotoCredits } from "../../ui/photo.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Reveal } from "../../ui/reveal.js";
 import { ScrollProgress } from "../../ui/scroll-progress.js";
@@ -17,6 +20,7 @@ import { Skeleton } from "../../ui/skeleton.js";
 import { StateBlock } from "../../ui/state-block.js";
 import { TaskRow } from "../../ui/task-row.js";
 import { AddTaskForm } from "./add-task-form.js";
+import { isMustDo, TaskFilters } from "./task-filters.js";
 
 const PHASES = ["BEFORE_ARRIVAL", "FIRST_24_HOURS", "FIRST_7_DAYS", "ONGOING"] as const;
 type Phase = (typeof PHASES)[number];
@@ -52,11 +56,17 @@ export function TasksScreen(): JSX.Element {
   const category = parsedCategory.success ? parsedCategory.data : null;
   const [adding, setAdding] = useState(false);
   const addButton = useRef<HTMLButtonElement>(null);
-  const tasks = (query.data?.tasks ?? []).filter(
-    (task) => category === null || task.category === category,
-  );
-  const open = tasks.filter((task) => task.status === "OPEN").length;
-  const done = tasks.filter((task) => task.status === "DONE").length;
+  const [mustDo, setMustDo] = useState(false);
+  // Papers to gather live on the Documents tab, so the to-do list stays short.
+  const todos = (query.data?.tasks ?? []).filter((task) => !isDocumentKey(task.templateKey));
+  const documents = (query.data?.tasks ?? []).filter(
+    (task) => task.status === "OPEN" && isDocumentKey(task.templateKey),
+  ).length;
+  const matches = (task: TaskDto) =>
+    (category === null || task.category === category) && (!mustDo || isMustDo(task));
+  const tasks = todos.filter(matches);
+  const open = todos.filter((task) => task.status === "OPEN").length;
+  const done = todos.filter((task) => task.status === "DONE").length;
   const focus = FOCUS[dashboard.data?.journeyPhase ?? "PRE_ARRIVAL"] ?? "BEFORE_ARRIVAL";
 
   return (
@@ -107,6 +117,24 @@ export function TasksScreen(): JSX.Element {
           }}
         />
       ) : null}
+      {documents === 0 ? null : (
+        <Link
+          to="/documents"
+          className="photo-card group relative flex min-h-20 items-center overflow-hidden rounded-lg bg-ink text-ground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <Photo id="documents" className="absolute inset-0 size-full opacity-55" />
+          <span className="absolute inset-0 bg-linear-to-r from-ink via-ink/70 to-transparent" />
+          <span className="relative flex w-full items-center justify-between gap-3 p-4">
+            <span className="flex flex-col">
+              <span className="text-title font-extrabold">
+                {t("documents.title", { count: documents })}
+              </span>
+              <span className="text-small text-ground/85">{t("documents.body")}</span>
+            </span>
+            <ArrowRight size={20} aria-hidden="true" />
+          </span>
+        </Link>
+      )}
       <SegmentedControl<Filter>
         label={t("filter.label")}
         options={[
@@ -123,12 +151,27 @@ export function TasksScreen(): JSX.Element {
         errorMessage={t("error.body")}
         loadingLabel={t("loading")}
       >
-        {(data) => (
-          <TaskGroups
-            tasks={data.tasks.filter((task) => category === null || task.category === category)}
-            filter={filter}
-            focus={focus}
-          />
+        {() => (
+          <>
+            <TaskFilters
+              tasks={todos.filter((task) => task.status === filter)}
+              value={{ category, mustDo }}
+              onChange={(next) => {
+                setMustDo(next.mustDo);
+                if (next.category !== category) {
+                  setParams(next.category === null ? {} : { category: next.category }, {
+                    replace: true,
+                  });
+                }
+              }}
+            />
+            <TaskGroups tasks={tasks} filter={filter} focus={focus} />
+            <PhotoCredits
+              ids={tasks
+                .filter((task) => task.status === filter)
+                .map((task) => CATEGORY_PHOTO[task.category])}
+            />
+          </>
         )}
       </QueryBoundary>
     </div>

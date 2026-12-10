@@ -51,8 +51,8 @@ function apply(existing: ExistingTaskRef[], plan: PlanDraft): ExistingTaskRef[] 
 describe("reconcilePlan", () => {
   it("AC1: a DONE task is never touched", () => {
     const result = reconcilePlan(
-      [ref("t1", "day0.connect_internet", { status: "DONE" })],
-      draft(draftTask("day0.connect_internet", { title: "New text" })),
+      [ref("t1", "week.d1.check_home", { status: "DONE" })],
+      draft(draftTask("week.d1.check_home", { title: "New text" })),
     );
     expect(result).toEqual({ toInsert: [], toUpdate: [], toDismiss: [], unchanged: 1 });
   });
@@ -64,11 +64,11 @@ describe("reconcilePlan", () => {
   it("AC3: USER and AI tasks never appear in any list", () => {
     const result = reconcilePlan(
       [ref("u1", null, { source: "USER" }), ref("a1", "ai.extra", { source: "AI" })],
-      draft(draftTask("day0.connect_internet")),
+      draft(draftTask("week.d1.check_home")),
     );
     expect(result.toDismiss).toEqual([]);
     expect(result.toUpdate).toEqual([]);
-    expect(result.toInsert.map((d) => d.templateKey)).toEqual(["day0.connect_internet"]);
+    expect(result.toInsert.map((d) => d.templateKey)).toEqual(["week.d1.check_home"]);
   });
 
   it("AC4: reconciling twice leaves nothing to insert or dismiss", () => {
@@ -85,8 +85,8 @@ describe("reconcilePlan", () => {
 
   it("AC6: a DISMISSED baseline task in the draft is neither inserted nor updated", () => {
     const result = reconcilePlan(
-      [ref("t1", "day0.connect_internet", { status: "DISMISSED" })],
-      draft(draftTask("day0.connect_internet")),
+      [ref("t1", "week.d1.check_home", { status: "DISMISSED" })],
+      draft(draftTask("week.d1.check_home")),
     );
     expect(result.toInsert).toEqual([]);
     expect(result.toUpdate).toEqual([]);
@@ -99,7 +99,10 @@ describe("reconcilePlan", () => {
     const secured = buildBaselinePlan({ ...INPUT, housingStatus: "SECURED" });
     const result = reconcilePlan(tasks, secured);
     expect(result.toDismiss).toEqual([findId]);
-    expect(result.toInsert.map((d) => d.templateKey)).toEqual(["before.housing.confirm_move_in"]);
+    expect(result.toInsert.map((d) => d.templateKey)).toEqual([
+      "before.housing.confirm_move_in",
+      "docs.lease",
+    ]);
     const done = tasks.map((t) => (t.id === findId ? { ...t, status: "DONE" as const } : t));
     expect(reconcilePlan(done, secured).toDismiss).toEqual([]);
   });
@@ -107,14 +110,14 @@ describe("reconcilePlan", () => {
   it("arrival date change updates dueDate of OPEN tasks only", () => {
     const first = buildBaselinePlan(INPUT);
     const tasks = apply([], first).map((t) =>
-      t.templateKey === "day0.connect_internet" ? { ...t, status: "DONE" as const } : t,
+      t.templateKey === "week.d1.check_home" ? { ...t, status: "DONE" as const } : t,
     );
     const later = buildBaselinePlan({ ...INPUT, arrivalDate: "2026-11-20" });
     const result = reconcilePlan(tasks, later);
     const updatedIds = new Set(result.toUpdate.map((u) => u.id));
-    const internet = tasks.find((t) => t.templateKey === "day0.connect_internet");
+    const internet = tasks.find((t) => t.templateKey === "week.d1.check_home");
     expect(updatedIds.has(internet?.id ?? "")).toBe(false);
-    const reach = tasks.find((t) => t.templateKey === "day0.reach_accommodation");
+    const reach = tasks.find((t) => t.templateKey === "day0.essentials_nearby");
     expect(result.toUpdate.find((u) => u.id === reach?.id)?.patch.dueDate).toBe("2026-11-20");
   });
 });

@@ -77,7 +77,7 @@ describe("PATCH /api/v1/relocation", () => {
     const { cookie, userId } = await signInAs("reloc-ac1@example.com");
     await onboard(cookie);
     const before = await tasks(userId);
-    const done = before.find((t) => t.template_key === "day0.connect_internet");
+    const done = before.find((t) => t.template_key === "day0.essentials_nearby");
     await env.DB.prepare("UPDATE task SET status = 'DONE', completed_at = 1 WHERE id = ?")
       .bind(done?.id)
       .run();
@@ -178,7 +178,7 @@ describe("PATCH /api/v1/relocation", () => {
     const mine = PastPlansResponseSchema.parse(await (await past(a.cookie)).json());
     expect(mine.plans).toHaveLength(1);
     expect(mine.plans[0]?.destination).toBe("Phoenix");
-    expect(mine.plans[0]?.tasks.length).toBeGreaterThan(30);
+    expect(mine.plans[0]?.tasks.length).toBeGreaterThan(12);
     expect(await (await past(b.cookie)).json()).toEqual({ plans: [] });
   });
 

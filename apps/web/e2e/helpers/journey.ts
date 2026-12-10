@@ -7,9 +7,16 @@ export function daysFromToday(days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** Opens a screen from the bottom tabs on a phone or the sidebar on a desktop (only one is shown). */
+/**
+ * Opens a screen from the bottom tabs on a phone or the sidebar on a desktop (only one is shown).
+ * Screens without a phone tab (Plan, Places, Documents, Rule changes) sit in the More sheet.
+ */
 export async function nav(page: Page, name: string): Promise<void> {
-  await page.getByRole("link", { name, exact: true }).first().click();
+  const link = page.getByRole("link", { name, exact: true });
+  if ((await link.count()) === 0) {
+    await page.getByRole("button", { name: "More", exact: true }).click();
+  }
+  await link.first().click();
 }
 
 /** The start flow as a first-time guest: route, five questions, a name, no email. */

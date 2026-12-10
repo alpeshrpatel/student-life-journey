@@ -207,6 +207,17 @@
   flex: none;
   scroll-snap-align: start;
 }
+/* A rail that becomes a four-column grid on wide screens (Home's Recommended for you). Plain CSS
+   because .snap-x-rail is unlayered and would beat Tailwind's lg:grid. */
+@media (min-width: 64rem) {
+  .snap-x-rail.rail-grid-lg {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
 
 /* Start flow (screens/onboarding): the move pass fills in, the plane crosses once, tiles zoom on hover.
    Only opacity and transforms; all of it stops under reduced motion. */
@@ -328,5 +339,34 @@
   .group:focus-visible .tile-photo {
     transition: none;
     transform: none;
+  }
+}
+
+/* Guide photos (Visa, Documents, Rule changes, Home): a slow drift on the hero photo and a lift on
+   photo cards. Transforms only; nothing moves under prefers-reduced-motion. */
+@keyframes photo-drift {
+  from {
+    transform: scale(1.08) translate3d(-1%, 0, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .photo-drift {
+    animation: photo-drift 9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .photo-card {
+    transition: transform var(--duration-base, 200ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .photo-card:hover,
+  .photo-card:focus-within {
+    transform: translateY(-3px);
+  }
+  .photo-card img {
+    transition: transform calc(var(--duration-slow, 400ms) * 2) cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .photo-card:hover img {
+    transform: scale(1.05);
   }
 }

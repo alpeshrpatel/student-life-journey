@@ -82,6 +82,24 @@ export const routes: RouteObject[] = [
                     ),
                   },
                   {
+                    path: "/visa",
+                    lazy: lazyScreen(() => import("../screens/visa/visa-screen.js"), "VisaScreen"),
+                  },
+                  {
+                    path: "/documents",
+                    lazy: lazyScreen(
+                      () => import("../screens/documents/documents-screen.js"),
+                      "DocumentsScreen",
+                    ),
+                  },
+                  {
+                    path: "/rules",
+                    lazy: lazyScreen(
+                      () => import("../screens/rules/rules-screen.js"),
+                      "RulesScreen",
+                    ),
+                  },
+                  {
                     path: "/concierge",
                     element: <PlaceholderScreen titleKey="concierge" inShell />,
                   },

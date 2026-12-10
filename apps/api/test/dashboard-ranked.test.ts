@@ -52,7 +52,7 @@ describe("GET /api/v1/dashboard (ranked)", () => {
     expect(first?.key).toBe("before.housing.find");
     expect(first?.id).toEqual(expect.any(String));
     expect(body.nextAction).toMatchObject({ taskId: first?.id, screen: "housing" });
-    expect(body.openTaskCount).toBeGreaterThanOrEqual(30);
+    expect(body.openTaskCount).toBeGreaterThanOrEqual(12);
   });
 
   it("at most four priorities", async () => {

@@ -65,5 +65,16 @@
     "showing": "Showing {{category}}",
     "clear": "Clear",
     "clearLabel": "Clear the {{category}} filter"
+  },
+  "filters": {
+    "title": "Filter",
+    "categoryLabel": "Category",
+    "all": "All",
+    "mustDo": "Must-dos only"
+  },
+  "documents": {
+    "title_one": "{{count}} document to gather",
+    "title_other": "{{count}} documents to gather",
+    "body": "Passport, letters and records live on the Documents tab."
   }
 }

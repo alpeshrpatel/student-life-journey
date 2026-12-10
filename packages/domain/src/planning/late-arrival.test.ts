@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { buildBaselinePlan, type BaselinePlanInput } from "./build-baseline-plan.js";
 import { LATE_ARRIVAL_TONIGHT_KEYS, applyLateArrival, isLateArrival } from "./late-arrival.js";
-import { TASK_TEMPLATES } from "./templates.js";
+import { MOVE_TEMPLATES } from "./move-templates.js";
 
 const INPUT: BaselinePlanInput = {
+  origin: "India",
   destination: "Phoenix",
   arrivalDate: "2026-11-16",
   arrivalTime: "23:30",
@@ -27,27 +28,23 @@ describe("isLateArrival", () => {
 
 describe("applyLateArrival", () => {
   it("tonight keys exist in the templates", () => {
-    const keys = TASK_TEMPLATES.map((t) => t.key);
+    const keys = MOVE_TEMPLATES.map((t) => t.key);
     for (const key of LATE_ARRIVAL_TONIGHT_KEYS) expect(keys).toContain(key);
-    expect(LATE_ARRIVAL_TONIGHT_KEYS).toHaveLength(6);
+    expect(LATE_ARRIVAL_TONIGHT_KEYS).toEqual(["move.day0.entry_record"]);
   });
 
-  it("AC1: pharmacy and grocery move to tomorrow; the six tonight tasks stay", () => {
+  it("AC1: the nearby-essentials step moves to tomorrow; the border check stays tonight", () => {
     const draft = buildBaselinePlan(INPUT);
     const due = (key: string) => draft.tasks.find((t) => t.templateKey === key)?.dueDate;
-    expect(due("day0.find_pharmacy")).toBe("2026-11-17");
-    expect(due("day0.find_grocery")).toBe("2026-11-17");
+    expect(due("day0.essentials_nearby")).toBe("2026-11-17");
     for (const key of LATE_ARRIVAL_TONIGHT_KEYS) expect(due(key), key).toBe("2026-11-16");
-    expect(draft.tasks.find((t) => t.templateKey === "day0.find_grocery")?.reason).toMatch(
+    expect(draft.tasks.find((t) => t.templateKey === "day0.essentials_nearby")?.reason).toMatch(
       / Do this tomorrow morning — you arrive late\.$/,
     );
   });
 
-  it("AC2: food and water becomes critical; the summary ends with the late sentence", () => {
+  it("AC2: the summary ends with the late sentence", () => {
     const draft = buildBaselinePlan(INPUT);
-    expect(draft.tasks.find((t) => t.templateKey === "day0.food_and_water")?.priority).toBe(
-      "CRITICAL",
-    );
     expect(draft.summary.endsWith(" You arrive late, so tonight is only the essentials.")).toBe(
       true,
     );
