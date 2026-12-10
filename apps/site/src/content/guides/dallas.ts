@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const dallas: CityGuide = {
   id: "dallas",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "A sprawling metro built around cars. Rail helps in the middle, so check how you will get to campus and the grocery store before choosing where to live.",
@@ -151,8 +152,10 @@ export const dallas: CityGuide = {
       station: "Dallas-Fort Worth Airport",
       highs: [56, 61, 69, 76, 84, 92, 96, 96, 89, 78, 67, 58],
       lows: [36, 40, 48, 55, 64, 72, 76, 76, 68, 57, 46, 38],
-      snowIn: 1.6,
-      rainIn: 37.0,
+      snow: 1.6,
+      rain: 37.0,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 8.25,

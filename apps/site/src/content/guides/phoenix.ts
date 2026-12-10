@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const phoenix: CityGuide = {
   id: "phoenix",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "A spread-out desert metro. Most students live in Tempe or downtown and plan around the light rail and the heat.",
@@ -139,8 +140,10 @@ export const phoenix: CityGuide = {
       station: "Phoenix Sky Harbor Airport",
       highs: [68, 71, 78, 86, 94, 104, 106, 105, 100, 89, 76, 66],
       lows: [46, 49, 54, 61, 70, 79, 84, 84, 78, 66, 54, 45],
-      snowIn: 0.0,
-      rainIn: 7.2,
+      snow: 0.0,
+      rain: 7.2,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 9.1,

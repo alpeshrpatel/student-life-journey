@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const losAngeles: CityGuide = {
   id: "los-angeles",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "A very big city. A rail line helps, but most students pick a neighbourhood near campus and take buses or bikes for the rest.",
@@ -174,8 +175,10 @@ export const losAngeles: CityGuide = {
       station: "Downtown Los Angeles (USC)",
       highs: [68, 68, 70, 72, 74, 77, 82, 84, 83, 79, 73, 67],
       lows: [49, 50, 52, 55, 58, 61, 65, 65, 64, 60, 53, 48],
-      snowIn: 0.0,
-      rainIn: 14.2,
+      snow: 0.0,
+      rain: 14.2,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 10.25,

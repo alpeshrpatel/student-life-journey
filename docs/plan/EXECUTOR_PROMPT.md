@@ -236,7 +236,7 @@ Otherwise do not open a PR yet. At the end of **every** run, push the batch bran
 (only the areas touched; plain language; mention new tables, routes, env vars, flags)
 
 ## How it was verified
-- Commands run and results: typecheck, lint, tests (counts), build, size budget, story-specific checks
+- Commands run and results: typecheck, lint, tests (counts), build, story-specific checks
 - Acceptance criteria: X of Y demonstrated automatically; list every `NOT RUNNABLE LOCALLY` item and why
 
 ## Deviations from the stories

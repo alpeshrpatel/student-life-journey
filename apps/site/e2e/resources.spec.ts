@@ -109,7 +109,7 @@ test.describe("with scripts off", () => {
   test.use({ javaScriptEnabled: false });
   test("every city and site is there, with no dead control", async ({ page }) => {
     await open(page);
-    await expect(page.locator("[data-hub]:visible")).toHaveCount(8);
+    await expect(page.locator("[data-hub]:visible")).toHaveCount(11);
     await expect(page.getByRole("searchbox")).toHaveCount(0);
     await expect(page.locator(".card__save:visible")).toHaveCount(0);
     expect(await cards(page).count()).toBeGreaterThan(60);
@@ -120,7 +120,7 @@ test.describe("with scripts off", () => {
 test("without the page's script, axe finds nothing serious", async ({ page }) => {
   await page.route("**/_astro/*.js", (route) => route.abort());
   await open(page);
-  await expect(page.locator("[data-hub]:visible")).toHaveCount(8);
+  await expect(page.locator("[data-hub]:visible")).toHaveCount(11);
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
 });

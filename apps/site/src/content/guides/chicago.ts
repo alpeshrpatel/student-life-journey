@@ -2,6 +2,7 @@ import type { CityGuide } from "./types.js";
 
 export const chicago: CityGuide = {
   id: "chicago",
+  country: "us",
   checked: "2026-12-09",
   intro:
     "A big city on a grid that is easy to learn. The 'L' trains meet in the Loop, and many campuses give students a transit pass.",
@@ -180,8 +181,10 @@ export const chicago: CityGuide = {
       station: "O'Hare Airport",
       highs: [32, 36, 47, 59, 70, 80, 84, 82, 76, 63, 48, 37],
       lows: [19, 22, 31, 40, 51, 61, 66, 65, 57, 45, 34, 24],
-      snowIn: 38.4,
-      rainIn: 37.9,
+      snow: 38.4,
+      rain: 37.9,
+      source: "NOAA 1991-2020 normals",
+      url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
     },
     salesTax: {
       rate: 10.25,

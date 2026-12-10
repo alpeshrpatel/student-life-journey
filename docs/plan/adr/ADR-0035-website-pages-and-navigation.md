@@ -27,7 +27,7 @@ The founder wants the public site to read as a one-stop shop for anyone moving c
 - **Honesty rule unchanged:** a feature that has not shipped says "Coming soon" and links nowhere. `features.housing` in `landing.ts` is now `true`: the housing form, result, compare and move-in money screens are on `main`.
 
 ## Consequences
-- Home is about 72 KB of the 80 KB budget. The full map must never be inlined on Home, and the Landed animation (about 33 KB) does not fit there with the rest.
+- Home was about 72 KB of the 80 KB budget (size limits removed by the founder, 2026-12-09). The full map must never be inlined on Home, and the Landed animation (about 33 KB) does not fit there with the rest.
 - City guide pages credit their photo with a link to Wikimedia Commons, the only other site they link to; `build.test.mjs` allows exactly that.
 - Only Resources and How it works (the Landed animation's hover replay) ship a script. Adding one means adding the page to `test/script-pages.json` (ADR-0031).
 - Without `:has()` (old browsers) the Destinations page shows the whole world and every city, standing still. Nothing breaks.

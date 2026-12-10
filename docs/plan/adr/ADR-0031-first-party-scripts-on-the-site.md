@@ -18,7 +18,7 @@ The site shipped no script (S-R2-056, S-R2-057). Search, a saved list and city s
 
 ## Decision
 - Allowed pages: `resources/index.html`. S-R2-058 adds the home page when its form lands.
-- Scripts on one page total at most 30 KB uncompressed.
+- ~~Scripts on one page total at most 30 KB uncompressed.~~ Removed 2026-12-09: the founder dropped every page size limit.
 - The build test fails on a script on any other page, from another host, or written inline.
 
 ## Consequences

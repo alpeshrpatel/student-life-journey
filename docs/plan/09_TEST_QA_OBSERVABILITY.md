@@ -113,7 +113,6 @@ Coverage is a floor that protects specific risks, not a score.
 | Authorisation | Cross-user tests in the route checklist | All pass | S-R1-088 |
 | Security headers | Integration test asserting the CSP and header set | Exact match | S-R0-035 |
 | Production guard | Test asserting `/api/test/*` returns 404 when `ENVIRONMENT` is `production` | Passes | S-R0-015 |
-| Bundle budget | `size-limit` | Initial JS ≤ 200 kB gzip; CSS ≤ 30 kB gzip | S-R1-091 |
 | Web vitals | Lighthouse CI (mobile profile) | Performance ≥ 85, Accessibility ≥ 95, LCP ≤ 2.5 s | S-R3-037 |
 | Worker CPU | Spike measurements; Cloudflare metrics reviewed weekly | p99 ≤ 8 ms on Free | S-R0-043 |
 | Query budget | `countQueries()` | ≤ 8 database calls per request | S-R0-010 onward |

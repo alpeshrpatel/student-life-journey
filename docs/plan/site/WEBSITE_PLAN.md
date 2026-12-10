@@ -40,7 +40,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 - **Scripts only where listed** (`test/script-pages.json`). Home has one: the hero animation (ADR-0037). How it works keeps one for the Landed animation's hover replay (ADR-0031). The Destinations zoom is a radio group plus `:has()`; the phone menu and the FAQ are `<details>`.
 - **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
 - **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
-- **Budgets:** Home HTML + CSS + JS, including every chunk a script imports, within 96 KB (`test/build.test.mjs`; 80 → 96 KB on 2026-12-09 for both Home animations); it is about 90 KB now, 27 KB gzipped (hero JS 27.4 KB raw). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
+- **Size:** no page size limits (founder, 2026-12-09: "the goal is to have functionality"). Home is about 90 KB, 27 KB gzipped (hero JS 27.4 KB raw). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.
 - **Honesty:** everything said must be true in the shipped app (`11_GO_TO_MARKET.md` §3, §13). `test/site.test.mjs` checks that "Coming soon" features link nowhere and that the catalog agrees with `landing.ts` `features`.
 
 ## 4. Tests

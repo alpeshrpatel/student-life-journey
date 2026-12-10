@@ -13,6 +13,7 @@ import Odometer from "../../components/guide/odometer.astro";
 import Explore from "../../components/explore.astro";
 import { guides } from "../../content/guides/index.js";
 import { planFor } from "../../lib/links.js";
+import { countries, money } from "../../content/guides/countries.js";
 import "../../styles/guide.css";
 
 export function getStaticPaths() {
@@ -32,6 +33,8 @@ const guide = guides[city.id];
 if (!guide) throw new Error(`No guide data for ${city.id}: add content/guides/${city.id}.ts`);
 const others = cities.filter((other) => other.id !== city.id);
 const p = guide.profile;
+const kit = countries[guide.country];
+const warmest = Math.max(...p.climate.highs);
 ---
 
 <Base
@@ -65,26 +68,28 @@ const p = guide.profile;
         <div>
           <dt>{page.quest.rent}</dt>
           <dd>
-            <Odometer value={`$${p.rent.oneBed.toLocaleString("en-US")}`} delay={500} />
-            <small>{page.quest.perMonth}</small>
+            <Odometer value={money(kit, p.rent.oneBed)} delay={500} />
+            <small>{p.rent.perWeek ? page.quest.perWeek : page.quest.perMonth}</small>
           </dd>
         </div>
         <div>
-          <dt>{page.quest.people}</dt>
+          <dt>
+            {p.population.area ? `${page.quest.people}, ${p.population.area}` : page.quest.people}
+          </dt>
           <dd>
-            <Odometer value={p.population.value.toLocaleString("en-US")} delay={650} />
+            <Odometer value={p.population.value.toLocaleString(kit.locale)} delay={650} />
           </dd>
         </div>
         <div>
-          <dt>{page.quest.julyHigh}</dt>
+          <dt>{page.quest.summerHigh}</dt>
           <dd>
-            <Odometer value={`${p.climate.highs[6]}°F`} delay={800} />
+            <Odometer value={`${warmest}°${kit.metric ? "C" : "F"}`} delay={800} />
           </dd>
         </div>
         <div>
           <dt>{page.quest.wage}</dt>
           <dd>
-            <Odometer value={`$${p.minWage.amount.toFixed(2)}`} delay={950} />
+            <Odometer value={money(kit, p.minWage.amount, true)} delay={950} />
             <small>{page.quest.perHour}</small>
           </dd>
         </div>

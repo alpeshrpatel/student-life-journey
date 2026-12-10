@@ -31,7 +31,7 @@ Add it to `cities.ts`, run `node scripts/fetch-assets.mjs photos`, and **look at
 - Follow the `accessible-animation`, `60fps-animation` and `micro-interaction` skills in `.claude/skills/` (see `THIRD_PARTY.md`).
 - Scroll effects are CSS `animation-timeline: view()` inside `@media (prefers-reduced-motion: no-preference)` and `@supports`; the un-animated page is the finished page.
 - Animate only opacity, translate, scale and rotate. The home page ships no script: use CSS (for example a checkbox for Pause).
-- Size limits: home 80 KB, Resources 130 KB of HTML, CSS and JS (founder, 2026-12-03). Do not raise them without the founder.
+- No page size limits (founder, 2026-12-09: functionality first). Still compress photos and icons as the fetch scripts do.
 
 ## Review before merge
 - `pnpm --filter @slj/site typecheck && pnpm --filter @slj/site test && pnpm --filter @slj/site e2e`

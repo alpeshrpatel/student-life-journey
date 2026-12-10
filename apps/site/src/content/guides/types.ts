@@ -49,7 +49,7 @@ export interface FoodArea {
 }
 
 export interface Michelin {
-  /** Official Michelin Guide page for the city, or the US hub when the city has no selection. */
+  /** Official Michelin Guide page for the city, or the country hub when the city has no selection. */
   url: string;
   starredUrl?: string;
   bibUrl?: string;
@@ -94,26 +94,46 @@ export interface Channel {
   url: string;
 }
 
+/** Countries with guides; `countries.ts` holds what is the same in every city of one country. */
+export type CountryId = "us" | "ca" | "uk" | "au";
+
 /** The decision layer of a guide: numbers, fit, rules, news. Every number carries its source. */
 export interface CityProfile {
   /** One line under the city name on the cover. */
   tagline: string;
   /** Two or three short badges on the cover, e.g. "Best for: finance, media". */
   badges: readonly string[];
-  /** Census 2020 count for the city itself (not the metro). */
-  population: { value: number } & Sourced;
-  /** HUD Fair Market Rents, monthly, US dollars. `area` names the HUD area or ZIP code. */
-  rent: { area: string; year: string; studio: number; oneBed: number; twoBed: number } & Sourced;
-  /** NOAA 1991-2020 monthly normals, degrees F, January first; yearly snow and rain in inches. */
+  /** Latest census count. `area` names it when it is not the city itself, e.g. "Greater Sydney". */
+  population: { value: number; area?: string } & Sourced;
+  /**
+   * The national rent survey in local currency (US: HUD Fair Market Rents). `area` names the survey
+   * area; `perWeek` is for countries that quote rent weekly. `studio` is left out where the survey
+   * has no studio figure.
+   */
+  rent: {
+    area: string;
+    year: string;
+    studio?: number;
+    oneBed: number;
+    twoBed: number;
+    perWeek?: boolean;
+  } & Sourced;
+  /**
+   * 1991-2020 monthly normals from the national weather service, January first. Units follow the
+   * country (`countries.ts`): °F and inches in the US, °C, cm of snow and mm of rain elsewhere.
+   * `rain` is all precipitation; `snow` is left out where the service does not publish it.
+   */
   climate: {
     station: string;
     highs: readonly number[];
     lows: readonly number[];
-    snowIn: number;
-    rainIn: number;
-  };
+    snow?: number;
+    rain: number;
+  } & Sourced;
+  /** Sales tax, HST, VAT or GST, in percent. */
   salesTax: { rate: number } & Sourced;
   incomeTax: { summary: string } & Sourced;
+  /** Hourly adult minimum, in local currency. */
   minWage: { amount: number; since: string } & Sourced;
   fit: { good: readonly string[]; think: readonly string[] };
   /** Time zone, airports, districts and the like: label and value. */
@@ -138,6 +158,7 @@ export type BannerChapter = "decide" | "meet" | "money" | "careers" | "rules" | 
 
 export interface CityGuide {
   id: string;
+  country: CountryId;
   /** ISO date (YYYY-MM-DD) the links and facts below were last checked. */
   checked: string;
   intro: string;
@@ -146,7 +167,8 @@ export interface CityGuide {
     passes: readonly TransitPass[];
     apps: readonly GuideLink[];
   };
-  food: { areas: readonly FoodArea[]; michelin: Michelin };
+  /** `michelin` is left out where the Michelin Guide has no selection in the country. */
+  food: { areas: readonly FoodArea[]; michelin?: Michelin };
   community: {
     offices: readonly GuideLink[];
     meetupUrl: string;

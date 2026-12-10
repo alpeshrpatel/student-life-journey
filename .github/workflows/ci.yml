@@ -93,7 +93,6 @@ jobs:
         run: pnpm evals
       - name: Build
         run: pnpm build
-      # Bundle budget (pnpm size): added by S-R1-091
       # End-to-end (Playwright, S-R0-034). Accessibility checks: added by S-R1-090
       - name: Install Chromium
         run: pnpm --filter @slj/web exec playwright install --with-deps chromium

@@ -220,8 +220,7 @@ export const guidesPage = {
     leads: {
       decide: "The honest version: who thrives here, and what catches people out.",
       meet: "The basics, and what the weather really does all year.",
-      money:
-        "Official numbers with their source and date. Rents are HUD's Fair Market Rents, a typical rent for a modest home, not a quote.",
+      money: "Official numbers with their source and date.",
       careers: "Your international office first, then who hires here and where to look.",
       rules:
         "Local laws and habits that surprise people from abroad. Each links to the office that sets it.",
@@ -232,8 +231,9 @@ export const guidesPage = {
     quest: {
       rent: "1-bed rent",
       perMonth: "/mo",
+      perWeek: "/wk",
       people: "people",
-      julyHigh: "July high",
+      summerHigh: "summer high",
       wage: "min. wage",
       perHour: "/h",
       sources: "Sources in the Money chapter",
@@ -243,19 +243,18 @@ export const guidesPage = {
     facts: "Quick facts",
     climate: {
       title: "The year in temperatures",
-      caption: (station: string) =>
-        `Average daily high and low by month, °F, NOAA 1991-2020 normals at ${station}.`,
+      caption: (station: string, unit: string, source: string) =>
+        `Average daily high and low by month, ${unit}, ${source} at ${station}.`,
       high: "High",
       low: "Low",
-      snow: (inches: number) =>
-        inches > 0 ? `${inches} in of snow a year` : "No snow to speak of",
-      rain: (inches: number) => `${inches} in of rain and melted snow a year`,
+      snow: (amount: string | null) =>
+        amount ? `${amount} of snow a year` : "No snow to speak of",
+      rain: (amount: string) => `${amount} of rain and melted snow a year`,
       pack: "What to pack",
-      source: "NOAA climate normals",
     },
     rentTitle: "Monthly rent",
     rentRows: { studio: "Studio", oneBed: "1 bed", twoBed: "2 bed" },
-    taxes: { sales: "Sales tax", income: "State income tax", wage: "Minimum wage" },
+    wage: "Minimum wage",
     since: (date: string) => `since ${date}`,
     afford: "Work out what you can afford",
     affordBody:
@@ -264,7 +263,7 @@ export const guidesPage = {
     employers: "Big employers",
     boards: "Where to look for jobs",
     workRules: "Working as an international student",
-    rulesNational: "Rules everywhere in the US",
+    rulesNational: (country: string) => `Rules everywhere in ${country}`,
     yelp: "Search Yelp by cuisine",
     homeTaste: "A taste of home: grocery searches",
     cuisines: [
@@ -288,10 +287,7 @@ export const guidesPage = {
     yelpNote: "These open Yelp's own search for this city. Reviews and opening hours live there.",
     outlets: "Local news",
     channels: "Official accounts",
-    emergency: {
-      title: "Emergency: call 911",
-      body: "Police, fire and ambulance, free from any phone.",
-    },
+    emergency: (number: string) => `Emergency: call ${number}`,
     cityHelp: "City help lines and alerts",
     firstWeekCta: (name: string) => `Start my plan for ${name}`,
     checked: (date: string) => `Checked ${date}`,
@@ -340,7 +336,7 @@ export const guidesPage = {
     getting: "Getting there",
     essentialsIntro:
       "Official pages for the paperwork you will meet in your first weeks. Links only: check each office for what applies to you.",
-    national: "For arrivals in the US",
+    national: (country: string) => `For arrivals in ${country}`,
     local: "In this city",
     updated: "Spot something out of date? Tell us from the app's feedback button.",
     plan: "Plan my move here",
