@@ -5,11 +5,19 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { catalog } from "../src/content/feature-catalog.ts";
 import { cities } from "../src/content/cities.ts";
-import { allCountries, allPlaces, continents, popular } from "../src/content/destinations.ts";
+import {
+  allCountries,
+  allPlaces,
+  continents,
+  flights,
+  popular,
+} from "../src/content/destinations.ts";
+import { arc } from "../src/lib/arc.ts";
+import { continentOf, dotsByContinent, readDots } from "../src/lib/continents.ts";
 import { home as homeWords, nav, site } from "../src/content/site.ts";
 import { features } from "../src/content/landing.ts";
 import { stage } from "../src/content/hero.ts";
-import { worldGrid } from "../src/content/world-dots.ts";
+import { worldDots, worldGrid } from "../src/content/world-dots.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, dist), "utf8");
@@ -162,6 +170,8 @@ test("popular destinations open onboarding with the country filled in, each with
     const to = new URL(href.replace(/&amp;/g, "&")).searchParams.get("to");
     assert.equal(to, country.name, id);
     assert.ok(html.includes(`/flags/${country.code}.svg`), id);
+    // Every card shows the country's photo (CLAUDE.md, Images).
+    assert.ok(html.includes(`src="/destinations/countries/${id}.webp"`), `${id} photo`);
   }
 });
 
@@ -214,6 +224,50 @@ test("every pin lands inside the map", () => {
   }
 });
 
+test("the map's land splits into its continents, every dot once, and each city sits on its own", () => {
+  const parts = dotsByContinent(worldDots, worldGrid);
+  assert.deepEqual(Object.keys(parts).sort(), continents.map((c) => c.id).sort());
+  const split = Object.values(parts).flatMap(readDots).map(String).sort();
+  assert.deepEqual(split, readDots(worldDots).map(String).sort());
+  for (const place of allPlaces) {
+    assert.equal(continentOf(place.lat, place.lon), place.continent, place.id);
+  }
+  // The edges people would notice: Greenland, Iceland, Sinai's neighbours, Madagascar, New Guinea,
+  // Malta, Cyprus and the islands of the western Indian Ocean.
+  assert.equal(continentOf(72, -40), "north-america");
+  assert.equal(continentOf(65, -18), "europe");
+  assert.equal(continentOf(24, 45), "asia");
+  assert.equal(continentOf(26, 30), "africa");
+  assert.equal(continentOf(-19, 46), "africa");
+  assert.equal(continentOf(-6, 145), "oceania");
+  assert.equal(continentOf(35.9, 14.5), "europe");
+  assert.equal(continentOf(34.7, 33), "europe");
+  assert.equal(continentOf(-20.2, 57.5), "africa");
+});
+
+test("a flight arc starts and ends on its cities and bows upwards", () => {
+  for (const flight of flights) {
+    const [from, to] = [flight.from, flight.to].map((id) => allPlaces.find((p) => p.id === id));
+    assert.ok(from && to, `${flight.from} → ${flight.to}`);
+    assert.ok(to.guide, `${flight.to} has a guide to land on`);
+  }
+  const a = { x: 10, y: 20 };
+  const b = { x: 50, y: 20 };
+  const route = arc(a, b);
+  const at = (deg) => ({
+    x: route.cx + route.r * Math.cos((deg * Math.PI) / 180),
+    y: route.cy + route.r * Math.sin((deg * Math.PI) / 180),
+  });
+  for (const [point, end] of [
+    [at(route.a0), a],
+    [at(route.a1), b],
+  ]) {
+    assert.ok(Math.abs(point.x - end.x) < 0.05 && Math.abs(point.y - end.y) < 0.05);
+  }
+  assert.ok(at((route.a0 + route.a1) / 2).y < 20, "the middle of the arc is above the cities");
+  assert.equal(arc(b, a).turn, -route.turn);
+});
+
 test("the Destinations page lists each continent once, with a switch and a pin for every city", () => {
   const html = read("destinations/index.html");
   for (const continent of continents) {
@@ -224,17 +278,31 @@ test("the Destinations page lists each continent once, with a switch and a pin f
     assert.ok(html.includes(`data-place="${place.id}"`), `pin for ${place.id}`);
     assert.ok(html.includes(`data-city="${place.id}"`), `list entry for ${place.id}`);
   }
-  // A city with a guide opens it; one without opens onboarding with the city filled in.
+  // A city with a guide opens it; one without opens its place on its country page. The pin on the
+  // map leads to the same place as the city's entry in the list.
   for (const place of allPlaces) {
     const entry = html.match(new RegExp(`<li[^>]*data-city="${place.id}"[\\s\\S]*?</li>`))[0];
     const href = (entry.match(/href="([^"]*)"/)?.[1] ?? "").replace(/&amp;/g, "&");
-    if (place.guide) {
-      assert.equal(href, `/city-guides/${place.guide}`, place.id);
-    } else {
-      assert.match(href, /^https?:\/\/[^/]+\/onboarding\?to=/, place.id);
-      assert.equal(new URL(href).searchParams.get("to"), `${place.name}, ${place.country}`);
-    }
+    const want = place.guide
+      ? `/city-guides/${place.guide}`
+      : `/destinations/${place.countryId}#${place.id}`;
+    assert.equal(href, want, place.id);
+    const pin = html.match(new RegExp(`<g[^>]*data-place="${place.id}"[^>]*>`))[0];
+    assert.ok(pin.includes(`data-href="${want}"`), `pin href for ${place.id}`);
+    // The hover card shows the city's photo and who to credit for it.
+    const photo = pin.match(/data-photo="([^"]*)"/)?.[1];
+    assert.ok(
+      photo && existsSync(new URL(`../public${photo}`, import.meta.url)),
+      `pin photo for ${place.id}`,
+    );
+    assert.match(pin, /data-credit="Photo: [^"]+"/, `pin credit for ${place.id}`);
   }
+  // One shared card, a hint only the script reveals, and a badge for each continent.
+  assert.equal(html.split('class="map-card"').length - 1, 1);
+  assert.equal(html.split('class="map-badge"').length - 1, continents.length);
+  assert.match(html, /<p class="map-hint"[^>]*\bhidden\b/);
+  for (const flight of flights)
+    assert.ok(html.includes(`data-route="${flight.from}-${flight.to}"`));
 });
 
 test("each city guide names its transit and links to its city on the Resources page", () => {

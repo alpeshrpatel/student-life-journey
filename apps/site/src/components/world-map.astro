@@ -1,12 +1,23 @@
 ---
 /**
- * The dotted world map with a pin on every destination. CSS and inline SVG only, so it works on
- * pages that ship no script. On /destinations a parent zooms it by setting `--tx`, `--ty`, `--s`
- * (see destinations.astro); pins keep their size while the land grows.
- * Amber pins have a city guide; teal rings are on the map without one yet.
+ * The dotted world map on /destinations: each continent's land in its own colour, a pin on every
+ * destination, and a few popular routes flown once when the page opens. Inline SVG; a parent zooms
+ * it by setting `--tx`, `--ty`, `--s` (destinations/index.astro); pins keep their size while the land
+ * grows. Amber pins have a city guide; teal rings are on the map without one yet. A country's first
+ * city is its "major" pin: only major pins keep a name on screen when a continent is zoomed (the rest
+ * show theirs when pointed at), so two hundred pins stay readable.
+ *
+ * Interaction (clicking a continent, pointing at and opening a city) lives in
+ * scripts/destinations-map.ts. The map itself is a picture (role="img"): the country cards under it
+ * have the same links for keyboards and screen readers, so the pins carry `data-href`, and the
+ * `data-*` text the hover card shows, rather than links.
  */
-import { allPlaces } from "../content/destinations.js";
-import { worldDots } from "../content/world-dots.js";
+import { allCountries, allPlaces, continents, flights } from "../content/destinations.js";
+import { destinationsPage as page } from "../content/site.js";
+import { worldDots, worldGrid } from "../content/world-dots.js";
+import { arc } from "../lib/arc.js";
+import { dotsByContinent } from "../lib/continents.js";
+import { cityPhoto, creditText } from "../lib/destination-photos.js";
 import { mapBox, toGrid } from "../lib/map.js";
 
 interface Props {
@@ -18,12 +29,52 @@ interface Props {
 
 const { label, labels = false } = Astro.props;
 
-const pins = allPlaces.map((place, index) => ({
-  ...place,
-  ...toGrid(place.lat, place.lon),
-  index,
-}));
+const majors = new Set(
+  allCountries.flatMap((country) => country.cities.slice(0, 1).map((c) => c.id)),
+);
+const pins = allPlaces.map((place, index) => {
+  const photo = cityPhoto(place.id, place.guide);
+  return {
+    ...place,
+    ...toGrid(place.lat, place.lon),
+    index,
+    major: majors.has(place.id),
+    // A guide city opens its guide; any other city opens its country page at the city's card.
+    href: place.guide
+      ? `/city-guides/${place.guide}`
+      : `/destinations/${place.countryId}#${place.id}`,
+    go: place.guide ? page.openGuide : page.openCity(place.country),
+    photo: photo.src,
+    credit: creditText(photo.credit),
+  };
+});
+// SVG paints in document order and the top pin wins a hover, so guide cities go last, then main
+// cities: where two pins overlap, the one most people are looking for is the one under the pointer.
+const drawn = [...pins].sort(
+  (a, b) =>
+    Number(a.guide !== undefined) * 2 +
+    Number(a.major) -
+    (Number(b.guide !== undefined) * 2 + Number(b.major)),
+);
 const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
+const land = dotsByContinent(worldDots, worldGrid);
+
+const at = (id: string) => {
+  const pin = pins.find((place) => place.id === id);
+  if (!pin) throw new Error(`Flight to or from ${id}: no such place`);
+  return pin;
+};
+const routes = flights.map((flight, index) => ({
+  ...arc(at(flight.from), at(flight.to)),
+  index,
+  id: `${flight.from}-${flight.to}`,
+}));
+
+// Lines of latitude and longitude every 30°, in grid units (see lib/map.ts toGrid).
+const meridians = [-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map(
+  (lon) => toGrid(0, lon).x,
+);
+const parallels = [60, 30, 0, -30].map((lat) => ({ lat, y: toGrid(lat, 0).y }));
 ---
 
 <svg
@@ -33,22 +84,68 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
   focusable="false"
 >
   <g class="world-map__world">
-    <path class="world-map__land" d={worldDots}></path>
-    {pins.map((pin) => (
+    <g class="world-map__grid">
+      {meridians.map((x) => (
+        <line x1={x} x2={x} y1={mapBox.y} y2={mapBox.y + mapBox.height} />
+      ))}
+      {parallels.map(({ lat, y }) => (
+        <line
+          class:list={{ "world-map__equator": lat === 0 }}
+          x1={mapBox.x}
+          x2={mapBox.x + mapBox.width}
+          y1={y}
+          y2={y}
+        />
+      ))}
+    </g>
+
+    {continents.map((continent, index) => (
+      <g class="land" data-continent={continent.id} style={`--n:${index}`}>
+        <path class="land__dots" d={land[continent.id as keyof typeof land]} />
+        <path class="land__hit" d={land[continent.id as keyof typeof land]} />
+      </g>
+    ))}
+
+    <g class="flights">
+      {routes.map((route) => (
+        <g class="flight" data-route={route.id} style={`--f:${route.index}`}>
+          <path class="flight__trail" d={route.d} />
+          <g
+            class="flight__plane"
+            style={`--cx:${route.cx}px;--cy:${route.cy}px;--r:${route.r}px;--a0:${route.a0}deg;--a1:${route.a1}deg`}
+          >
+            <path
+              transform={`translate(${route.r} 0) rotate(${route.turn * 90}) scale(0.9)`}
+              d="M1.2 0L.2-.16-.3-1h-.26l.3.84h-.54L-1-.46h-.16l.16.46-.16.46H-1l.2-.3h.54l-.3.84h.26l.5-.84z"
+            />
+          </g>
+        </g>
+      ))}
+    </g>
+
+    {drawn.map((pin) => (
       <g
-        class:list={["pin", { "pin--guide": pin.guide }]}
+        class:list={["pin", { "pin--guide": pin.guide, "pin--major": pin.major }]}
         data-place={pin.id}
         data-continent={pin.continent}
+        data-href={pin.href}
+        data-name={pin.name}
+        data-country={pin.country}
+        data-code={pin.code}
+        data-go={pin.go}
+        data-photo={pin.photo}
+        data-credit={pin.credit}
         style={`--x:${pin.x}px;--y:${pin.y}px;--i:${pin.index}`}
       >
+        <circle class="pin__hit" r="1" />
         <circle class="pin__ring" r="1.1" />
         <circle class="pin__dot" r="0.8" />
         {labels && (
           <text
             class="pin__label"
-            x={pin.labelLeft ? -1.4 : 1.4}
-            y="0.55"
-            text-anchor={pin.labelLeft ? "end" : undefined}
+            x={pin.labelAbove ? 0 : pin.labelLeft ? -1.4 : 1.4}
+            y={pin.labelAbove ? -1.3 : 0.55}
+            text-anchor={pin.labelAbove ? "middle" : pin.labelLeft ? "end" : undefined}
           >
             {pin.name}
           </text>
@@ -72,21 +169,137 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
     transition: transform 700ms var(--ease-standard);
   }
 
-  .world-map__land {
-    fill: none;
-    /* A colour mix, not opacity: the still page has nothing faded. */
-    stroke: color-mix(in srgb, var(--color-marker-muted) 60%, var(--color-ground));
-    stroke-width: 0.62;
-    stroke-linecap: round;
+  .world-map__grid line {
+    stroke: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    stroke-width: 0.08;
+    stroke-dasharray: 0.3 0.5;
   }
 
-  /* A pin sits at its place and keeps its size on screen whatever the zoom. */
+  .world-map__grid .world-map__equator {
+    stroke: color-mix(in srgb, var(--color-urgent-edge) 40%, transparent);
+    stroke-width: 0.12;
+  }
+
+  /* Each continent has its own colour from the palette, softened until you point at it. */
+  .land {
+    --hue: var(--color-accent);
+    transition: opacity 300ms var(--ease-standard);
+  }
+
+  .land[data-continent="south-america"] {
+    --hue: var(--color-urgent-edge);
+  }
+
+  .land[data-continent="europe"] {
+    --hue: color-mix(in srgb, var(--color-accent) 45%, var(--color-on-selected));
+  }
+
+  .land[data-continent="africa"] {
+    --hue: color-mix(in srgb, var(--color-urgent) 70%, var(--color-urgent-edge));
+  }
+
+  .land[data-continent="asia"] {
+    --hue: color-mix(in srgb, var(--color-accent) 55%, var(--color-urgent));
+  }
+
+  .land[data-continent="oceania"] {
+    --hue: color-mix(in srgb, var(--color-accent) 65%, var(--color-ink));
+  }
+
+  .land__dots {
+    fill: none;
+    stroke: color-mix(in srgb, var(--hue) 55%, var(--color-ground));
+    stroke-width: 0.62;
+    stroke-linecap: round;
+    transition:
+      stroke 300ms var(--ease-standard),
+      stroke-width 300ms var(--ease-standard);
+  }
+
+  /* A wide invisible stroke joins a continent's dots into one shape to point at. */
+  .land__hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .dest[data-view] .land__hit {
+    pointer-events: stroke;
+    cursor: zoom-in;
+  }
+
+  .land.is-hot .land__dots,
+  .dest[data-view] .land:hover .land__dots {
+    stroke: var(--hue);
+    stroke-width: 0.74;
+  }
+
+  /* Routes: a dotted trail, and a plane that flies it once when the page opens. */
+  .flight__trail {
+    fill: none;
+    stroke: var(--color-urgent-edge);
+    stroke-width: 0.18;
+    stroke-dasharray: 0.35 0.55;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .flight__plane {
+    fill: var(--color-ink);
+    opacity: 0;
+    transform: translate(var(--cx), var(--cy)) rotate(var(--a1));
+  }
+
+  .flights {
+    transition: opacity 300ms var(--ease-standard);
+  }
+
+  /* While a continent is in view the routes step aside. */
+  .dest[data-view]:not([data-view="world"]) .flights {
+    opacity: 0;
+  }
+
+  /* A pin sits at its place and keeps its size on screen whatever the zoom. Guide cities and each
+     country's main city are full size; the rest are smaller, so a crowded corner stays readable. */
   .pin {
     --pin: 1;
     transform: translate(var(--x), var(--y)) scale(calc(var(--pin) * var(--hi, 1) / var(--s, 1)));
     transition:
       transform 700ms var(--ease-standard),
       opacity 300ms var(--ease-standard);
+  }
+
+  .pin:not(.pin--major, .pin--guide) {
+    --pin: 0.75;
+  }
+
+  /* Only the invisible hit circle can be pointed at: the dot, ring and name never take the pointer, so
+     the rules below (whole world, touch, other continents) decide which pins can be reached. */
+  .pin__dot,
+  .pin__ring,
+  .pin__label {
+    pointer-events: none;
+  }
+
+  .pin__hit {
+    fill: transparent;
+    pointer-events: none;
+  }
+
+  .dest[data-view] .pin__hit {
+    pointer-events: fill;
+    cursor: pointer;
+  }
+
+  /* Whole world: only each country's main city and the guide cities can be pointed at; the rest wait for the zoom. */
+  .dest[data-view="world"] .pin:not(.pin--major, .pin--guide) .pin__hit {
+    pointer-events: none;
+  }
+
+  .pin.is-hot {
+    --hi: 1.7;
   }
 
   .pin__dot {
@@ -122,14 +335,32 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
     stroke: var(--color-ground);
     stroke-width: 0.5px;
     stroke-linejoin: round;
-    opacity: var(--labels, 0);
+    /* A name shows when a major pin is zoomed (--labels) or any pin is pointed at in the list (--label-hi). */
+    opacity: var(--label-hi, 0);
     transition: opacity 300ms var(--ease-standard);
+    pointer-events: none;
   }
 
-  /* Phones: the map is small, so pins are drawn larger and names stay in the list below. */
+  .pin--major .pin__label {
+    opacity: calc(var(--labels, 0) + var(--label-hi, 0));
+  }
+
+  /* Touch screens cannot pick one pin out of a crowd, so a tap anywhere on a continent zooms it and
+     the country cards under the map are the way in. */
+  @media (hover: none), (max-width: 559px) {
+    .dest[data-view] .pin__hit {
+      pointer-events: none;
+    }
+  }
+
+  /* Phones: the map is small, so pins are drawn larger and names stay off the map. */
   @media (max-width: 559px) {
     .pin {
       --pin: 1.9;
+    }
+
+    .pin:not(.pin--major, .pin--guide) {
+      --pin: 1.4;
     }
 
     .pin__label {
@@ -137,17 +368,44 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
     }
   }
 
-  /* Pins land one after another, then each sends out three slow rings. Off under reduced motion. */
-  .pin__dot {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pin-land 520ms var(--ease-standard) backwards;
-    animation-delay: calc(300ms + var(--i) * 45ms);
+  @media (prefers-reduced-motion: no-preference) {
+    /* Continents rise in one after another. */
+    .land {
+      animation: land-rise 700ms var(--ease-standard) backwards;
+      animation-delay: calc(var(--n) * 90ms);
+    }
+
+    /* Pins land one after another, then each main city and guide city sends out three slow rings. */
+    .pin__dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pin-land 520ms var(--ease-standard) backwards;
+      animation-delay: calc(500ms + var(--i) * 12ms);
+    }
+
+    .pin--major .pin__ring,
+    .pin--guide .pin__ring {
+      animation: pin-ring 2.6s ease-out 3;
+      animation-delay: calc(1100ms + var(--i) * 12ms);
+    }
+
+    /* Each plane takes off in turn; all of them are home within five seconds (WCAG 2.2.2). */
+    .flight__trail {
+      animation: trail-in 500ms var(--ease-standard) backwards;
+      animation-delay: calc(1000ms + var(--f) * 450ms);
+    }
+
+    .flight__plane {
+      animation: fly 2400ms cubic-bezier(0.45, 0, 0.25, 1) both;
+      animation-delay: calc(1000ms + var(--f) * 450ms);
+    }
   }
 
-  .pin__ring {
-    animation: pin-ring 2.6s ease-out 3;
-    animation-delay: calc(900ms + var(--i) * 45ms);
+  @keyframes land-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5px);
+    }
   }
 
   @keyframes pin-land {
@@ -166,6 +424,29 @@ const viewBox = `${mapBox.x} ${mapBox.y} ${mapBox.width} ${mapBox.height}`;
     to {
       opacity: 0;
       transform: scale(3.2);
+    }
+  }
+
+  @keyframes trail-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fly {
+    0% {
+      opacity: 0;
+      transform: translate(var(--cx), var(--cy)) rotate(var(--a0));
+    }
+
+    12%,
+    85% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate(var(--cx), var(--cy)) rotate(var(--a1));
     }
   }
 </style>

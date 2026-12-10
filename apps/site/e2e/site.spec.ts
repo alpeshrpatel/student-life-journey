@@ -1,4 +1,21 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+/** A spot on a continent's land with no pin on top of it, in page coordinates. */
+async function landPoint(page: Page, continent: string) {
+  await page.locator(".dest__map").scrollIntoViewIfNeeded();
+  return page.evaluate((id) => {
+    const land = `.land[data-continent="${id}"]`;
+    const box = document.querySelector(`${land} .land__dots`)!.getBoundingClientRect();
+    for (let fy = 0.3; fy < 0.9; fy += 0.05) {
+      for (let fx = 0.2; fx < 0.9; fx += 0.05) {
+        const x = box.left + box.width * fx;
+        const y = box.top + box.height * fy;
+        if (document.elementFromPoint(x, y)?.closest(land)) return { x, y };
+      }
+    }
+    throw new Error(`no free land on ${id}`);
+  }, continent);
+}
 
 test("choosing a continent zooms the map and lists only that continent", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -25,11 +42,132 @@ test("the continent switch works from the keyboard", async ({ page }) => {
   await expect(page.locator(".dest__continent:visible")).toHaveCount(1);
 });
 
+test("clicking a continent zooms the map to it; pointing at it alone does not", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/destinations");
+  const dest = page.locator("#dest");
+  await expect(dest).toHaveAttribute("data-view", "world");
+  const at = await landPoint(page, "africa");
+  await page.mouse.move(at.x, at.y, { steps: 5 });
+  await page.waitForTimeout(500);
+  await expect(dest).toHaveAttribute("data-view", "world");
+  await page.mouse.click(at.x, at.y);
+  await expect(dest).toHaveAttribute("data-view", "africa");
+  await expect(page.getByRole("radio", { name: "Africa" })).toBeChecked();
+  await expect(page.locator('.map-badge[data-continent="africa"]')).toBeVisible();
+  await expect(page.locator(".dest__continent:visible")).toHaveCount(1);
+  await page.locator('.map-badge[data-continent="africa"] .map-badge__back').click();
+  await expect(dest).toHaveAttribute("data-view", "world");
+});
+
+test("pointing at a city shows its photo card, and clicking it opens the guide", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/destinations");
+  await page.getByRole("radio", { name: "Europe" }).check({ force: true });
+  await expect(page.locator("#dest")).toHaveAttribute("data-view", "europe");
+  await page.waitForTimeout(800);
+  const pin = await page.locator('.pin[data-place="london"] .pin__dot').boundingBox();
+  const at = { x: pin!.x + pin!.width / 2, y: pin!.y + pin!.height / 2 };
+  await page.mouse.move(at.x - 30, at.y + 30);
+  await page.mouse.move(at.x, at.y, { steps: 5 });
+  const card = page.locator(".map-card");
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("London");
+  await expect(card).toContainText("Open the city guide");
+  await expect(card).toContainText("Photo:");
+  await expect(card.locator("img.map-card__photo")).toHaveAttribute(
+    "src",
+    /\/cities\/london\.webp$/,
+  );
+  await page.mouse.click(at.x, at.y);
+  await expect(page).toHaveURL(/\/city-guides\/london\/?$/);
+});
+
+test("a city without a guide opens its place on its country page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/destinations");
+  await page.getByRole("radio", { name: "Europe" }).check({ force: true });
+  await expect(page.locator("#dest")).toHaveAttribute("data-view", "europe");
+  await page.waitForTimeout(800);
+  const pin = await page.locator('.pin[data-place="munich"] .pin__dot').boundingBox();
+  const at = { x: pin!.x + pin!.width / 2, y: pin!.y + pin!.height / 2 };
+  await page.mouse.move(at.x - 30, at.y + 30);
+  await page.mouse.move(at.x, at.y, { steps: 5 });
+  const card = page.locator(".map-card");
+  await expect(card).toContainText("Munich");
+  await expect(card).toContainText("See it on the Germany page");
+  await expect(card.locator("img.map-card__photo")).toHaveAttribute(
+    "src",
+    /\/destinations\/cities\/munich\.webp$/,
+  );
+  await page.mouse.click(at.x, at.y);
+  await expect(page).toHaveURL(/\/destinations\/germany\/?#munich$/);
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("a tap anywhere on a continent zooms it; the pins never take the tap", async ({ page }) => {
+    await page.goto("/destinations");
+    const dest = page.locator("#dest");
+    await expect(dest).toHaveAttribute("data-view", "world");
+    const at = await landPoint(page, "europe");
+    await page.touchscreen.tap(at.x, at.y);
+    await expect(dest).toHaveAttribute("data-view", "europe");
+    await expect(page).toHaveURL(/\/destinations\/?$/);
+    await expect(page.locator('.map-badge[data-continent="europe"]')).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+});
+
 test("a city with a guide opens it, and the guide names the city", async ({ page }) => {
   await page.goto("/destinations");
   await page.locator('[data-city="boston"] a').click();
   await expect(page).toHaveURL(/\/city-guides\/boston\/?$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boston");
+});
+
+test("a country card opens its page, with the numbers, the official links and its cities", async ({
+  page,
+}) => {
+  await page.goto("/destinations");
+  await page.locator('[data-country="germany"] .ccard__link').click();
+  await expect(page).toHaveURL(/\/destinations\/germany\/?$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Germany");
+  await expect(page.getByRole("heading", { name: "The numbers" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Straight from the source" })).toBeVisible();
+  // Every number names its publisher, and the government's own pages open in this tab.
+  await expect(
+    page.locator('#numbers a[href^="https://data.worldbank.org/indicator/"]').first(),
+  ).toBeVisible();
+  await expect(page.locator('#official a[href^="https://"]')).toHaveCount(4);
+  await expect(page.locator("#munich")).toBeAttached();
+});
+
+test("a city chip on the Destinations page jumps to that city on its country page", async ({
+  page,
+}) => {
+  await page.goto("/destinations");
+  await page.locator('[data-city="munich"] a').click();
+  await expect(page).toHaveURL(/\/destinations\/germany\/?#munich$/);
+  await expect(page.locator("#munich")).toBeInViewport();
+});
+
+test("a country page fits a phone without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/destinations/united-states");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("United States");
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });
 
 test("on a phone the menu opens, lists every page and marks this one", async ({ page }) => {

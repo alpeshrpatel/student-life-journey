@@ -1,0 +1,254 @@
+---
+/**
+ * A country on the Destinations page: its photo, flag, capital and people, and a chip for every
+ * city. The whole card opens the country page (a stretched link); the chips are links of their own
+ * (a city guide, or the city on the country page). Photo credit is plain text: a link inside a link
+ * is not allowed, and the credit link is on the country page.
+ */
+import type { Country } from "../../content/destinations.js";
+import { destinationsPage as page } from "../../content/site.js";
+import { countryPhoto, creditText } from "../../lib/destination-photos.js";
+import { compact, factsFor } from "../../lib/destination-facts.js";
+
+interface Props {
+  country: Country;
+  index: number;
+  eager?: boolean;
+}
+
+const { country, index, eager = false } = Astro.props;
+const photo = countryPhoto(country.id);
+const facts = factsFor(country.code);
+const line = [
+  facts?.capital,
+  facts?.population ? `${compact(facts.population.value)} people` : undefined,
+]
+  .filter(Boolean)
+  .join(" · ");
+const wide = country.cities.length > 8;
+---
+
+<article
+  class:list={["ccard", { "ccard--wide": wide }]}
+  data-country={country.id}
+  style={`--i:${index % 4}`}
+>
+  <div class="ccard__frame">
+    <img
+      class="ccard__photo"
+      src={photo.src}
+      alt=""
+      width="960"
+      height="640"
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+    <img class="ccard__flag" src={`/flags/${country.code}.svg`} alt="" width="42" height="28" />
+    {photo.credit && <span class="ccard__credit">{creditText(photo.credit)}</span>}
+  </div>
+  <div class="ccard__body">
+    <h3 class="ccard__name">
+      <a class="ccard__link" href={`/destinations/${country.id}`}>
+        {country.name}
+        <span class="visually-hidden"> — {page.noGuide}</span>
+      </a>
+    </h3>
+    {line && <p class="ccard__line muted">{line}</p>}
+    <ul class="ccard__cities">
+      {country.cities.map((city) => (
+        <li class:list={["chipcity", { "chipcity--guide": city.guide }]} data-city={city.id}>
+          <a
+            href={
+              city.guide ? `/city-guides/${city.guide}` : `/destinations/${country.id}#${city.id}`
+            }
+          >
+            {city.name}
+            {city.guide && <span class="visually-hidden"> — {page.guide}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>
+
+<style is:global>
+  .ccard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-rule);
+    transition: transform var(--duration-base, 200ms) var(--ease-standard);
+  }
+
+  .ccard__frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--color-on-selected);
+  }
+
+  .ccard__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-standard);
+  }
+
+  /* The photo is darkened at its foot so the credit reads on any picture. */
+  .ccard__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-on-selected) 80%, transparent),
+      transparent 55%
+    );
+    pointer-events: none;
+  }
+
+  .ccard__flag {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    z-index: 1;
+    border-radius: 3px;
+    box-shadow:
+      0 0 0 2px var(--color-ground),
+      var(--shadow-md);
+  }
+
+  /* The credit is always whole: it wraps instead of being cut. */
+  .ccard__credit {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    left: 12px;
+    z-index: 1;
+    color: color-mix(in srgb, var(--color-on-accent) 94%, transparent);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .ccard__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+  }
+
+  .ccard__name {
+    font-size: var(--text-title, 1.25rem);
+  }
+
+  .ccard__link {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link. */
+  .ccard__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .ccard__link:focus-visible {
+    outline: none;
+  }
+
+  .ccard:has(.ccard__link:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .ccard__line {
+    margin: 0;
+    font-size: var(--text-small);
+  }
+
+  .ccard__cities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chipcity a {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-size: var(--text-small);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color var(--duration-fast, 120ms),
+      border-color var(--duration-fast, 120ms);
+  }
+
+  /* A city with a guide wears the amber of its pin on the map. */
+  .chipcity--guide a {
+    border-color: var(--color-urgent-edge);
+    background: var(--color-urgent-tint);
+    color: var(--color-on-urgent);
+  }
+
+  .chipcity a:hover,
+  .chipcity a:focus-visible {
+    border-color: var(--color-accent);
+    background: var(--color-selected);
+    color: var(--color-on-selected);
+  }
+
+  .chipcity a:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .ccard:hover {
+      transform: translateY(-4px);
+    }
+
+    .ccard:hover .ccard__photo {
+      transform: scale(1.07);
+    }
+
+    /* A band of light sweeps over the photo once when the card is pointed at. */
+    .ccard__frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        transparent 40%,
+        color-mix(in srgb, var(--color-urgent-tint) 38%, transparent) 50%,
+        transparent 60%
+      );
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .ccard:hover .ccard__frame::before {
+      transform: translateX(120%);
+      transition: transform 900ms var(--ease-standard);
+    }
+  }
+</style>

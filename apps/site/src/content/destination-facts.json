@@ -1,0 +1,3024 @@
+{
+  "fetched": "2026-12-10",
+  "countries": {
+    "us": {
+      "iso3": "USA",
+      "capital": "Washington D.C.",
+      "currency": {
+        "code": "USD",
+        "name": "US Dollar"
+      },
+      "population": {
+        "value": 341784857,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 15.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.198,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.34,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 90026.5163005744,
+        "year": 2025
+      },
+      "prices": {
+        "value": 1,
+        "year": 2025
+      },
+      "students": {
+        "value": 956923.14192,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 5.43894,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 223117.29952,
+        "year": 2023
+      }
+    },
+    "ca": {
+      "iso3": "CAN",
+      "capital": "Ottawa",
+      "currency": {
+        "code": "CAD",
+        "name": "Canadian Dollar"
+      },
+      "population": {
+        "value": 41651653,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 22.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.907,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 13.8,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 66745.8248561648,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.901564908160483,
+        "year": 2025
+      },
+      "students": {
+        "value": 480645,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 24.67621,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 189018,
+        "year": 2024
+      }
+    },
+    "mx": {
+      "iso3": "MEX",
+      "capital": "Mexico City",
+      "currency": {
+        "code": "MXN",
+        "name": "Mexican Peso"
+      },
+      "population": {
+        "value": 131946900,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.673,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 5.714,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 25868.4787520629,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5878504536060424,
+        "year": 2025
+      },
+      "students": {
+        "value": 72888,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 2.04335,
+        "year": 2024
+      }
+    },
+    "cr": {
+      "iso3": "CRI",
+      "capital": "San Jose",
+      "currency": {
+        "code": "CRC",
+        "name": "Costa Rican Colon"
+      },
+      "population": {
+        "value": 5152950,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 12.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.843,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 19.949,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 33814.7696296148,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6247084604631907,
+        "year": 2025
+      },
+      "students": {
+        "value": 2510,
+        "year": 2018
+      },
+      "studentShare": {
+        "value": 1.15614,
+        "year": 2018
+      }
+    },
+    "br": {
+      "iso3": "BRA",
+      "capital": "Brasilia",
+      "currency": {
+        "code": "BRL",
+        "name": "Brazilian Real"
+      },
+      "population": {
+        "value": 212812405,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.97,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 13.981,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 23433.2897595431,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4620293334095495,
+        "year": 2025
+      },
+      "students": {
+        "value": 27989,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 0.26523,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 31,
+        "year": 2024
+      }
+    },
+    "cl": {
+      "iso3": "CHL",
+      "capital": "Santiago",
+      "currency": {
+        "code": "CLP",
+        "name": "Chilean Peso"
+      },
+      "population": {
+        "value": 19859921,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 7.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.974,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 21.635,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 37774.0879069903,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5117874043057135,
+        "year": 2025
+      },
+      "students": {
+        "value": 22235,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 1.61951,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 37,
+        "year": 2024
+      }
+    },
+    "ar": {
+      "iso3": "ARG",
+      "capital": "Buenos Aires",
+      "currency": {
+        "code": "ARS",
+        "name": "Argentine Peso"
+      },
+      "population": {
+        "value": 45851378,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 4.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 7.145,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 19.188,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 32586.6312086783,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4525308428247307,
+        "year": 2021
+      },
+      "students": {
+        "value": 130558,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 3.4531,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 16,
+        "year": 2024
+      }
+    },
+    "co": {
+      "iso3": "COL",
+      "capital": "Bogota",
+      "currency": {
+        "code": "COP",
+        "name": "Colombian Peso"
+      },
+      "population": {
+        "value": 53425635,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 5.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.29,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 17.653,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 22640.4224606513,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.41093933771032876,
+        "year": 2025
+      },
+      "students": {
+        "value": 8874,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 0.34752,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 2,
+        "year": 2024
+      }
+    },
+    "pe": {
+      "iso3": "PER",
+      "capital": "Lima",
+      "currency": {
+        "code": "PEN",
+        "name": "Sol"
+      },
+      "population": {
+        "value": 34576665,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 5.4,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.117,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.453,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 18816.1045522938,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5402291031812202,
+        "year": 2025
+      },
+      "students": {
+        "value": 13150,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 0.6063,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 4,
+        "year": 2024
+      }
+    },
+    "uy": {
+      "iso3": "URY",
+      "capital": "Montevideo",
+      "currency": {
+        "code": "UYU",
+        "name": "Peso Uruguayo"
+      },
+      "population": {
+        "value": 3384688,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 4.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 7.516,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 25.149,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 38314.8861221656,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7247976472108599,
+        "year": 2025
+      },
+      "students": {
+        "value": 4207,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 2.07911,
+        "year": 2023
+      }
+    },
+    "gb": {
+      "iso3": "GBR",
+      "capital": "London",
+      "currency": {
+        "code": "GBP",
+        "name": "Pound Sterling"
+      },
+      "population": {
+        "value": 69487000,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 17.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.746,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 14.647,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 64606.4955066338,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9237038258143029,
+        "year": 2025
+      },
+      "students": {
+        "value": 721040.99998,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 22.71455,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 164378,
+        "year": 2024
+      }
+    },
+    "ie": {
+      "iso3": "IRL",
+      "capital": "Dublin",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 5484367,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 23.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.632,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 10.493,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 155089.413131749,
+        "year": 2025
+      },
+      "prices": {
+        "value": 1.0214629467023515,
+        "year": 2025
+      },
+      "students": {
+        "value": 27159,
+        "year": 2022
+      },
+      "studentShare": {
+        "value": 10.98527,
+        "year": 2022
+      },
+      "studentsFromIndia": {
+        "value": 3971,
+        "year": 2022
+      }
+    },
+    "nl": {
+      "iso3": "NLD",
+      "capital": "Amsterdam",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 18087633,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 16.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.874,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 8.833,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 87320.1477254029,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.8670857804737243,
+        "year": 2025
+      },
+      "students": {
+        "value": 135535,
+        "year": 2021
+      },
+      "studentShare": {
+        "value": 13.72417,
+        "year": 2021
+      },
+      "studentsFromIndia": {
+        "value": 2568,
+        "year": 2019
+      }
+    },
+    "fr": {
+      "iso3": "FRA",
+      "capital": "Paris",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 68720337,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 13.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 7.542,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 18.89,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 63975.353585864,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.8277137780223517,
+        "year": 2025
+      },
+      "students": {
+        "value": 284865.00486,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 9.89385,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 6765.21421,
+        "year": 2024
+      }
+    },
+    "de": {
+      "iso3": "DEU",
+      "capital": "Berlin",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 83491249,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 19.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.711,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 6.862,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 75406.6888111618,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.8123256676592145,
+        "year": 2025
+      },
+      "students": {
+        "value": 438260,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 13.3939,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 49243,
+        "year": 2024
+      }
+    },
+    "es": {
+      "iso3": "ESP",
+      "capital": "Madrid",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 49355143,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 18.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 10.376,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 24.745,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 59867.6944716701,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6868670298792147,
+        "year": 2025
+      },
+      "students": {
+        "value": 113649,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 4.64958,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1059,
+        "year": 2024
+      }
+    },
+    "pt": {
+      "iso3": "PRT",
+      "capital": "Lisbon",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 10804871,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 10.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.164,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 20.221,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 53145.7317498942,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6494159987611756,
+        "year": 2025
+      },
+      "students": {
+        "value": 55330,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 12.86068,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 403,
+        "year": 2024
+      }
+    },
+    "it": {
+      "iso3": "ITA",
+      "capital": "Rome",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 58915656,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 11,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.391,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 20.545,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 62802.5108384276,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7286402464972538,
+        "year": 2025
+      },
+      "students": {
+        "value": 123392,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 5.33743,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 6143,
+        "year": 2024
+      }
+    },
+    "ch": {
+      "iso3": "CHE",
+      "capital": "Bern",
+      "currency": {
+        "code": "CHF",
+        "name": "Swiss Franc"
+      },
+      "population": {
+        "value": 9092436,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 31.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.873,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.041,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 102513.347221899,
+        "year": 2025
+      },
+      "prices": {
+        "value": 1.28169426048012,
+        "year": 2025
+      },
+      "students": {
+        "value": 67805,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 20.1021,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1218,
+        "year": 2024
+      }
+    },
+    "at": {
+      "iso3": "AUT",
+      "capital": "Vienna",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 9208163,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 25.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.582,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 10.998,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 76777.5421537618,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.847885107005489,
+        "year": 2025
+      },
+      "students": {
+        "value": 92054.39558,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 20.81573,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 995.16667,
+        "year": 2024
+      }
+    },
+    "be": {
+      "iso3": "BEL",
+      "capital": "Brussels",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 11941781,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 20,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.906,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 17.777,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 74675.607672673,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.8720735260415674,
+        "year": 2025
+      },
+      "students": {
+        "value": 48648,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 8.82678,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 824,
+        "year": 2024
+      }
+    },
+    "lu": {
+      "iso3": "LUX",
+      "capital": "Luxembourg",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 686970,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 51.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.343,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 21.467,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 156542.075847247,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9864775387898025,
+        "year": 2025
+      },
+      "students": {
+        "value": 4304.5,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 51.46461,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 137,
+        "year": 2024
+      }
+    },
+    "se": {
+      "iso3": "SWE",
+      "capital": "Stockholm",
+      "currency": {
+        "code": "SEK",
+        "name": "Swedish Krona"
+      },
+      "population": {
+        "value": 10596620,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 21.4,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.694,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 24.312,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 72528.8892631159,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9051289452039684,
+        "year": 2025
+      },
+      "students": {
+        "value": 35779.22165,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 7.23842,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 2898.81563,
+        "year": 2024
+      }
+    },
+    "no": {
+      "iso3": "NOR",
+      "capital": "Oslo",
+      "currency": {
+        "code": "NOK",
+        "name": "Norwegian Krone"
+      },
+      "population": {
+        "value": 5610870,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 18.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.637,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 13.423,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 104043.666429243,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9620509178356745,
+        "year": 2025
+      },
+      "students": {
+        "value": 13274,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 4.20497,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 529,
+        "year": 2024
+      }
+    },
+    "dk": {
+      "iso3": "DNK",
+      "capital": "Copenhagen",
+      "currency": {
+        "code": "DKK",
+        "name": "Danish Krone"
+      },
+      "population": {
+        "value": 6009169,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 14.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.529,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 11.737,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 83218.071525634,
+        "year": 2025
+      },
+      "prices": {
+        "value": 1.0452802532373349,
+        "year": 2025
+      },
+      "students": {
+        "value": 28751,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 9.8834,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 514,
+        "year": 2024
+      }
+    },
+    "fi": {
+      "iso3": "FIN",
+      "capital": "Helsinki",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 5646436,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 9.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 9.461,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 21.479,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 65884.4876972259,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9062577759098026,
+        "year": 2025
+      },
+      "students": {
+        "value": 35715,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 10.54137,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1938,
+        "year": 2024
+      }
+    },
+    "pl": {
+      "iso3": "POL",
+      "capital": "Warsaw",
+      "currency": {
+        "code": "PLN",
+        "name": "Zloty"
+      },
+      "population": {
+        "value": 36435861,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 4.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.976,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 10.699,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 54262.4040405236,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5486331977884401,
+        "year": 2025
+      },
+      "students": {
+        "value": 95120,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 6.80633,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 2566,
+        "year": 2024
+      }
+    },
+    "cz": {
+      "iso3": "CZE",
+      "capital": "Prague",
+      "currency": {
+        "code": "CZK",
+        "name": "Czech Koruna"
+      },
+      "population": {
+        "value": 10886878,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 9.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.825,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.219,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 60487.2877495391,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6698523900923132,
+        "year": 2025
+      },
+      "students": {
+        "value": 57307,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 16.66739,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1887,
+        "year": 2024
+      }
+    },
+    "hu": {
+      "iso3": "HUN",
+      "capital": "Budapest",
+      "currency": {
+        "code": "HUF",
+        "name": "Forint"
+      },
+      "population": {
+        "value": 9514251,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 7.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.521,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 14.205,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 49837.6008411067,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5792057909044571,
+        "year": 2025
+      },
+      "students": {
+        "value": 43137,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 13.8966,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1127,
+        "year": 2024
+      }
+    },
+    "ro": {
+      "iso3": "ROU",
+      "capital": "Bucharest",
+      "currency": {
+        "code": "RON",
+        "name": "Romanian Leu"
+      },
+      "population": {
+        "value": 19020271,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 3.4,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.992,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 24.544,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 50895.081617639,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.48775684847096207,
+        "year": 2025
+      },
+      "students": {
+        "value": 38020,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 6.98098,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 192,
+        "year": 2024
+      }
+    },
+    "gr": {
+      "iso3": "GRC",
+      "capital": "Athens",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 10413962,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 14.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.54,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 21.389,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 45263.6498511586,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6554523686803913,
+        "year": 2025
+      },
+      "students": {
+        "value": 22856,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 2.58118,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 36,
+        "year": 2024
+      }
+    },
+    "lt": {
+      "iso3": "LTU",
+      "capital": "Vilnius",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 2888774,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 6.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.731,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 13.756,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 56837.8067003598,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6210635918643129,
+        "year": 2025
+      },
+      "students": {
+        "value": 11472,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 11.38728,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1033,
+        "year": 2024
+      }
+    },
+    "lv": {
+      "iso3": "LVA",
+      "capital": "Riga",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 1847785,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 11.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.568,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 12.95,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 46136.689377286,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6238919396568618,
+        "year": 2025
+      },
+      "students": {
+        "value": 10425,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 14.0846,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 2643,
+        "year": 2024
+      }
+    },
+    "ee": {
+      "iso3": "EST",
+      "capital": "Tallinn",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 1366475,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 14.9,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.313,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 19.695,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 52105.5093433416,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7590560026027441,
+        "year": 2025
+      },
+      "students": {
+        "value": 4336,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 9.77091,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 181,
+        "year": 2024
+      }
+    },
+    "mt": {
+      "iso3": "MLT",
+      "capital": "Valletta",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 579704,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 37,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.896,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 8.431,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 72210.3392223985,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6896994637944358,
+        "year": 2025
+      },
+      "students": {
+        "value": 6242.2,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 29.55573,
+        "year": 2023
+      },
+      "studentsFromIndia": {
+        "value": 1023,
+        "year": 2023
+      }
+    },
+    "cy": {
+      "iso3": "CYP",
+      "capital": "Nicosia",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 1370754,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 14.9,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.924,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 12.709,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 64574.62109375,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.66923355981143,
+        "year": 2025
+      },
+      "students": {
+        "value": 12499,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 21.59132,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 2692,
+        "year": 2024
+      }
+    },
+    "hr": {
+      "iso3": "HRV",
+      "capital": "Zagreb",
+      "currency": {
+        "code": "EUR",
+        "name": "Euro"
+      },
+      "population": {
+        "value": 3876200,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 13.6,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.002,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 16.474,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 50946.1671131832,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.5884690109371473,
+        "year": 2025
+      },
+      "students": {
+        "value": 5396,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 3.47262,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 37,
+        "year": 2024
+      }
+    },
+    "ke": {
+      "iso3": "KEN",
+      "capital": "Nairobi",
+      "currency": {
+        "code": "KES",
+        "name": "Kenyan Shilling"
+      },
+      "population": {
+        "value": 57532493,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.449,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 15.246,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 7015.93578839722,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.34790013457091506,
+        "year": 2025
+      },
+      "students": {
+        "value": 6828,
+        "year": 2019
+      },
+      "studentShare": {
+        "value": 1.29359,
+        "year": 2019
+      },
+      "studentsFromIndia": {
+        "value": 172,
+        "year": 2019
+      }
+    },
+    "za": {
+      "iso3": "ZAF",
+      "capital": "Pretoria",
+      "currency": {
+        "code": "ZAR",
+        "name": "Rand"
+      },
+      "population": {
+        "value": 64747319,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 4.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 32.391,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 59.93,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 15905.6794419658,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4326719119126352,
+        "year": 2025
+      },
+      "students": {
+        "value": 32826,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 2.69364,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 391,
+        "year": 2024
+      }
+    },
+    "ng": {
+      "iso3": "NGA",
+      "capital": "Abuja",
+      "currency": {
+        "code": "NGN",
+        "name": "Naira"
+      },
+      "population": {
+        "value": 237527782,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.6,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.064,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 5.34,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 9531.61073275049,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.20947284567917984,
+        "year": 2025
+      }
+    },
+    "gh": {
+      "iso3": "GHA",
+      "capital": "Accra",
+      "currency": {
+        "code": "GHS",
+        "name": "Ghana Cedi"
+      },
+      "population": {
+        "value": 35064272,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.979,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 5.826,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 8610.2796922986,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.418095663483207,
+        "year": 2025
+      },
+      "students": {
+        "value": 5150,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 0.74265,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 8,
+        "year": 2024
+      }
+    },
+    "eg": {
+      "iso3": "EGY",
+      "capital": "Cairo",
+      "currency": {
+        "code": "EGP",
+        "name": "Egyptian Pound"
+      },
+      "population": {
+        "value": 118365995,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 6.781,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 18.293,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 20204.0130500153,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.1568595418090494,
+        "year": 2025
+      },
+      "students": {
+        "value": 108936,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 2.56212,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 1043,
+        "year": 2025
+      }
+    },
+    "ma": {
+      "iso3": "MAR",
+      "capital": "Rabat",
+      "currency": {
+        "code": "MAD",
+        "name": "Moroccan Dirham"
+      },
+      "population": {
+        "value": 38430770,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 9,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 21.882,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 11111.7080078125,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4234792853333496,
+        "year": 2025
+      },
+      "students": {
+        "value": 27064,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 1.87992,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 45,
+        "year": 2024
+      }
+    },
+    "rw": {
+      "iso3": "RWA",
+      "capital": "Kigali",
+      "currency": {
+        "code": "RWF",
+        "name": "Rwanda Franc"
+      },
+      "population": {
+        "value": 14569341,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 3.6,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 11.363,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 16.408,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 4164.436605809,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.26091265861897184,
+        "year": 2025
+      },
+      "students": {
+        "value": 10514,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 6.85764,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 8,
+        "year": 2025
+      }
+    },
+    "mu": {
+      "iso3": "MUS",
+      "capital": "Port Louis",
+      "currency": {
+        "code": "MUR",
+        "name": "Mauritius Rupee"
+      },
+      "population": {
+        "value": 1243741,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 2.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.635,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 17.374,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 33666.64355884,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.43710469936938007,
+        "year": 2025
+      },
+      "students": {
+        "value": 3836,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 8.98782,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 940,
+        "year": 2025
+      }
+    },
+    "in": {
+      "iso3": "IND",
+      "capital": "New Delhi",
+      "currency": {
+        "code": "INR",
+        "name": "Indian Rupee"
+      },
+      "population": {
+        "value": 1463865525,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.219,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 16.022,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 11747.9160436011,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.2276189679766875,
+        "year": 2025
+      },
+      "students": {
+        "value": 45700,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 0.10682,
+        "year": 2023
+      }
+    },
+    "ae": {
+      "iso3": "ARE",
+      "capital": "Abu Dhabi",
+      "currency": {
+        "code": "AED",
+        "name": "UAE Dirham"
+      },
+      "population": {
+        "value": 11513149,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 74,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.174,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 6.451,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 79343.7793099888,
+        "year": 2024
+      },
+      "prices": {
+        "value": 0.6880837161442723,
+        "year": 2025
+      },
+      "students": {
+        "value": 270050,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 69.8002,
+        "year": 2025
+      }
+    },
+    "tr": {
+      "iso3": "TUR",
+      "capital": "Ankara",
+      "currency": {
+        "code": "TRY",
+        "name": "Turkish Lira"
+      },
+      "population": {
+        "value": 85878556,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 8.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 8.52,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 16.042,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 45288.4750285273,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4497393247312135,
+        "year": 2025
+      },
+      "students": {
+        "value": 336372,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 4.75015,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 659,
+        "year": 2024
+      }
+    },
+    "sg": {
+      "iso3": "SGP",
+      "capital": "Singapore",
+      "currency": {
+        "code": "SGD",
+        "name": "Singapore Dollar"
+      },
+      "population": {
+        "value": 6111175,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 48.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.818,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 6.781,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 163353.990260152,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7830621379431795,
+        "year": 2025
+      },
+      "students": {
+        "value": 80395,
+        "year": 2024
+      }
+    },
+    "jp": {
+      "iso3": "JPN",
+      "capital": "Tokyo",
+      "currency": {
+        "code": "JPY",
+        "name": "Yen"
+      },
+      "population": {
+        "value": 123366734,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 2.8,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.451,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 3.898,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 55421.8797530311,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6904851760728766,
+        "year": 2025
+      },
+      "students": {
+        "value": 184408,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 4.77887,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1241,
+        "year": 2024
+      }
+    },
+    "kr": {
+      "iso3": "KOR",
+      "capital": "Seoul",
+      "currency": {
+        "code": "KRW",
+        "name": "Won"
+      },
+      "population": {
+        "value": 51684564,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 3.5,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.683,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 6.695,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 63124.9152183625,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.6187430347718051,
+        "year": 2025
+      },
+      "students": {
+        "value": 143939,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 5.27342,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 1253,
+        "year": 2024
+      }
+    },
+    "cn": {
+      "iso3": "CHN",
+      "capital": "Beijing",
+      "currency": {
+        "code": "CNY",
+        "name": "Yuan Renminbi"
+      },
+      "population": {
+        "value": 1406585000,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.615,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 15.795,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 29333.3311051433,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.481172667993915,
+        "year": 2025
+      },
+      "students": {
+        "value": 195768,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 0.32594,
+        "year": 2025
+      }
+    },
+    "hk": {
+      "iso3": "HKG",
+      "currency": {
+        "code": "HKD",
+        "name": "Hong Kong Dollar"
+      },
+      "population": {
+        "value": 7498900,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 41.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.799,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 8.958,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 80422.8129947646,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7397112717710826,
+        "year": 2025
+      },
+      "students": {
+        "value": 92482,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 29.70937,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 376,
+        "year": 2025
+      }
+    },
+    "my": {
+      "iso3": "MYS",
+      "capital": "Kuala Lumpur",
+      "currency": {
+        "code": "MYR",
+        "name": "Malaysian Ringgit"
+      },
+      "population": {
+        "value": 35977838,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 10.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.764,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 11.953,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 41497.6746089548,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.3339150548522791,
+        "year": 2025
+      },
+      "students": {
+        "value": 91629,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 11.25745788,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 4870,
+        "year": 2025
+      }
+    },
+    "th": {
+      "iso3": "THA",
+      "capital": "Bangkok",
+      "currency": {
+        "code": "THB",
+        "name": "Baht"
+      },
+      "population": {
+        "value": 71619863,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 4.4,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 0.781,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 4.531,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 26250.0723587304,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.3225472155528639,
+        "year": 2025
+      },
+      "students": {
+        "value": 58968,
+        "year": 2026
+      },
+      "studentShare": {
+        "value": 2.643163513,
+        "year": 2026
+      },
+      "studentsFromIndia": {
+        "value": 578,
+        "year": 2026
+      }
+    },
+    "vn": {
+      "iso3": "VNM",
+      "capital": "Hanoi",
+      "currency": {
+        "code": "VND",
+        "name": "Dong"
+      },
+      "population": {
+        "value": 101598527,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 1.523,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 6.165,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 18088.491587163,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.29632719842073646,
+        "year": 2024
+      },
+      "students": {
+        "value": 7760,
+        "year": 2022
+      },
+      "studentShare": {
+        "value": 0.26756,
+        "year": 2022
+      },
+      "studentsFromIndia": {
+        "value": 26,
+        "year": 2022
+      }
+    },
+    "ph": {
+      "iso3": "PHL",
+      "capital": "Manila",
+      "currency": {
+        "code": "PHP",
+        "name": "Philippine Peso"
+      },
+      "population": {
+        "value": 116786962,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 2.235,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 7.041,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 12576.9867435109,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.35707350246243663,
+        "year": 2025
+      },
+      "students": {
+        "value": 10189,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 0.183586313,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 3219,
+        "year": 2025
+      }
+    },
+    "id": {
+      "iso3": "IDN",
+      "capital": "Jakarta",
+      "currency": {
+        "code": "IDR",
+        "name": "Rupiah"
+      },
+      "population": {
+        "value": 285721236,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.237,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 12.977,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 17659.7921291587,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.30744085712472313,
+        "year": 2025
+      },
+      "students": {
+        "value": 7677,
+        "year": 2018
+      },
+      "studentShare": {
+        "value": 0.09552,
+        "year": 2018
+      },
+      "studentsFromIndia": {
+        "value": 947,
+        "year": 2018
+      }
+    },
+    "qa": {
+      "iso3": "QAT",
+      "capital": "Doha",
+      "currency": {
+        "code": "QAR",
+        "name": "Qatari Rial"
+      },
+      "population": {
+        "value": 2972215,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 76.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 0.13,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 0.559,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 128882.934242572,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.7570019126807336,
+        "year": 2024
+      },
+      "students": {
+        "value": 22841,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 41.4861,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 1886,
+        "year": 2025
+      }
+    },
+    "sa": {
+      "iso3": "SAU",
+      "capital": "Riyadh",
+      "currency": {
+        "code": "SAR",
+        "name": "Saudi Riyal"
+      },
+      "population": {
+        "value": 36973555,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 40.3,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.038,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 10.01,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 73783.5613906833,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.4988625958688694,
+        "year": 2025
+      },
+      "students": {
+        "value": 107467,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 5.09946,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 2172,
+        "year": 2025
+      }
+    },
+    "lk": {
+      "iso3": "LKA",
+      "capital": "Colombo",
+      "currency": {
+        "code": "LKR",
+        "name": "Sri Lanka Rupee"
+      },
+      "population": {
+        "value": 21756000,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 0.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.005,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 18.578,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 17065.0298635432,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.2696752325597048,
+        "year": 2025
+      },
+      "students": {
+        "value": 1773,
+        "year": 2023
+      },
+      "studentShare": {
+        "value": 0.49495,
+        "year": 2023
+      },
+      "studentsFromIndia": {
+        "value": 26,
+        "year": 2023
+      }
+    },
+    "np": {
+      "iso3": "NPL",
+      "capital": "Kathmandu",
+      "currency": {
+        "code": "NPR",
+        "name": "Nepalese Rupee"
+      },
+      "population": {
+        "value": 29618118,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1.6,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 10.465,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 20.559,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 6175.15897150244,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.25353277471208385,
+        "year": 2025
+      }
+    },
+    "bd": {
+      "iso3": "BGD",
+      "capital": "Dhaka",
+      "currency": {
+        "code": "BDT",
+        "name": "Taka"
+      },
+      "population": {
+        "value": 175686899,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 1.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.778,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.385,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 10153.7083791829,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.2865845498143689,
+        "year": 2025
+      },
+      "students": {
+        "value": 2281,
+        "year": 2022
+      },
+      "studentShare": {
+        "value": 0.059830858,
+        "year": 2022
+      }
+    },
+    "kz": {
+      "iso3": "KAZ",
+      "capital": "Astana",
+      "currency": {
+        "code": "KZT",
+        "name": "Tenge"
+      },
+      "population": {
+        "value": 20843754,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 10.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.771,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 3.806,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 44293.4839632441,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.3663420686844032,
+        "year": 2025
+      },
+      "students": {
+        "value": 30259,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 4.12708,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 8993,
+        "year": 2024
+      }
+    },
+    "uz": {
+      "iso3": "UZB",
+      "capital": "Tashkent",
+      "currency": {
+        "code": "UZS",
+        "name": "Uzbekistan Sum"
+      },
+      "population": {
+        "value": 37053428,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 3.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.622,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 11.381,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 13601.2917473678,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.28405769327145364,
+        "year": 2025
+      },
+      "students": {
+        "value": 23673,
+        "year": 2026
+      },
+      "studentShare": {
+        "value": 1.391943158,
+        "year": 2026
+      },
+      "studentsFromIndia": {
+        "value": 10723,
+        "year": 2026
+      }
+    },
+    "kg": {
+      "iso3": "KGZ",
+      "capital": "Bishkek",
+      "currency": {
+        "code": "KGS",
+        "name": "Som"
+      },
+      "population": {
+        "value": 7343064,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 2.7,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 3.526,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 8.228,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 9219.51443675205,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.33564151260160746,
+        "year": 2025
+      },
+      "students": {
+        "value": 39181,
+        "year": 2026
+      },
+      "studentShare": {
+        "value": 13.29395239,
+        "year": 2026
+      },
+      "studentsFromIndia": {
+        "value": 11376,
+        "year": 2026
+      }
+    },
+    "ge": {
+      "iso3": "GEO",
+      "capital": "Tbilisi",
+      "currency": {
+        "code": "GEL",
+        "name": "Lari"
+      },
+      "population": {
+        "value": 3935766,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 2.1,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 12.097,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 30.258,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 29414.3813424216,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.39651287990691914,
+        "year": 2025
+      },
+      "students": {
+        "value": 37161,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 19.47417,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 20320,
+        "year": 2025
+      }
+    },
+    "am": {
+      "iso3": "ARM",
+      "capital": "Yerevan",
+      "currency": {
+        "code": "AMD",
+        "name": "Armenian Dram"
+      },
+      "population": {
+        "value": 3086700,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 9.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 12.871,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 26.244,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 24754.2118320452,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.40962670285969427,
+        "year": 2025
+      },
+      "students": {
+        "value": 8257,
+        "year": 2025
+      },
+      "studentShare": {
+        "value": 8.005,
+        "year": 2025
+      },
+      "studentsFromIndia": {
+        "value": 1655,
+        "year": 2025
+      }
+    },
+    "au": {
+      "iso3": "AUS",
+      "capital": "Canberra",
+      "currency": {
+        "code": "AUD",
+        "name": "Australian Dollar"
+      },
+      "population": {
+        "value": 27614411,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 30.4,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 4.09,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 9.61,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 71934.4033931263,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.9436823417090802,
+        "year": 2025
+      },
+      "students": {
+        "value": 580287,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 31.63234,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 110651,
+        "year": 2024
+      }
+    },
+    "nz": {
+      "iso3": "NZL",
+      "capital": "Wellington",
+      "currency": {
+        "code": "NZD",
+        "name": "New Zealand Dollar"
+      },
+      "population": {
+        "value": 5324700,
+        "year": 2025
+      },
+      "bornAbroad": {
+        "value": 28.2,
+        "year": 2024
+      },
+      "unemployment": {
+        "value": 5.076,
+        "year": 2025
+      },
+      "youthUnemployment": {
+        "value": 14.355,
+        "year": 2025
+      },
+      "gdpPerPerson": {
+        "value": 57350.3627657521,
+        "year": 2025
+      },
+      "prices": {
+        "value": 0.8889480798205557,
+        "year": 2025
+      },
+      "students": {
+        "value": 44170.81667,
+        "year": 2024
+      },
+      "studentShare": {
+        "value": 17.57298,
+        "year": 2024
+      },
+      "studentsFromIndia": {
+        "value": 9612.55863,
+        "year": 2024
+      }
+    }
+  }
+}
