@@ -32,6 +32,43 @@ test("a city with a guide opens it, and the guide names the city", async ({ page
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boston");
 });
 
+test("pointing at a continent zooms the map to it, and leaving the map zooms back out", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/destinations");
+  const dest = page.locator("#dest");
+  await expect(dest).toHaveAttribute("data-view", "world");
+  const land = await page.locator('.land[data-continent="africa"] .land__dots').boundingBox();
+  await page.mouse.move(land!.x + land!.width * 0.45, land!.y + land!.height * 0.4, { steps: 5 });
+  await expect(dest).toHaveAttribute("data-view", "africa");
+  await expect(page.locator('.map-badge[data-continent="africa"]')).toBeVisible();
+  // Pointing only previews: the list keeps every continent.
+  await expect(page.locator(".dest__continent:visible")).toHaveCount(6);
+  await page.mouse.move(5, 5, { steps: 5 });
+  await expect(dest).toHaveAttribute("data-view", "world");
+});
+
+test("pointing at a city shows its photo card, and clicking it opens the guide", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/destinations");
+  await page.getByRole("radio", { name: "Europe" }).check({ force: true });
+  await expect(page.locator("#dest")).toHaveAttribute("data-view", "europe");
+  await page.waitForTimeout(800);
+  const pin = await page.locator('.pin[data-place="london"] .pin__dot').boundingBox();
+  const at = { x: pin!.x + pin!.width / 2, y: pin!.y + pin!.height / 2 };
+  await page.mouse.move(at.x - 30, at.y + 30);
+  await page.mouse.move(at.x, at.y, { steps: 5 });
+  const card = page.locator('.map-card[data-card="london"]');
+  await expect(card).toBeVisible();
+  await expect(card).toContainText("Open the city guide");
+  await expect(card).toContainText("Photo:");
+  await page.mouse.click(at.x, at.y);
+  await expect(page).toHaveURL(/\/city-guides\/london\/?$/);
+});
+
 test("on a phone the menu opens, lists every page and marks this one", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/pricing");

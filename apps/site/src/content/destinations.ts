@@ -12,6 +12,8 @@ export interface Place {
   guide?: string;
   /** Put the name on the left of the pin where a neighbour's name would cover it. */
   labelLeft?: boolean;
+  /** Put the name above the pin, for a pin in a tight cluster. */
+  labelAbove?: boolean;
 }
 
 export interface Country {
@@ -56,7 +58,14 @@ export const continents: readonly Continent[] = [
           },
           { id: "bay-area", name: "Bay Area", lat: 37.8, lon: -122.4, guide: "bay-area" },
           { id: "boston", name: "Boston", lat: 42.4, lon: -71.1, guide: "boston" },
-          { id: "chicago", name: "Chicago", lat: 41.9, lon: -87.6, guide: "chicago" },
+          {
+            id: "chicago",
+            name: "Chicago",
+            lat: 41.9,
+            lon: -87.6,
+            labelLeft: true,
+            guide: "chicago",
+          },
           { id: "seattle", name: "Seattle", lat: 47.6, lon: -122.3, guide: "seattle" },
           { id: "dallas", name: "Dallas", lat: 32.8, lon: -96.8, guide: "dallas" },
           { id: "phoenix", name: "Phoenix", lat: 33.4, lon: -112.1, guide: "phoenix" },
@@ -115,7 +124,7 @@ export const continents: readonly Continent[] = [
         name: "United Kingdom",
         cities: [
           { id: "london", name: "London", lat: 51.5, lon: -0.1, guide: "london" },
-          { id: "manchester", name: "Manchester", lat: 53.5, lon: -2.2 },
+          { id: "manchester", name: "Manchester", lat: 53.5, lon: -2.2, labelAbove: true },
         ],
       },
       {
@@ -132,7 +141,7 @@ export const continents: readonly Continent[] = [
         code: "nl",
         name: "Netherlands",
         cities: [
-          { id: "amsterdam", name: "Amsterdam", lat: 52.4, lon: 4.9 },
+          { id: "amsterdam", name: "Amsterdam", lat: 52.4, lon: 4.9, labelAbove: true },
           { id: "rotterdam", name: "Rotterdam", lat: 51.9, lon: 4.5 },
         ],
       },
@@ -180,7 +189,7 @@ export const continents: readonly Continent[] = [
         code: "tr",
         name: "Turkey",
         cities: [
-          { id: "istanbul", name: "Istanbul", lat: 41.0, lon: 29.0 },
+          { id: "istanbul", name: "Istanbul", lat: 41.0, lon: 29.0, labelLeft: true },
           { id: "ankara", name: "Ankara", lat: 39.9, lon: 32.9 },
         ],
       },
@@ -190,7 +199,7 @@ export const continents: readonly Continent[] = [
         name: "United Arab Emirates",
         cities: [
           { id: "dubai", name: "Dubai", lat: 25.2, lon: 55.3 },
-          { id: "abu-dhabi", name: "Abu Dhabi", lat: 24.5, lon: 54.4 },
+          { id: "abu-dhabi", name: "Abu Dhabi", lat: 24.5, lon: 54.4, labelLeft: true },
         ],
       },
       {
@@ -199,7 +208,7 @@ export const continents: readonly Continent[] = [
         name: "India",
         cities: [
           { id: "delhi", name: "Delhi", lat: 28.6, lon: 77.2 },
-          { id: "mumbai", name: "Mumbai", lat: 19.1, lon: 72.9 },
+          { id: "mumbai", name: "Mumbai", lat: 19.1, lon: 72.9, labelLeft: true },
           { id: "pune", name: "Pune", lat: 18.5, lon: 73.9 },
           { id: "bengaluru", name: "Bengaluru", lat: 13.0, lon: 77.6 },
         ],
@@ -258,6 +267,14 @@ export const popular = [
   "singapore",
   "turkey",
   "france",
+] as const;
+
+/** Routes flown across the world map on /destinations: popular moves, each landing on a city guide. */
+export const flights = [
+  { from: "delhi", to: "new-york" },
+  { from: "mumbai", to: "london" },
+  { from: "singapore", to: "sydney" },
+  { from: "sao-paulo", to: "toronto" },
 ] as const;
 
 export const allCountries = continents.flatMap((continent) => continent.countries);
