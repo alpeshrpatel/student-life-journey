@@ -32,7 +32,7 @@ test("a city with a guide opens it, and the guide names the city", async ({ page
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Boston");
 });
 
-test("pointing at a continent zooms the map to it, and leaving the map zooms back out", async ({
+test("clicking a continent zooms the map to it; pointing at it alone does not", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -40,12 +40,16 @@ test("pointing at a continent zooms the map to it, and leaving the map zooms bac
   const dest = page.locator("#dest");
   await expect(dest).toHaveAttribute("data-view", "world");
   const land = await page.locator('.land[data-continent="africa"] .land__dots').boundingBox();
-  await page.mouse.move(land!.x + land!.width * 0.45, land!.y + land!.height * 0.4, { steps: 5 });
+  const at = { x: land!.x + land!.width * 0.45, y: land!.y + land!.height * 0.4 };
+  await page.mouse.move(at.x, at.y, { steps: 5 });
+  await page.waitForTimeout(500);
+  await expect(dest).toHaveAttribute("data-view", "world");
+  await page.mouse.click(at.x, at.y);
   await expect(dest).toHaveAttribute("data-view", "africa");
+  await expect(page.getByRole("radio", { name: "Africa" })).toBeChecked();
   await expect(page.locator('.map-badge[data-continent="africa"]')).toBeVisible();
-  // Pointing only previews: the list keeps every continent.
-  await expect(page.locator(".dest__continent:visible")).toHaveCount(6);
-  await page.mouse.move(5, 5, { steps: 5 });
+  await expect(page.locator(".dest__continent:visible")).toHaveCount(1);
+  await page.locator('.map-badge[data-continent="africa"] .map-badge__back').click();
   await expect(dest).toHaveAttribute("data-view", "world");
 });
 

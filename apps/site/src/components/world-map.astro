@@ -5,9 +5,9 @@
  * it by setting `--tx`, `--ty`, `--s` (destinations.astro); pins keep their size while the land
  * grows. Amber pins have a city guide; teal rings are on the map without one yet.
  *
- * Interaction (pointing at a continent, opening a city) lives in scripts/destinations-map.js. The
- * map itself is a picture (role="img"): the list under it has the same links for keyboards and
- * screen readers, so the pins carry `data-href` rather than being links.
+ * Interaction (clicking a continent, pointing at and opening a city) lives in
+ * scripts/destinations-map.js. The map itself is a picture (role="img"): the list under it has the
+ * same links for keyboards and screen readers, so the pins carry `data-href` rather than links.
  */
 import { continents, allPlaces, flights } from "../content/destinations.js";
 import { worldDots, worldGrid } from "../content/world-dots.js";

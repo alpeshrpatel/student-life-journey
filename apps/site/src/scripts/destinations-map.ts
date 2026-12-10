@@ -1,11 +1,10 @@
 /**
  * The Destinations map (destinations.astro, components/world-map.astro):
- * - point at a continent (its land, its pins or its switch) and the map zooms to it and names its
- *   cities; leave the map and it goes back to the continent picked in the switch;
+ * - click a continent (its land or its switch) and the map zooms to it, names its cities and
+ *   filters the list under the map; pointing alone never moves the map (founder, 2026-12-10);
  * - point at a city and its photo card opens beside the pin;
- * - click a city to open its guide (or the app with the city filled in, while it has none);
- * - click a continent to pick it, like its switch, which also filters the list under the map.
- * On touch screens a first tap on a continent zooms in, and a tap on a city then opens it.
+ * - click a city to open its guide (or the app with the city filled in, while it has none).
+ * On touch screens a tap on a city of a continent not yet in view zooms there first.
  *
  * The script owns the zoom through `data-view` on #dest; without it the radio switch drives the map
  * in CSS. Zooming is a transform, so reduced motion (site.css) only makes it instant.
@@ -29,35 +28,22 @@ function init(root: HTMLElement): void {
   const continentOf = (radio: HTMLInputElement) => radio.id.replace(/^show-/, "");
   const picked = () => continentOf(radios.find((radio) => radio.checked) ?? radios[0]!);
 
-  /** The continent only pointed at, which zooms the map without filtering the list. */
-  let peek: string | null = null;
   /** The city whose card is open. */
   let open: string | null = null;
-  let peekTimer = 0;
-  let leaveTimer = 0;
   let cardTimer = 0;
-  /**
-   * Where the pointer stood when the map last moved. The land slides under a still pointer, and
-   * the browser reports that as pointing at something new; only a real move counts.
-   */
-  let pointer = { x: 0, y: 0 };
-  let stillAt: { x: number; y: number } | null = null;
 
   function render(): void {
-    const view = peek ?? picked();
+    const view = picked();
     if (root.dataset.view === view) return;
     root.dataset.view = view;
-    stillAt = { ...pointer };
     follow();
   }
 
-  function zoomTo(id: string | null, delay = 0): void {
-    clearTimeout(peekTimer);
-    clearTimeout(leaveTimer);
-    peekTimer = window.setTimeout(() => {
-      peek = id;
-      render();
-    }, delay);
+  function pick(continent: string): void {
+    const radio = radios.find((r) => continentOf(r) === continent);
+    if (!radio || radio.checked) return;
+    radio.checked = true;
+    radio.dispatchEvent(new Event("change", { bubbles: true }));
   }
 
   function showCard(id: string | null): void {
@@ -93,8 +79,9 @@ function init(root: HTMLElement): void {
     card.style.setProperty("--card-origin", `${right ? "0" : "100%"} ${Math.round(y - top)}px`);
   }
 
-  /** Keeps the card on its pin while the map zooms (700 ms in world-map.astro). */
+  /** Keeps an open card on its pin while the map zooms (700 ms in world-map.astro). */
   function follow(): void {
+    if (!open) return;
     const end = performance.now() + 760;
     const step = (now: number) => {
       place();
@@ -110,61 +97,27 @@ function init(root: HTMLElement): void {
     else location.assign(href);
   }
 
-  const moved = (event: PointerEvent) =>
-    !stillAt || Math.hypot(event.clientX - stillAt.x, event.clientY - stillAt.y) > 4;
   const hovers = (event: PointerEvent) => event.pointerType !== "touch";
   const pinOf = (target: EventTarget | null) =>
     target instanceof Element ? target.closest<SVGGElement>(".pin") : null;
   const landOf = (target: EventTarget | null) =>
     target instanceof Element ? target.closest<SVGGElement>(".land") : null;
 
-  stage.addEventListener("pointermove", (event) => {
-    pointer = { x: event.clientX, y: event.clientY };
-    if (!moved(event)) return;
-    stillAt = null;
-    // A card whose pin slid away during a zoom closes once the pointer moves off it.
-    if (open && pinOf(event.target)?.dataset.place !== open && !cardTimer) {
-      cardTimer = window.setTimeout(() => showCard(null), 140);
-    }
-  });
-
   stage.addEventListener("pointerover", (event) => {
-    if (!hovers(event) || !moved(event)) return;
-    clearTimeout(leaveTimer);
+    if (!hovers(event)) return;
     const pin = pinOf(event.target);
-    if (pin) {
-      showCard(pin.dataset.place!);
-      if (root.dataset.view !== pin.dataset.continent) zoomTo(pin.dataset.continent!, 180);
-      return;
-    }
-    const land = landOf(event.target);
-    if (land && root.dataset.view !== land.dataset.continent) {
-      zoomTo(land.dataset.continent!, 160);
-    }
+    if (pin) showCard(pin.dataset.place!);
   });
 
   stage.addEventListener("pointerout", (event) => {
-    if (!hovers(event) || !moved(event)) return;
+    if (!hovers(event)) return;
     const from = pinOf(event.target);
     if (from && pinOf(event.relatedTarget) !== from) {
       cardTimer = window.setTimeout(() => showCard(null), 140);
     }
-    const land = landOf(event.target);
-    if (land && landOf(event.relatedTarget) !== land && !pinOf(event.relatedTarget)) {
-      // Moving off a continent before its zoom starts cancels it.
-      clearTimeout(peekTimer);
-    }
   });
 
-  stage.addEventListener("pointerleave", (event) => {
-    if (!hovers(event)) return;
-    clearTimeout(peekTimer);
-    showCard(null);
-    leaveTimer = window.setTimeout(() => {
-      peek = null;
-      render();
-    }, 350);
-  });
+  stage.addEventListener("pointerleave", () => showCard(null));
 
   let lastPointer = "mouse";
   stage.addEventListener("pointerdown", (event) => (lastPointer = event.pointerType));
@@ -174,49 +127,17 @@ function init(root: HTMLElement): void {
     if (pin) {
       // On a touch screen the first tap on a far-away continent's city zooms in to it first.
       if (lastPointer === "touch" && root.dataset.view !== pin.dataset.continent) {
-        zoomTo(pin.dataset.continent!);
+        pick(pin.dataset.continent!);
         return;
       }
       go(pin, event);
       return;
     }
     const land = landOf(event.target);
-    if (land) {
-      const radio = radios.find((r) => continentOf(r) === land.dataset.continent);
-      if (radio && !radio.checked) {
-        radio.checked = true;
-        radio.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    }
+    if (land) pick(land.dataset.continent!);
   });
 
-  // The continent switch: picking one settles the map there; pointing at one previews it.
-  radios.forEach((radio) => {
-    radio.addEventListener("change", () => {
-      clearTimeout(peekTimer);
-      peek = null;
-      render();
-    });
-    const chip = radio.closest("label");
-    chip?.addEventListener("pointerenter", (event) => {
-      if (hovers(event)) zoomTo(continentOf(radio));
-    });
-    chip?.addEventListener("pointerleave", (event) => {
-      if (!hovers(event)) return;
-      leaveTimer = window.setTimeout(() => {
-        peek = null;
-        render();
-      }, 350);
-    });
-  });
-
-  // "Whole world" on the badge is a label for the world radio; it must also end a preview.
-  stage.querySelectorAll(".map-badge__back").forEach((back) =>
-    back.addEventListener("click", () => {
-      peek = null;
-      render();
-    }),
-  );
+  radios.forEach((radio) => radio.addEventListener("change", render));
 
   addEventListener("resize", place);
   render();

@@ -10,7 +10,7 @@ The website (`apps/site`, live at <https://slj-site.landed.workers.dev>) is the 
 |---|---|---|---|
 | Home | `/` | The move-plan flight card on the dotted world map (the opening, with the h1), then the "From pin to porch" animation ([HOME_HERO.md](HOME_HERO.md), ADR-0037), popular destinations with flags, feature cards with credited city photos, three-step teaser | Built |
 | How it works | `/how-it-works` | The Landed animation, then the old landing page: route line, steps, explore strip, journey, real cost, boundaries | Moved (this change) |
-| Destinations | `/destinations` | Dotted world map in continent colours with flown routes; point at a continent to zoom in, at a city for its photo card, click to open its guide; continent → country → city list | Built (interactive 2026-12-10) |
+| Destinations | `/destinations` | Dotted world map in continent colours with flown routes; click a continent to zoom in, point at a city for its photo card, click it to open its guide; continent → country → city list | Built (interactive 2026-12-10) |
 | City guides | `/city-guides`, `/city-guides/<city>` | A card per city with a guide; one page per city with ready facts and reserved sections | Built (layout and first facts) |
 | Pricing | `/pricing` | Free while we build; ready vs coming features; FAQ | Built (this change) |
 | My plan | app `/signin` | Opens the app; guests go straight to onboarding (ADR-0033). City links use `/onboarding?to=<place>` | Button in the header |
@@ -37,7 +37,7 @@ Each page is built from data files, so a later thread can fill a slot without to
 ## 3. Architecture
 
 - Astro, static output. The only client framework is Preact, for the Home hero (ADR-0037); every other page ships no framework (S-R2-056). Tokens come from `apps/web/src/styles/tokens.css` (Tide Day). Fonts: Archivo, self-hosted.
-- **Scripts only where listed** (`test/script-pages.json`). Home has one: the hero animation (ADR-0037). How it works keeps one for the Landed animation's hover replay (ADR-0031). Destinations has one for pointing at continents and cities (`scripts/destinations-map.ts`); without it the zoom is still a radio group plus `:has()`; the phone menu and the FAQ are `<details>`.
+- **Scripts only where listed** (`test/script-pages.json`). Home has one: the hero animation (ADR-0037). How it works keeps one for the Landed animation's hover replay (ADR-0031). Destinations has one for clicking continents and pointing at and opening cities (`scripts/destinations-map.ts`); without it the zoom is still a radio group plus `:has()`; the phone menu and the FAQ are `<details>`.
 - **Motion:** opacity and transforms only. Load-in rises, scroll-driven reveals (`animation-timeline: view()`, behind `@supports`), hover lifts, pins that land and pulse three times. `site.css` switches every animation and transition off under reduced motion; the still page is complete.
 - **Map:** `scripts/make-world-dots.mjs` → `src/content/world-dots.ts` (one SVG path, 2,467 dots). Pins are positioned by `src/lib/map.ts` `toGrid()`; continent zoom by `frame()`. Pins keep their size while the land scales.
 - **Size:** no page size limits (founder, 2026-12-09: "the goal is to have functionality"). Home is about 90 KB, 27 KB gzipped (hero JS 27.4 KB raw). The full map is never inlined on Home: it uses `/world-dots.svg` as a mask.

@@ -150,9 +150,9 @@ export const destinationsPage = {
   },
   eyebrow: "Destinations",
   title: "Where are you headed?",
-  lead: "Point at a continent to zoom in, then pick a city to open its guide.",
+  lead: "Pick a continent to zoom in, then click a city to open its guide.",
   legend: "Show",
-  hint: "Point at a continent to zoom in. Click a city to open its guide.",
+  hint: "Click a continent to zoom in, or a city to open its guide.",
   hintTouch: "Tap a continent to zoom in, then tap a city.",
   back: "Whole world",
   guides: (count: number) =>

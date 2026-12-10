@@ -1,9 +1,9 @@
 ---
 /**
  * Destinations: a dotted world map that zooms to a continent, and the continent → country → city
- * list under it. With the page's script (scripts/destinations-map.js), pointing at a continent
- * zooms the map to it and names its cities, pointing at a city shows its photo card, and clicking
- * a city opens its guide (or the app, with the city filled in, while it has none). Without the
+ * list under it. With the page's script (scripts/destinations-map.js), clicking a continent zooms
+ * the map to it and names its cities, pointing at a city shows its photo card, and clicking a city
+ * opens its guide (or the app, with the city filled in, while it has none). Without the
  * script it still works in CSS: the continent switch is a set of radio buttons and `:has()` moves
  * the map; without `:has()` the page shows the whole world and every city.
  */
@@ -30,8 +30,7 @@ const zoomRules = continents
   .map((continent) => {
     const { vars, id } = zoomed(continent.id);
     const checked = `.dest:has(#show-${id}:checked)`;
-    // Without the script the radios drive the map; with it, the script's `data-view` does, so a
-    // continent you only point at can zoom the map without filtering the list.
+    // Without the script the radios drive the map; with it, the script's `data-view` does.
     const css = `.dest:not([data-view])`;
     const view = `.dest[data-view="${id}"]`;
     return [
