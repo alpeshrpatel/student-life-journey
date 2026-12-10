@@ -19,6 +19,7 @@ import { Chip, ChipGroup } from "../../ui/chip.js";
 import { LoadMore } from "../../ui/load-more.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { Skeleton } from "../../ui/skeleton.js";
+import { PlacesLinks } from "./places-links.js";
 import { StateBlock } from "../../ui/state-block.js";
 import { useToast } from "../../ui/toast.js";
 import { CATEGORY_ICONS, PlaceRow } from "./place-row.js";
@@ -259,6 +260,7 @@ export function PlacesScreen(): JSX.Element {
           )}
         </footer>
       ) : null}
+      <PlacesLinks />
     </div>
   );
 }

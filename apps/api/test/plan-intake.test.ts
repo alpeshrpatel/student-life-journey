@@ -46,7 +46,6 @@ describe("the plan follows the start-flow answers", () => {
     const got = await titles("intake-student@example.com", { intake: INTAKE });
     expect(got).toContain("Find your orientation dates and your campus address");
     expect(got).toContain("Write down your fixed costs for month one");
-    expect(got).toContain("Set a time to check in with someone back home");
     expect(got).not.toContain("Do your commute once before your first day");
   });
 
@@ -64,7 +63,7 @@ describe("the plan follows the start-flow answers", () => {
       intake: { ...INTAKE, purpose: "WORK", work: "OFFER", fund: "15K_50K", companions: "PARTNER" },
     });
     expect(got).toContain("Do your commute once before your first day");
-    expect(got).toContain("Agree who does what in the first week");
+    expect(got).toContain("Share your arrival plan and key addresses with your people");
     expect(got).not.toContain("Find your orientation dates and your campus address");
     expect(got).not.toContain("Write down your fixed costs for month one");
   });

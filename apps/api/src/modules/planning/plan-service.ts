@@ -77,6 +77,20 @@ export interface PlanServiceDeps {
   ids: IdGenerator;
 }
 
+/** What the baseline plan is built from; the route (origin) decides the international steps. */
+function planInputFor(profile: RelocationProfile, locale: string): BaselinePlanInput {
+  return {
+    origin: profile.origin,
+    destination: profile.destination,
+    arrivalDate: profile.arrivalDate,
+    arrivalTime: profile.arrivalTime,
+    housingStatus: profile.housingStatus,
+    transportPrefs: profile.transportPrefs,
+    locale,
+    intake: profile.intake,
+  };
+}
+
 const bySortOrder = (a: Task, b: Task) => a.sortOrder - b.sortOrder || a.createdAt - b.createdAt;
 
 export class PlanService {
@@ -89,15 +103,7 @@ export class PlanService {
   async stageBaseline(uow: UnitOfWork, args: StageBaselineArgs): Promise<StageBaselineResult> {
     const { tasks, plans, events, clock, ids } = this.deps;
     const { userId, profile } = args;
-    const input: BaselinePlanInput = {
-      destination: profile.destination,
-      arrivalDate: profile.arrivalDate,
-      arrivalTime: profile.arrivalTime,
-      housingStatus: profile.housingStatus,
-      transportPrefs: profile.transportPrefs,
-      locale: args.locale,
-      intake: profile.intake,
-    };
+    const input = planInputFor(profile, args.locale);
     const contextHash = await sha256Hex(planContextKey(input));
     const draft = buildBaselinePlan(input);
     const result = reconcilePlan(args.existing, draft);
@@ -205,13 +211,20 @@ export class PlanService {
     return this.deps.plans.listPast(userId);
   }
 
-  /** One read batch; a profile without a plan (R0 users) gets its baseline plan once. */
+  /**
+   * One read batch; a profile without a plan (R0 users) gets its baseline plan once, and a plan
+   * built from an older template set or route is refreshed once (see TEMPLATE_SET).
+   */
   async get(userId: string): Promise<PlanView> {
     const snapshot = await this.deps.snapshots.load(userId);
     const profile = snapshot.profile;
     if (profile === null) throw new OnboardingRequiredError();
     const latest = snapshot.latestPlan;
     if (latest === null) return this.generate(userId, profile, snapshot, "onboarding");
+    if (await this.isStale(profile, latest.contextHash)) {
+      const refreshed = await this.tryGenerate(userId, profile, snapshot);
+      if (refreshed !== null) return refreshed;
+    }
     return this.view(profile, {
       version: latest.version,
       summary: latest.summary,
@@ -219,6 +232,41 @@ export class PlanService {
       generatedAt: latest.createdAt,
       tasks: snapshot.tasks,
     });
+  }
+
+  /**
+   * Rebuilds the plan once when its hash no longer matches the profile (a new template set, Dec
+   * 2026: fewer, route-aware steps). Done tasks stay done; dropped steps are dismissed. Called on
+   * the dashboard and task list so a returning mover sees the new plan wherever they land.
+   */
+  async refreshIfStale(userId: string): Promise<void> {
+    const snapshot = await this.deps.snapshots.load(userId);
+    const { profile, latestPlan } = snapshot;
+    if (profile === null || latestPlan === null) return;
+    if (!(await this.isStale(profile, latestPlan.contextHash))) return;
+    await this.tryGenerate(userId, profile, snapshot);
+  }
+
+  /** True when the saved plan was built from other inputs or an older template set. */
+  async isStale(profile: RelocationProfile, contextHash: string): Promise<boolean> {
+    return (await sha256Hex(planContextKey(planInputFor(profile, PLAN_LOCALE)))) !== contextHash;
+  }
+
+  /**
+   * Two requests on one page load can both see a stale plan. The second write hits the unique
+   * (user, version) and (user, template) indexes and fails; that request keeps the saved plan.
+   */
+  private async tryGenerate(
+    userId: string,
+    profile: RelocationProfile,
+    snapshot: OnboardingSnapshot,
+  ): Promise<PlanView | null> {
+    try {
+      return await this.generate(userId, profile, snapshot, "profile_changed");
+    } catch (error) {
+      if (error instanceof Error && /UNIQUE constraint failed/i.test(error.message)) return null;
+      throw error;
+    }
   }
 
   /** Always writes a new version (the mover asked for it), even when the context is unchanged. */

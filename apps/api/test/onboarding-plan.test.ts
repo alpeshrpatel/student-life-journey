@@ -49,7 +49,7 @@ const eventsOf = (userId: string) =>
   );
 
 describe("PUT /api/v1/onboarding generates the baseline plan", () => {
-  it("AC1 + AC5: a new user gets plan v1, 30+ OPEN tasks and two events, within 4 DB calls", async () => {
+  it("AC1 + AC5: a new user gets plan v1, a short list of OPEN tasks and two events, within 4 DB calls", async () => {
     const { cookie, userId } = await signInAs("plan-ac1@example.com");
     const res = await put(cookie, EXAMPLE);
     expect(res.status).toBe(200);
@@ -57,7 +57,7 @@ describe("PUT /api/v1/onboarding generates the baseline plan", () => {
 
     expect(await plansOf(userId)).toEqual([{ version: 1, trigger: "onboarding" }]);
     const tasks = await tasksOf(userId);
-    expect(tasks.filter((t) => t.status === "OPEN").length).toBeGreaterThanOrEqual(30);
+    expect(tasks.filter((t) => t.status === "OPEN").length).toBeGreaterThanOrEqual(12);
     const types = (await eventsOf(userId)).map((e) => e.type).sort();
     expect(types).toEqual(["OnboardingCompleted", "PlanEnhancementRequested"]);
   });
@@ -113,7 +113,7 @@ describe("PUT /api/v1/onboarding generates the baseline plan", () => {
   it("a DONE task stays DONE after re-onboarding", async () => {
     const { cookie, userId } = await signInAs("plan-done@example.com");
     await put(cookie, EXAMPLE);
-    const target = (await tasksOf(userId)).find((t) => t.template_key === "day0.connect_internet");
+    const target = (await tasksOf(userId)).find((t) => t.template_key === "day0.essentials_nearby");
     expect(target).toBeDefined();
     await env.DB.prepare("UPDATE task SET status = 'DONE', completed_at = 1 WHERE id = ?")
       .bind(target?.id)

@@ -6,6 +6,7 @@ import type {
 import type { Db } from "../client.js";
 import {
   housingOption,
+  plan,
   profile as profileTable,
   relocationProfile,
   task,
@@ -14,12 +15,12 @@ import { toRelocationProfile } from "./relocation-repository.js";
 import { toProfile } from "./profile-repository.js";
 import { toTask } from "./task-repository.js";
 
-/** Profile, open tasks, task rows for readiness and the DONE count, preferences and housing options in one D1 batch. */
+/** Profile, open tasks, readiness rows, preferences, housing options and the plan hash in one D1 batch. */
 export class DrizzleUserContextReader implements UserContextReader {
   constructor(private readonly db: Db) {}
 
   async load(userId: string): Promise<UserContextData> {
-    const [profiles, open, rows, prefs, options] = await this.db.batch([
+    const [profiles, open, rows, prefs, options, plans] = await this.db.batch([
       this.db.select().from(relocationProfile).where(eq(relocationProfile.userId, userId)).limit(1),
       this.db
         .select()
@@ -44,6 +45,12 @@ export class DrizzleUserContextReader implements UserContextReader {
         .where(and(eq(housingOption.userId, userId), isNull(housingOption.archivedAt)))
         .orderBy(desc(housingOption.createdAt), desc(housingOption.id))
         .limit(10),
+      this.db
+        .select({ contextHash: plan.contextHash })
+        .from(plan)
+        .where(eq(plan.userId, userId))
+        .orderBy(desc(plan.version))
+        .limit(1),
     ]);
     const profile = profiles[0];
     return {
@@ -58,6 +65,7 @@ export class DrizzleUserContextReader implements UserContextReader {
         verdict: o.verdict,
         riskCount: o.riskFlags.length,
       })),
+      planContextHash: plans[0]?.contextHash ?? null,
     };
   }
 }

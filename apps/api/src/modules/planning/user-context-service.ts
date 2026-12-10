@@ -25,6 +25,8 @@ export interface UserContextData {
   preferences: Profile;
   /** Active housing options, newest first, loaded in the same batch. */
   housingOptions: HousingOptionSummary[];
+  /** contextHash of the newest plan, or null before the first plan; tells a stale plan apart. */
+  planContextHash: string | null;
 }
 
 export interface UserContextReader {
@@ -50,6 +52,7 @@ export interface UserSnapshot {
   housingOptions: HousingOptionSummary[];
   /** All open tasks, ranked in memory (never ORDER BY priority … LIMIT in SQL). */
   ranked: ScoredTask<Task>[];
+  planContextHash: string | null;
 }
 
 export class UserContextService {
@@ -60,9 +63,8 @@ export class UserContextService {
 
   /** One database call. Throws OnboardingRequiredError until onboarding is complete. */
   async load(user: SessionUser): Promise<UserSnapshot> {
-    const { profile, openTasks, taskRows, preferences, housingOptions } = await this.reader.load(
-      user.id,
-    );
+    const { profile, openTasks, taskRows, preferences, housingOptions, planContextHash } =
+      await this.reader.load(user.id);
     const doneCount = taskRows.filter((row) => row.status === "DONE").length;
     if (profile?.onboardingCompletedAt == null) throw new OnboardingRequiredError();
     const now = this.clock.now();
@@ -87,6 +89,7 @@ export class UserContextService {
         housingStatus: profile.housingStatus,
         today,
       }),
+      planContextHash,
     };
   }
 }

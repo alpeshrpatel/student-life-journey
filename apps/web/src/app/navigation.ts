@@ -1,12 +1,16 @@
 import {
   Building2,
   CalendarRange,
+  FileText,
   House,
   ListChecks,
   type LucideIcon,
   Map,
   MessageCircleHeart,
+  Newspaper,
+  Stamp,
 } from "lucide-react";
+import type { PhotoId } from "../content/photos.js";
 import type { FlagKey } from "../lib/queries/use-config.js";
 
 export interface NavItem {
@@ -15,8 +19,11 @@ export interface NavItem {
   labelKey: string;
   mobileLabelKey?: string;
   icon: LucideIcon;
+  /** In the bottom tab bar; the rest sit behind "More" on phones. */
   mobile: boolean;
   desktop: boolean;
+  /** Photo on the phone "More" sheet. */
+  photo?: PhotoId;
   /** Shown only while this feature flag is on (GET /config). */
   flag?: FlagKey;
 }
@@ -33,10 +40,11 @@ export const NAV_ITEMS: readonly NavItem[] = [
   },
   {
     id: "plan",
+    photo: "travel",
     path: "/plan",
     labelKey: "nav.plan",
     icon: CalendarRange,
-    mobile: true,
+    mobile: false,
     desktop: true,
   },
   {
@@ -55,14 +63,43 @@ export const NAV_ITEMS: readonly NavItem[] = [
     mobile: true,
     desktop: true,
   },
-  { id: "places", path: "/places", labelKey: "nav.places", icon: Map, mobile: true, desktop: true },
+  {
+    id: "places",
+    photo: "food",
+    path: "/places",
+    labelKey: "nav.places",
+    icon: Map,
+    mobile: false,
+    desktop: true,
+  },
+  { id: "visa", path: "/visa", labelKey: "nav.visa", icon: Stamp, mobile: true, desktop: true },
+  {
+    id: "documents",
+    photo: "documents",
+    path: "/documents",
+    labelKey: "nav.documents",
+    mobileLabelKey: "nav.docs",
+    icon: FileText,
+    mobile: false,
+    desktop: true,
+  },
+  {
+    id: "rules",
+    photo: "rules",
+    path: "/rules",
+    labelKey: "nav.rules",
+    icon: Newspaper,
+    mobile: false,
+    desktop: true,
+  },
   {
     id: "concierge",
+    photo: "daily",
     path: "/concierge",
     labelKey: "nav.concierge",
     mobileLabelKey: "nav.chat",
     icon: MessageCircleHeart,
-    mobile: true,
+    mobile: false,
     desktop: true,
     flag: "conciergeEnabled",
   },

@@ -24,6 +24,7 @@ export function toTaskDto(task: Task): TaskDto {
     category: task.category,
     status: task.status,
     source: task.source,
+    templateKey: task.templateKey,
     estimateMinutes: task.estimateMinutes,
     dueDate: task.dueDate,
     sortOrder: task.sortOrder,

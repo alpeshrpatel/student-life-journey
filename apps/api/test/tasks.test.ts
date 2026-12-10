@@ -58,7 +58,7 @@ describe("tasks API", () => {
     expect(res.status).toBe(200);
     expectDbCalls(res, 3);
     const { tasks } = TaskListResponseSchema.parse(await res.json());
-    expect(tasks.length).toBeGreaterThan(20);
+    expect(tasks.length).toBeGreaterThan(10);
     expect(tasks.every((t) => t.status === "OPEN")).toBe(true);
     const orders = tasks.map((t) => t.sortOrder);
     expect(orders).toEqual([...orders].sort((a, b) => a - b));

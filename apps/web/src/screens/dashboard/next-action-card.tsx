@@ -10,6 +10,8 @@ const TARGET: Record<NextAction["screen"], string> = {
   housing: "/housing",
   places: "/places",
   tasks: "/tasks",
+  visa: "/visa",
+  documents: "/documents",
 };
 
 /** One solid accent block: the single next thing to do and where to do it. */

@@ -258,7 +258,7 @@ export function buildContainer(
       uow,
       clock,
     }),
-    dashboard: new DashboardService(userContext, { ...env.flags, ...overrides.flags }),
+    dashboard: new DashboardService(userContext, { ...env.flags, ...overrides.flags }, plans),
     usageRepo,
     aiCallRepo,
     conversations: new DrizzleConversationRepository(db),

@@ -18,6 +18,8 @@ import { JourneyScrubLazy } from "./journey-scrub-lazy.js";
 import { MyLifeGrid } from "./my-life-grid.js";
 import { PriorityList } from "./priority-list.js";
 import { ReadinessBlock } from "./readiness-block.js";
+import { RecommendedForYou } from "./recommended.js";
+import { MoveKit } from "../guides/move-kit.js";
 
 function DashboardSkeleton(): JSX.Element {
   return (
@@ -116,6 +118,7 @@ function DashboardContent({
         arrivalDate={data.arrivalDate}
         arrivalTime={data.arrivalTime}
       />
+      <RecommendedForYou data={data} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-10">
         <div className="flex min-w-0 flex-col gap-8">
           {data.housingStatus === "SEARCHING" ? (
@@ -160,6 +163,7 @@ function DashboardContent({
           <OfficialLinksCard destination={data.destination} />
         </div>
       </div>
+      <MoveKit data={data} />
       <JourneyScrubLazy origin={data.origin} destination={data.destination} />
     </div>
   );

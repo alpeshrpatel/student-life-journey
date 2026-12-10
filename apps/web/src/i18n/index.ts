@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next";
 import common from "./locales/en/common.json";
 import dashboard from "./locales/en/dashboard.json";
 import errors from "./locales/en/errors.json";
+import guides from "./locales/en/guides.json";
 import housing from "./locales/en/housing.json";
 import legal from "./locales/en/legal.json";
 import onboarding from "./locales/en/onboarding.json";
@@ -21,6 +22,7 @@ void i18next.use(initReactI18next).init({
     "common",
     "dashboard",
     "errors",
+    "guides",
     "housing",
     "legal",
     "onboarding",
@@ -29,7 +31,19 @@ void i18next.use(initReactI18next).init({
     "tasks",
   ],
   resources: {
-    en: { common, dashboard, errors, housing, legal, onboarding, plan, places, settings, tasks },
+    en: {
+      common,
+      dashboard,
+      errors,
+      guides,
+      housing,
+      legal,
+      onboarding,
+      plan,
+      places,
+      settings,
+      tasks,
+    },
   },
   interpolation: { escapeValue: false },
 });

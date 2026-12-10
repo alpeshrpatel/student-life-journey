@@ -1,0 +1,98 @@
+{
+  "travel": {
+    "title": "Downtown Phoenix from Phoenix Sky Harbor International Airport.jpg",
+    "author": "Robert693",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_from_Phoenix_Sky_Harbor_International_Airport.jpg"
+  },
+  "housing": {
+    "title": "Triple-decker porches on Rosseter Street, Dorchester, July 2013.JPG",
+    "author": "Pi.1415926535",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Triple-decker_porches_on_Rosseter_Street,_Dorchester,_July_2013.JPG"
+  },
+  "homes": {
+    "title": "Row of Victorian houses in San Francisco.JPG",
+    "author": "Tobias Kleinlercher / Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Row_of_Victorian_houses_in_San_Francisco.JPG"
+  },
+  "connectivity": {
+    "title": "Seattle Central Library from Fourth & Madison Building - Nov 2024.jpg",
+    "author": "SounderBruce",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seattle_Central_Library_from_Fourth_%26_Madison_Building_-_Nov_2024.jpg"
+  },
+  "food": {
+    "title": "Pike Place Market Seattle.jpg",
+    "author": "Daniel Schwen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pike_Place_Market_Seattle.jpg"
+  },
+  "transport": {
+    "title": "Northbound MBTA Orange Line train at Sullivan station.jpg",
+    "author": "4300streetcar",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Northbound_MBTA_Orange_Line_train_at_Sullivan_station.jpg"
+  },
+  "money": {
+    "title": "Boston Financial District skyline.jpg",
+    "author": "Nelson48 at English Wikipedia",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_Financial_District_skyline.jpg"
+  },
+  "safety": {
+    "title": "Mack Truck FDNY Engine 2 at Pulaski Day Parade, 20231001 1350 1169.jpg",
+    "author": "Jakub Hałun",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mack_Truck_FDNY_Engine_2_at_Pulaski_Day_Parade,_20231001_1350_1169.jpg"
+  },
+  "health": {
+    "title": "Massachusetts General Hospital, Bulfinch Building.jpg",
+    "author": "Frank O. Branzetti, photographer.",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Massachusetts_General_Hospital,_Bulfinch_Building.jpg"
+  },
+  "daily": {
+    "title": "Acorn Street, Beacon Hill, Boston.jpg",
+    "author": "R Boed",
+    "licence": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Acorn_Street,_Beacon_Hill,_Boston.jpg"
+  },
+  "documents": {
+    "title": "McKim Building.jpg",
+    "author": "(User:Wgreaves)",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:McKim_Building.jpg"
+  },
+  "rules": {
+    "title": "Arizona State Capitol Daytime December 2021.jpg",
+    "author": "David Jiang",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arizona_State_Capitol_Daytime_December_2021.jpg"
+  },
+  "study": {
+    "title": "Campus view - Arizona State University - Tempe, AZ - DSC05933.JPG",
+    "author": "Daderot",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Campus_view_-_Arizona_State_University_-_Tempe,_AZ_-_DSC05933.JPG"
+  },
+  "work": {
+    "title": "Hudson Yards Plaza March 2019 18.jpg",
+    "author": "Epicgenius",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hudson_Yards_Plaza_March_2019_18.jpg"
+  },
+  "family": {
+    "title": "Dallas - Klyde Warren Park 02.jpg",
+    "author": "Joe Mabel",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_-_Klyde_Warren_Park_02.jpg"
+  },
+  "visit": {
+    "title": "San Francisco (CA, USA), Lombard Street, Blick auf Alcatraz -- 2022 -- 3080.jpg",
+    "author": "Dietmar Rabich",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Lombard_Street,_Blick_auf_Alcatraz_--_2022_--_3080.jpg"
+  }
+}

@@ -8,6 +8,7 @@ import { useOnline } from "../../lib/offline/use-online.js";
 import { useDashboard } from "../../lib/queries/use-dashboard.js";
 import { usePlan } from "../../lib/queries/use-plan.js";
 import { Button } from "../../ui/button.js";
+import { MoveKit } from "../guides/move-kit.js";
 import { QueryBoundary } from "../../ui/query-boundary.js";
 import { SegmentedControl } from "../../ui/segmented-control.js";
 import { Skeleton } from "../../ui/skeleton.js";
@@ -102,6 +103,7 @@ function PlanBody({ plan }: { plan: PlanResponse }): JSX.Element {
 export function PlanScreen(): JSX.Element {
   const { t } = useTranslation("plan");
   const query = usePlan();
+  const dashboard = useDashboard();
   const regenerate = useRegeneratePlan();
   const online = useOnline();
   const { refetch } = query;
@@ -145,6 +147,7 @@ export function PlanScreen(): JSX.Element {
       >
         {(plan) => <PlanBody plan={plan} />}
       </QueryBoundary>
+      <MoveKit data={dashboard.data} titleId="plan-move-kit" />
     </div>
   );
 }

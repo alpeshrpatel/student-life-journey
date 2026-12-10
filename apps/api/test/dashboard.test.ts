@@ -1,5 +1,5 @@
 import { DashboardResponseSchema } from "@slj/contracts";
-import { exports } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { buildApp } from "../src/app.js";
 import { consoleLogger } from "../src/shared/logger.js";
@@ -137,5 +137,39 @@ describe("GET /api/v1/dashboard", () => {
     const res = await req(appAt(TWELVE_DAYS_BEFORE), "/api/v1/dashboard", authed(cookie));
     expect(res.status).toBe(200);
     expectDbCalls(res, 2);
+  });
+
+  it("refreshes a plan made from the old template set once: trivial steps go, done ones stay", async () => {
+    const { cookie, userId } = await signInAs("dash-refresh@example.com");
+    await onboard(cookie, { ...EXAMPLE_PROFILE, origin: "India" });
+    const insert = (id: string, key: string, status: string) =>
+      env.DB.prepare(
+        `INSERT INTO task (id, user_id, title, priority, phase, category, status, source,
+          template_key, sort_order, created_at, updated_at)
+         VALUES (?, ?, 'Old step', 'HIGH', 'FIRST_24_HOURS', 'HOUSING', ?, 'BASELINE', ?, 1, 1, 1)`,
+      )
+        .bind(id, userId, status, key)
+        .run();
+    await insert("old-check-in", "day0.confirm_check_in", "OPEN");
+    await insert("old-charged", "day0.charge_devices", "DONE");
+    await env.DB.prepare("UPDATE plan SET context_hash = 'before-dec-2026' WHERE user_id = ?")
+      .bind(userId)
+      .run();
+
+    const first = await req(appAt(TWELVE_DAYS_BEFORE), "/api/v1/dashboard", authed(cookie));
+    expect(DashboardResponseSchema.parse(await first.json()).planRefreshed).toBe(true);
+    const status = async (id: string) =>
+      (
+        await env.DB.prepare("SELECT status FROM task WHERE id = ?")
+          .bind(id)
+          .first<{ status: string }>()
+      )?.status;
+    expect(await status("old-check-in")).toBe("DISMISSED");
+    expect(await status("old-charged")).toBe("DONE");
+
+    // Once refreshed, the plan is current: two database calls and no second refresh.
+    const second = await req(appAt(TWELVE_DAYS_BEFORE), "/api/v1/dashboard", authed(cookie));
+    expectDbCalls(second, 2);
+    expect(DashboardResponseSchema.parse(await second.json()).planRefreshed).toBe(false);
   });
 });

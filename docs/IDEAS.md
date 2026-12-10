@@ -46,6 +46,15 @@ From the ReLoc review ([`research/competitor-relocapp.md`](research/competitor-r
 - G5 Deeper city guides (tenant rights, healthcare enrolment, ID numbers, transit cards) whose facts become tasks
 - G6 Official rent benchmark next to the housing verdict (needs a decision: guide rules say "never rent estimates")
 
+From the app upgrade brief (2026-12-09, Claude's suggestions, not yet discussed with the founder):
+
+- G7 Deadline alerts for visa steps: count back from the arrival date (biometrics, permit approval, flights) and remind before each
+- G8 Document vault: attach a scan or photo to each Documents item, kept on the device
+- G9 State and province rule changes (rent caps, licence swaps, minimum wage) beside the national ones
+- G10 Cost of living per city from official sources, next to the housing verdict (see G6)
+- G11 Arrival-day mode: one screen on landing day with the entry record, SIM, transfer and first-night address
+- G12 Before-you-leave packs per origin country, starting with India (extends G3)
+
 ---
 
 ## Index

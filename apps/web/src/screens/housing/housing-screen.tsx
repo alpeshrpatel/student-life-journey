@@ -1,5 +1,5 @@
 import type { HousingOptionDto } from "@slj/contracts";
-import { Plus } from "lucide-react";
+import { ArrowDown, Plus } from "lucide-react";
 import { type JSX, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "../../lib/cn.js";
@@ -25,6 +25,8 @@ import { HousingCompare } from "./housing-compare.js";
 import { HousingForm, type HousingResultPayload } from "./housing-form.js";
 import { AMOUNT_FIELDS, EMPTY_FORM, type HousingFormValues } from "./housing-form-schema.js";
 import { HousingResult } from "./housing-result.js";
+import { Photo } from "../../ui/photo.js";
+import { HousingSites } from "./housing-sites.js";
 import { MoveInMoney } from "./move-in-money.js";
 
 /** Below the two-column breakpoint the result sits under the form, so bring it into view. */
@@ -58,6 +60,7 @@ function payloadFor(option: HousingOptionDto): HousingResultPayload {
 /** `/housing`: type the numbers from any listing, keep up to ten places, compare up to three. */
 export function HousingScreen(): JSX.Element {
   const { t, i18n } = useTranslation("housing");
+  const { t: tGuides } = useTranslation("guides");
   const dashboard = useDashboard();
   const options = useHousingOptions();
   const relocation = useRelocation();
@@ -174,6 +177,18 @@ export function HousingScreen(): JSX.Element {
           </p>
         )}
       </header>
+      <a
+        href="#sites"
+        className="photo-card group -mt-2 flex items-center gap-3 self-start rounded-md border border-rule bg-surface py-1 ps-1 pe-4 text-small font-bold text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <Photo id="homes" sizes="64px" className="h-10 w-14 rounded-sm" />
+        {tGuides("housing.jump")}
+        <ArrowDown
+          size={16}
+          aria-hidden="true"
+          className="transition-transform duration-(--duration-base) group-hover:translate-y-0.5"
+        />
+      </a>
       <QueryBoundary
         query={dashboard}
         skeleton={<Skeleton lines={6} />}
@@ -314,6 +329,7 @@ export function HousingScreen(): JSX.Element {
           </>
         )}
       </QueryBoundary>
+      <HousingSites />
     </div>
   );
 }

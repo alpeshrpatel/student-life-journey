@@ -47,6 +47,7 @@ const FIELDS: Field[] = [
 ];
 /** Changes to these rebuild the plan; budgets only affect housing verdicts, computed on read. */
 const PLAN_FIELDS: Field[] = [
+  "origin",
   "destination",
   "arrivalDate",
   "arrivalTime",

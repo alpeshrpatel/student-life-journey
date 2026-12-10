@@ -8,10 +8,12 @@ export interface SourceChipProps {
   /** Formatted date the link was last opened, or null when it never was. */
   checkedOn: string | null;
   freshness: Freshness;
+  /** "official" (a government page, the default) or "explainer" (a university or news page). */
+  kind?: "official" | "explainer";
 }
 
 /** "Official · gov.uk · checked 5 Dec 2026": where a fact comes from and how old the check is. */
-export function SourceChip({ host, checkedOn, freshness }: SourceChipProps) {
+export function SourceChip({ host, checkedOn, freshness, kind = "official" }: SourceChipProps) {
   const { t } = useTranslation();
   const warn = freshness !== "fresh";
   return (
@@ -23,7 +25,7 @@ export function SourceChip({ host, checkedOn, freshness }: SourceChipProps) {
     >
       <ExternalLink size={12} aria-hidden="true" />
       <span>
-        {t("source.official")} · {host} ·{" "}
+        {t(kind === "official" ? "source.official" : "source.explainer")} · {host} ·{" "}
         {checkedOn === null ? t("source.unchecked") : t("source.checked", { date: checkedOn })}
         {freshness === "stale" || freshness === "old" ? ` · ${t("source.maybeOld")}` : null}
       </span>

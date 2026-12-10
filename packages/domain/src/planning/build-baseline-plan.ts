@@ -4,7 +4,9 @@ import { addDays } from "../time/dates.js";
 import { applyLateArrival } from "./late-arrival.js";
 import type { BaselinePlanInput } from "./plan-input.js";
 import type { TemplateCondition } from "./template-types.js";
+import { moveScope } from "../content/countries.js";
 import { INTAKE_TEMPLATES } from "./intake-templates.js";
+import { MOVE_TEMPLATES } from "./move-templates.js";
 import { TASK_TEMPLATES } from "./templates.js";
 
 export type { BaselinePlanInput } from "./plan-input.js";
@@ -39,6 +41,10 @@ export function templateApplies(when: TemplateCondition, input: BaselinePlanInpu
       return input.intake?.fund === "UNDER_5K";
     case "SHORT_NOTICE":
       return input.intake?.takeoff === "UNDER_1_MONTH";
+    case "INTERNATIONAL":
+      return moveScope(input.origin ?? "", input.destination) !== "DOMESTIC";
+    case "DOMESTIC":
+      return moveScope(input.origin ?? "", input.destination) === "DOMESTIC";
   }
 }
 
@@ -47,7 +53,7 @@ const PHASE_INDEX = Object.fromEntries(PlanPhaseSchema.options.map((phase, i) =>
 /** Pure, deterministic baseline plan: the plan that stands when AI is unavailable. */
 export function buildBaselinePlan(input: BaselinePlanInput): PlanDraft {
   const vars = { destination: input.destination };
-  const tasks: PlanTaskDraft[] = [...TASK_TEMPLATES, ...INTAKE_TEMPLATES]
+  const tasks: PlanTaskDraft[] = [...TASK_TEMPLATES, ...MOVE_TEMPLATES, ...INTAKE_TEMPLATES]
     .filter((t) => templateApplies(t.when, input))
     .map((t) => ({
       templateKey: t.key,
@@ -71,9 +77,17 @@ export function buildBaselinePlan(input: BaselinePlanInput): PlanDraft {
   return applyLateArrival(draft, input);
 }
 
+/**
+ * Bumped when the template set changes, so every saved plan's hash goes stale once and the API
+ * refreshes it on the next visit (done tasks stay done, dropped steps are dismissed).
+ */
+export const TEMPLATE_SET = "2026-12-09";
+
 /** Canonical string of the fields that change the plan. The API hashes it (SHA-256) into plan.contextHash. */
 export function planContextKey(input: BaselinePlanInput): string {
   const base = [
+    TEMPLATE_SET,
+    moveScope(input.origin ?? "", input.destination),
     input.destination.trim().toLowerCase(),
     input.arrivalDate,
     input.arrivalTime,
@@ -81,7 +95,7 @@ export function planContextKey(input: BaselinePlanInput): string {
     [...input.transportPrefs].sort(),
     input.locale,
   ];
-  // Answers are appended only when present, so plans made without them keep their old hash.
+  // Answers are appended only when present.
   const { intake } = input;
   return JSON.stringify(
     intake == null

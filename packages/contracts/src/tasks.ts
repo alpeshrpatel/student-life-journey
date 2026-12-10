@@ -19,6 +19,8 @@ export const TaskSchema = z.object({
   category: TaskCategorySchema,
   status: TaskStatusSchema,
   source: TaskSourceSchema,
+  /** Which plan step made it ("docs.passport"); null for the mover's own tasks. Dec 2026. */
+  templateKey: z.string().nullable().default(null),
   estimateMinutes: z.number().int().nullable(),
   dueDate: IsoDateSchema.nullable(),
   sortOrder: z.number().int(),
