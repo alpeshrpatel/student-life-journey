@@ -13,6 +13,7 @@ const PAGES = [
   { path: "/", name: "home" },
   { path: "/how-it-works", name: "how-it-works" },
   { path: "/destinations", name: "destinations" },
+  { path: "/destinations/united-states", name: "country-united-states" },
   { path: "/city-guides", name: "city-guides" },
   { path: "/city-guides/boston", name: "city-guide-boston" },
   { path: "/pricing", name: "pricing" },

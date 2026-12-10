@@ -30,6 +30,7 @@ test("the build produces the pages and headers", () => {
     "index.html",
     "how-it-works/index.html",
     "destinations/index.html",
+    "destinations/germany/index.html",
     "city-guides/index.html",
     "city-guides/boston/index.html",
     "pricing/index.html",
@@ -97,7 +98,7 @@ test("what a page loads comes only from this site or the app", () => {
   }
 });
 
-test("links to other sites appear only on the Resources page and the city guides", () => {
+test("links to other sites appear only on the Resources page, the city guides and the country pages", () => {
   for (const name of files.filter((file) => file.endsWith(".html"))) {
     const urls = [...read(name).matchAll(/<a\b[^>]*href="((?:https?:)?\/\/[^"]+)"/g)].map(
       (match) => match[1],
@@ -110,6 +111,9 @@ test("links to other sites appear only on the Resources page and the city guides
       // A city guide (city-guides/<city>/index.html) links to the official pages it cites, each with
       // its source and date (docs/plan/site/CITY_GUIDES.md). Links only: nothing loads from them.
       if (name.split(sep).length === 3 && name.startsWith(join("city-guides", ""))) continue;
+      // A country page (destinations/<country>/index.html) links to the publisher of each number and to
+      // the government's own pages (docs/plan/site/DESTINATIONS.md). Links only: nothing loads from them.
+      if (name.split(sep).length === 3 && name.startsWith(join("destinations", ""))) continue;
       assert.ok([APP_HOST, SITE_HOST].includes(host), `${name} links to ${host}`);
     }
   }
