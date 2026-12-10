@@ -73,8 +73,13 @@ async function check(url) {
   // Not answering is not the same as being gone: a server error, a reset or a timeout is `unreached`.
   if (verdict !== "ok" && (result.status === undefined || result.status >= 500))
     verdict = "unreached";
-  // 412 and 418 are how some firewalls say "no robots".
-  if (verdict === "broken" && [412, 418, 451].includes(result.status)) verdict = "unknown";
+  // 405, 412 and 418 are how some firewalls say "no robots", and a redirect that never lands
+  // (3xx after following) is a site we cannot judge from here.
+  if (
+    verdict === "broken" &&
+    ([405, 412, 418, 451].includes(result.status) || (result.status >= 300 && result.status < 400))
+  )
+    verdict = "unknown";
   return { ...result, verdict };
 }
 

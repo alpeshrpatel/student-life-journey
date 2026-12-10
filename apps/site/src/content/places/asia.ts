@@ -467,6 +467,7 @@ export const asia = [
         unis: [["King Saud University", "https://ksu.edu.sa/en/"]],
       }),
       city("Jeddah", 21.5, 39.2, {
+        shot: "File:Jeddah - 87654.jpg",
         unis: [
           ["King Abdulaziz University", "https://www.kau.edu.sa/"],
           ["KAUST", "https://www.kaust.edu.sa/"],

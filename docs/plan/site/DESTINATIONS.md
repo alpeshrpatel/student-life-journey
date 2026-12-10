@@ -2,7 +2,7 @@
 
 The public site's atlas: a dotted world map, a card for every country, and one page per country with real numbers, the government's own pages, and every city with its universities. Built 2026-12-10 (no-story; founder: "Work on more destinations data and add official links where you are fetching the data. Try to add as many as possible").
 
-- `/destinations`: continent chips zoom the map; every country is a photo card; each city is a chip (a city with a guide is amber and opens its guide).
+- `/destinations`: an interactive dotted world map (below), continent chips that zoom it, a tally, and every country as a photo card with a chip for each city (a city with a guide is amber and opens its guide).
 - `/destinations/<country>`: cover photo with four rolling numbers, "The numbers" (each tile names its year and links to its publisher), "Straight from the source" (government, visas, study, statistics), "Cities in …" (photo, universities, the city's own website, a link to plan a move) and "More in <continent>".
 - Home's popular-destination cards and the City guides page's "More cities on the way" strip use the same photos.
 - The app's onboarding list (`apps/web/src/screens/onboarding/destinations.ts`, 12 tiles) is **not** changed: a city or country from the site already works there, because `planFor("City, Country")` sends the name to `/onboarding?to=…`, which accepts any place name.
@@ -20,7 +20,21 @@ The public site's atlas: a dotted world map, a card for every country, and one p
 | Flags | `apps/site/public/flags/<code>.svg` (country-flag-icons 3x2, MIT) |
 | Words | `apps/site/src/content/site.ts` (`destinationsPage`, `countryPage`) |
 | Pages | `src/pages/destinations/index.astro`, `src/pages/destinations/[country].astro`, `src/components/destinations/country-card.astro`, `src/components/world-map.astro` |
+| The map's behaviour | `src/scripts/destinations-map.ts` (the page's one script, listed in `test/script-pages.json`), `src/lib/continents.ts` (splits the land by continent), `src/lib/arc.ts` (flight arcs), `src/lib/map.ts` (`toGrid`, `frame`) |
 | Tests | `test/destinations.test.mjs` (data and built pages), `test/site.test.mjs` (hub, pins, Home cards) |
+
+## The map
+
+The map is the front door: `components/world-map.astro` draws it, `destinations/index.astro` zooms it, `scripts/destinations-map.ts` makes it respond. It was made interactive in a sibling change (founder, 2026-12-10: "beautify the Destination map to be more interactive") and then given all 203 cities here.
+
+- **Look:** each continent's land has its own token colour (`lib/continents.ts` sorts every dot by hand-drawn latitude and longitude lines; a test checks that all 203 cities sit on their own continent's land); four popular routes (`flights` in `destinations.ts`) are flown once by planes on arcs (`lib/arc.ts`). Pins: amber = city guide, teal ring = country page. A country's first city is its "main" pin; main and guide pins are full size and pulse, the rest are smaller and still.
+- **Zoom is a click, never a hover** (founder: hover-to-zoom "doesn't look smooth"). Clicking a continent's land or its chip sets `data-view` on `#dest`; CSS does the rest (`--s`, `--tx`, `--ty` from `lib/map.ts` `frame()`). Without the script the chips still zoom through radio buttons and `:has()`.
+- **Names:** a continent with 12 countries or fewer names each country's main city when zoomed; a crowded one (Europe, Asia, Africa) names none until a city is pointed at, on the map or in the list.
+- **Pointing at a city** opens one shared card (not 203): the script fills it from the `data-*` on the pin (name, country, flag, photo, credit, where it leads) and loads the photo on first use, so the page fetches no card photos up front. Clicking leads to the city guide, or to the city's place on its country page.
+- **Which pins can be reached:** only the invisible hit circle takes the pointer. In the whole-world view that is each country's main city and the guide cities; once a continent is zoomed, every pin of that continent. Guide pins are painted last, then main pins, so where two overlap the more likely one wins.
+- **Touch** (`hover: none`) and phones: pins ignore touch; a tap anywhere on a continent zooms it and the country cards under the map are the way in.
+- **Motion:** only transforms and opacity; under reduced motion the zoom is instant, the planes stay parked and the card does not animate.
+- **Adding a city** needs no map work: it gets a pin from its latitude and longitude, a card from its photo, and a hit circle automatically. If two cities are so close that one hides the other, give it `labelLeft` or `labelAbove` for its name and check it by hand.
 
 ## The numbers: what we fetch and from whom
 

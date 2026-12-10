@@ -211,7 +211,7 @@ export const europe = [
       }),
       city("Toulouse", 43.6, 1.4, {
         site: "https://metropole.toulouse.fr/",
-        unis: [["Université Toulouse III - Paul Sabatier", "https://www.univ-tlse3.fr/"]],
+        unis: [["Université de Toulouse", "https://www.utoulouse.fr/"]],
       }),
       city("Marseille", 43.3, 5.4, {
         site: "https://www.marseille.fr/",
@@ -574,7 +574,7 @@ export const europe = [
         site: "https://www.oslo.kommune.no/",
         unis: [
           ["University of Oslo", "https://www.uio.no/english/"],
-          ["BI Norwegian Business School", "https://www.bi.edu/"],
+          ["BI Norwegian Business School", "https://www.bi.no/en/"],
         ],
       }),
       city("Bergen", 60.4, 5.3, {
@@ -583,6 +583,7 @@ export const europe = [
         unis: [["University of Bergen", "https://www.uib.no/en"]],
       }),
       city("Trondheim", 63.4, 10.4, {
+        shot: "File:Nidelva river with old storehouses on both shores and the Old Town bridge in the background, Trondheim, Norway (PPL1-Corrected) julesvernex2.jpg",
         site: "https://www.trondheim.kommune.no/",
         unis: [["NTNU", "https://www.ntnu.edu/"]],
       }),
