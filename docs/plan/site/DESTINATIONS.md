@@ -21,7 +21,7 @@ The public site's atlas: a dotted world map, a card for every country, and one p
 | Words | `apps/site/src/content/site.ts` (`destinationsPage`, `countryPage`) |
 | Pages | `src/pages/destinations/index.astro`, `src/pages/destinations/[country].astro`, `src/components/destinations/country-card.astro`, `src/components/world-map.astro` |
 | The map's behaviour | `src/scripts/destinations-map.ts` (the page's one script, listed in `test/script-pages.json`), `src/lib/continents.ts` (splits the land by continent), `src/lib/arc.ts` (flight arcs), `src/lib/map.ts` (`toGrid`, `frame`) |
-| Tests | `test/destinations.test.mjs` (data and built pages), `test/site.test.mjs` (hub, pins, Home cards) |
+| Tests | `test/destinations.test.mjs` (data and built pages), `test/site.test.mjs` (hub, pins, Home cards), `e2e/site.spec.ts` (the map and country pages), `e2e/landing.spec.ts` (the hub and one country page at five sizes: no sideways scroll, every link 44 px tall, no serious accessibility findings) |
 
 ## The map
 
@@ -96,5 +96,6 @@ Every country and every city without a guide has a real photo from Wikimedia Com
 
 - The Wayfarer theme (PR 45) was closed unmerged, so these pages use the Tide tokens and no colour of their own.
 - Motion is opacity and transforms only and stops under reduced motion: odometer digits, scroll-driven reveals behind `@supports (animation-timeline: view())`, a light sweep on hover. The page's one script is the map's (`destinations-map.ts`); the country pages ship none.
+- Every link is at least 44 px tall (the site's rule, enforced by `e2e/landing.spec.ts`): a city chip is a 44 px target with its 32 px pill drawn inside it, and a country card's name link is 44 px tall while the whole card stays the link (a stretched link).
 - Pointing at the map never zooms it (founder, 2026-12-10: hover zoom "doesn't look smooth"); a click on a continent does, and the one shared city card sits beside its pin and keeps up with it while the zoom moves.
 - No page size limits (founder, 2026-12-09).

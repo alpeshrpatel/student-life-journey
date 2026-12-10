@@ -143,11 +143,16 @@ const wide = country.cities.length > 8;
     padding: 14px 16px 16px;
   }
 
+  /* The link is a 44 px box; the negative margin keeps the title where it was. */
   .ccard__name {
+    margin-block: -9px;
     font-size: var(--text-title, 1.25rem);
   }
 
   .ccard__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-ink);
     text-decoration: none;
   }
@@ -177,26 +182,34 @@ const wide = country.cities.length > 8;
   .ccard__cities {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin: 8px 0 0;
+    column-gap: 6px;
+    margin: 2px 0 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Each chip is a 44 px target; its 32 px pill is drawn inside it, so the card stays compact. */
   .chipcity a {
     position: relative;
     z-index: 3;
     display: inline-flex;
     align-items: center;
-    min-height: 32px;
+    min-height: 44px;
     padding: 0 12px;
-    border: 1px solid var(--color-rule);
-    border-radius: 999px;
-    background: var(--color-ground);
     color: var(--color-ink);
     font-size: var(--text-small);
     font-weight: 700;
     text-decoration: none;
+  }
+
+  .chipcity a::before {
+    content: "";
+    position: absolute;
+    inset: 6px 0;
+    z-index: -1;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-ground);
     transition:
       background-color var(--duration-fast, 120ms),
       border-color var(--duration-fast, 120ms);
@@ -204,19 +217,30 @@ const wide = country.cities.length > 8;
 
   /* A city with a guide wears the amber of its pin on the map. */
   .chipcity--guide a {
+    color: var(--color-on-urgent);
+  }
+
+  .chipcity--guide a::before {
     border-color: var(--color-urgent-edge);
     background: var(--color-urgent-tint);
-    color: var(--color-on-urgent);
   }
 
   .chipcity a:hover,
   .chipcity a:focus-visible {
-    border-color: var(--color-accent);
-    background: var(--color-selected);
     color: var(--color-on-selected);
   }
 
+  .chipcity a:hover::before,
+  .chipcity a:focus-visible::before {
+    border-color: var(--color-accent);
+    background: var(--color-selected);
+  }
+
   .chipcity a:focus-visible {
+    outline: none;
+  }
+
+  .chipcity a:focus-visible::before {
     outline: 3px solid var(--color-accent);
     outline-offset: 2px;
   }

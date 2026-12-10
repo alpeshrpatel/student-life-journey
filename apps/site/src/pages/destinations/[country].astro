@@ -522,6 +522,12 @@ const more = continent.countries.length - 1;
     font-size: var(--text-small);
   }
 
+  .band__foot a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   /* ---------- Fact tiles ---------- */
   .facts {
     display: grid;
@@ -577,12 +583,14 @@ const more = continent.countries.length - 1;
 
   .fact__source {
     margin-top: auto;
-    padding-top: 8px;
     font-size: var(--text-small);
     color: var(--color-ink-secondary);
   }
 
   .fact__source a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: inherit;
     font-weight: 700;
   }
@@ -783,13 +791,16 @@ const more = continent.countries.length - 1;
   }
 
   .ccity__credit {
-    padding: 6px 16px 0;
+    padding: 0 16px;
     font-size: 0.6875rem;
     line-height: 1.3;
     color: var(--color-ink-secondary);
   }
 
   .ccity__credit a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: inherit;
   }
 
@@ -823,7 +834,7 @@ const more = continent.countries.length - 1;
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
-    min-height: 36px;
+    min-height: 44px;
     column-gap: 6px;
     font-weight: 700;
   }
