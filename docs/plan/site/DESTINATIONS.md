@@ -95,5 +95,6 @@ Every country and every city without a guide has a real photo from Wikimedia Com
 ## Decisions
 
 - The Wayfarer theme (PR 45) was closed unmerged, so these pages use the Tide tokens and no colour of their own.
-- Motion is opacity and transforms only and stops under reduced motion: odometer digits, scroll-driven reveals behind `@supports (animation-timeline: view())`, a light sweep on hover. The page ships no script.
+- Motion is opacity and transforms only and stops under reduced motion: odometer digits, scroll-driven reveals behind `@supports (animation-timeline: view())`, a light sweep on hover. The page's one script is the map's (`destinations-map.ts`); the country pages ship none.
+- Pointing at the map never zooms it (founder, 2026-12-10: hover zoom "doesn't look smooth"); a click on a continent does, and the one shared city card sits beside its pin and keeps up with it while the zoom moves.
 - No page size limits (founder, 2026-12-09).
