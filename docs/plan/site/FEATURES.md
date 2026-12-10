@@ -27,13 +27,14 @@ One section per feature the website shows. The `id` matches `apps/site/src/conte
 ## Features on Home and Pricing
 
 ### destinations — Destinations map
-- Status: **live** (this change). Where: `/destinations`, Home card and map teaser.
-- Promise: "Zoom from a continent to a country to a city, and open its guide."
-- Shows: dotted world map, pins (amber = guide, teal ring = guide coming), continent chips that zoom the map and filter the list, country groups, city cards (photo cards for guides).
-- Data: `content/destinations.ts` (31 cities in 6 continents), `content/world-dots.ts`.
-- Motion: pins land one by one, pulse three times; zoom eases over 700 ms; city cards rise on scroll; pointing at a city lifts its pin and shows its name.
-- Links: a guide city opens its guide; any other city opens onboarding with the city filled in (`/onboarding?to=London, United Kingdom`).
-- Open questions: which cities next; search box (would need a script); flags per country once the app's picker settles on a set.
+- Status: **live**; made interactive 2026-12-10 (founder: "beautify the Destination map to be more interactive"). Where: `/destinations`, Home card and map teaser.
+- Promise: "Pick a continent to zoom in, then click a city to open its guide."
+- Shows: dotted world map on a soft sea with lines of latitude and longitude; each continent's land in its own token colour (`lib/continents.ts` splits the dots); pins (amber = guide, teal ring = guide coming); four popular routes (DEL→New York, BOM→London, SIN→Sydney, GRU→Toronto) flown once by planes on arcs (`lib/arc.ts`); continent chips that zoom the map and filter the list; country groups; city cards (photo cards for guides).
+- Interaction (`scripts/destinations-map.ts`, the page's one script): click a continent's land or its chip and the map zooms to it, names its cities, filters the list and shows a badge (flags, city and guide counts, Whole world). Pointing alone never moves the map: hover-to-zoom was tried and removed the same day (founder: "doesn't look smooth"). Point at a city for a card with its photo (credited) or its flag, country and where it leads. Click a city to open its guide, or onboarding with the city filled in while it has none. Phones and touch: tap a continent to zoom, then tap a city, or use the badge's city chips under the map. Keyboard and screen readers use the chips and the list (the map is one picture).
+- Without the script: the chips still zoom the map in CSS (`:has()`), and the list links work. Under reduced motion the zoom is instant, the planes stay parked and the routes show as dotted lines.
+- Data: `content/destinations.ts` (39 cities in 6 continents, `flights`), `content/world-dots.ts`.
+- Motion: continents rise in one by one, pins land and pulse three times, planes fly once (all home within 5 s), zoom eases over 700 ms, the city card scales in beside its pin, city cards rise on scroll; transforms and opacity only.
+- Open questions: photos for the 27 cities without a guide or cover (the card shows the flag until then); which cities next; search box.
 - Next step: hand off into the app's new start flow (country flags and city picker) when it ships, keeping `?to=`.
 
 ### city-guides — City guides

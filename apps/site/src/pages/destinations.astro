@@ -1,46 +1,80 @@
 ---
 /**
  * Destinations: a dotted world map that zooms to a continent, and the continent → country → city
- * list under it. CSS only (no script): the continent switch is a set of radio buttons, and `:has()`
- * moves the map. Without `:has()` the page shows the whole world and every city, which still works.
+ * list under it. With the page's script (scripts/destinations-map.js), clicking a continent zooms
+ * the map to it and names its cities, pointing at a city shows its photo card, and clicking a city
+ * opens its guide (or the app, with the city filled in, while it has none). Without the
+ * script it still works in CSS: the continent switch is a set of radio buttons and `:has()` moves
+ * the map; without `:has()` the page shows the whole world and every city.
  */
 import WorldMap from "../components/world-map.astro";
+import credits from "../content/photo-credits.json";
 import { allPlaces, continents } from "../content/destinations.js";
 import { destinationsPage as page } from "../content/site.js";
 import Base from "../layouts/base.astro";
 import { appLink, planFor } from "../lib/links.js";
 import { frame, toGrid } from "../lib/map.js";
 
+const photoCredits = credits as Record<string, { author: string; licence: string }>;
+
+/** What a continent's zoom looks like: its scale, shift, and every other continent dimmed. */
+const zoomed = (id: string) => {
+  const points = allPlaces
+    .filter((place) => place.continent === id)
+    .map((place) => toGrid(place.lat, place.lon));
+  const { s, tx, ty } = frame(points);
+  return { vars: `--s:${s};--tx:${tx}px;--ty:${ty}px;--labels:1`, id };
+};
+
 const zoomRules = continents
   .map((continent) => {
-    const points = allPlaces
-      .filter((place) => place.continent === continent.id)
-      .map((place) => toGrid(place.lat, place.lon));
-    const { s, tx, ty } = frame(points);
-    const on = `.dest:has(#show-${continent.id}:checked)`;
+    const { vars, id } = zoomed(continent.id);
+    const checked = `.dest:has(#show-${id}:checked)`;
+    // Without the script the radios drive the map; with it, the script's `data-view` does.
+    const css = `.dest:not([data-view])`;
+    const view = `.dest[data-view="${id}"]`;
     return [
-      `${on}{--s:${s};--tx:${tx}px;--ty:${ty}px;--labels:1}`,
-      `${on} .dest__continent:not([data-continent="${continent.id}"]){display:none}`,
-      `${on} .pin:not([data-continent="${continent.id}"]){opacity:.2}`,
+      `${css}${checked}{${vars}}`,
+      `${checked} .dest__continent:not([data-continent="${id}"]){display:none}`,
+      `${css}${checked} .pin:not([data-continent="${id}"]){opacity:.2}`,
+      `${view}{${vars}}`,
+      `${view} .pin:not([data-continent="${id}"]){opacity:.15}`,
+      `${view} .land:not([data-continent="${id}"]){opacity:.35}`,
+      `${view} .land[data-continent="${id}"] .land__dots{stroke:color-mix(in srgb,var(--hue) 78%,var(--color-ground));stroke-width:.56}`,
+      `${view} .map-badge[data-continent="${id}"]{display:grid;opacity:1;visibility:visible;transform:none}`,
     ].join("");
   })
   .join("");
 
-// Pointing at a city in the list lifts its pin on the map and shows its name.
+// Pointing at a city in the list lifts its pin on the map and shows its name; pointing at its pin
+// (the script sets `data-card`) shows the city's card.
 const cityRules = allPlaces
   .map(
     (place) =>
-      `.dest:has([data-city="${place.id}"]:is(:hover,:focus-within)) .pin[data-place="${place.id}"]{--hi:1.9;--labels:1}`,
+      `.dest:has([data-city="${place.id}"]:is(:hover,:focus-within)) .pin[data-place="${place.id}"]{--hi:1.9;--labels:1}` +
+      `.dest[data-card="${place.id}"] .map-card[data-card="${place.id}"]{opacity:1;visibility:visible;scale:1}`,
   )
   .join("");
 
 const cityCount = (continent: (typeof continents)[number]) =>
   continent.countries.reduce((sum, country) => sum + country.cities.length, 0);
+const guideCount = (continent: (typeof continents)[number]) =>
+  continent.countries.reduce(
+    (sum, country) => sum + country.cities.filter((city) => city.guide).length,
+    0,
+  );
+
+/** A city's photo: its guide's cover, or a city photo the site already has. */
+const photoOf = (place: (typeof allPlaces)[number]) => {
+  const id = place.guide ?? place.id;
+  const credit = photoCredits[id];
+  return credit ? { src: `/cities/${id}.webp`, ...credit } : undefined;
+};
 ---
 
 <Base title={page.meta.title} description={page.meta.description} canonicalPath="/destinations">
   <style is:inline set:html={zoomRules + cityRules}></style>
-  <div class="dest">
+  <div class="dest" id="dest">
     <section class="dest__top" aria-labelledby="dest-title">
       <div class="wrap">
         <p class="dest__eyebrow">{page.eyebrow}</p>
@@ -67,7 +101,103 @@ const cityCount = (continent: (typeof continents)[number]) =>
         </fieldset>
 
         <figure class="dest__map">
-          <WorldMap label={page.mapLabel} labels />
+          <div class="dest__stage">
+            <WorldMap label={page.mapLabel} labels />
+
+            <p class="map-hint" hidden>
+              <span class="map-hint__hover">{page.hint}</span>
+              <span class="map-hint__touch">{page.hintTouch}</span>
+            </p>
+
+            {continents.map((continent) => (
+              <div class="map-badge" data-continent={continent.id} aria-hidden="true">
+                <span class="map-badge__flags">
+                  {continent.countries.map((country) => (
+                    <img src={`/flags/${country.code}.svg`} alt="" width="24" height="16" />
+                  ))}
+                </span>
+                <span class="map-badge__name">{continent.name}</span>
+                <span class="map-badge__count">
+                  {page.cities(cityCount(continent))} · {page.guides(guideCount(continent))}
+                </span>
+                <label class="map-badge__back" for="show-world">
+                  ← {page.back}
+                </label>
+                {/* Phones: the pins are too close to tap one by one, so the badge lists them. */}
+                <span class="map-badge__cities">
+                  {allPlaces
+                    .filter((place) => place.continent === continent.id)
+                    .map((place) => {
+                      const photo = photoOf(place);
+                      return (
+                        <a
+                          class:list={["map-city", { "map-city--guide": place.guide }]}
+                          href={
+                            place.guide
+                              ? `/city-guides/${place.guide}`
+                              : planFor(`${place.name}, ${place.country}`)
+                          }
+                          tabindex="-1"
+                        >
+                          <img
+                            src={photo?.src ?? `/flags/${place.code}.svg`}
+                            alt=""
+                            width="32"
+                            height="32"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          {place.name}
+                        </a>
+                      );
+                    })}
+                </span>
+              </div>
+            ))}
+
+            <div class="map-cards" aria-hidden="true">
+              {allPlaces.map((place) => {
+                const photo = photoOf(place);
+                return (
+                  <div
+                    class:list={["map-card", { "map-card--guide": place.guide }]}
+                    data-card={place.id}
+                  >
+                    {photo ? (
+                      <img
+                        class="map-card__photo"
+                        src={photo.src}
+                        alt=""
+                        width="960"
+                        height="640"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span class="map-card__flagwash">
+                        <img src={`/flags/${place.code}.svg`} alt="" width="240" height="160" />
+                      </span>
+                    )}
+                    <span class="map-card__body">
+                      <span class="map-card__place">
+                        <img src={`/flags/${place.code}.svg`} alt="" width="21" height="14" />
+                        {place.country}
+                      </span>
+                      <span class="map-card__name">{place.name}</span>
+                      <span class="map-card__go">
+                        {place.guide ? page.openGuide : `${page.noGuide} · ${page.planHere}`} →
+                      </span>
+                      {photo && (
+                        <span class="map-card__credit">
+                          {page.photo(photo.author, photo.licence)}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           <figcaption class="dest__legend muted">
             <span>
               <span class="dot dot--guide" aria-hidden="true"></span>
@@ -148,6 +278,10 @@ const cityCount = (continent: (typeof continents)[number]) =>
   </div>
 </Base>
 
+<script>
+  import "../scripts/destinations-map.js";
+</script>
+
 <style>
   .dest__top {
     padding-block: clamp(40px, 6vw, 80px) 32px;
@@ -211,11 +345,324 @@ const cityCount = (continent: (typeof continents)[number]) =>
     outline-offset: 2px;
   }
 
+  /* The sea: a soft wash of the accent, lighter in the middle, under a faint grid of latitudes. */
   .dest__map {
+    position: relative;
     margin: 8px 0 0;
     padding: clamp(8px, 2vw, 24px);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
     border-radius: var(--radius-lg);
-    background: var(--color-surface);
+    background:
+      radial-gradient(
+        ellipse 70% 60% at 50% 45%,
+        color-mix(in srgb, var(--color-ground) 92%, var(--color-accent)),
+        transparent
+      ),
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--color-surface) 80%, var(--color-accent)),
+        var(--color-surface) 55%,
+        color-mix(in srgb, var(--color-surface) 88%, var(--color-urgent))
+      );
+  }
+
+  .dest__stage {
+    position: relative;
+  }
+
+  .map-hint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(100%, 26rem);
+    margin: 0;
+    padding: 6px 14px 6px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-ground) 88%, transparent);
+    box-shadow: 0 1px 0 var(--color-rule);
+    font-size: var(--text-small);
+    font-weight: 600;
+    transition:
+      opacity 300ms var(--ease-standard),
+      translate 300ms var(--ease-standard);
+  }
+
+  .map-hint::before {
+    content: "";
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-urgent-edge);
+    border-radius: 50%;
+    background: var(--color-urgent);
+  }
+
+  .map-hint__touch {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .map-hint__hover {
+      display: none;
+    }
+
+    .map-hint__touch {
+      display: inline;
+    }
+  }
+
+  .dest[data-view]:not([data-view="world"]) .map-hint {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+
+  /* The zoomed continent's name card, bottom left of the map, where the sea usually is. */
+  .map-badge {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 2px 16px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--color-urgent);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-ground) 94%, transparent);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+      opacity 300ms var(--ease-standard),
+      transform 400ms var(--ease-standard),
+      visibility 0s linear 400ms;
+  }
+
+  .dest[data-view] .map-badge {
+    transition-delay: 0s, 0s, 0s;
+  }
+
+  .map-badge__flags {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .map-badge__flags img {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+
+  .map-badge__name {
+    grid-column: 1;
+    font-size: var(--text-title, 1.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .map-badge__count {
+    grid-column: 1;
+    color: var(--color-ink-secondary, inherit);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .map-badge__back {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    padding: 8px 12px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    font-size: var(--text-small);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 120ms var(--ease-standard);
+  }
+
+  .map-badge__back:hover {
+    background: var(--color-selected);
+  }
+
+  .map-badge__cities {
+    display: none;
+  }
+
+  /* A city's card, beside its pin; the script places it (--card-x, --card-y, data-side). */
+  .map-cards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .map-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-ground);
+    box-shadow:
+      var(--shadow-md),
+      0 0 0 1px color-mix(in srgb, var(--color-ink) 10%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    scale: 0.92;
+    transform: translate(var(--card-x, 0px), var(--card-y, 0px));
+    transform-origin: var(--card-origin, 0 50%);
+    transition:
+      opacity 180ms var(--ease-standard),
+      scale 220ms var(--ease-standard),
+      visibility 0s linear 220ms;
+  }
+
+  .dest[data-card] .map-card {
+    transition-delay: 0s;
+  }
+
+  .map-card__photo,
+  .map-card__flagwash {
+    display: block;
+    width: 100%;
+    height: 116px;
+    object-fit: cover;
+  }
+
+  .map-card__flagwash {
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--color-surface) 70%, var(--color-accent));
+  }
+
+  .map-card__flagwash img {
+    width: 96px;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .map-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 14px 12px;
+  }
+
+  .map-card__place {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink-secondary, inherit);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .map-card__place img {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+
+  .map-card__name {
+    font-size: var(--text-title, 1.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .map-card__go {
+    margin-top: 4px;
+    color: var(--color-accent);
+    font-size: var(--text-small);
+    font-weight: 800;
+  }
+
+  .map-card--guide .map-card__go {
+    color: var(--color-urgent-edge);
+  }
+
+  .map-card__credit {
+    margin-top: 6px;
+    color: var(--color-ink-secondary, inherit);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  /* Phones and touch screens open the city straight away, so they need no card. */
+  @media (hover: none), (max-width: 559px) {
+    .map-cards {
+      display: none;
+    }
+  }
+
+  @media (max-width: 559px) {
+    .dest__stage {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-hint {
+      position: static;
+      order: -1;
+      margin-bottom: 8px;
+    }
+
+    /* Under the map on a phone, so it covers none of the cities. */
+    .map-badge {
+      position: static;
+      display: none;
+      margin-top: 8px;
+      padding: 8px 12px;
+    }
+
+    .map-badge__flags {
+      display: none;
+    }
+
+    .map-badge__cities {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .map-city {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 4px 12px 4px 4px;
+      border: 1px solid var(--color-rule);
+      border-radius: 999px;
+      background: var(--color-ground);
+      color: var(--color-ink);
+      font-size: var(--text-small);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .map-city--guide {
+      border-color: var(--color-urgent-edge);
+    }
+
+    .map-city img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .map-badge__name {
+      font-size: 1.0625rem;
+    }
   }
 
   .dest__legend {

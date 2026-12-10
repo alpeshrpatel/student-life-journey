@@ -5,11 +5,19 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { catalog } from "../src/content/feature-catalog.ts";
 import { cities } from "../src/content/cities.ts";
-import { allCountries, allPlaces, continents, popular } from "../src/content/destinations.ts";
+import {
+  allCountries,
+  allPlaces,
+  continents,
+  flights,
+  popular,
+} from "../src/content/destinations.ts";
+import { arc } from "../src/lib/arc.ts";
+import { continentOf, dotsByContinent, readDots } from "../src/lib/continents.ts";
 import { home as homeWords, nav, site } from "../src/content/site.ts";
 import { features } from "../src/content/landing.ts";
 import { stage } from "../src/content/hero.ts";
-import { worldGrid } from "../src/content/world-dots.ts";
+import { worldDots, worldGrid } from "../src/content/world-dots.ts";
 
 const dist = new URL("../dist/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, dist), "utf8");
@@ -212,6 +220,46 @@ test("every pin lands inside the map", () => {
     assert.ok(x >= 0 && x <= worldGrid.width, `${place.id} x ${x}`);
     assert.ok(y >= 0 && y <= worldGrid.height, `${place.id} y ${y}`);
   }
+});
+
+test("the map's land splits into its continents, every dot once, and each city sits on its own", () => {
+  const parts = dotsByContinent(worldDots, worldGrid);
+  assert.deepEqual(Object.keys(parts).sort(), continents.map((c) => c.id).sort());
+  const split = Object.values(parts).flatMap(readDots).map(String).sort();
+  assert.deepEqual(split, readDots(worldDots).map(String).sort());
+  for (const place of allPlaces) {
+    assert.equal(continentOf(place.lat, place.lon), place.continent, place.id);
+  }
+  // The edges people would notice: Greenland, Iceland, Sinai's neighbours, Madagascar, New Guinea.
+  assert.equal(continentOf(72, -40), "north-america");
+  assert.equal(continentOf(65, -18), "europe");
+  assert.equal(continentOf(24, 45), "asia");
+  assert.equal(continentOf(26, 30), "africa");
+  assert.equal(continentOf(-19, 46), "africa");
+  assert.equal(continentOf(-6, 145), "oceania");
+});
+
+test("a flight arc starts and ends on its cities and bows upwards", () => {
+  for (const flight of flights) {
+    const [from, to] = [flight.from, flight.to].map((id) => allPlaces.find((p) => p.id === id));
+    assert.ok(from && to, `${flight.from} → ${flight.to}`);
+    assert.ok(to.guide, `${flight.to} has a guide to land on`);
+  }
+  const a = { x: 10, y: 20 };
+  const b = { x: 50, y: 20 };
+  const route = arc(a, b);
+  const at = (deg) => ({
+    x: route.cx + route.r * Math.cos((deg * Math.PI) / 180),
+    y: route.cy + route.r * Math.sin((deg * Math.PI) / 180),
+  });
+  for (const [point, end] of [
+    [at(route.a0), a],
+    [at(route.a1), b],
+  ]) {
+    assert.ok(Math.abs(point.x - end.x) < 0.05 && Math.abs(point.y - end.y) < 0.05);
+  }
+  assert.ok(at((route.a0 + route.a1) / 2).y < 20, "the middle of the arc is above the cities");
+  assert.equal(arc(b, a).turn, -route.turn);
 });
 
 test("the Destinations page lists each continent once, with a switch and a pin for every city", () => {

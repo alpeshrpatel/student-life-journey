@@ -31,4 +31,5 @@ The founder wants the public site to read as a one-stop shop for anyone moving c
 - City guide pages credit their photo with a link to Wikimedia Commons, the only other site they link to; `build.test.mjs` allows exactly that.
 - Only Resources and How it works (the Landed animation's hover replay) ship a script. Adding one means adding the page to `test/script-pages.json` (ADR-0031).
 - Without `:has()` (old browsers) the Destinations page shows the whole world and every city, standing still. Nothing breaks.
+- Amended 2026-12-10 (founder: zoom into a continent and show its cities, click a city to open its guide; hover-to-zoom was tried and dropped as not smooth, so continents zoom on click): Destinations joins `test/script-pages.json` with one first-party script, `scripts/destinations-map.ts`, under ADR-0031's rules. The script only sets `data-view` and `data-card` on the page; CSS does the drawing, and the radio-plus-`:has()` zoom stays as the no-script fallback.
 - The example routes on Home are labelled "Example" and use made-up numbers; airport codes are labels, never a booking claim.
