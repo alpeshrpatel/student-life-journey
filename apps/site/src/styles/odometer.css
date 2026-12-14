@@ -1,0 +1,41 @@
+/* A number whose digits roll into place like a car's odometer (components/guide/odometer.astro).
+   Used by the city guides and the Destinations pages. Transforms only; it stands still under
+   prefers-reduced-motion, showing the finished number. */
+
+.odo__face {
+  display: inline-flex;
+}
+
+.odo__digit {
+  display: inline-block;
+  height: 1.1em;
+  overflow: hidden;
+  line-height: 1.1;
+}
+
+.odo__col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -1.1em));
+}
+
+.odo__col > span {
+  height: 1.1em;
+}
+
+.odo__char {
+  line-height: 1.1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .odo__col {
+    animation: odo-roll 1600ms cubic-bezier(0.16, 0.84, 0.24, 1) backwards;
+    animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 80ms);
+  }
+}
+
+@keyframes odo-roll {
+  from {
+    transform: translateY(0);
+  }
+}

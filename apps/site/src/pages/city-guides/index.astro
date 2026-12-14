@@ -1,11 +1,17 @@
 ---
-// City guides: one card per city that has a guide, then the cities still waiting for one.
+// City guides: one card per city that has a guide, then the next city of each popular country.
 import { cities } from "../../content/cities.js";
-import { allPlaces } from "../../content/destinations.js";
+import { allCountries, popular } from "../../content/destinations.js";
 import { guidesPage as page } from "../../content/site.js";
 import Base from "../../layouts/base.astro";
+import { cityPhoto, creditText } from "../../lib/destination-photos.js";
 
-const waiting = allPlaces.filter((place) => !place.guide);
+// The first city without a guide in each country people move to most: these are the likely next guides.
+const waiting = popular.flatMap((id) => {
+  const country = allCountries.find((c) => c.id === id);
+  const city = country?.cities.find((c) => !c.guide);
+  return country && city ? [{ country, city, photo: cityPhoto(city.id) }] : [];
+});
 ---
 
 <Base title={page.meta.title} description={page.meta.description} canonicalPath="/city-guides">
@@ -43,8 +49,22 @@ const waiting = allPlaces.filter((place) => !place.guide);
         <h2 id="more-title">{page.more.title}</h2>
         <p class="muted">{page.more.lead}</p>
         <ul class="guides__waiting">
-          {waiting.map((place) => (
-            <li>{place.name}</li>
+          {waiting.map(({ country, city, photo }) => (
+            <li>
+              <a class="waiting-card" href={`/destinations/${country.id}#${city.id}`}>
+                <img
+                  src={photo.src}
+                  alt=""
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="waiting-card__name">{city.name}</span>
+                <span class="waiting-card__country">{country.name}</span>
+              </a>
+              <span class="waiting-card__credit">{creditText(photo.credit)}</span>
+            </li>
           ))}
         </ul>
         <a class="text-link" href="/destinations">
@@ -190,17 +210,83 @@ const waiting = allPlaces.filter((place) => !place.guide);
   }
 
   .guides__waiting {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+    gap: 14px;
+    width: 100%;
   }
 
   .guides__waiting li {
-    padding: 6px 14px;
-    border: 1px solid var(--color-rule);
-    border-radius: 999px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .waiting-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    color: var(--color-on-accent);
+    text-decoration: none;
+  }
+
+  .waiting-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-standard);
+  }
+
+  .waiting-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-ink) 88%, transparent),
+      color-mix(in srgb, var(--color-ink) 6%, transparent) 65%
+    );
+  }
+
+  .waiting-card__name,
+  .waiting-card__country {
+    position: relative;
+    z-index: 2;
+  }
+
+  .waiting-card__name {
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+
+  .waiting-card__country {
     font-size: var(--text-small);
-    font-weight: 600;
+  }
+
+  .waiting-card:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .waiting-card__credit {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    color: var(--color-ink-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .waiting-card:hover img {
+      transform: scale(1.07);
+    }
   }
 
   @media (max-width: 959px) {

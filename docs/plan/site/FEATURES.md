@@ -26,15 +26,16 @@ One section per feature the website shows. The `id` matches `apps/site/src/conte
 
 ## Features on Home and Pricing
 
-### destinations — Destinations map
-- Status: **live** (this change). Where: `/destinations`, Home card and map teaser.
-- Promise: "Zoom from a continent to a country to a city, and open its guide."
-- Shows: dotted world map, pins (amber = guide, teal ring = guide coming), continent chips that zoom the map and filter the list, country groups, city cards (photo cards for guides).
-- Data: `content/destinations.ts` (31 cities in 6 continents), `content/world-dots.ts`.
-- Motion: pins land one by one, pulse three times; zoom eases over 700 ms; city cards rise on scroll; pointing at a city lifts its pin and shows its name.
-- Links: a guide city opens its guide; any other city opens onboarding with the city filled in (`/onboarding?to=London, United Kingdom`).
-- Open questions: which cities next; search box (would need a script); flags per country once the app's picker settles on a set.
-- Next step: hand off into the app's new start flow (country flags and city picker) when it ships, keeping `?to=`.
+### destinations — Destinations atlas
+- Status: **live**; made interactive 2026-12-10 (founder: "beautify the Destination map to be more interactive") and grown to 70 countries and 203 cities the same day (founder: "work on more destinations data and add official links where you are fetching the data"). Where: `/destinations`, `/destinations/<country>`, Home card and map teaser. Everything about the data, the scripts and the rules: [DESTINATIONS.md](DESTINATIONS.md).
+- Promise: "Pick a continent to zoom in, point at a city to see it, then open a country: real numbers, official links, universities and a photo of the place."
+- Shows: dotted world map on a soft sea with lines of latitude and longitude; each continent's land in its own token colour (`lib/continents.ts` splits the dots); a pin for every city (amber = guide, teal ring = country page; a country's main city and the guide cities are full size, the rest smaller); four popular routes (DEL→New York, BOM→London, SIN→Sydney, GRU→Toronto) flown once by planes on arcs (`lib/arc.ts`); continent chips that zoom the map and filter the list; a tally of countries, cities and universities; a photo card per country with a chip for each of its cities; one page per country (numbers with their publisher, official links, cities with universities).
+- Interaction (`scripts/destinations-map.ts`, the page's one script): click a continent's land or its chip and the map zooms to it, names each country's main city (continents with up to 12 countries) and filters the list, with a badge (flags, counts, Whole world). Pointing alone never moves the map: hover-to-zoom was tried and removed the same day (founder: "doesn't look smooth"). Point at a city for one shared card with its photo (credited), flag, country and where it leads. Click a city to open its guide, or its place on its country page while it has none. In the whole-world view only each country's main city and the guide cities can be pointed at; the rest wait for the zoom. Touch screens cannot pick one pin out of a crowd, so a tap anywhere on a continent zooms it and the country cards are the way in. Keyboard and screen readers use the chips and the list (the map is one picture).
+- Without the script: the chips still zoom the map in CSS (`:has()`), and the list links work. Under reduced motion the zoom is instant, the planes stay parked and the routes show as dotted lines.
+- Data: `content/places/<continent>.ts` read through `content/destinations.ts` (70 countries, 203 cities, 349 universities, `flights`), `content/destination-facts.json`, `content/destination-link-status.json`, `content/destination-photo-credits.json`, `content/world-dots.ts`.
+- Motion: continents rise in one by one, pins land and the main and guide pins pulse three times, planes fly once (all home within 5 s), zoom eases over 700 ms, the city card scales in beside its pin, country cards rise on scroll, numbers on country pages roll into place; transforms and opacity only.
+- Open questions: which countries next; the countries left out on purpose (see PROGRESS_LOG); extend the app's own 12 destination tiles to the atlas; a search box.
+- Next step: hand off into the app's start flow (country flags and city picker) keeping `?to=`.
 
 ### city-guides — City guides
 - Status: **live** for 8 US cities (Phoenix, New York, Boston, Bay Area, Los Angeles, Chicago, Dallas, Seattle). Where: `/city-guides`, `/city-guides/<city>`.

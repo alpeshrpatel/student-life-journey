@@ -146,20 +146,116 @@ export const destinationsPage = {
   meta: {
     title: "Destinations — Student Life Journey",
     description:
-      "A map of the places people move to, by continent, country and city, with a guide for each city that has one.",
+      "Every country and city on the map, with the numbers that matter from the World Bank and UNESCO and a link to the official source for each.",
   },
   eyebrow: "Destinations",
   title: "Where are you headed?",
-  lead: "Pick a continent to zoom in, then find your country and city.",
+  lead: "Click a continent to zoom in, point at a city to see it, then open a country: real numbers, official links, universities and a photo of the place.",
   legend: "Show",
+  hint: "Click a continent to zoom in, then point at a city.",
+  hintTouch: "Tap a continent to zoom in, then pick a country.",
+  back: "Whole world",
   world: "Whole world",
   guide: "Read the guide",
-  noGuide: "Guide coming soon",
+  noGuide: "Open the country page",
   planHere: "Plan a move here",
   cities: (count: number) => (count === 1 ? "1 city" : `${count} cities`),
-  mapLabel: "World map with a pin on every city listed below",
+  countries: (count: number) => (count === 1 ? "1 country" : `${count} countries`),
+  guides: (count: number) =>
+    count === 0 ? "guides coming soon" : count === 1 ? "1 city guide" : `${count} city guides`,
+  openGuide: "Open the city guide",
+  openCity: (country: string) => `See it on the ${country} page`,
+  mapLabel: "World map with a pin on every city listed below, and a few popular routes",
   plan: "Start my plan — free",
   planLead: "Your city isn't here? The app works for any city you type in.",
+  tally: { countries: "Countries", cities: "Cities", universities: "Universities linked" },
+  open: (name: string) => `Open ${name}`,
+  photo: "Photo",
+} as const;
+
+/** One page per country: /destinations/<country>. */
+export const countryPage = {
+  meta: (name: string) => ({
+    title: `${name} for students and newcomers — Student Life Journey`,
+    description: `${name}: population, prices, international students and more from the World Bank and UNESCO, plus the government's own pages for visas and study, and universities by city.`,
+  }),
+  back: "All destinations",
+  capital: (name: string) => `Capital: ${name}`,
+  quest: {
+    people: "People",
+    bornAbroad: "Born abroad",
+    prices: "Everyday prices",
+    students: "International students",
+    pricesUnit: "US = 100",
+    studentsUnit: "studying here",
+  },
+  numbers: {
+    title: "The numbers",
+    lead: "Fetched from the organisations that publish them, not typed in by us. Each tile says which year it describes and links to its source. A tile is missing when the publisher has no number for this country.",
+    fetched: (when: string) => `Fetched ${when}`,
+    people: { label: "People", note: (year: number) => `living here in ${year}` },
+    bornAbroad: {
+      label: "Born abroad",
+      note: (year: number) => `of residents were born in another country (${year})`,
+    },
+    prices: {
+      label: "Everyday prices",
+      cheaper: (pct: number) => `${pct}% cheaper than the US for household spending`,
+      dearer: (pct: number) => `${pct}% more than the US for household spending`,
+      same: "About the same as the US for household spending",
+      how: "Worked out from two World Bank series: the PPP rate for household spending divided by the market exchange rate. A country-wide average, so big-city rent is higher.",
+    },
+    unemployment: {
+      label: "Unemployment",
+      note: (year: number) => `of the workforce, ${year}`,
+      youth: (pct: string) => `Ages 15 to 24: ${pct}`,
+    },
+    income: {
+      label: "Income per person",
+      note: (year: number) => `a year in US dollars at local prices (PPP), ${year}`,
+    },
+    students: {
+      label: "International students",
+      note: (year: number) => `studying here in ${year}`,
+      share: (pct: string) => `${pct} of all students here`,
+    },
+    india: {
+      label: "Students from India",
+      note: (year: number) => `studying here in ${year}`,
+    },
+    currency: { label: "Money", note: (code: string) => `Currency code ${code}` },
+  },
+  official: {
+    title: "Straight from the source",
+    lead: "These pages belong to the government. We link to them and give no visa or legal advice. Rules change, so read the official page before you apply for anything.",
+    slots: {
+      gov: "Government",
+      visa: "Visas and immigration",
+      study: "Study here",
+      stats: "National statistics",
+    },
+    opened: (when: string) => `Opened ${when}`,
+    blocked:
+      "Our check could not open this page: the site refuses automated visits or did not answer. Open it to see it for yourself.",
+  },
+  cities: {
+    title: (name: string) => `Cities in ${name}`,
+    lead: "Universities and the city's own website, each with its own link.",
+    site: "City website",
+    unis: "Universities",
+    guide: "Read the city guide",
+    plan: (name: string) => `Plan a move to ${name}`,
+    guideTag: "City guide",
+  },
+  nearby: { title: (continent: string) => `More in ${continent}` },
+  plan: (name: string) => `Plan a move to ${name}`,
+  planLead: (name: string) => `Moving to ${name}? Landed turns it into a plan you can follow.`,
+  sourcesTitle: "Where the numbers come from",
+  sources: {
+    worldBank: "World Bank Open Data (CC BY 4.0)",
+    unesco: "UNESCO Institute for Statistics",
+    iso: "ISO 4217 currency codes",
+  },
 } as const;
 
 export const guidesPage = {
@@ -174,7 +270,7 @@ export const guidesPage = {
   read: "Read the guide",
   more: {
     title: "More cities on the way",
-    lead: "These are on the map without a guide yet.",
+    lead: "Next in line, one for each country people move to most. Each already has its universities and official pages.",
     link: "See every destination",
   },
   resources: "Open every link for",
