@@ -118,7 +118,9 @@ describe("AppShell", () => {
       legal: aLegal,
     });
     await renderAt("/dashboard");
-    const block = within(screen.getByRole("complementary")).getByRole("link", { name: "Settings" });
+    const block = within(screen.getByRole("complementary")).getByRole("link", {
+      name: /^Settings/,
+    });
     expect(block).toHaveTextContent("Guest");
     expect(block).toHaveTextContent("Your plan is saved in this browser");
     expect(block).not.toHaveTextContent("guest.landed.invalid");
@@ -174,7 +176,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
     await renderAt("/dashboard");
     const aside = screen.getByRole("complementary");
-    const block = within(aside).getByRole("link", { name: "Settings" });
+    const block = within(aside).getByRole("link", { name: /^Settings/ });
     expect(block).toHaveAttribute("href", "/settings");
     expect(block).toHaveTextContent("alex@example.com");
     const nav = sidebar();

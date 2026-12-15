@@ -157,7 +157,7 @@ export function AppShell({
                   to={item.path}
                   className={({ isActive }) =>
                     cn(
-                      "flex min-h-11 items-center gap-3 border-s-3 px-5 py-2 text-control font-semibold",
+                      "flex min-h-11 items-center gap-3 border-s-3 px-5 py-2 text-ctl font-semibold",
                       isActive
                         ? "border-accent bg-surface text-ink"
                         : "border-transparent text-ink-secondary hover:text-ink",
@@ -179,18 +179,19 @@ export function AppShell({
           {user !== null && (
             <Link
               to="/settings"
-              aria-label={t("shell.settings")}
+
               className="block border-t border-rule px-5 py-4 text-small hover:bg-surface"
             >
+              <span className="sr-only">{t("shell.settings")}: </span>
               {user.isGuest === true ? (
                 <>
                   <span className="block font-semibold text-ink">{t("shell.guest")}</span>
-                  <span className="block text-ink-tertiary">{t("shell.guestNote")}</span>
+                  <span className="block text-ink-secondary">{t("shell.guestNote")}</span>
                 </>
               ) : (
                 <>
                   <span className="block font-semibold text-ink">{user.name ?? user.email}</span>
-                  <span className="block break-all text-ink-tertiary">{user.email}</span>
+                  <span className="block break-all text-ink-secondary">{user.email}</span>
                 </>
               )}
             </Link>

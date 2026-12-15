@@ -132,7 +132,7 @@ export function CountryPicker({
               onChange(code);
             }}
             className={cn(
-              "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[2px] border px-3 text-control font-bold transition-colors duration-(--duration-fast)",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[2px] border px-3 text-ctl font-bold transition-colors duration-(--duration-fast)",
               selected
                 ? "border-accent bg-selected text-on-selected"
                 : "border-control text-ink hover:border-accent",

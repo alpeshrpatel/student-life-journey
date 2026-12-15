@@ -80,19 +80,24 @@ export function MoveInMoney({ currency, locale, housingMinor }: MoveInMoneyProps
           {MOVE_IN_MONEY_LINES.map((key) => input(key))}
           {input("available")}
         </div>
-        <dl className="flex flex-col gap-1" aria-live="polite">
-          <Row label={t("moveInMoney.housing")} value={money(housingMinor)} />
-          <Row label={t("moveInMoney.subtotal")} value={money(result.subtotalMinor)} />
-          <Row
-            label={t("moveInMoney.buffer", { pct: DEFAULT_BUFFER_PCT })}
-            value={money(result.bufferMinor)}
-          />
-          <div className="flex items-baseline justify-between gap-3 border-t-2 border-rule pt-3">
-            <dt className="text-body font-bold">{t("moveInMoney.total")}</dt>
-            <dd key={result.totalMinor} className="page-in text-figure font-extrabold tabular-nums">
-              {money(result.totalMinor)}
-            </dd>
-          </div>
+        <div className="flex flex-col gap-1" aria-live="polite">
+          <dl className="flex flex-col gap-1">
+            <Row label={t("moveInMoney.housing")} value={money(housingMinor)} />
+            <Row label={t("moveInMoney.subtotal")} value={money(result.subtotalMinor)} />
+            <Row
+              label={t("moveInMoney.buffer", { pct: DEFAULT_BUFFER_PCT })}
+              value={money(result.bufferMinor)}
+            />
+            <div className="flex items-baseline justify-between gap-3 border-t-2 border-rule pt-3">
+              <dt className="text-body font-bold">{t("moveInMoney.total")}</dt>
+              <dd
+                key={result.totalMinor}
+                className="page-in text-figure font-extrabold tabular-nums"
+              >
+                {money(result.totalMinor)}
+              </dd>
+            </div>
+          </dl>
           {result.verdict === "UNKNOWN" ? (
             <p className="pt-2 text-small text-ink-secondary">{t("moveInMoney.UNKNOWN")}</p>
           ) : (
@@ -107,7 +112,7 @@ export function MoveInMoney({ currency, locale, housingMinor }: MoveInMoneyProps
               })}
             </p>
           )}
-        </dl>
+        </div>
       </div>
     </section>
   );

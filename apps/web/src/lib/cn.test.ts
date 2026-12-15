@@ -4,7 +4,7 @@ import { cn } from "./cn.js";
 describe("cn", () => {
   it("keeps a Tide font size next to a Tide text colour", () => {
     expect(cn("text-eyebrow text-on-selected")).toBe("text-eyebrow text-on-selected");
-    expect(cn("text-control", "text-on-accent")).toBe("text-control text-on-accent");
+    expect(cn("text-ctl", "text-on-accent")).toBe("text-ctl text-on-accent");
   });
 
   it("still lets a later font size override an earlier one", () => {

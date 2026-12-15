@@ -345,7 +345,7 @@ function SwitchButton(props: {
       aria-pressed={props.pressed}
       onClick={props.onClick}
       className={cn(
-        "min-h-11 whitespace-nowrap rounded-md border border-control px-4 text-control font-semibold transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-accent",
+        "min-h-11 whitespace-nowrap rounded-md border border-control px-4 text-ctl font-semibold transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-accent",
         props.pressed ? "bg-selected text-on-selected" : "bg-ground text-ink hover:bg-surface",
       )}
     >

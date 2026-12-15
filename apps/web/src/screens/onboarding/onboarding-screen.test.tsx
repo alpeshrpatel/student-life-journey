@@ -213,7 +213,7 @@ describe("Start flow", () => {
     await renderFlow();
     await u.click(screen.getByText("Leaving somewhere else?"));
     await u.type(screen.getByLabelText("The city or country you're leaving"), "Lagos, Nigeria");
-    await u.click(screen.getByRole("button", { name: /^To:/ }));
+    await u.click(screen.getByRole("button", { name: /^To/ }));
     await u.click(tile("Germany"));
     await u.click(screen.getByRole("button", { name: "Next: a few quick questions" }));
     await answerAll(u);
@@ -337,8 +337,8 @@ describe("Start flow", () => {
   it("a link from the website prefills the route", async () => {
     await renderFlow("/onboarding?from=Pune&to=Toronto");
     expect(tile("India")).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: "From: India" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "To: Toronto, Canada" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^From ?India$/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^To ?Toronto, Canada$/ })).toBeInTheDocument();
   });
 
   it("answers survive leaving for the Terms page and coming back", async () => {

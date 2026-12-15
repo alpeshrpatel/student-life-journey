@@ -42,7 +42,7 @@ export function TaskFilters({
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   const chip = (selected: boolean) =>
     cn(
-      "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-control font-bold transition-colors duration-(--duration-fast)",
+      "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border py-1 ps-1 pe-3 text-ctl font-bold transition-colors duration-(--duration-fast)",
       selected
         ? "border-accent bg-selected text-on-selected"
         : "border-control text-ink hover:border-accent",
@@ -93,7 +93,7 @@ export function TaskFilters({
           </button>
         ))}
       </div>
-      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-control font-bold">
+      <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start text-ctl font-bold">
         <input
           type="checkbox"
           checked={value.mustDo}

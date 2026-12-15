@@ -16,7 +16,7 @@
     "save": "Save {{name}}",
     "remove": "Remove {{name}} from saved",
     "maps": "Open in Maps",
-    "mapsLabel": "Open {{name}} in Maps, opens another app"
+    "mapsLabel": "Open in Maps: {{name}}, opens another app"
   },
   "toast": {
     "saved": "Saved for offline",

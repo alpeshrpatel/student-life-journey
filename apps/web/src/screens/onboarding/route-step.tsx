@@ -121,7 +121,7 @@ export function RouteStep({ state, update }: { state: StartState; update: Patch 
                     aria-pressed={pressed}
                     onClick={() => update({ city: c.name })}
                     className={cn(
-                      "flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-control font-semibold transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+                      "flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-ctl font-semibold transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                       pressed
                         ? "border-accent bg-accent text-on-accent"
                         : "border-control bg-ground text-ink hover:border-accent",
@@ -160,7 +160,6 @@ function EndButton(props: {
     <button
       type="button"
       aria-pressed={props.active}
-      aria-label={`${props.label}: ${props.value}`}
       onClick={props.onClick}
       className={cn(
         "flex min-h-18 min-w-0 flex-col items-start gap-1 rounded-lg border-2 px-4 py-3 text-start transition-colors duration-(--duration-fast) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
