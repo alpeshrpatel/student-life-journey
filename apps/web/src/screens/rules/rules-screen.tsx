@@ -166,7 +166,7 @@ function RuleCard({ rule }: { rule: RuleChange }): JSX.Element {
             date: formatDate(rule.effective, i18n.language),
           })}
         </span>
-        <span className="text-ink-tertiary">
+        <span className="text-ink-secondary">
           · {rule.audience.map((a) => t(`purpose.${a}`)).join(", ")}
         </span>
       </p>

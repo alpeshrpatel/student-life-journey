@@ -35,7 +35,7 @@ export function PhotoCredit({ id, className }: { id: PhotoId; className?: string
       href={PHOTO_CREDITS[id].source}
       target="_blank"
       rel="noopener noreferrer"
-      className={cn("text-meta text-ink-tertiary underline-offset-2 hover:underline", className)}
+      className={cn("text-meta text-ink-secondary underline-offset-2 hover:underline", className)}
     >
       {t("photo.credit", { credit: shortCredit(id) })}
     </a>
@@ -48,7 +48,7 @@ export function PhotoCredits({ ids }: { ids: readonly PhotoId[] }): JSX.Element 
   const unique = [...new Set(ids)];
   if (unique.length === 0) return null;
   return (
-    <p className="text-meta text-ink-tertiary">
+    <p className="text-meta text-ink-secondary">
       {t("photo.credits")}{" "}
       {unique.map((id, i) => (
         <span key={id}>

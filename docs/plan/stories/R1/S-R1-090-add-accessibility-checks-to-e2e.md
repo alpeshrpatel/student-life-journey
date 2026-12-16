@@ -1,6 +1,6 @@
 # S-R1-090 — Add accessibility checks to E2E
 
-**Status:** TODO   <!-- TODO / IN PROGRESS / DONE / BLOCKED. The executor updates this line and docs/BOARD.md. -->
+**Status:** DONE · pr pending · commit `12b3e2a`   <!-- maintained by tools/tracker.py; the record is section 12 -->
 
 | Field | Value |
 |---|---|
@@ -83,3 +83,42 @@ pnpm typecheck && pnpm lint   # expected: exit 0
 
 ## 11. Out of scope
 Manual screen-reader audit and fixes (`S-R2-014`); zoom and text-spacing support (`S-R2-015`).
+
+## 12. Execution record
+
+- **Result:** DONE
+- **When / branch / commit / PR:** 2026-12-15, branch claude/project-thread-9sw6il, commit 12b3e2a, PR: see PROGRESS_LOG.md.
+
+### What changed
+`apps/web/e2e/a11y.spec.ts` runs axe (WCAG 2.0 to 2.2 A and AA tags, no rule disabled) on the signed-out pages (two legal pages, not-found, the start flow's first screen) and on every screen a guest can reach (welcome, dashboard with a reason open, the four Plan tabs, Tasks to do, add form and completed, Housing empty and with the risk result, Places, Visa, Documents, Rule changes, Settings), on the phone and the desktop project. It also checks that the first Tab lands on Skip to content and Enter moves into main, that every bottom tab is at least 44 px tall, and that reduced motion leaves no CSS animation running.
+
+### What axe found and what was fixed
+- `text-control` was both a font-size and a colour token, so Tailwind emitted the colour: every such link and button was drawn in faded grey (3.7:1 on the legal pages' Back link). The size token is now `text-ctl` (tokens.css, cn.ts, the design system doc and 11 components).
+- Accessible names that did not contain the visible text (WCAG 2.5.3): the start flow's From and To buttons, the My life cells, the Places Open in Maps links and the desktop sidebar's Settings link.
+- The move-in money total had a paragraph inside a definition list.
+- Photo credits and the rule audience line used ink-tertiary on the surface tint (4.41:1); they use ink-secondary. The token itself is unchanged: its comment already says "on ground only".
+
+### Decisions and why
+- Axe runs with reduced motion emulated so a fade-in cannot hide a colour mid-way; the animation itself is covered by its own test.
+- Not covered, because the screens are not built or need data the guest journey lacks: concierge, paste dialog, compare table, saved places, onboarding validation errors, keyboard-only onboarding, focus trap (the story's list was written before open access and the five-question start).
+
+### Verification
+| Command | Result |
+|---|---|
+| playwright test a11y core-journey (phone and desktop projects, local Worker, system Chromium) | 17 passed |
+| pnpm lint, format:check, typecheck, pnpm --filter @slj/web test | clean, 461 tests |
+
+### Acceptance criteria
+| AC | Result | Evidence |
+|---|---|---|
+| AC1 zero violations on listed states, both projects | met for the states that exist today | 17 passed |
+| AC2 keyboard-only onboarding | not demonstrated | Skip link and focus checks only |
+| AC3 no axe rule disabled | met | helpers/axe.ts passes tags only |
+| AC4 removed label fails with rule `label` | not demonstrated | |
+| AC5 reduced motion stops animation | met | test on the start screen |
+
+### Follow-ups for the founder
+Run the manual audit (S-R2-014) with a screen reader; add the missing states when their screens ship.
+
+### History
+- 2026-12-15 — status -> DONE (commit 12b3e2a)

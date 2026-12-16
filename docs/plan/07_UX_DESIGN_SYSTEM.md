@@ -388,7 +388,7 @@ Ready-to-paste files.
   --text-eyebrow: 0.6875rem;   /* 11px, uppercase, 600, tracking 0.1em */
   --text-meta: 0.75rem;        /* 12px */
   --text-small: 0.8125rem;     /* 13px */
-  --text-control: 0.875rem;    /* 14px */
+  --text-ctl: 0.875rem;        /* 14px */
   --text-body: 0.9375rem;      /* 15px, line-height 1.5 */
   --text-lead: 1.0625rem;      /* 17px */
   --text-title: 1.25rem;       /* 20px */

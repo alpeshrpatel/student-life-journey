@@ -12,7 +12,11 @@ export function daysFromToday(days: number): string {
  * Screens without a phone tab (Plan, Places, Documents, Rule changes) sit in the More sheet.
  */
 export async function nav(page: Page, name: string): Promise<void> {
-  const link = page.getByRole("link", { name, exact: true });
+  // The sidebar's Settings link also names the signed-in person, so it only starts with the word.
+  const link = page.getByRole(
+    "link",
+    name === "Settings" ? { name: /^Settings/ } : { name, exact: true },
+  );
   if ((await link.count()) === 0) {
     await page.getByRole("button", { name: "More", exact: true }).click();
   }

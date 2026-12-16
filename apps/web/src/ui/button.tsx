@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "../lib/cn.js";
 
 const buttonStyles = cva(
-  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-extrabold text-control transition-colors duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
+  "relative inline-flex select-none items-center justify-center gap-2 rounded-md font-extrabold text-ctl transition-colors duration-(--duration-fast) disabled:cursor-not-allowed disabled:opacity-45",
   {
     variants: {
       variant: {

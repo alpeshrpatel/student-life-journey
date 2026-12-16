@@ -108,7 +108,7 @@ export function SegmentedControl<T extends string>({
               }}
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
-                "relative flex min-h-11 flex-col items-center justify-center px-2 py-1.5 text-center text-control font-bold transition-colors duration-(--duration-fast)",
+                "relative flex min-h-11 flex-col items-center justify-center px-2 py-1.5 text-center text-ctl font-bold transition-colors duration-(--duration-fast)",
                 index > 0 && "border-l border-control",
                 selected
                   ? "bg-selected text-on-selected after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-accent"

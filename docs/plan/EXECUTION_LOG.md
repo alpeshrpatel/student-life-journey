@@ -217,6 +217,7 @@
 | S-R2-036 | [Add reminder scheduler job](stories/R2/S-R2-036-add-reminder-scheduler-job.md) | pr pending | `e9effc4` | — | 2026-12-06 |
 | S-R2-007 | [Run housing math offline](stories/R2/S-R2-007-run-housing-math-offline.md) | pr pending | `d1beba6` | — | 2026-12-06 |
 | S-R1-089 | [Add core journey E2E](stories/R1/S-R1-089-add-core-journey-e2e.md) | pr pending | `662e712` | — | 2026-12-06 |
+| S-R1-090 | [Add accessibility checks to E2E](stories/R1/S-R1-090-add-accessibility-checks-to-e2e.md) | pr pending | `12b3e2a` | — | 2026-12-15 |
 
 ## Direct work (outside batches)
 

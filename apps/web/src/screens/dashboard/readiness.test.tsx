@@ -67,8 +67,8 @@ describe("ReadinessBlock and MyLifeGrid (S-R2-011)", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(
       CATEGORIES.map((c) => `/tasks?category=${c}`),
     );
-    expect(links[0]).toHaveAccessibleName("Travel: 1 of 2 tasks done");
-    expect(links[1]).toHaveAccessibleName("Housing: 0 of 3 tasks done");
+    expect(links[0]).toHaveAccessibleName(/^Travel ?1 of 2/);
+    expect(links[1]).toHaveAccessibleName(/^Housing ?0 of 3/);
   });
 
   it("a category with no tasks says so instead of 0 of 0", () => {
@@ -76,7 +76,7 @@ describe("ReadinessBlock and MyLifeGrid (S-R2-011)", () => {
     const grid = screen.getByRole("region", { name: "My life" });
     expect(within(grid).getByText("No tasks yet")).toBeInTheDocument();
     expect(
-      within(grid).getByRole("link", { name: "Daily living: no tasks yet" }),
+      within(grid).getByRole("link", { name: /^Daily living ?No tasks yet/ }),
     ).toBeInTheDocument();
   });
 

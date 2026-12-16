@@ -137,7 +137,7 @@ export function WelcomeScreen(): JSX.Element {
           <Link
             to="/dashboard"
             replace
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 text-control font-extrabold text-on-accent transition-colors duration-(--duration-fast) hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-accent-pressed"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 text-ctl font-extrabold text-on-accent transition-colors duration-(--duration-fast) hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-accent-pressed"
           >
             {t("ready.open")}
           </Link>

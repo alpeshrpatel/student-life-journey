@@ -49,11 +49,6 @@ export function MyLifeGrid({ readiness }: { readiness: DashboardReadiness }): JS
             <li key={cell.category} className="rise-in" style={{ "--i": index } as CSSProperties}>
               <Link
                 to={`/tasks?category=${cell.category}`}
-                aria-label={t(empty ? "myLife.cellLabelEmpty" : "myLife.cellLabel", {
-                  label,
-                  done: cell.done,
-                  total: cell.total,
-                })}
                 className={cn(
                   "flex h-full min-h-24 flex-col justify-between gap-2 rounded-md bg-ground p-3 ring-1 ring-rule transition-[box-shadow,transform] duration-(--duration-fast) hover:-translate-y-px hover:ring-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:hover:translate-y-0",
                   empty && "text-ink-secondary",

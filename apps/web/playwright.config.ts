@@ -15,7 +15,7 @@ export default defineConfig({
     {
       // The same journey with the sidebar layout (S-R1-089 runs on a phone and a desktop).
       name: "desktop",
-      testMatch: /core-journey\.spec\.ts/,
+      testMatch: /(core-journey|a11y)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } },
     },
   ],

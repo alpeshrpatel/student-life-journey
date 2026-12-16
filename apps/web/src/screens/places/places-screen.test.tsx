@@ -105,7 +105,7 @@ describe("PlacesScreen (S-R1-079)", () => {
     expect(rows[0]).toHaveTextContent("~450 m");
     expect(rows[2]).toHaveTextContent("~1.2 km");
     const link = screen.getByRole("link", {
-      name: "Open Corner Market 1 in Maps, opens another app",
+      name: "Open in Maps: Corner Market 1, opens another app",
     });
     expect(link).toHaveAttribute(
       "href",

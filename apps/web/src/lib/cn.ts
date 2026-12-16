@@ -11,7 +11,7 @@ const twMerge = extendTailwindMerge({
             "eyebrow",
             "meta",
             "small",
-            "control",
+            "ctl",
             "body",
             "lead",
             "title",

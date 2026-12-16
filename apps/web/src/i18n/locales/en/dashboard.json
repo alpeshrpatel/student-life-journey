@@ -70,8 +70,6 @@
     "title": "My life",
     "noTasks": "No tasks yet",
     "progress": "{{done}} of {{total}}",
-    "cellLabel": "{{label}}: {{done}} of {{total}} tasks done",
-    "cellLabelEmpty": "{{label}}: no tasks yet",
     "barLabel": "{{label}} progress"
   },
   "category": {

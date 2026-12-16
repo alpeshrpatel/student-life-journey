@@ -26,7 +26,7 @@ export function LegalLayout({ doc }: { doc: "privacy" | "terms" }): JSX.Element 
       <article className="page-in mx-auto flex max-w-[70ch] flex-col gap-6 pb-16">
         <Link
           to="/signin"
-          className="inline-flex min-h-11 items-center gap-2 text-control font-semibold text-accent hover:underline"
+          className="inline-flex min-h-11 items-center gap-2 text-ctl font-semibold text-accent hover:underline"
         >
           <ArrowLeft size={18} aria-hidden="true" />
           {t("back")}
