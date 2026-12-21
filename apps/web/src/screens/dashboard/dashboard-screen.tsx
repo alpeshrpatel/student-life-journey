@@ -18,6 +18,7 @@ import { JourneyScrubLazy } from "./journey-scrub-lazy.js";
 import { MyLifeGrid } from "./my-life-grid.js";
 import { PriorityList } from "./priority-list.js";
 import { ReadinessBlock } from "./readiness-block.js";
+import { ArrivalDayCard, isArrivalWindow } from "./arrival-day-card.js";
 import { RecommendedForYou } from "./recommended.js";
 import { MoveKit } from "../guides/move-kit.js";
 
@@ -118,6 +119,9 @@ function DashboardContent({
         arrivalDate={data.arrivalDate}
         arrivalTime={data.arrivalTime}
       />
+      {isArrivalWindow(data.daysUntilArrival) ? (
+        <ArrivalDayCard destination={data.destination} arrivalDate={data.arrivalDate} />
+      ) : null}
       <RecommendedForYou data={data} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start lg:gap-10">
         <div className="flex min-w-0 flex-col gap-8">

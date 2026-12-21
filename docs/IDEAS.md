@@ -52,7 +52,7 @@ From the app upgrade brief (2026-12-09, Claude's suggestions, not yet discussed 
 - G8 Document vault: attach a scan or photo to each Documents item, kept on the device
 - G9 State and province rule changes (rent caps, licence swaps, minimum wage) beside the national ones
 - G10 Cost of living per city from official sources, next to the housing verdict (see G6)
-- G11 Arrival-day mode: one screen on landing day with the entry record, SIM, transfer and first-night address
+- G11 Arrival-day mode: one screen on landing day with the entry record, SIM, transfer and first-night address. *Built 2026-12-21 as a Dashboard card on arrival day and the day before: emergency number as a phone link, three notes kept on the device, a link to the first 24 hours. The entry record is not built.*
 - G12 Before-you-leave packs per origin country, starting with India (extends G3)
 
 ---

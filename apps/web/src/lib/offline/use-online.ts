@@ -59,23 +59,3 @@ export function useLastSyncedAt(): number | null {
   useEffect(() => queryClient.getQueryCache().subscribe(() => setValue(read())), [queryClient]);
   return value;
 }
-
-/** How old one query's data is, in whole minutes; null when it has no data. For "Updated N min ago". */
-export function useDataAge(queryKey: readonly unknown[]): { ageMinutes: number | null } {
-  const queryClient = useQueryClient();
-  const read = (): number | null => {
-    const updatedAt = queryClient.getQueryState(queryKey)?.dataUpdatedAt ?? 0;
-    return updatedAt === 0 ? null : Math.max(0, Math.floor((Date.now() - updatedAt) / 60_000));
-  };
-  const [ageMinutes, setAge] = useState(read);
-  useEffect(() => {
-    const update = (): void => setAge(read());
-    const unsubscribe = queryClient.getQueryCache().subscribe(update);
-    const timer = setInterval(update, 60_000);
-    return () => {
-      unsubscribe();
-      clearInterval(timer);
-    };
-  }, [queryClient]);
-  return { ageMinutes };
-}
