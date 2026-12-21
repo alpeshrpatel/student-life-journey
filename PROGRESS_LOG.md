@@ -110,6 +110,24 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 ---
 
 ## 4. Notes for the active release (R1)
+### To-do review (2026-12-21)
+The list below grew by hand over four weeks. Ticked items are done or only informational. What is left, in the order that unblocks the most work:
+
+| Order | Do this | Why now | Guide |
+|---|---|---|---|
+| 1 | Run the Worker CPU trial (S-R0-043) | Holds back 62 stories: concierge, plan enhancement, the AI features | [guide](docs/human-tasks/S-R0-043.md) |
+| 2 | Put the rolled Cloudflare token into GitHub and prove a deploy | Without it the next deploy and PR previews can fail | [guide](docs/human-tasks/chore-roll-cloudflare-token.md) |
+| 3 | Protect `main` on GitHub | Nothing red can reach main | [guide](docs/human-tasks/chore-protect-main-branch.md) |
+| 4 | Create the Geoapify key and PostHog project | Real place search; analytics events | [Geoapify](docs/human-tasks/S-R1-026.md), [PostHog](docs/human-tasks/S-R1-083.md) |
+| 5 | Give a contact address (legal pages, icon removal) and choose an email provider | Privacy notice, "email me my plan" | [email](docs/human-tasks/chore-choose-email-provider.md) |
+| 6 | Read the content you own once: task titles (`en.ts`), `errors.json`, three city guides, Visa and Rule changes for your own country | Wording and facts are mine to write, yours to check | |
+| 7 | Open the 117 destination links the sandbox could not, and each subreddit | Bot walls block automated checks | |
+| 8 | Domain, Apple and Google developer accounts | Hold back 39 stories (domain) and 30 each (Apple, Google) downstream | [domain](docs/human-tasks/S-R2-028.md) |
+
+**Housekeeping:** delete merged branches on GitHub (`exec/batch-01-r0`, `exec/batch-04-r0`, `claude/fix-site-smoke-*` and the merged `claude/project-thread-*` ones); decide the header name ("Student Life Journey" or "Landed").
+**Safe for me to build without you:** S-R2-004 (offline outbox), the app ideas G7 to G12 in `docs/IDEAS.md`, and more city guides.
+
+
 - [ ] Open the live app once to confirm the Dashboard and Tasks screen work with your account (batch 08; its deploy of `4c6849f` succeeded and applied migrations 0002 to 0004)
 - [ ] Read the task titles and reasons in `packages/domain/src/i18n/en.ts` (S-R1-008 asks for a human read)
 - [ ] Delete the merged branches `exec/batch-08-r1` and `fix/gitleaks-template-keys` on GitHub
@@ -119,29 +137,29 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [x] Web bundle: route-level splitting and a lazy Sentry took first-load JS from about 269 kB to about 199 kB gzip (CSS 8 kB), measured 2026-12-05; the S-R1-091 budget script (180 kB JS) is still to be written
 - [ ] Review the wording of `apps/web/src/i18n/locales/en/errors.json` (written by the executor)
 - [ ] 18 stories cannot start until S-R0-043 is `DONE` (see Blockers)
-- [ ] Batch 11 (PR for `claude/project-thread-848sv7`): merging deploys migrations 0005 (`profile`) and 0006 (`housing_option`) automatically; nothing to run by hand
+- [x] Batch 11 (PR for `claude/project-thread-848sv7`): merging deploys migrations 0005 (`profile`) and 0006 (`housing_option`) automatically; nothing to run by hand *(merged; migrations applied by Deploy)*
 - [ ] Read the privacy notice and terms at `/legal/privacy` and `/legal/terms` and give a contact address (`CONTACT` in `apps/web/src/screens/legal/legal-layout.tsx`); liability and governing law are marked `[FOUNDER/LAWYER REVIEW]` (S-R1-082)
 - [ ] First-time onboarding now needs the "I am 16 or older" box; people who onboarded before this change are asked only if they re-run onboarding (S-R1-032)
 - [ ] Try Housing: run the numbers, Save option, save a second, open Compare (S-R1-078); screenshots in project files `r1-compare/`
 - [ ] Plan now has 10 Before-arrival tasks (ID and papers, health records added) and 8 dated "settle" milestones due 14, 21, 30, 60 and 90 days after arrival (SIM, bank, health cover, first-month review, transit, renters insurance, a group, 90-day look-back). Read the wording in `packages/domain/src/i18n/en.ts` (keys `task.before.docs.*`, `task.settle.*`). Existing plans pick them up when the plan is next rebuilt
 - [ ] Housing has a new "Cash you need before day 30" section (`apps/web/src/screens/housing/move-in-money.tsx`, pure maths in `packages/domain/src/housing/move-in-money.ts`). Lines are not saved yet (shortcut: local state only; save them when people ask). Source chips, the official-links card, a DOCUMENTS category and origin-country packs from `research/reloc-to-landed-feature-spec.md` are NOT built: they need a D1 table rebuild (new category) or an origin-country field first. Guest plan (D1) belongs to the guest-mode thread
 - [ ] Deep links: `/onboarding?to=Toronto&from=Pune` prefills the route (a known city or country selects its tile, anything else fills "Somewhere else"; plain place names only). The landing site's city tiles still need to link there (landing thread). A saved draft wins over the link
-- [ ] Past plans (D16) not built: it needs an `archived_at` column on `plan` (a migration, after PR 38's 0013) plus a Settings list. Build it after PR 38 merges to avoid a migration clash
+- [x] Past plans (D16) not built: it needs an `archived_at` column on `plan` (a migration, after PR 38's 0013) plus a Settings list. Build it after PR 38 merges to avoid a migration clash *(superseded: built, see Past plans below)*
 - [ ] Dashboard has an "Official sites" card (US, CA, UK, DE, AU; matched from the destination text) with a source chip on every link. Links only, no fees or waiting times. 6 links show "not checked yet" because the build sandbox could not open them (US x2, CA x2, AU tax): open each once, then set `checkedAt` in `packages/domain/src/content/official-links.ts`. Also confirm the emergency numbers (911, 999, 112, 000). The chip turns amber after 180 days
 - [ ] Past plans (Settings, Past plans): changing the destination keeps the old plan read-only (up to 5). Migration 0014 (`past_plan`) applies on merge. Plans archived before this change do not exist
-- [ ] PR previews (`pr-<n>-slj-production.landed.workers.dev`) now pass the auth and CSRF origin checks, so the guest session starts and the app opens instead of bouncing. Only the exact `pr-<digits>-<worker>` shape on workers.dev is trusted (`apps/api/src/config/origins.ts`). Previews still share the production database, so guest accounts made while testing are real rows
+- [x] PR previews (`pr-<n>-slj-production.landed.workers.dev`) now pass the auth and CSRF origin checks, so the guest session starts and the app opens instead of bouncing. Only the exact `pr-<digits>-<worker>` shape on workers.dev is trusted (`apps/api/src/config/origins.ts`). Previews still share the production database, so guest accounts made while testing are real rows *(informational, done)*
 - [ ] TODO, parked by you: the Concierge ("Add as task", S-R1-058 and friends). Not started until the main features are ready
-- [ ] Housing amounts must be in the currency chosen in the profile (S-R1-022). Settings (S-R1-081) now lets people change it, with a notice that nothing is converted
-- [ ] **PR #34 (batches 12 to 14): read before merging.** It adds migrations 0007 to 0012 (usage counters, conversations, geocode and place caches, saved places); deploy applies them on merge, nothing to run by hand. Do not merge until its CI is green
+- [x] Housing amounts must be in the currency chosen in the profile (S-R1-022). Settings (S-R1-081) now lets people change it, with a notice that nothing is converted *(done, Settings lets people change it)*
+- [x] **PR #34 (batches 12 to 14): read before merging.** It adds migrations 0007 to 0012 (usage counters, conversations, geocode and place caches, saved places); deploy applies them on merge, nothing to run by hand. Do not merge until its CI is green *(merged)*
 - [ ] **Geoapify key (S-R1-026):** until you create it, geocoding, place search and city suggestions answer from a built-in demo list (12 cities, labelled "Demo data"). Put the key in as `GEOAPIFY_API_KEY` (Worker secret) and turn on the `placesLiveEnabled` flag only after reading the Geoapify terms; the places screen already shows the required credit line for live data
 - [ ] **AI keys and chains:** set `AI_CHEAP_CHAIN` and `AI_STRONG_CHAIN` in the Worker vars when you are ready. Never put a free-tier Gemini key in them (free tiers may train on prompts); until then every AI feature falls back to the built-in rules and the heuristic provider
 - [ ] **Worker CPU trial (S-R0-043) is the main blocker for R1.** The concierge endpoint (S-R1-058) and everything after it (plan enhancement, housing explanation and paste, the concierge screen, OpenAPI, analytics events, the end-to-end journey) wait for it. Its guide is [S-R0-043](docs/human-tasks/S-R0-043.md)
 - [ ] **PostHog (S-R1-083):** analytics events (S-R1-084 to S-R1-086) wait for the project and key
 - [ ] **Emergency numbers:** the table in the domain package still says `reviewedBy: "PENDING"`; someone who knows each country should check it before launch
-- [ ] **Delete the legacy prototype (S-R1-093)** is blocked until S-R1-058, S-R1-074 and S-R1-080 are done; nothing for you to do yet
+- [x] **Delete the legacy prototype (S-R1-093)** is blocked until S-R1-058, S-R1-074 and S-R1-080 are done; nothing for you to do yet *(informational: nothing to do until its blockers land)*
 - [ ] Try the new screens with a seeded account: copy `apps/api/.dev.vars.example` to `.dev.vars`, run `pnpm dev`, then `pnpm --filter @slj/api seed:dev` (S-R1-092) and sign in as `alex@example.test`
 - [ ] Places (S-R1-079) and Settings (S-R1-081) are real screens. Click through each on a phone-sized window and tell me what feels clumsy
-- [ ] **New start flow (ADR-0034, PR pending):** onboarding is now route on flag-and-photo tiles, five one-tap questions, then an optional name and email, then a "Your plan is ready" screen (`/welcome`). Merging applies migration 0015 (`relocation_profile.intake`, `profile.contact_email`); nothing to run by hand. The PR preview shares the production database without that migration, so the app errors there until it is applied: either merge and try the live app, or apply 0015 early (two added empty columns, safe for the current live code) with `pnpm --filter @slj/api exec wrangler d1 migrations apply slj-prod --remote`
+- [x] **New start flow (ADR-0034, PR pending):** onboarding is now route on flag-and-photo tiles, five one-tap questions, then an optional name and email, then a "Your plan is ready" screen (`/welcome`). Merging applies migration 0015 (`relocation_profile.intake`, `profile.contact_email`); nothing to run by hand. The PR preview shares the production database without that migration, so the app errors there until it is applied: either merge and try the live app, or apply 0015 early (two added empty columns, safe for the current live code) with `pnpm --filter @slj/api exec wrangler d1 migrations apply slj-prod --remote` *(merged, PR 42)*
 - [ ] Start flow business calls to confirm or change (ADR-0034): no visa or cost content; money bands in US dollars; budgets moved out of the start (Housing asks); a takeoff window becomes an estimated arrival date; moving within one country is allowed
 - [ ] Start flow: the email is saved but nothing is sent. Choose a provider when you want "email me my plan" ([guide](docs/human-tasks/chore-choose-email-provider.md)), and add the contact email to the privacy notice before launch
 - [ ] Start flow: the five answers are saved but do not change the plan yet. Next stories: tasks by purpose and work situation, family tasks, money tips by band
@@ -157,7 +175,7 @@ Open human tasks, most useful first. Each links to a step-by-step guide. When yo
 - [x] Published: <https://slj-site.landed.workers.dev> (headers and 404 checked 2026-12-01, S-R2-056 AC2)
 - [x] Website is now a set of pages (ADR-0035, PR #41): Home, How it works (the Landed animation and the old landing page), Destinations (world map), City guides, Resources, Pricing, and a **My plan** button. Plan and next threads: [`docs/plan/site/WEBSITE_PLAN.md`](docs/plan/site/WEBSITE_PLAN.md); one section per feature: [`docs/plan/site/FEATURES.md`](docs/plan/site/FEATURES.md)
 - [x] `features.housing` is on (the housing screens are on `main`)
-- [ ] When the Plan screen ships, set `features.plan` in `apps/site/src/content/landing.ts` and `plan-phases` in `feature-catalog.ts` together; add Privacy and Terms links after S-R1-082; check motion in Safari
+- [x] When the Plan screen ships, set `features.plan` in `apps/site/src/content/landing.ts` and `plan-phases` in `feature-catalog.ts` together; add Privacy and Terms links after S-R1-082; check motion in Safari *(done 2026-12-21: plan, Privacy and Terms are live on the site; Safari motion check still open)*
 - [x] Destinations and city guides link into onboarding with the city filled in (`/onboarding?to=…`, PR 40's deep link)
 - [x] Home opens with the move-plan flight card on the world map; the "From pin to porch" 12 s loop follows it (ADR-0037, storyboard and how to re-render in [`docs/plan/site/HOME_HERO.md`](docs/plan/site/HOME_HERO.md)); "What you can do here" cards show credited city photos instead of blurry screen images
 - [ ] Home animations: watch them on a real phone and in Safari (60 fps, Pause, reduced motion), and swap a photo in `src/content/hero.ts` if another city should be at the door

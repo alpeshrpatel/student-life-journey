@@ -45,17 +45,15 @@ test("the worked example adds up and is labelled as an example", () => {
   assert.match(caption, /example/i);
 });
 
-test("features that have not shipped are labelled Coming soon and lead nowhere", () => {
-  // Housing shipped (housing form, result, compare and move-in money); the phased Plan screen has not.
-  assert.deepEqual(features, { plan: false, housing: true });
-  assert.equal(text.split(landing.comingSoon).length - 1, 1);
-  assert.ok(text.includes(landing.journey.soonLead));
+test("shipped features are not labelled Coming soon and link into the app", () => {
+  // Housing and the phased Plan screen have both shipped.
+  assert.deepEqual(features, { plan: true, housing: true });
+  assert.equal(text.split(landing.comingSoon).length - 1, 0);
+  assert.ok(!text.includes(landing.journey.soonLead));
   assert.ok(text.includes(landing.realCost.body));
-  // The housing link goes to the housing screen; nothing links into the empty Plan screen.
   assert.ok(
     links.some((link) => /\/housing$/.test(link.href) && link.label === landing.realCost.link),
   );
-  assert.ok(!links.some((link) => /\/plan$/.test(link.href)));
   assert.doesNotMatch(text, /offline/i);
 });
 
