@@ -135,12 +135,12 @@ export const landing = {
  * the wording changes to the present tense and any link into the screen appears.
  */
 export const features = {
-  plan: false,
+  plan: true,
   housing: true,
 };
 
 export const sections = {
   openingAnimation: true,
-  /** Privacy and Terms pages do not exist yet (S-R1-082): no empty links. */
-  legalLinks: false,
+  /** The app's Privacy and Terms pages exist (S-R1-082). */
+  legalLinks: true,
 };

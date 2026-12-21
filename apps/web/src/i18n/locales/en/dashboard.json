@@ -82,5 +82,18 @@
     "SAFETY": "Safety",
     "HEALTH": "Health",
     "DAILY_LIVING": "Daily living"
+  },
+  "arrival": {
+    "title": "Landing in {{city}}: keep this to hand",
+    "body": "Three things people hunt for with a flat phone battery. Fill them in before you fly.",
+    "emergency": "Emergency number: {{number}}",
+    "address": "First-night address",
+    "addressHint": "Name, street and a phone number",
+    "transfer": "Airport transfer or pickup",
+    "transferHint": "Who or what meets you, and where",
+    "mobile": "Mobile plan or eSIM",
+    "mobileHint": "Provider, plan and how to switch it on",
+    "private": "Saved on this device only. Landed does not receive it.",
+    "plan": "Open your first 24 hours"
   }
 }
